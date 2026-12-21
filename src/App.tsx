@@ -25,10 +25,12 @@ import type {
 import { CoachingSessionView } from './components/CoachingSessionView';
 import { ComboDojoView } from './components/ComboDojoView';
 import { ComboLabView } from './components/ComboLabView';
+import { CompactHudOverlay } from './components/CompactHudOverlay';
 import { InputHistoryStrip } from './components/InputHistoryStrip';
 import { LiveCommentaryBar } from './components/LiveCommentaryBar';
 import { LiveReviewView } from './components/LiveReviewView';
 import { TutorialView } from './components/TutorialView';
+import type { ComboStatsSummary } from './lib/comboAnalytics';
 
 type TabId = ActivePracticeMode | 'dojo';
 
@@ -57,6 +59,8 @@ export default function App() {
   const [generatingSession, setGeneratingSession] = useState(false);
   const [dojoComboId, setDojoComboId] = useState<string | null>(null);
   const [preparingDojoCombo, setPreparingDojoCombo] = useState(false);
+  const [compactMode, setCompactMode] = useState(false);
+  const [dojoConsistency, setDojoConsistency] = useState<ComboStatsSummary | null>(null);
   const [comboState, setComboState] = useState<ComboState>({
     activeComboId: null,
     combo: null,
@@ -867,6 +871,10 @@ export default function App() {
                 liveHud={telemetry.liveHud}
                 codexLoading={codexLoading}
                 preparingCombo={preparingDojoCombo}
+                compactMode={compactMode}
+                onToggleCompactMode={() => setCompactMode((v) => !v)}
+                latestComment={liveComments[0] ?? null}
+                onConsistencySummaryChange={setDojoConsistency}
                 onSelectDojoCombo={handleCreateClassFromCombo}
                 onSelectScenario={handleSelectScenario}
                 onResetScenario={handleResetScenario}
@@ -911,6 +919,7 @@ export default function App() {
             {activeTab === 'coach' && (
               <LiveReviewView
                 character={character}
+                allCharacters={characters}
                 telemetry={telemetry}
                 codexStatus={codexStatus}
                 codexLoading={codexLoading}
@@ -929,6 +938,21 @@ export default function App() {
                 }
                 onSessionReview={() => requestCodexReview({ mode: 'session_review' })}
                 onSendChat={handleSendChat}
+                onOpenGeneratedSession={(plan) => {
+                  setSessions((prev) => [plan, ...prev.filter((s) => s.id !== plan.id)]);
+                  setActiveTab('session');
+                  fetch('/api/sessions/select', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId: plan.id, scenarioIndex: 0 }),
+                  })
+                    .then((r) => r.json())
+                    .then((d) => {
+                      if (d.sessionState) setSessionState(d.sessionState);
+                    })
+                    .catch(() => {});
+                }}
+                onOpenComboInDojo={handleCreateClassFromCombo}
               />
             )}
           </>
@@ -947,6 +971,78 @@ export default function App() {
           {codexStatus?.loggedIn ? 'Codex ready' : 'Codex signed out'}</span>
         <span><ShieldCheck size={15} /> Fair play · Hotkeys in Tekken: F8 Reset · F9 Mirar · F10 Siguiente</span>
       </footer>
+
+      {compactMode && character && (() => {
+        const isSessionMode = activeTab === 'session' || activeTab === 'dojo';
+        const activeScenario =
+          isSessionMode && sessionState
+            ? sessionState.session.scenarios[sessionState.scenarioIndex] ?? null
+            : null;
+        const activeStep =
+          !isSessionMode && drill
+            ? character.tutorial.find((s) => s.id === drill.drillId) ?? character.tutorial[0] ?? null
+            : null;
+        const activeDrill = isSessionMode && sessionState ? sessionState.drill : drill;
+        if (!activeDrill) return null;
+
+        const readMenuKeys = () => {
+          try {
+            const raw = localStorage.getItem('tekkencoach.menuKeys');
+            if (raw) return JSON.parse(raw) as Record<string, string>;
+          } catch { /* ignore */ }
+          return {
+            menu: 'KeyB', confirm: 'KeyJ', back: 'KeyK', restartMod: 'KeyV',
+            up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD',
+          };
+        };
+
+        const handleCompactPrepare = activeScenario
+          ? () => {
+              fetch('/api/practice/auto-setup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  scenario: activeScenario.dummySetup,
+                  menuKeys: readMenuKeys(),
+                }),
+              }).catch(() => {});
+            }
+          : undefined;
+
+        const handleCompactRestart = () => {
+          fetch('/api/practice/restart', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ menuKeys: readMenuKeys() }),
+          }).catch(() => {});
+        };
+
+        const handleCompactNext =
+          isSessionMode && sessionState && sessionState.scenarioIndex < sessionState.session.scenarios.length - 1
+            ? () => handleSelectScenario(sessionState.scenarioIndex + 1)
+            : undefined;
+
+        return (
+          <CompactHudOverlay
+            character={character}
+            activeTitle={activeScenario?.title ?? activeStep?.title ?? character.name}
+            activeNotation={activeScenario?.notation ?? activeDrill.notation}
+            matchedCount={activeDrill.matchedCount}
+            completedReps={activeDrill.completedReps}
+            targetReps={activeDrill.targetReps}
+            drillStatus={activeDrill.status}
+            liveHud={telemetry.liveHud}
+            latestComment={liveComments[0] ?? null}
+            consistencySummary={activeTab === 'dojo' ? dojoConsistency : null}
+            dummySetup={activeScenario?.dummySetup ?? null}
+            onReset={isSessionMode ? handleResetScenario : handleResetDrill}
+            onNext={handleCompactNext}
+            onPrepareTekken={handleCompactPrepare}
+            onRestartTekken={handleCompactRestart}
+            onExitCompact={() => setCompactMode(false)}
+          />
+        );
+      })()}
     </div>
     </NotationContext.Provider>
   );

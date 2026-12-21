@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CheckCircle2,
   ChevronRight,
   Flame,
   Loader2,
+  Monitor,
   Play,
   RotateCcw,
   Search,
@@ -18,9 +19,24 @@ import type {
   ActiveSessionState,
   CharacterGuide,
   ComboRoute,
+  LiveComment,
   LiveGameHudState,
 } from '../../shared/types';
+import {
+  COMBO_RUN_LIMIT,
+  RANKED_READY_MIN_ATTEMPTS,
+  RANKED_READY_MIN_PCT,
+  clearComboAnalyticsForKey,
+  computeComboSummary,
+  loadComboAnalytics,
+  observeCombo,
+  recordComboRun,
+  saveComboAnalytics,
+  type ComboStatsSummary,
+} from '../lib/comboAnalytics';
+import { CompactHudOverlay } from './CompactHudOverlay';
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import './dojo-pro.css';
 
 type DojoCategoryFilter = 'all' | 'beginner' | 'optimal' | 'wall' | 'mini';
 
@@ -35,6 +51,10 @@ interface ComboDojoViewProps {
   onSelectScenario: (scenarioIndex: number) => void;
   onResetScenario: () => void;
   onAskCodexCombo: (question: string) => void;
+  onToggleCompactMode?: () => void;
+  compactMode?: boolean;
+  latestComment?: LiveComment | null;
+  onConsistencySummaryChange?: (summary: ComboStatsSummary) => void;
 }
 
 const PB_STORAGE_KEY = 'tekkencoach.comboBestDmg.v1';
@@ -48,6 +68,56 @@ function readBestMap(): Record<string, { dmg: number; hits: number }> {
   }
 }
 
+function ConsistencyCard({ summary, onReset }: { summary: ComboStatsSummary; onReset: () => void }) {
+  const { attempts, landed, consistencyPct, rankedReady, recentRuns, avgDamage, bestDamage } = summary;
+  const remaining = RANKED_READY_MIN_ATTEMPTS - attempts;
+  return (
+    <section className="card dojo-consistency" aria-label="Consistencia real del combo">
+      <div className="dojo-score" data-level={consistencyPct >= RANKED_READY_MIN_PCT ? 'high' : consistencyPct >= 50 ? 'mid' : 'low'}>
+        <h2>Consistencia: <strong>{consistencyPct}%</strong> <small>({landed}/{attempts})</small></h2>
+        <div className="dojo-progress" role="progressbar" aria-label="Consistencia" aria-valuenow={consistencyPct}>
+          <div style={{ width: consistencyPct + '%' }} />
+        </div>
+        {rankedReady ? (
+          <span className="dojo-ready"><CheckCircle2 size={14} /> LISTO PARA RANKED (≥{RANKED_READY_MIN_PCT}%)</span>
+        ) : (
+          <span className="dojo-goal">
+            {remaining > 0
+              ? `${remaining === 1 ? 'Falta 1 intento' : 'Faltan ' + remaining + ' intentos'} · Objetivo ≥${RANKED_READY_MIN_PCT}%`
+              : `Sube a ${RANKED_READY_MIN_PCT}% para jugar ranked`}
+          </span>
+        )}
+      </div>
+      <div className="dojo-damage">
+        <div>Media DMG<strong>{avgDamage || '—'}</strong></div>
+        <div>Récord DMG<strong>{bestDamage || '—'}</strong></div>
+      </div>
+      <div>
+        <div className="dojo-history-title">
+          Últimos {COMBO_RUN_LIMIT} intentos
+          <button className="btn quiet" onClick={onReset} disabled={!attempts} aria-label="Reiniciar estadísticas de este combo">
+            <RotateCcw size={14} /> Reiniciar
+          </button>
+        </div>
+        <div className="dojo-history">
+          {Array.from({ length: COMBO_RUN_LIMIT }, (_, index) => {
+            const run = recentRuns[index];
+            if (!run) return <span key={index} aria-hidden="true" />;
+            const result = run.landed ? `${run.damage} DMG · ${run.hits} hits` : 'Drop';
+            const label = `Intento ${index + 1} · Fase ${run.phaseIndex + 1} · ${result}`;
+            return (
+              <span key={index} title={label} role="img" aria-label={label}>
+                <i className={run.landed ? 'landed' : 'drop'}
+                  style={{ height: run.landed ? Math.max(12, 100 * run.damage / (bestDamage || 1)) + '%' : '4px' }} />
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   character,
   selectedComboId,
@@ -59,12 +129,19 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   onSelectScenario,
   onResetScenario,
   onAskCodexCombo,
+  onToggleCompactMode,
+  compactMode,
+  latestComment,
+  onConsistencySummaryChange,
 }) => {
   const [category, setCategory] = useState<DojoCategoryFilter>('all');
   const [query, setQuery] = useState('');
   const [autoSettingUp, setAutoSettingUp] = useState(false);
   const [setupStatus, setSetupStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [bestMap, setBestMap] = useState<Record<string, { dmg: number; hits: number }>>(readBestMap);
+  const [analytics, setAnalytics] = useState(loadComboAnalytics);
+  const [localCompact, setLocalCompact] = useState(false);
+  const cursor = useRef<ReturnType<typeof observeCombo>['cursor'] | null>(null);
 
   // Reset filters when switching fighter
   useEffect(() => {
@@ -98,28 +175,6 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
     }
   }, [activeCombo?.id, character.id, sessionState?.session.id]);
 
-  // Record Personal Best real HUD damage when player lands a verified combo in Tekken 8!
-  useEffect(() => {
-    if (!activeCombo || !liveHud.synced || liveHud.lastComboDamage <= 0) return;
-    const key = `${character.id}:${activeCombo.id}`;
-    setBestMap((prev) => {
-      const existing = prev[key];
-      if (!existing || liveHud.lastComboDamage > existing.dmg) {
-        const next = {
-          ...prev,
-          [key]: { dmg: liveHud.lastComboDamage, hits: liveHud.lastComboHits },
-        };
-        try {
-          localStorage.setItem(PB_STORAGE_KEY, JSON.stringify(next));
-        } catch {
-          // ignore
-        }
-        return next;
-      }
-      return prev;
-    });
-  }, [activeCombo?.id, character.id, liveHud.synced, liveHud.lastComboDamage, liveHud.lastComboHits]);
-
   const filteredCombos = useMemo(() => {
     const q = query.trim().toLowerCase();
     return character.combos.filter((c) => {
@@ -137,6 +192,37 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   const activeScenario = scenarios[activeIdx] ?? null;
   const drill = isMatchedSession && sessionState ? sessionState.drill : null;
   const completedIds = new Set(sessionState?.completedScenarioIds ?? []);
+  const comboKey = activeCombo ? `${character.id}:${activeCombo.id}` : null;
+  const summary = useMemo(
+    () => computeComboSummary(comboKey ? analytics[comboKey] ?? [] : []),
+    [analytics, comboKey]
+  );
+  useEffect(() => onConsistencySummaryChange?.(summary), [onConsistencySummaryChange, summary]);
+
+  useEffect(() => {
+    const key = isMatchedSession ? comboKey : null;
+    const result = observeCombo(cursor.current, {
+      key, phaseIndex: activeIdx, attempts: drill?.attempts ?? 0, missed: drill?.status === 'missed', hud: liveHud,
+    }, Date.now());
+    cursor.current = result.cursor;
+    if (!key || !result.runs.length) return;
+    setAnalytics(prev => result.runs.reduce((map, run) => recordComboRun(map, key, run), prev));
+    const landed = result.runs.find(run => run.landed);
+    if (landed) {
+      setBestMap(prev => (prev[key]?.dmg ?? 0) >= landed.damage
+        ? prev
+        : { ...prev, [key]: { dmg: landed.damage, hits: landed.hits } });
+    }
+  }, [comboKey, isMatchedSession, activeIdx, drill?.attempts, drill?.status, liveHud]);
+
+  useEffect(() => saveComboAnalytics(analytics), [analytics]);
+  useEffect(() => {
+    try {
+      localStorage.setItem(PB_STORAGE_KEY, JSON.stringify(bestMap));
+    } catch {
+      // The session record still works when storage is disabled.
+    }
+  }, [bestMap]);
 
   const readMenuKeys = (): Record<string, string> => {
     try {
@@ -210,6 +296,26 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
 
   return (
     <div className="stack dojo-root">
+      {localCompact && activeCombo && (
+        <CompactHudOverlay
+          character={character}
+          activeTitle={activeScenario?.title ?? activeCombo.name}
+          activeNotation={activeScenario?.notation ?? activeCombo.fullNotation}
+          matchedCount={drill?.matchedCount ?? 0}
+          completedReps={drill?.completedReps ?? 0}
+          targetReps={drill?.targetReps ?? 0}
+          drillStatus={drill?.status ?? 'idle'}
+          liveHud={liveHud}
+          latestComment={latestComment ?? null}
+          consistencySummary={summary}
+          dummySetup={activeScenario?.dummySetup}
+          onReset={onResetScenario}
+          onNext={activeIdx < scenarios.length - 1 ? () => onSelectScenario(activeIdx + 1) : undefined}
+          onPrepareTekken={activeScenario && !autoSettingUp ? handlePrepareTekken : undefined}
+          onRestartTekken={handleRestartTekken}
+          onExitCompact={() => setLocalCompact(false)}
+        />
+      )}
       {/* 1. Combo Selector Strip — Pick ANY real community combo */}
       <section className="card dojo-picker-card">
         <div className="card-header">
@@ -221,6 +327,14 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
               <Flame size={21} /> Elige un combo y aprende paso a paso
             </h2>
           </div>
+          <button
+            className="btn dojo-compact-toggle"
+            aria-pressed={onToggleCompactMode ? Boolean(compactMode) : localCompact}
+            disabled={!activeCombo}
+            onClick={onToggleCompactMode ?? (() => setLocalCompact(true))}
+          >
+            <Monitor size={18} /> Modo Compacto (2º Monitor)
+          </button>
           <div className="movelist-search">
             <Search size={15} />
             <input
@@ -255,7 +369,9 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
 
         <div className="dojo-combo-grid">
           {filteredCombos.map((c) => {
-            const pb = bestMap[`${character.id}:${c.id}`];
+            const key = `${character.id}:${c.id}`;
+            const pb = bestMap[key];
+            const stats = computeComboSummary(analytics[key] ?? []);
             const isSelected = activeCombo?.id === c.id;
             return (
               <button
@@ -282,6 +398,10 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
                 <div className="dojo-tile-name">{c.name}</div>
                 <div className="dojo-tile-starter">
                   <MoveNotation notation={c.starter} />
+                </div>
+                <div className="dojo-tile-rate">
+                  <span>Consistencia <b>{stats.consistencyPct}%</b></span>
+                  {stats.rankedReady && <span className="dojo-ready">RANKED READY</span>}
                 </div>
               </button>
             );
@@ -376,6 +496,13 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
               </div>
             )}
           </section>
+
+          <ConsistencyCard
+            summary={summary}
+            onReset={() => {
+              if (comboKey) setAnalytics(prev => clearComboAnalyticsForKey(prev, comboKey));
+            }}
+          />
 
           {/* 3. Progressive 3-Phase Learning Stepper + Center Stage Drill */}
           <section className="card dojo-stage-card">

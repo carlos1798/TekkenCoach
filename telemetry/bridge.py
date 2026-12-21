@@ -25,11 +25,11 @@ except Exception:
     HAS_CAPTURE = False
 
 try:
-    from practice_setup import run_practice_auto_setup, run_practice_quick_restart
+    from practice_setup import run_practice_auto_setup, run_practice_punishment_training, run_practice_quick_restart
     HAS_PRACTICE_SETUP = True
 except Exception:
     try:
-        from telemetry.practice_setup import run_practice_auto_setup, run_practice_quick_restart
+        from telemetry.practice_setup import run_practice_auto_setup, run_practice_punishment_training, run_practice_quick_restart
         HAS_PRACTICE_SETUP = True
     except Exception:
         HAS_PRACTICE_SETUP = False
@@ -713,6 +713,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
         try:
             win = get_window_fn()
             if not win or not win.get("detected") or not win.get("rect"):
+                prev_thumb = None
                 if last_emitted and not last_sync_lost_emitted:
                     last_sync_lost_emitted = True
                     emit({"type": "hud_state", "synced": False, "timestamp": int(time.time() * 1000)})
@@ -750,10 +751,11 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
             if lines:
                 hud = parse_practice_hud_lines(lines)
                 if hud:
-                    last_sync_lost_emitted = False
-                    if hud != last_emitted:
+                    # Closing the practice menu can restore the exact same HUD values.
+                    if last_sync_lost_emitted or hud != last_emitted:
                         last_emitted = hud
                         emit({"type": "hud_state", "timestamp": int(time.time() * 1000), **hud})
+                    last_sync_lost_emitted = False
                 elif last_emitted and not last_sync_lost_emitted:
                     last_sync_lost_emitted = True
                     emit({"type": "hud_state", "synced": False, "timestamp": int(time.time() * 1000)})
@@ -796,6 +798,27 @@ def main() -> None:
     active_idx: Optional[int] = None
     last_status_ts = 0.0
     last_win = find_tekken_window()
+    practice_lock = threading.Lock()
+
+    def run_practice_command(cmd: Dict[str, Any], win: Dict[str, Any]) -> None:
+        rid = cmd.get("requestId")
+        try:
+            hwnd = int(win.get("hwnd", 0))
+            menu_keys = cmd.get("menuKeys") or {}
+            cache_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".cache"))
+            if cmd["cmd"] == "practice_punishment":
+                res = run_practice_punishment_training(hwnd, win["rect"], menu_keys, run_shared_ocr, cache_dir)
+            elif cmd["cmd"] == "practice_restart":
+                res = run_practice_quick_restart(hwnd, menu_keys)
+            else:
+                res = run_practice_auto_setup(
+                    hwnd, win["rect"], cmd.get("scenario") or {}, menu_keys, run_shared_ocr, cache_dir
+                )
+        except Exception as exc:
+            res = {"ok": False, "error": str(exc)}
+        finally:
+            practice_lock.release()
+        emit({"type": "practice_result", "requestId": rid, **res})
 
     hud_thread = threading.Thread(
         target=hud_ocr_worker_loop,
@@ -823,31 +846,15 @@ def main() -> None:
                 side = cmd["side"]
             elif action == "set_keybinds" and isinstance(cmd.get("keybinds"), dict):
                 keybinds.update({k: str(v) for k, v in cmd["keybinds"].items()})
-            elif action == "practice_restart":
+            elif action in ("practice_setup", "practice_punishment", "practice_restart"):
                 req_id = cmd.get("requestId")
-                menu_keys = cmd.get("menuKeys") or {}
-                last_win = find_tekken_window()
-                if not HAS_PRACTICE_SETUP or not last_win.get("detected"):
-                    emit({"type": "practice_result", "requestId": req_id, "ok": False, "error": "Tekken 8 no detectado."})
-                else:
-                    res = run_practice_quick_restart(int(last_win.get("hwnd", 0)), menu_keys)
-                    emit({"type": "practice_result", "requestId": req_id, **res})
-            elif action == "practice_setup":
-                req_id = cmd.get("requestId")
-                scenario = cmd.get("scenario") or {}
-                menu_keys = cmd.get("menuKeys") or {}
                 last_win = find_tekken_window()
                 if not HAS_PRACTICE_SETUP or not last_win.get("detected") or not last_win.get("rect"):
                     emit({"type": "practice_result", "requestId": req_id, "ok": False, "error": "Tekken 8 no detectado."})
+                elif not practice_lock.acquire(blocking=False):
+                    emit({"type": "practice_result", "requestId": req_id, "ok": False, "error": "Ya hay una operación de práctica en curso."})
                 else:
-                    cache_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".cache"))
-                    def _run_bg(rid=req_id, hwnd=int(last_win.get("hwnd", 0)), rect=last_win["rect"], sc=scenario, mk=menu_keys, cd=cache_dir):
-                        try:
-                            res = run_practice_auto_setup(hwnd, rect, sc, mk, run_shared_ocr, cd)
-                            emit({"type": "practice_result", "requestId": rid, **res})
-                        except Exception as exc:
-                            emit({"type": "practice_result", "requestId": rid, "ok": False, "error": str(exc)})
-                    threading.Thread(target=_run_bg, daemon=True).start()
+                    threading.Thread(target=run_practice_command, args=(cmd, last_win), daemon=True).start()
             elif action == "capture":
                 req_id = cmd.get("requestId")
                 out_path = cmd.get("outPath", "")

@@ -236,27 +236,49 @@ def detect_menu_cursor(win_rect: Dict[str, int]) -> Tuple[str, int, float]:
     return ("none", -1, max(best_left[1], best_right[1], best_dd[1]))
 
 
+def _ocr_menu_crop(
+    crop: Any,
+    ocr_fn: Callable[[str], List[Dict[str, Any]]],
+    cache_dir: str,
+) -> List[Dict[str, Any]]:
+    global _menu_seq
+    _menu_seq += 1
+    frame_path = os.path.join(cache_dir, f"practice_tab_{int(time.time() * 1000)}_{_menu_seq}.png")
+    crop.save(frame_path, format="PNG")
+    try:
+        return ocr_fn(frame_path)
+    finally:
+        try:
+            os.remove(frame_path)
+        except OSError:
+            pass
+
+
 def _ocr_right_preview_text(
     win_rect: Dict[str, int],
     ocr_fn: Callable[[str], List[Dict[str, Any]]],
     cache_dir: str,
 ) -> str:
-    """Reads the top labels of the right preview pane (x 0.30..0.62, y 0.16..0.38) to verify which left tab is active."""
-    global _menu_seq
-    _menu_seq += 1
+    """Reads the top labels of the right preview pane to verify which left tab is active."""
     img = _grab_window(win_rect)
     w, h = img.size
     crop = img.crop((int(w * 0.30), int(h * GRID_Y0), int(w * 0.65), int(h * 0.48)))
-    frame_path = os.path.join(cache_dir, f"practice_tab_{int(time.time() * 1000)}_{_menu_seq}.png")
-    crop.save(frame_path, format="PNG")
-    try:
-        lines = ocr_fn(frame_path)
-    finally:
-        try:
-            os.remove(frame_path)
-        except Exception:
-            pass
+    lines = _ocr_menu_crop(crop, ocr_fn, cache_dir)
     return " ".join(str(l.get("text", "")) for l in lines).lower()
+
+
+def _ocr_left_active_label(
+    win_rect: Dict[str, int],
+    row: int,
+    ocr_fn: Callable[[str], List[Dict[str, Any]]],
+    cache_dir: str,
+) -> str:
+    img = _grab_window(win_rect)
+    w, h = img.size
+    top = GRID_Y0 + row * ROW_H
+    crop = img.crop((int(w * 0.05), int(h * top), int(w * 0.29), int(h * (top + ROW_H))))
+    lines = _ocr_menu_crop(crop, ocr_fn, cache_dir)
+    return " ".join(str(line.get("text", "")) for line in lines).lower()
 
 
 def _select_left_tab(
@@ -267,21 +289,32 @@ def _select_left_tab(
     ocr_fn: Callable[[str], List[Dict[str, Any]]],
     cache_dir: str,
     prefer_dir: str = "up",
+    target_row: Optional[int] = None,
 ) -> bool:
-    """Moves along the left sidebar (handling scroll!) until the right-pane preview confirms the target tab."""
-    if any(k in _ocr_right_preview_text(win_rect, ocr_fn, cache_dir) for k in tab_keywords):
+    """Verify a known sidebar row, or search a scrolling sidebar by preview text."""
+    def preview_matches() -> bool:
+        preview = _ocr_right_preview_text(win_rect, ocr_fn, cache_dir)
+        return any(k in preview for k in tab_keywords)
+
+    if target_row is not None:
+        if not _move_to_row(win_rect, "left", target_row, up_key, down_key):
+            return False
+        label = _ocr_left_active_label(win_rect, target_row, ocr_fn, cache_dir)
+        return any(k in label for k in tab_keywords) or preview_matches()
+
+    if preview_matches():
         return True
     first_key = up_key if prefer_dir == "up" else down_key
     second_key = down_key if prefer_dir == "up" else up_key
     # First try stepping in preferred direction (up to 6 steps)
     for _ in range(6):
         tap_key(first_key, hold_s=0.07, after_s=0.20)
-        if any(k in _ocr_right_preview_text(win_rect, ocr_fn, cache_dir) for k in tab_keywords):
+        if preview_matches():
             return True
     # Otherwise sweep the other direction (up to 16 steps covers the whole sidebar)
     for _ in range(16):
         tap_key(second_key, hold_s=0.07, after_s=0.20)
-        if any(k in _ocr_right_preview_text(win_rect, ocr_fn, cache_dir) for k in tab_keywords):
+        if preview_matches():
             return True
     return False
 
@@ -292,20 +325,10 @@ def _ocr_dropdown_rows(
     cache_dir: str,
 ) -> Dict[int, str]:
     """Runs fast WinRT OCR on the dropdown column (x 0.64..0.97) and maps each detected line to its grid row 0..15."""
-    global _menu_seq
-    _menu_seq += 1
     img = _grab_window(win_rect)
     w, h = img.size
     crop = img.crop((int(w * 0.64), int(h * GRID_Y0), int(w * 0.97), int(h * GRID_Y1)))
-    frame_path = os.path.join(cache_dir, f"practice_dd_{int(time.time() * 1000)}_{_menu_seq}.png")
-    crop.save(frame_path, format="PNG")
-    try:
-        lines = ocr_fn(frame_path)
-    finally:
-        try:
-            os.remove(frame_path)
-        except Exception:
-            pass
+    lines = _ocr_menu_crop(crop, ocr_fn, cache_dir)
     row_map: Dict[int, str] = {}
     for line in lines:
         y_rel = float(line.get("y", 0.0))
@@ -339,7 +362,7 @@ def _move_to_row(
 def _select_dropdown_option(
     win_rect: Dict[str, int],
     right_row: int,
-    target_dd_row: int,
+    target_dd_row: Optional[int],
     dd_range: Tuple[int, int],
     keywords: Optional[List[str]],
     up_key: str,
@@ -355,12 +378,12 @@ def _select_dropdown_option(
 
     # Open dropdown
     tap_key(confirm_key, hold_s=0.07, after_s=0.22)
-    panel, cur_dd, _ = detect_menu_cursor(win_rect)
-    if panel != "dropdown":
+    panel, row, _ = detect_menu_cursor(win_rect)
+    if panel == "right" and row == right_row:
         tap_key(confirm_key, hold_s=0.08, after_s=0.26)
-        panel, cur_dd, _ = detect_menu_cursor(win_rect)
-        if panel != "dropdown":
-            return (False, f"No se abrió el desplegable de la fila {right_row}.")
+        panel, _, _ = detect_menu_cursor(win_rect)
+    if panel != "dropdown":
+        return (False, f"No se abrió el desplegable de la fila {right_row}.")
 
     chosen_row = target_dd_row
     chosen_label = f"fila {target_dd_row}"
@@ -391,8 +414,12 @@ def _select_dropdown_option(
                     chosen_label = txt
                     matched = True
                     break
-        if not matched and target_dd_row in row_texts:
+        if not matched and target_dd_row is not None and target_dd_row in row_texts:
             chosen_label = row_texts[target_dd_row]
+
+    if chosen_row is None:
+        tap_key(back_key, hold_s=0.06, after_s=0.18)
+        return (False, "No se pudo verificar la opción por OCR. Se conservó el ajuste anterior.")
 
     if not _move_to_row(win_rect, "dropdown", chosen_row, up_key, down_key):
         tap_key(back_key, hold_s=0.06, after_s=0.18)
@@ -400,9 +427,12 @@ def _select_dropdown_option(
 
     tap_key(confirm_key, hold_s=0.07, after_s=0.20)
     # Confirm dropdown closed back into right pane
-    panel_after, _, _ = detect_menu_cursor(win_rect)
+    panel_after, row_after, _ = detect_menu_cursor(win_rect)
     if panel_after == "dropdown":
         tap_key(confirm_key, hold_s=0.07, after_s=0.20)
+        panel_after, row_after, _ = detect_menu_cursor(win_rect)
+    if panel_after != "right" or row_after != right_row:
+        return (False, f"No se pudo confirmar la selección de '{chosen_label}'.")
     return (True, chosen_label)
 
 
@@ -413,6 +443,63 @@ def run_practice_quick_restart(hwnd: int, menu_keys: Dict[str, str]) -> Dict[str
     confirm = menu_keys.get("confirm", "KeyJ")
     chord_keys(mod, confirm, hold_s=0.10, after_s=0.25)
     return {"ok": True, "steps": [f"Restart de Practice Mode enviado ({mod}+{confirm})."]}
+
+
+def _ensure_left_sidebar(hwnd: int, win_rect: Dict[str, int], menu_keys: Dict[str, str]) -> Optional[str]:
+    """Open pause once if needed, then back out only from recognized submenus."""
+    if not focus_tekken(hwnd):
+        return "No se pudo enfocar la ventana de Tekken 8."
+    menu_key = menu_keys.get("menu", "KeyB")
+    back_key = menu_keys.get("back", "KeyK")
+    panel, _, score = detect_menu_cursor(win_rect)
+    if panel == "none":
+        tap_key(menu_key, hold_s=0.10, after_s=0.50)
+        # A second menu press during the opening animation would close it again.
+        for _ in range(5):
+            panel, _, score = detect_menu_cursor(win_rect)
+            if panel != "none":
+                break
+            time.sleep(0.10)
+        if panel == "none":
+            return f"No se detectó el menú de Practice Mode tras pulsar {menu_key} (score={score:.2f}). Revisa las teclas."
+
+    for _ in range(3):
+        if panel not in ("dropdown", "right"):
+            break
+        tap_key(back_key, hold_s=0.06, after_s=0.18)
+        panel, _, _ = detect_menu_cursor(win_rect)
+    if panel != "left":
+        return f"No se pudo volver al panel izquierdo con {back_key}."
+    return None
+
+
+def run_practice_punishment_training(
+    hwnd: int,
+    win_rect: Dict[str, int],
+    menu_keys: Dict[str, str],
+    ocr_fn: Callable[[str], List[Dict[str, Any]]],
+    cache_dir: str,
+) -> Dict[str, Any]:
+    """Launch the official drill from the verified offline Practice sidebar."""
+    steps: List[str] = []
+    os.makedirs(cache_dir, exist_ok=True)
+    error = _ensure_left_sidebar(hwnd, win_rect, menu_keys)
+    if error:
+        return {"ok": False, "error": error, "steps": steps}
+    steps.append("Menú de Practice Mode abierto y verificado.")
+    keywords = ["punishment", "castigo", "normal", "hard", "difficulty", "dificultad"]
+    if not _select_left_tab(
+        win_rect, keywords, menu_keys.get("up", "KeyW"), menu_keys.get("down", "KeyS"),
+        ocr_fn, cache_dir, target_row=3,
+    ):
+        return {"ok": False, "error": "No se pudo verificar Punishment Training en el menú.", "steps": steps}
+    steps.append("Entrenamiento de castigo localizado.")
+    if detect_menu_cursor(win_rect)[:2] != ("left", 3) or user32.GetForegroundWindow() != hwnd:
+        return {"ok": False, "error": "Cambió la selección o el foco de Tekken 8.", "steps": steps}
+    if not tap_key(menu_keys.get("confirm", "KeyJ"), hold_s=0.07, after_s=0.22):
+        return {"ok": False, "error": "No se pudo enviar la tecla de confirmación.", "steps": steps}
+    steps.append("Confirmación enviada para abrir Punishment Training en Tekken 8.")
+    return {"ok": True, "steps": steps}
 
 
 def run_practice_auto_setup(
@@ -427,14 +514,11 @@ def run_practice_auto_setup(
     Vision-guided offline Practice Mode setup helper for Tekken 8 (Ver. 3.03+).
     Configures:
       1. Practice Settings -> Opponent Actions (Standing / Crouching Block / Block All)
-      2. Practice Settings -> Player Counter (Counter Hit / Not Set)
+      2. Practice Settings -> Action After a Hit or Block and Player Counter
       3. Restart Settings  -> Restart Position (Wall / Default 1)
       4. Closes menu and triggers Practice Restart (V+J) so changes take effect immediately!
     """
     steps_log: List[str] = []
-    if not focus_tekken(hwnd):
-        return {"ok": False, "error": "No se pudo enfocar la ventana de Tekken 8.", "steps": steps_log}
-
     menu_key = menu_keys.get("menu", "KeyB")
     confirm_key = menu_keys.get("confirm", "KeyJ")
     back_key = menu_keys.get("back", "KeyK")
@@ -444,7 +528,7 @@ def run_practice_auto_setup(
 
     os.makedirs(cache_dir, exist_ok=True)
 
-    guard_str = str(scenario.get("guard", "Off")).lower()
+    guard_str = str(scenario.get("guard", "Off")).strip().lower()
     action_str = str(scenario.get("action", "Stand")).lower()
     pos_str = str(scenario.get("position", "Midscreen")).lower()
     want_ch = bool(scenario.get("counterHit", False))
@@ -461,34 +545,9 @@ def run_practice_auto_setup(
     want_wall = "wall" in pos_str or "muro" in pos_str or "pared" in pos_str
 
     # 1. Ensure Practice Pause Menu is open (if already open, don't close it!)
-    panel, idx, sc = detect_menu_cursor(win_rect)
-    sent = 0
-    if panel == "none":
-        for _ in range(3):
-            sent = tap_key(menu_key, hold_s=0.10, after_s=0.50)
-            panel, idx, sc = detect_menu_cursor(win_rect)
-            if panel != "none":
-                break
-    if panel == "none":
-        return {
-            "ok": False,
-            "error": f"No se detectó el menú de Practice Mode tras pulsar {menu_key} (sent={sent}, score={sc:.2f}). Revisa ⚙ Menú.",
-            "steps": steps_log,
-        }
-
-    # If menu was left inside a dropdown or right pane, back out cleanly to the left sidebar
-    for _ in range(3):
-        if panel == "left":
-            break
-        tap_key(back_key, hold_s=0.06, after_s=0.18)
-        panel, idx, sc = detect_menu_cursor(win_rect)
-
-    if panel != "left":
-        return {
-            "ok": False,
-            "error": f"El menú estaba en '{panel}' y no volvió al panel izquierdo con {back_key}.",
-            "steps": steps_log,
-        }
+    error = _ensure_left_sidebar(hwnd, win_rect, menu_keys)
+    if error:
+        return {"ok": False, "error": error, "steps": steps_log}
     steps_log.append("Menú de Practice Mode abierto y verificado.")
 
     # 2. Select & enter Practice Settings (verified by right-pane preview: Training Mode / Opponent Actions)
@@ -522,7 +581,20 @@ def run_practice_auto_setup(
     else:
         steps_log.append(f"Aviso Opponent Actions: {lbl_opp}")
 
-    # 2b. Set Player Counter (Right Row 8): 8 = Counter Hit, 11 = Not Set
+    # 2b. Action After a Hit or Block (Right Row 2). Only the range is verified.
+    if want_guard_2nd or guard_str == "off":
+        after_kw = ["block all", "bloquear todo", "guardia total"] if want_guard_2nd else ["not set", "sin ajustar"]
+        after_name = "Block All" if want_guard_2nd else "Not Set"
+        ok_after, lbl_after = _select_dropdown_option(
+            win_rect, 2, None, (2, 12), after_kw, up_key, down_key, confirm_key, back_key, ocr_fn, cache_dir
+        )
+        if not ok_after:
+            error = f"No se pudo ajustar Action After a Hit or Block a {after_name}. {lbl_after}"
+            return {"ok": False, "error": error, "steps": steps_log + [error]}
+        detail = "bloqueo desde el segundo golpe" if want_guard_2nd else "guardia posterior desactivada"
+        steps_log.append(f"Action After a Hit or Block → {after_name} ({detail}).")
+
+    # 2c. Set Player Counter (Right Row 8): 8 = Counter Hit, 11 = Not Set
     ch_row = 8 if want_ch else 11
     ch_kw = ["counter hit", "contraataque"] if want_ch else ["not set", "sin ajustar", "no establecido"]
     ch_name = "Counter Hit" if want_ch else "Not Set"

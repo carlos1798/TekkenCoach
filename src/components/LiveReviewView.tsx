@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import {
   Camera,
+  Film,
   Loader2,
   MessageSquare,
   Send,
@@ -10,6 +11,7 @@ import {
 } from 'lucide-react';
 import type {
   CharacterGuide,
+  CoachingSessionPlan,
   CoachChatMessage,
   CodexStatus,
   StructuredCoachFeedback,
@@ -18,9 +20,13 @@ import type {
 
 import { CoachFeedback } from './CoachFeedback';
 import { RichCoachText } from './MoveNotation';
+import { ReplayAnalyzerPanel } from './ReplayAnalyzerPanel';
 
 interface LiveReviewViewProps {
   character: CharacterGuide;
+  allCharacters?: CharacterGuide[];
+  onOpenGeneratedSession?: (plan: CoachingSessionPlan) => void;
+  onOpenComboInDojo?: (comboId: string) => void;
   telemetry: TelemetrySnapshot;
   codexStatus: CodexStatus | null;
   codexLoading: boolean;
@@ -36,6 +42,9 @@ interface LiveReviewViewProps {
 
 export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
   character,
+  allCharacters = [character],
+  onOpenGeneratedSession,
+  onOpenComboInDojo,
   telemetry,
   codexStatus,
   codexLoading,
@@ -49,6 +58,8 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
   onSendChat,
 }) => {
   const [question, setQuestion] = useState('');
+  // Other views can open the coach with a review already in flight.
+  const [replayMode, setReplayMode] = useState(() => !codexLoading && !chatLoading && !latestFeedback);
   const [attachCapture, setAttachCapture] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -74,6 +85,25 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
 
   return (
     <div className="stack review">
+      <div className="controls replay-modes" role="group" aria-label="Modo de revisión">
+        <button className="btn" aria-pressed={replayMode} onClick={() => setReplayMode(true)}>
+          <Film size={16} /> Analizador de Replays
+        </button>
+        <button className="btn" aria-pressed={!replayMode} onClick={() => setReplayMode(false)}>
+          <MessageSquare size={16} /> Captura &amp; Chat
+        </button>
+      </div>
+      <div hidden={!replayMode}>
+        <ReplayAnalyzerPanel
+          key={character.id}
+          character={character}
+          allCharacters={allCharacters}
+          codexLoggedIn={!!codexStatus?.loggedIn}
+          onOpenGeneratedSession={onOpenGeneratedSession}
+          onOpenComboInDojo={onOpenComboInDojo}
+        />
+      </div>
+      {!replayMode && <>
       {/* Live Screen / Replay Capture Coach */}
       <div className="card">
         <div className="card-header">
@@ -224,6 +254,7 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
           </button>
         </form>
       </div>
+      </>}
     </div>
   );
 };

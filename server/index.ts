@@ -7,7 +7,7 @@ import readline from 'node:readline';
 import cors from 'cors';
 import express from 'express';
 import { WebSocket, WebSocketServer } from 'ws';
-import { CHARACTER_GUIDES } from '../data/characters/index.js';
+import { CHARACTER_GUIDES, getCharacterById } from '../data/characters/index.js';
 import { buildSessionFromCombo } from '../data/sessions/builder.js';
 import { getRankByNumber, RANK_TIERS, TEKKEN8_RANKS } from '../data/ranks.js';
 import type {
@@ -30,6 +30,17 @@ import {
   runCodexStructuredCoach,
 } from './codexBridge.js';
 import { LiveCommentator } from './liveCommentator.js';
+import {
+  addReplayFrame,
+  analyzeReplayWithCodex,
+  clearReplayQueue,
+  deleteReplayReport,
+  getReplayHistory,
+  getReplayQueue,
+  removeReplayFrame,
+  saveReplayReport,
+  type ReplayFrameItem,
+} from './replayAnalyzer.js';
 import { fetchOfficialFrameData } from './tekkendocsSync.js';
 
 const PORT = Number(process.env.PORT || 4780);
@@ -453,7 +464,7 @@ function startTelemetryBridge() {
 }
 
 function runBridgePracticeCmd(
-  cmd: 'practice_restart' | 'practice_setup',
+  cmd: 'practice_restart' | 'practice_setup' | 'practice_punishment',
   payload: Record<string, unknown>
 ): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
@@ -959,6 +970,27 @@ app.post('/api/practice/auto-setup', async (req, res) => {
   }
 });
 
+app.post('/api/practice/punishment', async (req, res) => {
+  // STRICT FAIR-PLAY SAFETY LOCK: Refuse unless Tekken 8 Practice Mode Attack Info HUD is LIVE!
+  if (!telemetry.window.detected || !telemetry.liveHud.synced) {
+    res.status(409).json({
+      ok: false,
+      error:
+        'Bloqueo Fair-Play activo: entra primero a Tekken 8 Practice Mode con Attack Info visible (TEKKEN 8 HUD LIVE en verde) para abrir Punishment Training.',
+    });
+    return;
+  }
+  try {
+    const { menuKeys } = (req.body ?? {}) as { menuKeys?: Record<string, string> };
+    const result = await runBridgePracticeCmd('practice_punishment', {
+      menuKeys: menuKeys ?? {},
+    });
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ ok: false, error: (err as Error).message });
+  }
+});
+
 app.post('/api/capture', async (_req, res) => {
   try {
     const result = await captureGameScreen();
@@ -968,6 +1000,131 @@ app.post('/api/capture', async (_req, res) => {
   } catch (err) {
     res.status(500).json({ ok: false, error: (err as Error).message });
   }
+});
+
+// --- Feature #2: Replay Analyzer & Automatic Coaching Session ---
+app.get('/api/replay/state', (_req, res) => {
+  res.json({
+    ok: true,
+    queue: getReplayQueue(),
+    history: getReplayHistory(),
+  });
+});
+
+app.post('/api/replay/capture', async (req, res) => {
+  try {
+    const { label } = (req.body ?? {}) as { label?: string };
+    const cap = await captureGameScreen();
+    const queueBefore = getReplayQueue();
+    const frame: ReplayFrameItem = {
+      id: crypto.randomUUID(),
+      timestamp: Date.now(),
+      imagePath: String(cap.path ?? ''),
+      imageUrl: String(cap.url ?? ''),
+      label: label?.trim() || `Momento #${queueBefore.length + 1}`,
+      hudSnapshot: telemetry.liveHud.synced ? { ...telemetry.liveHud } : undefined,
+    };
+    const queue = addReplayFrame(frame);
+    engine.recordEvent('capture', `Replay frame captured: ${frame.label}`);
+    broadcastState();
+    res.json({ ok: true, frame, queue });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: (err as Error).message });
+  }
+});
+
+app.delete('/api/replay/frame/:id', (req, res) => {
+  const queue = removeReplayFrame(req.params.id);
+  res.json({ ok: true, queue });
+});
+
+app.post('/api/replay/clear', (_req, res) => {
+  const queue = clearReplayQueue();
+  res.json({ ok: true, queue });
+});
+
+app.post('/api/replay/analyze', async (req, res) => {
+  try {
+    const {
+      opponentId,
+      matchOutcome = 'loss',
+      userNote,
+      model,
+    } = (req.body ?? {}) as {
+      opponentId?: string;
+      matchOutcome?: 'win' | 'loss' | 'practice';
+      userNote?: string;
+      model?: CodexModelId;
+    };
+    const frames = getReplayQueue();
+    if (frames.length === 0 && !userNote?.trim()) {
+      res.status(400).json({
+        ok: false,
+        error: 'Captura al menos 1 momento del replay o escribe qué pasó en la partida antes de analizar.',
+      });
+      return;
+    }
+    const character = engine.getCharacter();
+    const opponent = opponentId ? getCharacterById(opponentId) : undefined;
+    const cfg = commentator.getConfig();
+    const curRank = engine.getSessionState()?.currentRankNumber ?? 1;
+
+    const report = await analyzeReplayWithCodex({
+      character,
+      opponent,
+      frames,
+      matchOutcome,
+      userNote: userNote?.trim(),
+      rankNumber: curRank,
+      language: cfg.language,
+      model: model ?? cfg.liveModel,
+    });
+    const history = saveReplayReport(report);
+
+    const comment = commentator.pushComment({
+      source: 'vision',
+      tone: 'coach',
+      speakable: true,
+      text:
+        cfg.language === 'es'
+          ? `Replay analizado vs ${report.opponentName}: ${report.summary.slice(0, 140)}`
+          : `Replay analyzed vs ${report.opponentName}: ${report.summary.slice(0, 140)}`,
+    });
+    broadcast({ type: 'live_comment', comment, liveComments: commentator.getComments() });
+    res.json({ ok: true, report, history });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: (err as Error).message });
+  }
+});
+
+app.post('/api/replay/apply-session', (req, res) => {
+  try {
+    const { reportId } = (req.body ?? {}) as { reportId?: string };
+    const report = getReplayHistory().find((r) => r.id === reportId);
+    if (!report) {
+      res.status(404).json({ ok: false, error: 'Informe de replay no encontrado.' });
+      return;
+    }
+    if (report.characterId && report.characterId !== engine.getCharacter().id) {
+      try {
+        engine.selectCharacter(report.characterId);
+      } catch {
+        // stay on current character if missing
+      }
+    }
+    const plan = report.generatedSession;
+    const sessionState = engine.addCustomSession(plan);
+    engine.setMode('session');
+    broadcastState();
+    res.json({ ok: true, plan, sessionState, sessions: engine.getAvailableSessions() });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: (err as Error).message });
+  }
+});
+
+app.delete('/api/replay/report/:id', (req, res) => {
+  const history = deleteReplayReport(req.params.id);
+  res.json({ ok: true, history });
 });
 
 app.post('/api/coach/review', async (req, res) => {

@@ -26,6 +26,7 @@ import type {
   CodexStatus,
 } from '../../shared/types';
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import { PracticeSetupChecklist } from './PracticeSetupChecklist';
 
 interface CoachingSessionViewProps {
   character: CharacterGuide;
@@ -88,6 +89,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
   const [showAllRanks, setShowAllRanks] = useState(false);
   const [showMenuKeys, setShowMenuKeys] = useState(false);
   const [autoSettingUp, setAutoSettingUp] = useState(false);
+  const [launchingPunishment, setLaunchingPunishment] = useState(false);
   const [setupStatus, setSetupStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [menuKeys, setMenuKeys] = useState(() => {
     try {
@@ -529,7 +531,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
               <div className="controls">
                 <button
                   className="btn primary preset-btn"
-                  disabled={autoSettingUp || !hudSynced}
+                  disabled={autoSettingUp || launchingPunishment || !hudSynced}
                   onClick={handleAutoSetup}
                   title={
                     hudSynced
@@ -542,7 +544,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
                 </button>
                 <button
                   className="btn preset-btn"
-                  disabled={autoSettingUp || !hudSynced}
+                  disabled={autoSettingUp || launchingPunishment || !hudSynced}
                   onClick={handleQuickRestart}
                   title="Reinicia posición en Tekken 8 Practice Mode (V+J)"
                 >
@@ -556,6 +558,18 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
                   <Settings size={14} /> Menú
                 </button>
               </div>
+              <PracticeSetupChecklist
+                key={activeScenario.id}
+                dummySetup={activeScenario.dummySetup}
+                kind={activeScenario.kind}
+                hudSynced={hudSynced}
+                menuKeys={menuKeys}
+                busy={autoSettingUp || launchingPunishment}
+                onLaunchingChange={(launching) => {
+                  setLaunchingPunishment(launching);
+                  if (launching) setSetupStatus(null);
+                }}
+              />
             </div>
 
             {showMenuKeys && (
