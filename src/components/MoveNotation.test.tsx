@@ -8,6 +8,15 @@ const render = (notation: string, style: ButtonStyle = 'playstation') =>
   renderToStaticMarkup(<MoveNotation notation={notation} style={style} />);
 
 describe('MoveNotation', () => {
+  it('highlights a whole active segment and keeps the previous string marked done', () => {
+    const html = renderToStaticMarkup(
+      <MoveNotation notation="b+2,4 > df+1~b ws+1,2 > wr+2" matchedCount={0} liveSegmentIndex={1} />
+    );
+    expect(html.match(/command matched/g)).toHaveLength(2);
+    expect(html.match(/command current/g)).toHaveLength(3);
+    expect(html.match(/command queued/g)).toHaveLength(1);
+  });
+
   it('distinguishes simultaneous attacks from successive attacks and route breaks', () => {
     const html = render('df+2 > d+4,2,1+2');
     expect(html.match(/class="command /g)).toHaveLength(4);

@@ -108,9 +108,10 @@ interface Props {
   style?: ButtonStyle;
   size?: 'sm' | 'md' | 'lg';
   matchedCount?: number;
+  liveSegmentIndex?: number;
 }
 
-export function MoveNotation({ notation, style, size = 'md', matchedCount }: Props) {
+export function MoveNotation({ notation, style, size = 'md', matchedCount, liveSegmentIndex }: Props) {
   const context = useContext(NotationContext);
   const resolvedStyle = style ?? context.style;
   const parts = notation.replace(/([du])\/([fb])/gi, '$1$2').replace(/\s*\+\s*/g, '+')
@@ -118,11 +119,15 @@ export function MoveNotation({ notation, style, size = 'md', matchedCount }: Pro
     .replace(/\bws(?=[1-4])/gi, 'ws+').replace(/:/g, ',')
     .split(/([,>~→|])/).map(s => s.trim()).filter(Boolean);
   let index = 0;
+  let segment = 0;
   return (
     <span role="img" aria-label={notation} title={notation} className={'notation ' + size + ' style-' + resolvedStyle}>
       {parts.map((part, i) => {
         if (part === '|') return <span className="modifier property" key={i}>Advanced</span>;
-        if (part === '>' || part === '→') return <ChevronsRight className="route-break" key={i} />;
+        if (part === '>' || part === '→') {
+          segment++;
+          return <ChevronsRight className="route-break" key={i} />;
+        }
         if (part === ',' || part === '~') {
           return resolvedStyle === 'tekken'
             ? <span className="sequence t8-gap" key={i} aria-hidden="true" />
@@ -131,7 +136,9 @@ export function MoveNotation({ notation, style, size = 'md', matchedCount }: Pro
         const pieces = part.replace(/[()]/g, ' ').trim().toLowerCase().split(/[+\s]+/);
         const buttons = pieces.filter(p => /^[1-4]+$/.test(p)).join('').split('').sort() as Button[];
         const commands = pieces.filter(p => !/^[1-4]+$/.test(p));
-        const state = matchedCount == null ? '' : index < matchedCount ? 'matched' : index === matchedCount ? 'current' : 'queued';
+        const progress = liveSegmentIndex ?? matchedCount;
+        const position = liveSegmentIndex == null ? index : segment;
+        const state = progress == null ? '' : position < progress ? 'matched' : position === progress ? 'current' : 'queued';
         index++;
         return (
           <span key={i} className={'command ' + state}>
@@ -169,7 +176,7 @@ function expandForVisual(raw: string): string {
  * Renders coach commentary text with inline painted Tekken 8 / PS / Xbox / Keyboard button graphics
  * wherever a move notation appears (e.g., "df+2", "qcf+2", "d+4,2,1+2", "b+1,2", "2+3").
  */
-export function RichCoachText({ text }: { text: string }) {
+export function RichCoachText({ text, showNotation = false }: { text: string; showNotation?: boolean }) {
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
 
@@ -181,6 +188,7 @@ export function RichCoachText({ text }: { text: string }) {
     }
     nodes.push(
       <span key={`m-${start}`} className="inline-move" title={raw}>
+        {showNotation && <span className="move-label">{raw}</span>}
         <MoveNotation notation={expandForVisual(raw)} size="sm" />
       </span>
     );

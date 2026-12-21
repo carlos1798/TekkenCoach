@@ -1,106 +1,51 @@
 import type { Button, Direction, InputFrame, ParsedToken } from '../shared/types.js';
 
-const VALID_DIRECTIONS = new Set<Direction>([
-  'n',
-  'f',
-  'b',
-  'd',
-  'u',
-  'df',
-  'db',
-  'uf',
-  'ub',
-]);
-
-const VALID_BUTTONS = new Set<Button>(['1', '2', '3', '4']);
-
-/**
- * Parses standard Tekken notation strings like:
- * - "2,1"
- * - "f,f+2"
- * - "d+3+4"
- * - "f,n,d,df+2"
- * - "uf+4, b+2,1"
- * - "df+1,df+2"
- * - "ws+4"
- */
+// Read commands individually so stance transitions never become part of a button token.
 export function parseTekkenNotation(notation: string): ParsedToken[] {
   const cleaned = notation
-    .replace(/\(CH\)/gi, '')
-    .replace(/>/g, ',')
-    .replace(/~/g, ',')
-    .replace(/:/g, ',')
-    .replace(/\bqcf\+/gi, 'd,df,f+')
-    .replace(/\bqcb\+/gi, 'd,db,b+')
-    .replace(/\bqcf\b/gi, 'd,df,f')
-    .replace(/\bqcb\b/gi, 'd,db,b')
-    .replace(/d\/f/gi, 'df')
-    .replace(/d\/b/gi, 'db')
-    .replace(/u\/f/gi, 'uf')
-    .replace(/u\/b/gi, 'ub')
-    .trim();
-
-  const rawParts = cleaned
-    .split(',')
-    .map((p) => p.trim())
-    .filter(Boolean);
-
+    .replace(/\(advanced:.*$/i, '')
+    .replace(/\((?![1-4])[^)]*\)/g, ' ')
+    .replace(/([du])\/([fb])/gi, '$1$2')
+    .replace(/\b(?:e?wgf|dark upper)\b/gi, 'f,n,d,df+2')
+    .replace(/~(?:df|db|uf|ub|[bfud])\b/gi, ' ')
+    .replace(/\b(?:i?ws|fc|wr|qc[fb])\s+(?=[1-4])/gi, s => s.trim() + '+')
+    .replace(/\s*\+\s*/g, '+')
+    .replace(/\b(?:df|db|uf|ub|[bfud])\s+(?=i?ws\+)/gi, '')
+    .replace(/\b(?:[a-z]{2,})[.](?=[dufb])/gi, '')
+    .replace(/\b(?:ff+|bf)(?=\+?[1-4])/gi, 'f')
+    .replace(/\b(?:[a-z]{2,})(?=[1-4])/gi, prefix =>
+      /^(?:df|db|uf|ub|i?ws|fc|wr|qc[fb])$/i.test(prefix) ? prefix : ' ');
   const tokens: ParsedToken[] = [];
-
-  for (const part of rawParts) {
-    const lower = part.toLowerCase();
-
-    if (lower === 'n') {
-      tokens.push({
-        raw: part,
-        direction: 'n',
-        buttons: [],
-        isNeutral: true,
-        display: 'n',
-      });
-      continue;
-    }
-
-    // Handle ws+X or fc+X prefixes gracefully
-    let isWhileStanding = false;
-    let body = lower;
-    if (body.startsWith('ws+')) {
-      isWhileStanding = true;
-      body = body.slice(3);
-    } else if (body.startsWith('fc+')) {
-      body = body.slice(3);
-    }
-
-    const pieces = body.split('+').map((s) => s.trim()).filter(Boolean);
-    let direction: Direction | null = null;
-    const buttons: Button[] = [];
-
-    for (const piece of pieces) {
-      if (VALID_DIRECTIONS.has(piece as Direction)) {
-        direction = piece as Direction;
-      } else if (VALID_BUTTONS.has(piece as Button)) {
-        buttons.push(piece as Button);
-      } else {
-        // Handle compact forms like "12" or "34" if ever present
-        for (const ch of piece) {
-          if (VALID_BUTTONS.has(ch as Button)) {
-            buttons.push(ch as Button);
-          }
-        }
+  const commands = /\b(?:(qc[fb]|[du][fb]|[fbudn]|i?ws|fc|wr)\+?)?([1-4](?:\+?[1-4])*)|\b([du][fb]|[fbudn]|qc[fb])\b/gi;
+  for (const match of cleaned.matchAll(commands)) {
+    const prefix = (match[1] ?? match[3] ?? '').toLowerCase();
+    const buttons = (match[2]?.replace(/\+/g, '').split('').sort() ?? []) as Button[];
+    const motion = prefix === 'qcf' || prefix === 'qcb' ? prefix : undefined;
+    if (motion) {
+      for (const direction of ['d', motion === 'qcf' ? 'df' : 'db'] as const) {
+        tokens.push({ raw: direction, display: direction, direction, buttons: [] });
       }
     }
-
-    buttons.sort();
-
+    const direction: Direction | null = motion === 'qcb' ? 'b'
+      : motion || prefix === 'wr' ? 'f'
+      : !prefix || /^(?:i?ws|fc)$/.test(prefix) ? null : prefix as Direction;
+    const raw = motion ? [direction, ...buttons].join('+') : match[0];
     tokens.push({
-      raw: part,
-      direction,
-      buttons,
-      isWhileStanding,
-      display: part,
+      raw, display: raw, direction, buttons,
+      isNeutral: direction === 'n' && !buttons.length,
+      isWhileStanding: /^(?:i?ws)$/.test(prefix),
+      ...(motion && { motionHint: motion }),
     });
   }
-
+  // Some imported guides contain prose-only routes. Keep them displayable,
+  // without inventing a playable input or an attack signature.
+  if (!tokens.length && notation.includes('>')) {
+    for (const raw of notation.split('>').map(part => part.trim())) {
+      if (raw && !/^(?:dpd|swa|cd|mor|bao|t!|(?:short|micro)?dash|ss[rl])$/i.test(raw)) {
+        tokens.push({ raw, display: raw, direction: null, buttons: [] });
+      }
+    }
+  }
   return tokens;
 }
 

@@ -72,7 +72,7 @@ export function CompactHudOverlay({
             <span data-status={drillStatus}>{statusLabels[drillStatus] ?? drillStatus}</span>
             <h2>{activeTitle}</h2>
           </div>
-          <MoveNotation notation={activeNotation} size="lg" matchedCount={matchedCount} />
+          <MoveNotation notation={activeNotation} size="lg" matchedCount={matchedCount} liveSegmentIndex={liveHud.liveSegmentIndex} />
           {dummySetup && (
             <div className="compact-dummy">
               <span>Dummy <b>{dummySetup.action}</b></span>

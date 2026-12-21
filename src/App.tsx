@@ -318,7 +318,8 @@ export default function App() {
               ...msg.telemetry,
               recentInputs: prev.recentInputs,
             }));
-          } else if (msg.type === 'hud_update') {
+          } else if (msg.type === 'hud_update' || msg.type === 'combo_verified') {
+            if (msg.comboState) setComboState(msg.comboState);
             if (msg.sessionState) setSessionState(msg.sessionState);
             if (msg.drill) setDrill(msg.drill);
             if (msg.stats) setStats(msg.stats);
@@ -333,6 +334,7 @@ export default function App() {
             setTelemetry((prev) => ({
               ...prev,
               recentInputs: msg.recentInputs ?? prev.recentInputs,
+              liveHud: msg.liveHud ?? prev.liveHud,
             }));
           } else if (msg.type === 'live_comment') {
             if (Array.isArray(msg.liveComments)) {

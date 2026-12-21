@@ -10,6 +10,14 @@ const render = (content: string) => renderToStaticMarkup(
 );
 
 describe('Luna coach Markdown', () => {
+  it('keeps combo commands readable as text next to the button diagrams', () => {
+    const html = render('Después de qcb+1+2, practica `qcf+1 > df+4` y `df+1~b df ws+1,2`.');
+    const text = html.replace(/<[^>]+>/g, '').replace(/&gt;/g, '>');
+    expect(text).toContain('qcb+1+2');
+    expect(text).toContain('qcf+1 > df+4');
+    expect(text).toContain('df+1~b df ws+1,2');
+  });
+
   it('uses the player side and button layout in prose and inline shorthand', () => {
     const html = render('Prueba **df+2**, `d/f+2` o `df2`. Después \``qcf+2`.');
     expect(html).not.toContain('`');

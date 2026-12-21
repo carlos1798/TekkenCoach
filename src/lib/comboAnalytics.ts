@@ -1,4 +1,4 @@
-import type { LiveGameHudState } from '../../shared/types';
+import type { ComboVerification } from '../../shared/types';
 
 export interface ComboRunRecord {
   timestamp: number;
@@ -28,43 +28,33 @@ const STORAGE_KEY = 'tekkencoach.comboAnalytics.v1';
 interface ComboObservation {
   key: string | null;
   phaseIndex: number;
-  attempts: number;
-  missed: boolean;
-  hud: Pick<LiveGameHudState, 'synced' | 'inCombo' | 'lastHitVerifiedAt' | 'lastComboDamage' | 'lastComboHits' | 'totalDamage'>;
+  targetId?: string;
+  verification?: ComboVerification;
 }
 
 interface ComboCursor {
   key: string | null;
-  phaseIndex: number;
-  attempts: number;
-  consumedHit: number;
-  totalDamage: number | null;
+  consumedId: number;
 }
 
-// The engine updates the hit timestamp mid-string, but only publishes damage at combo end.
-// Establish a baseline on entry so a previous fighter's HUD cannot seed a new record.
-export function observeCombo(previous: ComboCursor | null, observation: ComboObservation, now: number) {
-  const { key, phaseIndex, attempts, missed, hud } = observation;
-  const hit = hud.lastHitVerifiedAt ?? 0;
+// Baseline on entry. Repeated HUD snapshots, phase changes and old targets
+// must never replay a verification into a new history.
+export function observeCombo(previous: ComboCursor | null, observation: ComboObservation) {
+  const { key, phaseIndex, targetId, verification } = observation;
+  const consumedId = previous?.consumedId ?? 0;
   const runs: ComboRunRecord[] = [];
-  let consumedHit = previous?.consumedHit ?? 0;
-  if (!key || previous?.key !== key) {
-    consumedHit = Math.max(consumedHit, hit);
-  } else {
-    if (missed && phaseIndex === previous.phaseIndex && attempts > previous.attempts) {
-      runs.push({ timestamp: now, landed: false, damage: 0, hits: 0, phaseIndex });
-    }
-    if (hud.synced && !hud.inCombo && hit > consumedHit) {
-      const reset = hud.totalDamage !== null && previous.totalDamage !== null &&
-        hud.totalDamage < previous.totalDamage;
-      if (reset || hud.lastComboDamage > 0) consumedHit = hit;
-      if (!reset && hud.lastComboDamage > 0) {
-        runs.push({ timestamp: hit, landed: true, damage: hud.lastComboDamage, hits: hud.lastComboHits, phaseIndex });
-      }
-    }
+  if (key && previous?.key === key && verification && verification.id > consumedId &&
+      verification.targetId === targetId && verification.outcome !== 'wrong_move' &&
+      verification.hudHits > 0 && verification.hudDamage > 0) {
+    runs.push({
+      timestamp: verification.timestamp,
+      landed: verification.outcome === 'landed',
+      damage: verification.hudDamage,
+      hits: verification.hudHits,
+      phaseIndex,
+    });
   }
-  const cursor: ComboCursor = { key, phaseIndex, attempts, consumedHit, totalDamage: hud.totalDamage };
-  return { cursor, runs };
+  return { cursor: { key, consumedId: Math.max(consumedId, verification?.id ?? 0) }, runs };
 }
 
 export function computeComboSummary(runs: ComboRunRecord[]): ComboStatsSummary {

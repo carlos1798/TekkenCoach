@@ -23,7 +23,7 @@ function moveCode(raw: string): string | null {
 function renderInlineChildren(children: React.ReactNode): React.ReactNode {
   return React.Children.map(children, (child) => {
     if (typeof child === 'string') {
-      return <RichCoachText text={child.replace(/`+/g, '')} />;
+      return <RichCoachText text={child.replace(/`+/g, '')} showNotation />;
     }
     return child;
   });
@@ -58,6 +58,7 @@ export const CoachMarkdown = React.memo(function CoachMarkdown({ content }: Coac
             if (notation) {
               return (
                 <span className="inline-move" title={raw}>
+                  <span className="move-label">{raw}</span>
                   <MoveNotation notation={notation} size="sm" />
                 </span>
               );

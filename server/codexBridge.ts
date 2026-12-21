@@ -15,6 +15,7 @@ import type {
   LiveComment,
   LiveGameHudState,
   RankTierId,
+  SessionScenario,
   SessionStats,
   StructuredCoachFeedback,
   TokenUsageRecord,
@@ -22,6 +23,7 @@ import type {
 } from '../shared/types.js';
 import { getRankByNumber } from '../data/ranks.js';
 import { formatInputFrame } from './notation.js';
+import { parseComboSegments, type ComboEvaluation } from './comboVerifier.js';
 
 const execFileAsync = promisify(execFile);
 const USAGE_FILE = path.join(process.cwd(), '.cache', 'token_usage.json');
@@ -227,6 +229,8 @@ export interface CoachRequestContext {
   activePracticeMode?: ActivePracticeMode;
   activeComboName?: string;
   activeComboRoute?: string;
+  activeScenario?: SessionScenario;
+  comboAttempts?: ComboEvaluation[];
   liveHud?: LiveGameHudState;
   model?: CodexModelId;
   language?: 'es' | 'en';
@@ -234,13 +238,80 @@ export interface CoachRequestContext {
   chatHistory?: Array<{ role: 'user' | 'coach'; content: string }>;
 }
 
-function buildCoachingPrompt(ctx: CoachRequestContext): string {
+function activeTarget(ctx: CoachRequestContext) {
+  return ctx.activePracticeMode === 'combos' && ctx.activeComboRoute
+    ? ctx.activeComboRoute : ctx.drill.notation;
+}
+
+function practiceEvidence(ctx: CoachRequestContext) {
+  const { liveHud: hud, drill, activeScenario, comboAttempts = [] } = ctx;
+  const target = activeTarget(ctx);
+  const segments = parseComboSegments(target);
+  const latest = comboAttempts.at(-1);
+  const drops = comboAttempts.filter(a => a.outcome === 'dropped');
+  const landed = comboAttempts.filter(a => a.outcome === 'landed');
+  const wrong = comboAttempts.length - drops.length - landed.length;
+  const lines = [
+    ctx.activeComboRoute && `Route: ${ctx.activeComboName} — ${ctx.activeComboRoute}`,
+    activeScenario && `Active phase: ${activeScenario.title}. Drill tip: ${activeScenario.coachTip}`,
+    `Verify only this target: ${target}`,
+    ctx.activePracticeMode !== 'combos' && `Reps: ${drill.completedReps}/${drill.targetReps} (${drill.status})`,
+    `Practice HUD: ${hud?.synced ? 'synced' : 'offline'}` +
+      (hud?.inCombo ? `. Unfinished: ${hud.activeComboHits} hits, ${hud.activeComboDamage} DMG` : ''),
+    `Recent verified windows for this target: ${landed.length} landed, ${drops.length} dropped, ${wrong} wrong moves (excluded from consistency).`,
+  ];
+  if (latest) {
+    for (const attempt of comboAttempts.slice(-4)) {
+      lines.push(`#${attempt.id === latest.id ? 'latest' : 'prior'} ${attempt.outcome}: ${attempt.summary}`);
+    }
+    if (latest.droppedBefore) {
+      const i = latest.segmentStates.indexOf('dropped');
+      lines.push(`Isolate this link: ${segments.slice(Math.max(0, i - 1), i + 1).map(s => s.notation).join(' > ')}`);
+    }
+    const reference = landed.at(-1);
+    for (const attempt of [latest, reference === latest ? undefined : reference]) {
+      if (!attempt) continue;
+      const presses = attempt.presses.slice(-24).map(p => `${p.input}@${p.ms}`).join(' ');
+      lines.push(`${attempt === latest ? 'Latest' : 'Last success'} presses (ms relative to first HUD hit): ${presses || 'no buttons captured'}`);
+    }
+  } else {
+    lines.push('No finalized verification for this target in the recent window. This does not mean the player has never tried it.');
+    if (segments.length) {
+      lines.push(`Practice suggestion, not a diagnosed drop: ${segments.slice(0, 2).map(s => s.notation).join(' > ')}. ` +
+        (segments.length > 1
+          ? 'Check that the combo counter continues across the link. Add the next segment only after three clean repetitions.'
+          : 'Check that Total Damage increases on contact. Repeat three times.'));
+    }
+  }
+  return lines.filter(Boolean).join('\n');
+}
+
+export function buildCoachingPrompt(ctx: CoachRequestContext): string {
   const { character, drill, stats, recentInputs, userQuestion, mode } = ctx;
 
   const recentNotation = recentInputs
     .slice(-20)
     .map((f) => formatInputFrame(f))
     .join(' -> ');
+
+  const introduction = `You are TekkenCoach, a practical Tekken 8 coach.
+STRICT FAIR-PLAY POLICY: Only coach Practice Mode, Replays and general improvement. Never provide cheating tools, memory-reading instructions or automated reaction scripts.
+Respond in ${ctx.language === 'en' ? 'English' : 'Spanish (natural FGC Spanish, concise and direct)'} unless asked otherwise.`;
+  if (ctx.activeComboRoute || ctx.activeScenario?.notation.includes('>')) {
+    const target = activeTarget(ctx);
+    const commands = new Set([target, userQuestion ?? ''].flatMap(text =>
+      text.toLowerCase().split(/[\s>`~¿?()!]+/).map(s => s.replace(/[.,:]+$/, ''))));
+    const relevantMoves = character.keyMoves.filter(m => commands.has(m.notation.toLowerCase())).slice(0, 6);
+    return `${introduction}
+${character.name} | ${mode}
+${practiceEvidence(ctx)}
+Recent raw inputs (can include menu taps, never proof of a hit): ${recentNotation || 'none'}
+${relevantMoves.map(m => `${m.notation}: ${m.startup}, block ${m.onBlock}, hit ${m.onHit}`).join('\n')}
+Answer the current question first. For execution advice, use the latest verification above over any stale chat claims. Quote its hits and damage, distinguish wrong starter from a drop, and focus on one exact transition in the active phase. Compare actual button sequences when available. Timings are observed, not proof of an early/late input or a required frame window. Never invent timing, cause, records or a drop. If presses are missing, say what was captured rather than claiming the player pressed a wrong button.
+Give a short reproducible exercise with a measurable success check. Without verified evidence, choose a specific two-move link or the starter, describe what to press and what to watch on the counter. Avoid generic route recaps. Keep chat under 120 words unless more detail is requested.
+${ctx.screenshotPath ? 'Inspect the attached screenshot and distinguish visible evidence from recent attempts.' : ''}
+Player: ${userQuestion || 'Review this practice phase and recommend the next drill.'}`;
+  }
 
   const keyMovesSummary = character.keyMoves
     .map((m) => `- ${m.notation} (${m.name}): ${m.hitLevel}, ${m.startup}, ${m.onBlock} on block, ${m.onHit} on hit — ${m.purpose}`)
@@ -254,25 +325,12 @@ function buildCoachingPrompt(ctx: CoachRequestContext): string {
     .map((c) => `- ${c.name} [${c.difficulty}]${c.damage != null ? ` (${c.damage} dmg)` : ''}: ${c.fullNotation}`)
     .join('\n');
 
-  const comboHistorySummary =
-    stats.comboPracticeHistory.length > 0
-      ? stats.comboPracticeHistory
-          .slice(0, 5)
-          .map(
-            (h) =>
-              `- ${h.comboName}: ${h.completed ? 'COMPLETED' : `DROPPED at seg ${h.reachedSegment}/${h.totalSegments}`} (${h.estimatedDamage}/${h.optimalDamage} dmg) — ${h.diagnostic}`
-          )
-          .join('\n')
-      : 'No combo attempts logged yet.';
-
   const accuracy =
     stats.totalAttempts > 0
       ? `${Math.round((stats.totalSuccesses / stats.totalAttempts) * 100)}% (${stats.totalSuccesses}/${stats.totalAttempts})`
       : 'No completed drill attempts yet';
 
-  return `You are TekkenCoach, an elite, encouraging, practical Tekken 8 coach powered by the player's local Codex subscription.
-STRICT FAIR-PLAY POLICY: You ONLY coach for Practice Mode, Replays, and general Tekken 8 improvement. Never provide cheating tools, memory-reading instructions, or automated reaction scripts.
-Respond in ${ctx.language === 'en' ? 'English' : 'Spanish (natural FGC Spanish, concise and direct)'} unless the user explicitly writes in another language. Be specific, concise, and grounded in exact Tekken 8 notation and frame data.
+  return `${introduction}
 
 === ACTIVE CHARACTER: ${character.name} (${character.archetype}) ===
 Summary: ${character.summary}
@@ -286,14 +344,12 @@ Staple Combos:
 ${combosSummary}
 
 === LIVE PRACTICE TELEMETRY ===
-Current Drill: ${drill.notation} | Progress: ${drill.completedReps}/${drill.targetReps} reps | Status: ${drill.status}
+${practiceEvidence(ctx)}
 Last Diagnostic: ${drill.lastDiagnostic ?? 'None'}
 Recent Missed Inputs: ${drill.missedInputs.slice(0, 5).join('; ') || 'None'}
 Session Drill Accuracy: ${accuracy}
 Completed Tutorial Steps: ${stats.completedStepIds.length}/${character.tutorial.length}
 Recent Input History: ${recentNotation || 'No inputs recorded yet'}
-Recent Combo Practice:
-${comboHistorySummary}
 
 === REQUEST TYPE: ${mode.toUpperCase()} ===
 ${
@@ -415,7 +471,7 @@ export async function runCodexChat(
             .map((m) => `${m.role === 'user' ? 'PLAYER' : 'COACH'}: ${m.content.slice(0, 420)}`)
             .join('\n')}\n`
         : '';
-    const prompt = `${buildCoachingPrompt(ctx)}${historyBlock}\nFormat cleanly in Markdown (short headings, bold highlights, bullet points). Wrap Tekken move notations in inline backticks like \`df+2\`, \`ws+4,4\`, \`b+1,2\` so the UI renders them as painted Tekken 8 buttons.`;
+    const prompt = `${historyBlock}\n${buildCoachingPrompt(ctx)}\nFormat cleanly in Markdown. Wrap move notations in inline backticks like \`df+2\`, \`ws+4,4\`, \`b+1,2\`.`;
     const chosenModel = ctx.model ?? 'gpt-6-luna';
     const args = [
       'exec',
@@ -523,10 +579,8 @@ ${priorNotes || '(none)'}
 
 Character: ${ctx.character.name}
 Active Mode: ${ctx.activePracticeMode ?? 'tutorial'}
-${ctx.activePracticeMode === 'combos' && ctx.activeComboName ? `Active Combo Being Practiced: ${ctx.activeComboName} (${ctx.activeComboRoute ?? ''})` : `Active Tutorial Drill: ${ctx.drill.notation} (${ctx.drill.completedReps}/${ctx.drill.targetReps}, status=${ctx.drill.status}, diag=${ctx.drill.lastDiagnostic ?? 'none'})`}
-Key Combos: ${topCombos}
-Recent Missed Inputs: ${ctx.drill.missedInputs.slice(0, 4).join('; ') || 'none'}
-Recent Combo Attempts: ${ctx.stats.comboPracticeHistory.slice(0, 2).map((h) => `${h.comboName} (${h.completed ? 'OK' : 'DROP'}: ${h.diagnostic})`).join(' | ') || 'none'}
+${practiceEvidence(ctx)}
+${ctx.activeComboRoute ? 'Use only the active phase and verified attempts. Never infer a drop or a personal record from total damage.' : `Key Combos: ${topCombos}`}
 Live Tekken 8 Practice HUD (REAL in-game telemetry): ${
     ctx.liveHud?.synced
       ? `TotalDmg=${ctx.liveHud.totalDamage}, MaxCombo=${ctx.liveHud.maxComboDamage}, LastCombo=${ctx.liveHud.lastComboHits} hits / ${ctx.liveHud.lastComboDamage} dmg, LastHit=${ctx.liveHud.lastHitDamage ?? '?'} (${ctx.liveHud.hitProperty}), Startup=${ctx.liveHud.startupFrames || '?'}, Advantage=${ctx.liveHud.frameAdvantage || '?'}, Status=${ctx.liveHud.status || '?'}, Distance=${ctx.liveHud.distance ?? '?'}`

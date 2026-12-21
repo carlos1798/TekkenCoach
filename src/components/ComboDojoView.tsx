@@ -190,9 +190,24 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   const scenarios = isMatchedSession && sessionState ? sessionState.session.scenarios : [];
   const activeIdx = isMatchedSession && sessionState ? sessionState.scenarioIndex : 0;
   const activeScenario = scenarios[activeIdx] ?? null;
+  const verification = liveHud.lastComboVerification;
+  const segmentState = (idx: number) => {
+    if (!activeScenario) return '';
+    if (liveHud.inCombo) {
+      const current = liveHud.liveSegmentIndex ?? 0;
+      if (idx >= activeScenario.notation.split('>').length) return '';
+      return idx < current ? 'done' : idx === current ? 'active' : '';
+    }
+    if (verification?.targetId !== activeScenario.id) return '';
+    const state = verification.segmentStates[verification.segmentIndices.indexOf(idx)];
+    return state === 'matched' ? 'done' : state === 'dropped' ? 'dropped' : '';
+  };
   const drill = isMatchedSession && sessionState ? sessionState.drill : null;
   const completedIds = new Set(sessionState?.completedScenarioIds ?? []);
-  const comboKey = activeCombo ? `${character.id}:${activeCombo.id}` : null;
+  // Keep pre-verifier histories intact, but never mix their damage-only results
+  // or starter repetitions into the selected phase's verified record.
+  const comboKey = activeCombo && activeScenario
+    ? `verified:${character.id}:${activeCombo.id}:${activeScenario.id}` : null;
   const summary = useMemo(
     () => computeComboSummary(comboKey ? analytics[comboKey] ?? [] : []),
     [analytics, comboKey]
@@ -202,8 +217,8 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   useEffect(() => {
     const key = isMatchedSession ? comboKey : null;
     const result = observeCombo(cursor.current, {
-      key, phaseIndex: activeIdx, attempts: drill?.attempts ?? 0, missed: drill?.status === 'missed', hud: liveHud,
-    }, Date.now());
+      key, phaseIndex: activeIdx, targetId: activeScenario?.id, verification,
+    });
     cursor.current = result.cursor;
     if (!key || !result.runs.length) return;
     setAnalytics(prev => result.runs.reduce((map, run) => recordComboRun(map, key, run), prev));
@@ -213,7 +228,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
         ? prev
         : { ...prev, [key]: { dmg: landed.damage, hits: landed.hits } });
     }
-  }, [comboKey, isMatchedSession, activeIdx, drill?.attempts, drill?.status, liveHud]);
+  }, [comboKey, isMatchedSession, activeIdx, activeScenario?.id, verification]);
 
   useEffect(() => saveComboAnalytics(analytics), [analytics]);
   useEffect(() => {
@@ -288,7 +303,15 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
     }
   };
 
-  const personalBest = activeCombo ? bestMap[`${character.id}:${activeCombo.id}`] : undefined;
+  const personalBest = comboKey ? bestMap[comboKey] : undefined;
+  const latest = verification?.targetId === activeScenario?.id ? verification : undefined;
+  const adviceQuestion = latest?.outcome === 'dropped'
+    ? `Se me cayó antes de ${latest.droppedBefore} (${latest.hudHits} hits, ${latest.hudDamage} DMG). ¿Qué pulsé y cómo practico ese enlace?`
+    : latest?.outcome === 'wrong_move'
+      ? 'Compara mis últimas pulsaciones con el inicio de esta fase. ¿Qué cambio en el siguiente intento?'
+      : latest?.outcome === 'landed'
+        ? '¿Qué ritmo seguí en mi último acierto y cómo puedo repetirlo de forma consistente?'
+        : 'Elige un enlace de esta fase para practicar. ¿Qué pulso y cómo sé en el contador si lo he conectado?';
   const repPct =
     drill && drill.targetReps > 0
       ? Math.min(100, Math.round((drill.completedReps / drill.targetReps) * 100))
@@ -467,7 +490,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
 
             <div className="dojo-hud-strip">
               <div className="dojo-hud-stat">
-                <small>{liveHud.inCombo ? 'COMBO EN CURSO' : 'ÚLTIMO COMBO REAL'}</small>
+                <small>{liveHud.inCombo ? 'COMBO EN CURSO' : 'ÚLTIMO INTENTO EN TEKKEN 8'}</small>
                 <b style={{ color: liveHud.inCombo ? '#43eabd' : '#f8fafc' }}>
                   {liveHud.inCombo
                     ? `${liveHud.activeComboHits} HITS · ${liveHud.activeComboDamage} DMG`
@@ -479,7 +502,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
                 </b>
               </div>
               <div className="dojo-hud-stat">
-                <small>TU RÉCORD EN ESTE COMBO</small>
+                <small>TU RÉCORD EN ESTA FASE</small>
                 <b style={{ color: '#fbbf24' }}>
                   {personalBest ? `${personalBest.dmg} DMG (${personalBest.hits} hits)` : 'Sin récord aún'}
                 </b>
@@ -522,10 +545,10 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
                 )}
                 <button
                   className="btn btn-codex"
-                  disabled={codexLoading}
+                  disabled={codexLoading || !activeScenario}
                   onClick={() =>
                     onAskCodexCombo(
-                      `Estoy entrenando el combo "${activeCombo.name}" (${activeCombo.fullNotation}) con ${character.name} en el Combo Dojo, actualmente en "${activeScenario?.title ?? ''}" (${activeScenario?.notation ?? ''}). Mi mejor daño HUD real es ${personalBest?.dmg ?? liveHud.lastComboDamage ?? 0}. Dame consejos concretos de timing y ejecución para clavarlo sin drops.`
+                      `${character.name} · ${activeScenario?.notation}. ${adviceQuestion}`
                     )
                   }
                 >
@@ -597,6 +620,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
                     notation={activeScenario.notation}
                     size="lg"
                     matchedCount={drill.matchedCount}
+                    liveSegmentIndex={liveHud.liveSegmentIndex}
                   />
                 </div>
 
@@ -643,7 +667,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
 
             <div className="combo-segments">
               {activeCombo.segments.map((seg, idx) => (
-                <div key={idx} className={`segment dojo-seg role-${seg.role}`}>
+                <div key={idx} className={`segment dojo-seg role-${seg.role} ${segmentState(idx)}`}>
                   <h3>
                     {idx + 1} / {seg.label}
                   </h3>

@@ -95,47 +95,40 @@ describe('combo history', () => {
 });
 
 describe('Dojo telemetry', () => {
-  const hud = {
-    synced: true, inCombo: false, lastHitVerifiedAt: 50, lastComboDamage: 41, lastComboHits: 3, totalDamage: 41,
+  const base = { key, phaseIndex: 2, targetId: 'full' };
+  const verification = {
+    id: 1, timestamp: 100, targetId: 'full', outcome: 'landed' as const,
+    matchedSegments: 4, totalSegments: 4, segmentStates: [], segmentIndices: [], hudDamage: 72, hudHits: 4, summary: '',
   };
-  const base = { key, phaseIndex: 2, attempts: 0, missed: false, hud };
 
-  it('ignores stale damage mid-string and records the final result exactly once, even on repeated frames', () => {
-    const start = observeCombo(null, base, 50);
+  it('records a verified result once, including a result published alongside a new hit or restart', () => {
+    const start = observeCombo(null, base);
     expect(start.runs).toEqual([]);
-    const mid = observeCombo(start.cursor, {
-      ...base, hud: { ...hud, inCombo: true, lastHitVerifiedAt: 70, totalDamage: 63 },
-    }, 70);
-    const last = observeCombo(mid.cursor, {
-      ...base, hud: { ...hud, inCombo: true, lastHitVerifiedAt: 100, totalDamage: 113 },
-    }, 100);
-    expect([...mid.runs, ...last.runs]).toEqual([]);
-    const final = { ...base, hud: { ...hud, lastComboDamage: 72, lastComboHits: 4, lastHitVerifiedAt: 100, totalDamage: 113 } };
-    const result = observeCombo(last.cursor, final, 101);
+    const final = { ...base, verification };
+    const result = observeCombo(start.cursor, final);
     expect(result.runs).toEqual([hit]);
-    expect(observeCombo(result.cursor, final, 102).runs).toEqual([]);
-    expect(observeCombo(result.cursor, { ...final, key: 'other' }, 103).runs).toEqual([]);
-    expect(observeCombo(result.cursor, { ...final, hud: { ...final.hud, lastHitVerifiedAt: 120 } }, 121).runs)
-      .toEqual([{ ...hit, timestamp: 120 }]);
+    expect(observeCombo(result.cursor, final).runs).toEqual([]);
+    expect(observeCombo(result.cursor, { ...final, key: 'other' }).runs).toEqual([]);
+    expect(observeCombo(null, final).runs).toEqual([]);
+    expect(observeCombo(result.cursor, { ...base, verification: { ...verification, id: 2 } }).runs)
+      .toEqual([hit]);
   });
 
-  it('tracks only new missed attempts and handles resets and phase changes', () => {
-    const start = observeCombo(null, base, 50);
-    const miss = { ...base, attempts: 1, missed: true };
-    const first = observeCombo(start.cursor, miss, 100);
-    expect(first.runs).toEqual([drop]);
-    expect(observeCombo(first.cursor, miss, 101).runs).toEqual([]);
-    expect(observeCombo(first.cursor, { ...miss, attempts: 2, missed: false }, 102).runs).toEqual([]);
-    expect(observeCombo(first.cursor, { ...miss, attempts: 2, phaseIndex: 1 }, 103).runs).toEqual([]);
-    const reset = observeCombo(first.cursor, base, 104);
-    expect(observeCombo(reset.cursor, miss, 105).runs).toEqual([{ ...drop, timestamp: 105 }]);
+  it('only counts confirmed drops and never replays them across phase changes', () => {
+    const { cursor } = observeCombo(null, base);
+    const missed = { ...base, verification: { ...verification, outcome: 'dropped' as const } };
+    const result = observeCombo(cursor, missed);
+    expect(result.runs).toEqual([{ ...hit, landed: false }]);
+    expect(observeCombo(result.cursor, missed).runs).toEqual([]);
+    expect(observeCombo(cursor, { ...missed, phaseIndex: 1, targetId: 'pickup' }).runs).toEqual([]);
+    expect(observeCombo(cursor, base).runs).toEqual([]);
   });
 
-  it('does not credit zero damage, unsynced frames or a canceled string after a practice reset', () => {
-    const { cursor } = observeCombo(null, base, 50);
-    for (const patch of [{ lastComboDamage: 0 }, { synced: false }, { totalDamage: 0 }]) {
-      const observation = { ...base, hud: { ...hud, lastHitVerifiedAt: 100, ...patch } };
-      expect(observeCombo(cursor, observation, 100).runs).toEqual([]);
+  it('ignores wrong moves, missing verification, zero damage and stale verification IDs', () => {
+    const { cursor } = observeCombo(null, { ...base, verification });
+    expect(observeCombo(cursor, base).runs).toEqual([]);
+    for (const patch of [{ id: 2, hudDamage: 0 }, { id: 2, outcome: 'wrong_move' as const }, { id: 0 }]) {
+      expect(observeCombo(cursor, { ...base, verification: { ...verification, ...patch } }).runs).toEqual([]);
     }
   });
 });

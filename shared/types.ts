@@ -213,7 +213,24 @@ export interface ControllerTelemetry {
   buttons: Button[];
 }
 
+export interface ComboVerification {
+  id: number;
+  timestamp: number;
+  targetId: string;
+  segmentStates: Array<'pending' | 'matched' | 'dropped'>;
+  segmentIndices: number[];
+  outcome: 'landed' | 'dropped' | 'wrong_move';
+  matchedSegments: number;
+  totalSegments: number;
+  hudHits: number;
+  hudDamage: number;
+  droppedBefore?: string;
+  summary: string;
+}
+
 export interface LiveGameHudState {
+  lastComboVerification?: ComboVerification;
+  liveSegmentIndex?: number;
   synced: boolean;
   updatedAt: number | null;
   totalDamage: number | null;
@@ -245,6 +262,7 @@ export interface TelemetrySnapshot {
 }
 
 export interface ParsedToken {
+  motionHint?: 'qcf' | 'qcb';
   raw: string;
   direction: Direction | null;
   buttons: Button[];

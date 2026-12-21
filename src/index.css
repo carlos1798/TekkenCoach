@@ -1427,3 +1427,7 @@ footer span:last-child { margin-left: auto; }
 .dojo-seg.role-launcher { border-top: 3px solid #f43f5e; }
 .dojo-seg.role-tornado { border-top: 3px solid #a855f7; }
 .dojo-seg.role-ender, .dojo-seg.role-wall { border-top: 3px solid #43eabd; }
+.segment.dojo-seg.active { border-color: var(--cyan); }
+.segment.dojo-seg.done { border-color: #43eabd; background: #43eabd0d; }
+.segment.dojo-seg.dropped { border-color: #fb7185; background: #fb71851a; }
+.segment.dojo-seg.dropped h3 { color: #fb7185; }

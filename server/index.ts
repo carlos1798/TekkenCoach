@@ -21,7 +21,7 @@ import type {
   PlayerSide,
   TelemetrySnapshot,
 } from '../shared/types.js';
-import { CoachEngine } from './coachEngine.js';
+import { CoachEngine, type HudSample } from './coachEngine.js';
 import {
   checkCodexStatus,
   generateCodexCoachingSession,
@@ -60,46 +60,32 @@ if (savedCfg) {
 let autoAdvanceTimer: ReturnType<typeof setTimeout> | null = null;
 let hudComboFinalizeTimer: ReturnType<typeof setTimeout> | null = null;
 
-function processAndBroadcastHud(msg: {
-  synced: boolean;
-  timestamp: number;
-  totalDamage?: number | null;
-  maxComboDamage?: number | null;
-  hitProperty?: string;
-  lastHitDamage?: number | null;
-  lastHitScaling?: string;
-  startupFrames?: string;
-  frameAdvantage?: string;
-  status?: string;
-  distance?: number | null;
-}) {
+function processAndBroadcastHud(msg?: HudSample) {
   const prevRank = engine.getSessionState()?.currentRankNumber ?? 1;
-  const res = engine.processHudState(msg);
+  const res = msg ? engine.processHudState(msg) : engine.finalizeIdleHudCombo(Date.now());
   telemetry.liveHud = res.liveHud;
   const newRank = res.sessionState?.currentRankNumber ?? prevRank;
 
   broadcast({
-    type: 'hud_update',
+    type: res.verifiedEvent ? 'combo_verified' : 'hud_update',
+    comboState: engine.getComboState(),
     liveHud: res.liveHud,
     sessionState: res.sessionState,
     drill: res.drill,
     stats: engine.getStats(),
   });
 
-  // Schedule auto-finalization 1.65s after last hit even if Tekken 8 screen goes still!
-  if (res.liveHud.inCombo) {
-    if (hudComboFinalizeTimer) clearTimeout(hudComboFinalizeTimer);
-    hudComboFinalizeTimer = setTimeout(() => {
-      if (engine.getLiveHud().inCombo) {
-        processAndBroadcastHud({ synced: true, timestamp: Date.now() });
-      }
-    }, 1700);
+  // Anchor the deadline to the last hit, even when OCR keeps reporting stance changes.
+  if (hudComboFinalizeTimer) clearTimeout(hudComboFinalizeTimer);
+  if (res.liveHud.inCombo && res.liveHud.lastHitVerifiedAt !== null) {
+    const delay = Math.max(0, res.liveHud.lastHitVerifiedAt + 1800 - Date.now());
+    hudComboFinalizeTimer = setTimeout(() => processAndBroadcastHud(), delay);
   }
 
   if (res.verifiedEvent) {
     const comment = commentator.pushComment({
       source: 'instant',
-      tone: res.verifiedEvent.kind === 'combo_dropped' ? 'warning' : 'hype',
+      tone: res.verifiedEvent.kind === 'combo_dropped' || res.verifiedEvent.kind === 'wrong_move' ? 'warning' : 'hype',
       speakable: res.verifiedEvent.kind === 'combo_landed',
       text: res.verifiedEvent.summary,
     });
@@ -110,6 +96,7 @@ function processAndBroadcastHud(msg: {
     });
 
     if (
+      (res.verifiedEvent.kind === 'combo_landed' || res.verifiedEvent.kind === 'hit_rep') &&
       res.sessionState?.drill.status === 'step_complete' &&
       commentator.getConfig().autoAdvance
     ) {
@@ -165,18 +152,11 @@ async function triggerLiveCodexComment(opts?: {
     }
 
     const cfg = commentator.getConfig();
-    const comboState = engine.getComboState();
+    const context = engine.getCoachContext();
     const result = await runCodexLiveComment({
-      character: engine.getCharacter(),
-      drill: engine.getDrillProgress(),
-      stats: engine.getStats(),
-      recentInputs: engine.getRecentInputs(),
+      ...context,
       screenshotPath,
       mode: screenshotPath ? 'screenshot_review' : 'session_review',
-      activePracticeMode: engine.getMode(),
-      activeComboName: comboState.combo?.name,
-      activeComboRoute: comboState.combo?.fullNotation,
-      liveHud: engine.getLiveHud(),
       model: cfg.liveModel,
       language: cfg.language,
       recentComments: commentator.getComments(),
@@ -187,10 +167,7 @@ async function triggerLiveCodexComment(opts?: {
       tone: result.tone,
       speakable: true,
       text: result.text,
-      moveNotation:
-        engine.getMode() === 'combos'
-          ? comboState.combo?.fullNotation
-          : engine.getDrillProgress().notation,
+      moveNotation: context.activePracticeMode === 'combos' ? context.activeComboRoute : context.drill.notation,
       latencyMs: result.latencyMs,
     });
 
@@ -249,6 +226,7 @@ function handleProcessedInput(raw: {
 
   broadcast({
     type: 'input_update',
+    liveHud: engine.getLiveHud(),
     frame: result.frame,
     drill: result.drill,
     comboState: result.comboState,
@@ -599,6 +577,10 @@ wss.on('connection', (ws) => {
 });
 
 // --- REST API ---
+app.get('/api/debug/combo-trace', (_req, res) => {
+  res.json(engine.getComboTrace());
+});
+
 app.get('/api/health', async (_req, res) => {
   const codex = await checkCodexStatus();
   res.json({
@@ -1198,10 +1180,7 @@ app.post('/api/coach/review', async (req, res) => {
     const cfg = commentator.getConfig();
     const startedAt = Date.now();
     const feedback = await runCodexStructuredCoach({
-      character: engine.getCharacter(),
-      drill: engine.getDrillProgress(),
-      stats: engine.getStats(),
-      recentInputs: engine.getRecentInputs(),
+      ...engine.getCoachContext(),
       userQuestion,
       screenshotPath,
       mode: screenshotPath ? 'screenshot_review' : mode,
@@ -1259,10 +1238,7 @@ app.post('/api/coach/chat', async (req, res) => {
 
     const cfg = commentator.getConfig();
     const { reply, usage, tokenStats } = await runCodexChat({
-      character: engine.getCharacter(),
-      drill: engine.getDrillProgress(),
-      stats: engine.getStats(),
-      recentInputs: engine.getRecentInputs(),
+      ...engine.getCoachContext(),
       userQuestion: message.trim(),
       screenshotPath,
       mode: 'chat',

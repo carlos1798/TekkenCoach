@@ -21,9 +21,26 @@ import type {
   TutorialStep,
 } from '../shared/types.js';
 import { formatInputFrame, matchesToken, parseTekkenNotation } from './notation.js';
+import { attackPressIndices, evaluateComboAttempt, matchComboInputs, type ComboEvaluation } from './comboVerifier.js';
 import { hydrateCharacterGuide, hydrateSessionPlans } from './tekkendocsSync.js';
 
 const MAX_RECENT_INPUTS = 36;
+const HUD_IDLE_MS = 1750;
+
+export type HudSample = Pick<LiveGameHudState, 'synced'> & Partial<Pick<LiveGameHudState,
+  'totalDamage' | 'maxComboDamage' | 'hitProperty' | 'lastHitDamage' | 'lastHitScaling' |
+  'startupFrames' | 'frameAdvantage' | 'status' | 'distance'>> & {
+  timestamp: number;
+  comboHits?: number;
+  comboDamage?: number;
+};
+
+interface VerifiedEvent {
+  kind: 'hit_rep' | 'combo_landed' | 'combo_dropped' | 'wrong_move';
+  summary: string;
+  damage: number;
+  hits: number;
+}
 const SEQUENCE_TIMEOUT_MS = 1800;
 const COMBO_SEGMENT_IDLE_TIMEOUT_MS = 2300;
 const DIAGONAL_GRACE_MS = 55; // ~3.3 frames Tekken-like diagonal input buffer
@@ -110,8 +127,14 @@ export class CoachEngine {
     lastComboHits: 0,
     lastHitVerifiedAt: null,
   };
-  private hudComboLastHitTs: number | null = null;
-  private lastVerifiedRepTs = 0;
+  private hudStart: number | null = null;
+  private sawScaledHit = false;
+  private damageDelta = 0;
+  private firstTargetInputId = 1;
+  private verificationId = Date.now();
+  private inputHistory: InputFrame[] = [];
+  private hudUpdates: HudSample[] = [];
+  private evaluations: ComboEvaluation[] = [];
 
   constructor(initialCharacterId = 'paul') {
     this.progressStore = this.loadProgressStore();
@@ -298,9 +321,11 @@ export class CoachEngine {
 
   public clearInputs() {
     this.recentInputs = [];
+    this.inputHistory = [];
   }
 
   public resetCombo() {
+    if (this.activeMode === 'combos') this.resetHudTarget();
     this.comboSegmentIndex = 0;
     this.comboTokenIndex = 0;
     this.lastComboHitAt = null;
@@ -343,6 +368,7 @@ export class CoachEngine {
   }
 
   public loadSessionPlan(plan: CoachingSessionPlan, scenarioIndex = 0): ActiveSessionState {
+    if (this.activeMode === 'session') this.resetHudTarget();
     this.activeSession = plan;
     const clampedIdx = Math.max(0, Math.min(plan.scenarios.length - 1, scenarioIndex));
     this.activeScenarioIndex = clampedIdx;
@@ -420,6 +446,7 @@ export class CoachEngine {
   }
 
   public setMode(mode: ActivePracticeMode): ActivePracticeMode {
+    if (mode !== this.activeMode) this.resetHudTarget();
     this.activeMode = mode;
     // Reset in-flight partial buffers cleanly when switching mode
     this.drillProgress.matchedCount = 0;
@@ -447,6 +474,7 @@ export class CoachEngine {
       throw new Error(`Unknown character: ${characterId}`);
     }
     const pack = this.frameDataPacks.get(found.id);
+    this.resetHudTarget();
     this.character = pack ? hydrateCharacterGuide(found, pack) : found;
     this.activeStepIndex = 0;
     this.stats = this.createEmptyStats(found.id);
@@ -492,6 +520,7 @@ export class CoachEngine {
       throw new Error(`Unknown combo: ${comboId}`);
     }
     this.activeComboId = combo.id;
+    if (this.activeMode === 'combos') this.resetHudTarget();
     this.comboSegmentTokens = combo.segments.map((s) => parseTekkenNotation(s.notation));
     this.comboSegmentIndex = 0;
     this.comboTokenIndex = 0;
@@ -505,7 +534,8 @@ export class CoachEngine {
     return {
       activeComboId: this.activeComboId,
       combo,
-      segmentIndex: this.comboSegmentIndex,
+      segmentIndex: this.activeMode === 'combos'
+        ? this.liveHud.liveSegmentIndex ?? this.comboSegmentIndex : this.comboSegmentIndex,
       tokenIndex: this.comboTokenIndex,
       totalSegments: this.comboSegmentTokens.length,
     };
@@ -523,158 +553,218 @@ export class CoachEngine {
     return this.liveHud;
   }
 
-  /**
-   * Processes real live Tekken 8 Practice Mode Attack Info HUD data read directly from Tekken 8!
-   * Verifies ACTUAL hits landed and ACTUAL combos executed (even when extra buffered inputs were pressed!).
-   */
-  public processHudState(incoming: {
-    synced: boolean;
-    timestamp: number;
-    totalDamage?: number | null;
-    maxComboDamage?: number | null;
-    hitProperty?: string;
-    lastHitDamage?: number | null;
-    lastHitScaling?: string;
-    startupFrames?: string;
-    frameAdvantage?: string;
-    status?: string;
-    distance?: number | null;
-  }): {
-    liveHud: LiveGameHudState;
-    verifiedEvent: null | {
-      kind: 'hit_rep' | 'combo_landed' | 'combo_dropped' | 'promotion';
-      summary: string;
-      damage?: number;
-      hits?: number;
-    };
-    sessionState: ActiveSessionState | null;
-    drill: DrillMatchProgress;
-  } {
-    const now = incoming.timestamp || Date.now();
-    if (!incoming.synced) {
-      this.liveHud.synced = false;
-      return {
-        liveHud: this.liveHud,
-        verifiedEvent: null,
-        sessionState: this.getSessionState(),
-        drill: this.drillProgress,
-      };
-    }
-
-    const prevTotal = this.liveHud.totalDamage;
-    const newTotal = incoming.totalDamage ?? prevTotal;
-
-    this.liveHud.synced = true;
-    this.liveHud.updatedAt = now;
-    if (incoming.maxComboDamage != null) this.liveHud.maxComboDamage = incoming.maxComboDamage;
-    if (incoming.hitProperty) this.liveHud.hitProperty = incoming.hitProperty;
-    if (incoming.lastHitDamage != null) this.liveHud.lastHitDamage = incoming.lastHitDamage;
-    if (incoming.lastHitScaling !== undefined) this.liveHud.lastHitScaling = incoming.lastHitScaling;
-    if (incoming.startupFrames) this.liveHud.startupFrames = incoming.startupFrames;
-    if (incoming.frameAdvantage) this.liveHud.frameAdvantage = incoming.frameAdvantage;
-    if (incoming.status) this.liveHud.status = incoming.status;
-    if (incoming.distance != null) this.liveHud.distance = incoming.distance;
-
-    let verifiedEvent: {
-      kind: 'hit_rep' | 'combo_landed' | 'combo_dropped' | 'promotion';
-      summary: string;
-      damage?: number;
-      hits?: number;
-    } | null = null;
-
-    // Detect REAL hit landed in Tekken 8 via Total Damage delta!
-    if (prevTotal !== null && newTotal !== null && newTotal > prevTotal) {
-      const delta = newTotal - prevTotal;
-      // Sanity guard against OCR misread (single Tekken 8 tick delta is 1..150 dmg)
-      if (delta > 0 && delta <= 150) {
-        const withinComboWindow =
-          this.hudComboLastHitTs !== null && now - this.hudComboLastHitTs <= 1850;
-        if (withinComboWindow) {
-          this.liveHud.activeComboDamage += delta;
-          this.liveHud.activeComboHits += 1;
-        } else {
-          this.liveHud.activeComboDamage = delta;
-          this.liveHud.activeComboHits = 1;
-        }
-        this.liveHud.inCombo = true;
-        this.liveHud.lastHitVerifiedAt = now;
-        this.hudComboLastHitTs = now;
-        this.liveHud.totalDamage = newTotal;
-
-        // If user is on a single-hit drill/scenario (e.g. df+2, qcf+2, b+3, f+1+2) and landed the REAL hit in Tekken 8:
-        verifiedEvent = this.tryCreditSingleMoveFromHud(delta, now);
-      } else {
-        // Re-baseline if Practice Mode reset or OCR jump
-        this.liveHud.totalDamage = newTotal;
-      }
-    } else if (newTotal !== null) {
-      // Initial sync or Practice Mode Reset (totalDamage dropped to 0)
-      if (prevTotal !== null && newTotal < prevTotal) {
-        this.liveHud.inCombo = false;
-        this.liveHud.activeComboDamage = 0;
-        this.liveHud.activeComboHits = 0;
-      }
-      this.liveHud.totalDamage = newTotal;
-    }
-
-    // Detect end of live combo (status back to Standing or >1.45s since last hit) -> Verify REAL combo!
-    const statusStanding = /standing/i.test(this.liveHud.status);
-    if (
-      this.liveHud.inCombo &&
-      this.hudComboLastHitTs !== null &&
-      ((statusStanding && now - this.hudComboLastHitTs >= 750) ||
-        now - this.hudComboLastHitTs >= 1650)
-    ) {
-      const finalDmg = this.liveHud.activeComboDamage;
-      const finalHits = this.liveHud.activeComboHits;
-      this.liveHud.inCombo = false;
-      this.liveHud.lastComboDamage = finalDmg;
-      this.liveHud.lastComboHits = finalHits;
-      this.liveHud.activeComboDamage = 0;
-      this.liveHud.activeComboHits = 0;
-      this.hudComboLastHitTs = null;
-
-      if (finalHits >= 2 || finalDmg >= 25) {
-        const comboEvt = this.creditComboFromRealHud(finalHits, finalDmg, now);
-        if (comboEvt) verifiedEvent = comboEvt;
-      }
-    }
-
+  public getComboTrace() {
     return {
-      liveHud: this.liveHud,
-      verifiedEvent,
-      sessionState: this.getSessionState(),
-      drill: this.drillProgress,
+      hudUpdates: this.hudUpdates.slice(),
+      inputs: this.inputHistory.slice(-40),
+      evaluations: this.evaluations.slice(),
     };
   }
 
-  private tryCreditSingleMoveFromHud(
-    deltaDmg: number,
-    now: number
-  ): { kind: 'hit_rep'; summary: string; damage: number; hits: number } | null {
-    if (now - this.lastVerifiedRepTs < 650) return null;
+  public getCoachContext() {
+    const session = this.activeMode === 'session' ? this.getSessionState() : null;
+    const scenario = session?.session.scenarios[session.scenarioIndex];
+    const combo = this.activeMode === 'combos' ? this.getComboState().combo :
+      this.character.combos.find(c => session?.session.id === `combo-class-${this.character.id}-${c.id}`);
+    const target = this.hudTarget();
+    const drill = session?.drill ?? this.drillProgress;
+    const attempts = this.evaluations.filter(e =>
+      e.characterId === this.character.id && e.targetId === target?.id && e.notation === target.notation
+    );
+    return {
+      character: this.character,
+      drill,
+      stats: this.stats,
+      recentInputs: this.recentInputs.filter(f => f.id >= this.firstTargetInputId),
+      activePracticeMode: this.activeMode,
+      activeComboName: combo?.name,
+      activeComboRoute: combo?.fullNotation,
+      activeScenario: scenario,
+      comboAttempts: attempts,
+      liveHud: this.liveHud,
+    };
+  }
 
+  private hudTarget() {
+    if (this.activeMode === 'session' && this.activeSession) {
+      return this.activeSession.scenarios[this.activeScenarioIndex];
+    }
+    if (this.activeMode === 'combos') {
+      const combo = this.getComboState().combo;
+      if (combo) return { id: combo.id, notation: combo.fullNotation, expectedDamage: combo.damage ?? undefined };
+    }
+    return null;
+  }
+
+  private clearHudWindow() {
+    this.hudStart = null;
+    this.sawScaledHit = false;
+    this.damageDelta = 0;
+    this.liveHud.inCombo = false;
+    this.liveHud.activeComboDamage = 0;
+    this.liveHud.activeComboHits = 0;
+    this.liveHud.liveSegmentIndex = undefined;
+  }
+
+  private resetHudTarget() {
+    this.clearHudWindow();
+    this.liveHud.lastComboVerification = undefined;
+    this.firstTargetInputId = this.nextInputId;
+  }
+
+  private windowInputs() {
+    return this.inputHistory.filter(f => f.id >= this.firstTargetInputId && f.timestamp >= this.hudStart! - 450);
+  }
+
+  private windowHud() {
+    return {
+      comboStartTs: this.hudStart!,
+      comboEndTs: this.liveHud.lastHitVerifiedAt!,
+      hudDamage: this.liveHud.activeComboDamage,
+      hudHits: this.liveHud.activeComboHits,
+    };
+  }
+
+  private updateLiveSegments() {
+    const target = this.hudTarget();
+    if (!target || this.hudStart === null) return;
+    const hud = this.windowHud();
+    const progress = matchComboInputs(target.notation, this.windowInputs(), hud);
+    this.liveHud.liveSegmentIndex = progress.liveSegmentIndex;
+    if (this.activeMode === 'session' && this.sessionDrill) {
+      this.sessionDrill.status = 'in_progress';
+      this.sessionDrill.lastDiagnostic = null;
+    }
+  }
+
+  private finishHudCombo(now: number): VerifiedEvent | null {
+    if (this.hudStart === null) return null;
+    const target = this.hudTarget();
+    const hud = this.windowHud();
+    const inputs = this.windowInputs();
+    this.liveHud.lastComboDamage = hud.hudDamage;
+    this.liveHud.lastComboHits = hud.hudHits;
+    this.clearHudWindow();
+    if (!target) return null;
+
+    const result = evaluateComboAttempt(target.notation, inputs, { ...hud, expectedDamage: target.expectedDamage });
+    const verification = {
+      ...result, timestamp: now, id: ++this.verificationId, targetId: target.id,
+    };
+    this.liveHud.lastComboVerification = verification;
+    const frames = inputs.filter(f => f.timestamp <= hud.comboEndTs + 150);
+    const presses = attackPressIndices(frames).map(i => ({
+      input: formatInputFrame(frames[i]), ms: frames[i].timestamp - hud.comboStartTs,
+    }));
+    this.evaluations.push({
+      ...verification, ...hud, notation: target.notation, characterId: this.character.id, presses,
+    });
+    if (this.evaluations.length > 10) this.evaluations.shift();
+
+    const landed = result.outcome === 'landed';
     if (this.activeMode === 'session' && this.activeSession && this.sessionDrill) {
       const sc = this.activeSession.scenarios[this.activeScenarioIndex];
-      const isMultiCombo = sc.kind === 'combo' || sc.notation.includes('>');
-      if (!isMultiCombo && sc.expectedDamage && Math.abs(deltaDmg - sc.expectedDamage) <= 6) {
-        // Exact single-move real hit verified by Tekken 8 (even if input had extra neutral/buffer frames!)
-        const alreadyCreditedJustNow =
-          this.sessionDrill.lastAttemptMs !== null &&
-          now - (this.sessionLastMatchedAt ?? 0) < 900;
-        if (!alreadyCreditedJustNow) {
-          this.lastVerifiedRepTs = now;
-          this.creditSessionRep(sc, `✓ Impacto verificado en Tekken 8 (+${deltaDmg} DMG)!`);
-          return {
-            kind: 'hit_rep',
-            summary: `✓ Impacto real en Tekken 8: ${sc.notation} (+${deltaDmg} DMG)`,
-            damage: deltaDmg,
-            hits: 1,
-          };
+      const dp = this.sessionDrill;
+      dp.lastAttemptMs = hud.comboEndTs - hud.comboStartTs;
+      if (landed) {
+        this.creditSessionRep(sc, result.summary);
+      } else {
+        if (result.outcome === 'dropped') {
+          dp.attempts++;
+          this.stats.totalAttempts++;
+        }
+        dp.matchedCount = 0;
+        dp.status = 'missed';
+        dp.lastDiagnostic = result.summary;
+      }
+    } else if (this.activeMode === 'combos' && result.outcome !== 'wrong_move') {
+      const combo = this.getComboState().combo!;
+      this.stats.comboPracticeHistory.unshift({
+        comboId: combo.id, comboName: combo.name,
+        reachedSegment: landed ? result.totalSegments : result.segmentStates.indexOf('dropped'),
+        totalSegments: result.totalSegments, completed: landed, estimatedDamage: hud.hudDamage,
+        optimalDamage: combo.damage ?? hud.hudDamage, timestamp: now, diagnostic: result.summary,
+      });
+      this.stats.comboPracticeHistory.splice(12);
+    }
+    return {
+      kind: landed ? (result.totalSegments === 1 ? 'hit_rep' : 'combo_landed')
+        : result.outcome === 'dropped' ? 'combo_dropped' : 'wrong_move',
+      summary: result.summary, damage: hud.hudDamage, hits: hud.hudHits,
+    };
+  }
+
+  private hudResult(verifiedEvent: VerifiedEvent | null) {
+    return {
+      liveHud: this.liveHud, verifiedEvent, sessionState: this.getSessionState(), drill: this.drillProgress,
+    };
+  }
+
+  public finalizeIdleHudCombo(now: number) {
+    const lastHit = this.liveHud.lastHitVerifiedAt;
+    return this.hudResult(lastHit !== null && now - lastHit >= HUD_IDLE_MS ? this.finishHudCombo(now) : null);
+  }
+
+  public processHudState(incoming: HudSample) {
+    this.hudUpdates.push({ ...incoming });
+    if (this.hudUpdates.length > 25) this.hudUpdates.shift();
+    const { timestamp: now, synced, totalDamage, comboHits, comboDamage, ...info } = incoming;
+    const hud = this.liveHud;
+    hud.synced = synced;
+    if (!synced) return this.hudResult(null);
+    const previous = hud.totalDamage;
+    const delta = previous != null && totalDamage != null ? totalDamage - previous : 0;
+    const elapsed = now - (hud.lastHitVerifiedAt ?? now);
+    const hit = delta > 0 && delta <= 150;
+    const freshStarter = hit && info.lastHitScaling === '100%' && (this.sawScaledHit || elapsed >= 900);
+    let event: VerifiedEvent | null = null;
+    // Status describes P1's own stance. Only damage/scaling and time delimit hit windows.
+    if (hud.inCombo && (elapsed >= HUD_IDLE_MS || freshStarter || delta < 0)) {
+      if (delta >= 0 || hud.activeComboHits >= 2 || hud.activeComboDamage >= 15 ||
+          this.hudTarget()?.notation.includes('>') === false) {
+        event = this.finishHudCombo(now);
+      } else {
+        this.clearHudWindow();
+        if (this.activeMode === 'session' && this.sessionDrill?.status === 'in_progress') {
+          this.sessionDrill.status = 'idle';
         }
       }
     }
-    return null;
+    hud.updatedAt = now;
+    hud.totalDamage = totalDamage ?? previous;
+    if (info.maxComboDamage != null) hud.maxComboDamage = info.maxComboDamage;
+    if (info.hitProperty) hud.hitProperty = info.hitProperty;
+    if (info.lastHitDamage != null) hud.lastHitDamage = info.lastHitDamage;
+    if (info.lastHitScaling !== undefined) hud.lastHitScaling = info.lastHitScaling;
+    if (info.startupFrames) hud.startupFrames = info.startupFrames;
+    if (info.frameAdvantage) hud.frameAdvantage = info.frameAdvantage;
+    if (info.status) hud.status = info.status;
+    if (info.distance != null) hud.distance = info.distance;
+    if (hit) {
+      this.hudStart ??= now;
+      hud.inCombo = true;
+      hud.lastHitVerifiedAt = now;
+      this.damageDelta += delta;
+      hud.activeComboDamage = this.damageDelta;
+      hud.activeComboHits++;
+    }
+    if (hud.inCombo) {
+      // The scaling row can update one OCR sample after Total Damage.
+      const scaling = parseInt(info.lastHitScaling ?? '', 10);
+      if (scaling > 0 && scaling < 100) this.sawScaledHit = true;
+      // Counter OCR can lag or still show the previous combo. Reconcile against
+      // cumulative Attack Info damage, never add the counter to the delta.
+      const consistent = comboDamage == null ||
+        (Number.isInteger(comboDamage) && comboDamage > 0 && Math.abs(comboDamage - this.damageDelta) <= 2);
+      if (consistent && !(hit && info.lastHitScaling === '100%' && comboDamage == null)) {
+        if (comboHits != null && Number.isInteger(comboHits) && comboHits <= this.damageDelta) {
+          hud.activeComboHits = Math.max(hud.activeComboHits, comboHits);
+        }
+        if (comboDamage != null && comboDamage >= hud.activeComboHits) hud.activeComboDamage = comboDamage;
+      }
+      this.updateLiveSegments();
+    }
+    return this.hudResult(event);
   }
 
   private creditSessionRep(scenario: SessionScenario, note: string) {
@@ -712,88 +802,13 @@ export class CoachEngine {
     }
   }
 
-  private creditComboFromRealHud(
-    hits: number,
-    damage: number,
-    now: number
-  ): { kind: 'combo_landed' | 'combo_dropped'; summary: string; damage: number; hits: number } | null {
-    // 1. Coaching Session Combo / Heat / Wall / Multi-hit Scenario
-    if (this.activeMode === 'session' && this.activeSession && this.sessionDrill) {
-      const sc = this.activeSession.scenarios[this.activeScenarioIndex];
-      const parts = sc.notation.split('>').length;
-      const isComboScenario = sc.kind === 'combo' || sc.kind === 'heat' || sc.kind === 'wall' || parts >= 2;
-      if (isComboScenario) {
-        const minDamage = parts >= 4 ? 48 : parts === 3 ? 35 : 24;
-        const minHits = parts >= 4 ? 3 : 2;
-        if (damage >= minDamage && hits >= minHits) {
-          if (now - this.lastVerifiedRepTs >= 900) {
-            this.lastVerifiedRepTs = now;
-            this.creditSessionRep(
-              sc,
-              `✓ COMBO CONFIRMADO POR TEKKEN 8: ${hits} hits · ${damage} DMG real!`
-            );
-          }
-          return {
-            kind: 'combo_landed',
-            summary: `✓ Combo real confirmado en Tekken 8: ${hits} hits · ${damage} DMG (${sc.title})`,
-            damage,
-            hits,
-          };
-        }
-        return {
-          kind: 'combo_dropped',
-          summary: `Combo incompleto en Tekken 8: ${hits} hits · ${damage} DMG en ${sc.title}. ¡Sigue intentando extenderlo!`,
-          damage,
-          hits,
-        };
-      }
-    }
-
-    // 2. Combo Lab Mode — log REAL Tekken 8 combo result regardless of extra buffered inputs!
-    if (this.activeMode === 'combos') {
-      const combo = this.character.combos.find((c) => c.id === this.activeComboId);
-      if (combo) {
-        const landedFull = hits >= Math.max(2, combo.segments.length - 1) && damage >= 42;
-        const diagnostic = landedFull
-          ? `✓ Confirmado por Tekken 8: ${hits} hits · ${damage} DMG real!`
-          : `Parcial en Tekken 8: ${hits} hits · ${damage} DMG (sigue buscando el ender ${combo.segments[combo.segments.length - 1]?.notation ?? ''})`;
-
-        this.stats.comboPracticeHistory.unshift({
-          comboId: combo.id,
-          comboName: combo.name,
-          reachedSegment: landedFull ? combo.segments.length : Math.min(combo.segments.length - 1, hits),
-          totalSegments: combo.segments.length,
-          completed: landedFull,
-          estimatedDamage: damage,
-          optimalDamage: damage,
-          timestamp: now,
-          diagnostic,
-        });
-        if (this.stats.comboPracticeHistory.length > 12) {
-          this.stats.comboPracticeHistory.pop();
-        }
-        // Reset input matcher cleanly since Tekken 8 already verified the combo!
-        this.comboSegmentIndex = 0;
-        this.comboTokenIndex = 0;
-        this.lastComboHitAt = null;
-        return {
-          kind: landedFull ? 'combo_landed' : 'combo_dropped',
-          summary: `${combo.name}: ${diagnostic}`,
-          damage,
-          hits,
-        };
-      }
-    }
-
-    return null;
-  }
-
   public getStats(): SessionStats {
     return this.stats;
   }
 
   public isMidComboOrSequence(): boolean {
     return (
+      this.liveHud.inCombo ||
       this.comboSegmentIndex > 0 ||
       this.drillProgress.matchedCount > 0 ||
       (this.sessionDrill?.matchedCount ?? 0) > 0
@@ -880,13 +895,20 @@ export class CoachEngine {
     }
 
     this.recentInputs.push(frame);
+    // Keep multi-second 120 Hz windows independent of the short UI input strip.
+    this.inputHistory.push(frame);
+    if (this.inputHistory.length > 2048) this.inputHistory.shift();
     if (this.recentInputs.length > MAX_RECENT_INPUTS) {
       this.recentInputs.shift();
     }
     this.stats.totalInputs++;
 
     // Only run the matcher for the currently active practice mode so tabs never clash!
-    if (this.activeMode === 'session') {
+    const needsHud = this.liveHud.updatedAt !== null ||
+      (this.activeMode === 'session' && this.activeSession?.id.startsWith('combo-class-'));
+    if (needsHud && (this.activeMode === 'session' || this.activeMode === 'combos')) {
+      if (frame.buttons.length && this.liveHud.inCombo) this.updateLiveSegments();
+    } else if (this.activeMode === 'session') {
       this.updateSessionMatcher(frame);
     } else if (this.activeMode === 'tutorial') {
       this.updateDrillMatcher(frame);

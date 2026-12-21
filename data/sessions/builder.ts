@@ -305,11 +305,16 @@ export function buildSessionFromCombo(
 
   // Step 1: Starter / Entry clean execution (for non-wall combos with >= 2 segments)
   if (segs.length >= 2 && !isWall) {
+    const normalize = (s: string) => s.toLowerCase().replace(/\bch\b|[()\s/]/g, '');
+    const starter = [...guide.keyMoves, ...guide.punishers].find(
+      move => move.damage > 0 && normalize(move.notation) === normalize(segs[0])
+    );
     scenarios.push({
       id: `${combo.id}-step-starter`,
       title: `Paso 1 · Starter Limpio (${segs[0]})`,
       kind: 'scenario',
       notation: segs[0],
+      expectedDamage: starter?.damage,
       targetReps: 3,
       dummySetup: baseSetup,
       objective: `Clava el inicio (${segs[0]}) 3 veces limpias para asegurar la entrada del combo.`,

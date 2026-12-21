@@ -641,8 +641,8 @@ def parse_practice_hud_lines(lines: List[Dict[str, Any]]) -> Optional[Dict[str, 
     total_dmg = parse_int(total_str)
     max_combo = parse_int(max_str)
     last_hit_dmg = parse_int(dmg_str)
-    scale_m = re.search(r"(\d+%)", dmg_str)
-    scaling = scale_m.group(1) if scale_m else ""
+    scale_m = re.search(r"(\d+)\s*%", dmg_str)
+    scaling = scale_m.group(1) + "%" if scale_m else ""
     distance = parse_float(dist_str)
 
     if total_dmg is None and max_combo is None and not status_str:
@@ -662,9 +662,21 @@ def parse_practice_hud_lines(lines: List[Dict[str, Any]]) -> Optional[Dict[str, 
     }
 
 
+def parse_combo_counter_lines(lines: List[Dict[str, Any]]) -> Dict[str, int]:
+    text = " ".join(line.get("text", "") for line in lines)
+    hits = re.search(r"\b(\d+)\s*(?:HITS?|GOLPES?)\b", text, re.I)
+    damage = re.search(r"\b(\d+)\s*(?:DAMAGE|DA[ÑN]O)\b", text, re.I)
+    result = {}
+    if hits and 1 <= int(hits[1]) <= 99:
+        result["comboHits"] = int(hits[1])
+    if damage and 1 <= int(damage[1]) <= 300:
+        result["comboDamage"] = int(damage[1])
+    return result
+
+
 def hud_ocr_worker_loop(get_window_fn) -> None:
     """
-    Runs at ~4-5 Hz in a background thread reading Tekken 8's Practice Mode Attack Info HUD
+    Polls up to 11 Hz in a background thread reading Tekken 8's Practice Mode Attack Info HUD
     using native Windows WinRT OCR (zero memory hacks, skips OCR when pixels haven't changed).
     """
     global ocr_proc_global
@@ -682,6 +694,10 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
         os.path.join(cache_dir, "hud_live_ocr_1.png"),
     ]
     slot_idx = 0
+    combo_slots = [os.path.join(cache_dir, f"hud_combo_ocr_{i}.png") for i in range(2)]
+    combo_slot = 0
+    last_total = None
+    active_until = 0
 
     try:
         proc = subprocess.Popen(
@@ -690,6 +706,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
             text=True,
+            encoding="utf-8",
             creationflags=0x08000000,  # CREATE_NO_WINDOW
         )
     except Exception:
@@ -710,6 +727,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
     last_sync_lost_emitted = False
 
     while True:
+        poll_started = time.monotonic()
         try:
             win = get_window_fn()
             if not win or not win.get("detected") or not win.get("rect"):
@@ -733,6 +751,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
                 int(r["left"] + w * 0.285),
                 int(r["top"] + h * 0.905),
             )
+            captured_at = int(time.time() * 1000)
             crop = ImageGrab.grab(bbox=bbox, all_screens=True)
 
             # Fast pixel-change check on right value column so idle frames take ~0ms CPU
@@ -740,7 +759,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
             if prev_thumb is not None:
                 diff = float(np.mean(np.abs(small - prev_thumb)))
                 if diff < 0.55:
-                    time.sleep(0.18)
+                    time.sleep(0.09)
                     continue
             prev_thumb = small
 
@@ -753,8 +772,26 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
                 if hud:
                     # Closing the practice menu can restore the exact same HUD values.
                     if last_sync_lost_emitted or hud != last_emitted:
+                        total = hud.get("totalDamage")
+                        if total is not None:
+                            if last_total is not None and total != last_total:
+                                active_until = captured_at + 1750 if total > last_total else 0
+                            last_total = total
+                        counter = {}
+                        if captured_at < active_until:
+                            # Separate crop preserves Attack Info row coordinates. Counter failure
+                            # must never discard a valid Total Damage sample.
+                            try:
+                                box = (int(r["left"] + w * 0.02), int(r["top"] + h * 0.24),
+                                       int(r["left"] + w * 0.28), int(r["top"] + h * 0.52))
+                                combo_path = combo_slots[combo_slot]
+                                combo_slot = 1 - combo_slot
+                                ImageGrab.grab(bbox=box, all_screens=True).save(combo_path, format="PNG")
+                                counter = parse_combo_counter_lines(run_shared_ocr(combo_path))
+                            except OSError:
+                                pass
                         last_emitted = hud
-                        emit({"type": "hud_state", "timestamp": int(time.time() * 1000), **hud})
+                        emit({"type": "hud_state", "timestamp": captured_at, **hud, **counter})
                     last_sync_lost_emitted = False
                 elif last_emitted and not last_sync_lost_emitted:
                     last_sync_lost_emitted = True
@@ -762,7 +799,9 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
         except Exception:
             pass
 
-        time.sleep(0.18)
+        # OCR work counts toward the interval. Avoid adding another full poll
+        # delay after the two crops on fast strings.
+        time.sleep(max(0.0, 0.09 - (time.monotonic() - poll_started)))
 
 
 def emit(payload: Dict[str, Any]) -> None:
