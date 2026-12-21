@@ -17,11 +17,108 @@ import type {
   RankTierId,
   SessionStats,
   StructuredCoachFeedback,
+  TokenUsageRecord,
+  TokenUsageSummary,
 } from '../shared/types.js';
 import { getRankByNumber } from '../data/ranks.js';
 import { formatInputFrame } from './notation.js';
 
 const execFileAsync = promisify(execFile);
+const USAGE_FILE = path.join(process.cwd(), '.cache', 'token_usage.json');
+
+let usageSummary: TokenUsageSummary = {
+  totalInputTokens: 0,
+  totalCachedTokens: 0,
+  totalOutputTokens: 0,
+  totalTokens: 0,
+  totalCalls: 0,
+  lastCall: null,
+};
+
+// Load persisted token usage on startup (best-effort)
+fs.readFile(USAGE_FILE, 'utf8')
+  .then((raw) => {
+    const parsed = JSON.parse(raw) as Partial<TokenUsageSummary>;
+    if (typeof parsed.totalTokens === 'number') {
+      usageSummary = {
+        totalInputTokens: parsed.totalInputTokens ?? 0,
+        totalCachedTokens: parsed.totalCachedTokens ?? 0,
+        totalOutputTokens: parsed.totalOutputTokens ?? 0,
+        totalTokens: parsed.totalTokens ?? 0,
+        totalCalls: parsed.totalCalls ?? 0,
+        lastCall: parsed.lastCall ?? null,
+      };
+    }
+  })
+  .catch(() => {});
+
+function extractUsageFromJsonl(
+  stdout: string,
+  model: string,
+  latencyMs: number
+): TokenUsageRecord | null {
+  let inputTokens = 0;
+  let cachedInputTokens = 0;
+  let outputTokens = 0;
+  let found = false;
+  for (const line of stdout.split(/\r?\n/)) {
+    if (!line.startsWith('{')) continue;
+    try {
+      const evt = JSON.parse(line);
+      if (evt.type === 'turn.completed' && evt.usage) {
+        inputTokens += Number(evt.usage.input_tokens ?? 0);
+        cachedInputTokens += Number(evt.usage.cached_input_tokens ?? 0);
+        outputTokens += Number(evt.usage.output_tokens ?? 0);
+        found = true;
+      }
+    } catch {
+      // ignore non-json lines
+    }
+  }
+  if (!found) return null;
+  return {
+    inputTokens,
+    cachedInputTokens,
+    outputTokens,
+    totalTokens: inputTokens + outputTokens,
+    model,
+    latencyMs,
+    timestamp: Date.now(),
+  };
+}
+
+function recordTokenUsage(rec: TokenUsageRecord | null): void {
+  if (!rec) return;
+  usageSummary = {
+    totalInputTokens: usageSummary.totalInputTokens + rec.inputTokens,
+    totalCachedTokens: usageSummary.totalCachedTokens + rec.cachedInputTokens,
+    totalOutputTokens: usageSummary.totalOutputTokens + rec.outputTokens,
+    totalTokens: usageSummary.totalTokens + rec.totalTokens,
+    totalCalls: usageSummary.totalCalls + 1,
+    lastCall: rec,
+  };
+  void fs
+    .mkdir(path.dirname(USAGE_FILE), { recursive: true })
+    .then(() => fs.writeFile(USAGE_FILE, JSON.stringify(usageSummary, null, 2), 'utf8'))
+    .catch(() => {});
+}
+
+export function getTokenUsageSummary(): TokenUsageSummary {
+  return { ...usageSummary };
+}
+
+export function resetTokenUsage(): TokenUsageSummary {
+  usageSummary = {
+    totalInputTokens: 0,
+    totalCachedTokens: 0,
+    totalOutputTokens: 0,
+    totalTokens: 0,
+    totalCalls: 0,
+    lastCall: null,
+  };
+  void fs.writeFile(USAGE_FILE, JSON.stringify(usageSummary, null, 2), 'utf8').catch(() => {});
+  return { ...usageSummary };
+}
 
 const STRUCTURED_FEEDBACK_SCHEMA = {
   type: 'object',
@@ -134,6 +231,7 @@ export interface CoachRequestContext {
   model?: CodexModelId;
   language?: 'es' | 'en';
   recentComments?: LiveComment[];
+  chatHistory?: Array<{ role: 'user' | 'coach'; content: string }>;
 }
 
 function buildCoachingPrompt(ctx: CoachRequestContext): string {
@@ -293,16 +391,31 @@ export async function runCodexStructuredCoach(
   }
 }
 
-export async function runCodexChat(ctx: CoachRequestContext): Promise<string> {
+export async function runCodexChat(
+  ctx: CoachRequestContext
+): Promise<{ reply: string; usage: TokenUsageRecord | null; tokenStats: TokenUsageSummary }> {
   if (ctx.userQuestion && isFairPlayViolation(ctx.userQuestion)) {
-    return 'TekkenCoach only supports fair-play Practice & Replay coaching (no live online hacks, memory reading, or automated reactions). Ask me about your character’s punishers, combos, matchups, or drop a Practice/Replay capture for real coaching!';
+    return {
+      reply:
+        'TekkenCoach only supports fair-play Practice & Replay coaching (no live online hacks, memory reading, or automated reactions). Ask me about your character’s punishers, combos, matchups, or drop a Practice/Replay capture for real coaching!',
+      usage: null,
+      tokenStats: getTokenUsageSummary(),
+    };
   }
 
+  const startedAt = Date.now();
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'tekkencoach-chat-'));
   const outPath = path.join(tmpDir, 'reply.txt');
 
   try {
-    const prompt = buildCoachingPrompt(ctx);
+    const historyBlock =
+      ctx.chatHistory && ctx.chatHistory.length > 0
+        ? `\nPrevious messages in THIS conversation:\n${ctx.chatHistory
+            .slice(-6)
+            .map((m) => `${m.role === 'user' ? 'PLAYER' : 'COACH'}: ${m.content.slice(0, 420)}`)
+            .join('\n')}\n`
+        : '';
+    const prompt = `${buildCoachingPrompt(ctx)}${historyBlock}\nFormat cleanly in Markdown (short headings, bold highlights, bullet points). Wrap Tekken move notations in inline backticks like \`df+2\`, \`ws+4,4\`, \`b+1,2\` so the UI renders them as painted Tekken 8 buttons.`;
     const chosenModel = ctx.model ?? 'gpt-6-luna';
     const args = [
       'exec',
@@ -317,6 +430,7 @@ export async function runCodexChat(ctx: CoachRequestContext): Promise<string> {
       chosenModel,
       '-c',
       'model_reasoning_effort="low"',
+      '--json',
       '-o',
       outPath,
     ];
@@ -327,7 +441,7 @@ export async function runCodexChat(ctx: CoachRequestContext): Promise<string> {
 
     args.push('-');
 
-    await new Promise<void>((resolve, reject) => {
+    const stdout = await new Promise<string>((resolve, reject) => {
       const child = execFile(
         getCodexBinary(),
         args,
@@ -336,11 +450,11 @@ export async function runCodexChat(ctx: CoachRequestContext): Promise<string> {
           maxBuffer: 4 * 1024 * 1024,
           windowsHide: true,
         },
-        (error, _stdout, stderr) => {
+        (error, out, stderr) => {
           if (error) {
             reject(new Error(stderr?.trim() || error.message));
           } else {
-            resolve();
+            resolve(out);
           }
         }
       );
@@ -348,8 +462,27 @@ export async function runCodexChat(ctx: CoachRequestContext): Promise<string> {
       child.stdin?.end();
     });
 
-    const reply = await fs.readFile(outPath, 'utf8');
-    return reply.trim();
+    const latencyMs = Date.now() - startedAt;
+    const usage = extractUsageFromJsonl(stdout, chosenModel, latencyMs);
+    recordTokenUsage(usage);
+
+    let reply = '';
+    try {
+      reply = (await fs.readFile(outPath, 'utf8')).trim();
+    } catch {
+      for (const line of stdout.split(/\r?\n/)) {
+        if (!line.startsWith('{')) continue;
+        try {
+          const evt = JSON.parse(line);
+          if (evt.type === 'item.completed' && evt.item?.type === 'agent_message' && evt.item?.text) {
+            reply = String(evt.item.text).trim();
+          }
+        } catch {
+          // ignore
+        }
+      }
+    }
+    return { reply, usage, tokenStats: getTokenUsageSummary() };
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
   }
@@ -459,6 +592,7 @@ ${ctx.screenshotPath ? 'A live Tekken 8 Practice/Replay screenshot is attached �
   }
 
   const latencyMs = Date.now() - startedAt;
+  recordTokenUsage(extractUsageFromJsonl(stdout, chosenModel, latencyMs));
   const tone: LiveComment['tone'] =
     ctx.drill.status === 'missed'
       ? 'warning'

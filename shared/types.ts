@@ -314,6 +314,25 @@ export interface StructuredCoachFeedback {
   fairPlayNote?: string;
 }
 
+export interface TokenUsageRecord {
+  inputTokens: number;
+  cachedInputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  model: string;
+  latencyMs?: number;
+  timestamp: number;
+}
+
+export interface TokenUsageSummary {
+  totalInputTokens: number;
+  totalCachedTokens: number;
+  totalOutputTokens: number;
+  totalTokens: number;
+  totalCalls: number;
+  lastCall: TokenUsageRecord | null;
+}
+
 export interface CoachChatMessage {
   id: string;
   role: 'user' | 'coach';
@@ -321,6 +340,19 @@ export interface CoachChatMessage {
   timestamp: number;
   structured?: StructuredCoachFeedback;
   screenshotUrl?: string;
+  usage?: TokenUsageRecord;
+}
+
+export interface ChatConversation {
+  id: string;
+  title: string;
+  characterId: string;
+  createdAt: number;
+  updatedAt: number;
+  messages: CoachChatMessage[];
+  totalTokens: number;
+  inputTokens: number;
+  outputTokens: number;
 }
 
 export interface LiveComment {

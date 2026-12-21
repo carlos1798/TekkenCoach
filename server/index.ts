@@ -25,6 +25,8 @@ import { CoachEngine } from './coachEngine.js';
 import {
   checkCodexStatus,
   generateCodexCoachingSession,
+  getTokenUsageSummary,
+  resetTokenUsage,
   runCodexChat,
   runCodexLiveComment,
   runCodexStructuredCoach,
@@ -1227,12 +1229,23 @@ app.post('/api/coach/review', async (req, res) => {
   }
 });
 
+app.get('/api/coach/usage', (_req, res) => {
+  res.json({ ok: true, tokenStats: getTokenUsageSummary() });
+});
+
+app.post('/api/coach/usage/reset', (_req, res) => {
+  const tokenStats = resetTokenUsage();
+  broadcast({ type: 'token_usage', tokenStats });
+  res.json({ ok: true, tokenStats });
+});
+
 app.post('/api/coach/chat', async (req, res) => {
   try {
-    const { message, attachLatestCapture = false, model } = req.body as {
+    const { message, attachLatestCapture = false, model, history } = req.body as {
       message: string;
       attachLatestCapture?: boolean;
       model?: CodexModelId;
+      history?: Array<{ role: 'user' | 'coach'; content: string }>;
     };
     if (!message || !message.trim()) {
       res.status(400).json({ ok: false, error: 'Message is required' });
@@ -1245,7 +1258,7 @@ app.post('/api/coach/chat', async (req, res) => {
         : null;
 
     const cfg = commentator.getConfig();
-    const reply = await runCodexChat({
+    const { reply, usage, tokenStats } = await runCodexChat({
       character: engine.getCharacter(),
       drill: engine.getDrillProgress(),
       stats: engine.getStats(),
@@ -1255,9 +1268,11 @@ app.post('/api/coach/chat', async (req, res) => {
       mode: 'chat',
       model: model ?? cfg.liveModel,
       language: cfg.language,
+      chatHistory: Array.isArray(history) ? history : undefined,
     });
 
-    res.json({ ok: true, reply });
+    broadcast({ type: 'token_usage', tokenStats });
+    res.json({ ok: true, reply, usage, tokenStats });
   } catch (err) {
     res.status(500).json({ ok: false, error: (err as Error).message });
   }

@@ -7,6 +7,7 @@ import type {
   ActiveSessionState,
   Button,
   CharacterGuide,
+  ChatConversation,
   CoachChatMessage,
   CoachingSessionPlan,
   CodexStatus,
@@ -21,7 +22,10 @@ import type {
   StructuredCoachFeedback,
   TekkenRank,
   TelemetrySnapshot,
+  TokenUsageRecord,
+  TokenUsageSummary,
 } from '../shared/types';
+import { CoachChatSidebar } from './components/CoachChatSidebar';
 import { CoachingSessionView } from './components/CoachingSessionView';
 import { ComboDojoView } from './components/ComboDojoView';
 import { ComboLabView } from './components/ComboLabView';
@@ -113,8 +117,60 @@ export default function App() {
   const [latestScreenshotUrl, setLatestScreenshotUrl] = useState<string | null>(null);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
 
-  const [chatMessages, setChatMessages] = useState<CoachChatMessage[]>([]);
+  const createEmptyConversation = (charId = 'paul'): ChatConversation => ({
+    id: `conv-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    title: 'Nueva conversación',
+    characterId: charId,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    messages: [],
+    totalTokens: 0,
+    inputTokens: 0,
+    outputTokens: 0,
+  });
+
+  const [conversations, setConversations] = useState<ChatConversation[]>(() => {
+    try {
+      const saved = localStorage.getItem('tekkencoach.chatConversations.v1');
+      if (saved) {
+        const parsed = JSON.parse(saved) as ChatConversation[];
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch { /* ignore */ }
+    return [createEmptyConversation('paul')];
+  });
+  const [activeConvId, setActiveConvId] = useState<string>(() => conversations[0]?.id ?? '');
+  const [chatOpen, setChatOpen] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('tekkencoach.chatDockOpen.v1');
+      if (saved != null) return saved === 'true';
+    } catch { /* ignore */ }
+    return true;
+  });
+  const [tokenStats, setTokenStats] = useState<TokenUsageSummary>({
+    totalInputTokens: 0,
+    totalCachedTokens: 0,
+    totalOutputTokens: 0,
+    totalTokens: 0,
+    totalCalls: 0,
+    lastCall: null,
+  });
   const [chatLoading, setChatLoading] = useState(false);
+
+  const activeConversation =
+    conversations.find((c) => c.id === activeConvId) ?? conversations[0];
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('tekkencoach.chatConversations.v1', JSON.stringify(conversations.slice(0, 20)));
+    } catch { /* ignore */ }
+  }, [conversations]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('tekkencoach.chatDockOpen.v1', String(chatOpen));
+    } catch { /* ignore */ }
+  }, [chatOpen]);
 
   const [liveComments, setLiveComments] = useState<LiveComment[]>([]);
   const [liveThinking, setLiveThinking] = useState(false);
@@ -191,6 +247,13 @@ export default function App() {
       .then((r) => r.json())
       .then((data: CodexStatus) => setCodexStatus(data))
       .catch(() => {});
+
+    fetch('/api/coach/usage')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.ok && data.tokenStats) setTokenStats(data.tokenStats);
+      })
+      .catch(() => {});
   }, []);
 
   // Connect live WebSocket stream
@@ -257,6 +320,8 @@ export default function App() {
             setLiveThinking(Boolean(msg.thinking));
           } else if (msg.type === 'live_config' && msg.liveConfig) {
             setLiveConfig(msg.liveConfig);
+          } else if (msg.type === 'token_usage' && msg.tokenStats) {
+            setTokenStats(msg.tokenStats);
           }
         } catch {
           // ignore
@@ -543,14 +608,66 @@ export default function App() {
     }
   };
 
+  const handleNewConversation = () => {
+    const fresh = createEmptyConversation(character?.id ?? 'paul');
+    setConversations((prev) => [fresh, ...prev].slice(0, 20));
+    setActiveConvId(fresh.id);
+  };
+
+  const handleDeleteConversation = (convId: string) => {
+    setConversations((prev) => {
+      const next = prev.filter((c) => c.id !== convId);
+      if (next.length === 0) {
+        const fresh = createEmptyConversation(character?.id ?? 'paul');
+        setActiveConvId(fresh.id);
+        return [fresh];
+      }
+      if (convId === activeConvId) {
+        setActiveConvId(next[0].id);
+      }
+      return next;
+    });
+  };
+
+  const handleResetTokenStats = async () => {
+    try {
+      const res = await fetch('/api/coach/usage/reset', { method: 'POST' });
+      const data = await res.json();
+      if (data.ok && data.tokenStats) setTokenStats(data.tokenStats);
+    } catch { /* ignore */ }
+  };
+
   const handleSendChat = async (message: string, attachLatestCapture: boolean) => {
+    const targetConvId = activeConversation.id;
+    const priorHistory = activeConversation.messages.slice(-6).map((m) => ({
+      role: m.role,
+      content: m.content,
+    }));
     const userMsg: CoachChatMessage = {
       id: `u-${Date.now()}`,
       role: 'user',
       content: message,
       timestamp: Date.now(),
     };
-    setChatMessages((prev) => [...prev, userMsg]);
+    const autoTitle =
+      activeConversation.messages.length === 0
+        ? message.replace(/\s+/g, ' ').trim().slice(0, 44) + (message.length > 44 ? '…' : '')
+        : activeConversation.title;
+
+    setChatOpen(true);
+    setConversations((prev) =>
+      prev.map((c) =>
+        c.id === targetConvId
+          ? {
+              ...c,
+              title: autoTitle,
+              characterId: character?.id ?? c.characterId,
+              updatedAt: Date.now(),
+              messages: [...c.messages, userMsg],
+            }
+          : c
+      )
+    );
     setChatLoading(true);
     setErrorBanner(null);
 
@@ -558,19 +675,37 @@ export default function App() {
       const res = await fetch('/api/coach/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, attachLatestCapture }),
+        body: JSON.stringify({
+          message,
+          attachLatestCapture,
+          history: priorHistory,
+        }),
       });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'Codex chat failed');
-      setChatMessages((prev) => [
-        ...prev,
-        {
-          id: `c-${Date.now()}`,
-          role: 'coach',
-          content: data.reply,
-          timestamp: Date.now(),
-        },
-      ]);
+      const usage: TokenUsageRecord | undefined = data.usage ?? undefined;
+      if (data.tokenStats) setTokenStats(data.tokenStats);
+      const coachMsg: CoachChatMessage = {
+        id: `c-${Date.now()}`,
+        role: 'coach',
+        content: data.reply,
+        timestamp: Date.now(),
+        usage,
+      };
+      setConversations((prev) =>
+        prev.map((c) =>
+          c.id === targetConvId
+            ? {
+                ...c,
+                updatedAt: Date.now(),
+                messages: [...c.messages, coachMsg],
+                totalTokens: c.totalTokens + (usage?.totalTokens ?? 0),
+                inputTokens: c.inputTokens + (usage?.inputTokens ?? 0),
+                outputTokens: c.outputTokens + (usage?.outputTokens ?? 0),
+              }
+            : c
+        )
+      );
     } catch (err) {
       setErrorBanner((err as Error).message);
     } finally {
@@ -611,6 +746,9 @@ export default function App() {
           </label>
         </div>
       </header>
+
+      <div className={chatOpen ? 'workspace-with-chat' : 'workspace-with-chat chat-collapsed'}>
+      <div className="workspace-main-col">
 
       {character && activeTab !== 'matchup' && <section className="banner">
         <div className="wrap fighter">
@@ -863,7 +1001,7 @@ export default function App() {
                   setActiveTab('session');
                 }}
                 onAsk={question => {
-                  setActiveTab('coach');
+                  setChatOpen(true);
                   void handleSendChat(question, false);
                 }}
               />
@@ -902,8 +1040,8 @@ export default function App() {
                 onSelectScenario={handleSelectScenario}
                 onResetScenario={handleResetScenario}
                 onAskCodexCombo={(q) => {
-                  setActiveTab('coach');
-                  requestCodexReview({ mode: 'session_review', userQuestion: q });
+                  setChatOpen(true);
+                  void handleSendChat(q, false);
                 }}
               />
             )}
@@ -933,8 +1071,8 @@ export default function App() {
                 onResetCombo={handleResetCombo}
                 onCreateClassFromCombo={handleCreateClassFromCombo}
                 onAskCodexCombos={(q) => {
-                  setActiveTab('coach');
-                  requestCodexReview({ mode: 'session_review', userQuestion: q });
+                  setChatOpen(true);
+                  void handleSendChat(q, false);
                 }}
               />
             )}
@@ -948,7 +1086,7 @@ export default function App() {
                 codexLoading={codexLoading}
                 latestFeedback={latestFeedback}
                 latestScreenshotUrl={latestScreenshotUrl}
-                chatMessages={chatMessages}
+                chatMessages={activeConversation.messages}
                 chatLoading={chatLoading}
                 onCaptureAndReview={() =>
                   requestCodexReview({ mode: 'screenshot_review', captureLive: true })
@@ -994,6 +1132,24 @@ export default function App() {
           {codexStatus?.loggedIn ? 'Codex ready' : 'Codex signed out'}</span>
         <span><ShieldCheck size={15} /> Fair play · Hotkeys in Tekken: F8 Reset · F9 Mirar · F10 Siguiente</span>
       </footer>
+      </div>
+
+      <CoachChatSidebar
+        character={character}
+        codexStatus={codexStatus}
+        conversations={conversations}
+        activeConversation={activeConversation}
+        tokenStats={tokenStats}
+        loading={chatLoading}
+        open={chatOpen}
+        onToggleOpen={() => setChatOpen((v) => !v)}
+        onNewConversation={handleNewConversation}
+        onSelectConversation={(id) => setActiveConvId(id)}
+        onDeleteConversation={handleDeleteConversation}
+        onResetTokenStats={handleResetTokenStats}
+        onSendMessage={handleSendChat}
+      />
+      </div>
 
       {compactMode && character && (() => {
         const isSessionMode = activeTab === 'session' || activeTab === 'dojo';
