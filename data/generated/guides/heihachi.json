@@ -1,0 +1,1114 @@
+{
+  "id": "heihachi",
+  "name": "Heihachi Mishima",
+  "portraitUrl": "/fighters/heihachi.webp",
+  "archetype": "Aggressive Mid-Heavy Mishima / Warrior Instinct",
+  "difficulty": "Execution Heavy",
+  "accentColor": "#d97706",
+  "summary": "Heihachi Mishima is a powerhouse character that excels at doing high-damage combos and pressuring you with high coverage mids. Heihachi, of course, has classic Mishima tools like a wave dash (\"f,n,d,df\") and an EWGF (\"f,n,d,df:2\").",
+  "guideSource": "TekkenDocs Community Guide (v3.02)",
+  "guideAuthor": "Trunkiez",
+  "guideVersion": "3.02",
+  "guideUpdated": "2026-11-30",
+  "strengths": [
+    "Some of the best standing punishment in the game with his i10f wallsplatting \"1,1,2\" and his i12f \"f1+2\" headbutt that guarantees any mid up to i14f that he wants",
+    "Strong mids that control space and keep you locked down like \"df1,2\", \"b4\", \"ff1+2\", \"f3\".",
+    "Traditional Mishima tools like wave dash for movement, EWGF (\"f,n,d,df:2\"), and hellsweep (\"f,n,d,df+4\")",
+    "Warrior Instinct gives him insane buffs like having a i12f launcher, \"f1+2\" into \"df2,1\", having his hellsweep mixup even if you block the first hit, \"RAI.1\" & \"FUJ.2\" are now safe, buffed damage on moves like \"1,1,2\"…",
+    "Has strong tools that track left like \"b4\", and strong tools that track right like \"f3\", making him very rewarded for calling out which direction you will step"
+  ],
+  "weaknesses": [
+    "High-risk lows like \"db2\", \"f,n,d,df+4\", \"FC.df+4\", which are launch-punishable on block. His other lows, \"db3\" and \"FUJ.4,\" while not launch punishable, they are minus on hit, not offering much reward",
+    "It can be hard to open up a defensive player without taking a lot of risk",
+    "Lacks an easy launcher for -15 and up, as you have to have the execution to do EWGF (\"f,n,d,df:2\")",
+    "High execution combos to get the most out of his damage"
+  ],
+  "heatTips": [
+    "Heihachi in heat becomes even more damaging and makes you think twice before trying to sidestep him. Heat grants him extensions to his homing moves \"H. b3,3,2\", \"H. uf4,1\", and his stance grab \"FUJ.1+3\" which automatically transitions him into his RAI stance."
+  ],
+  "frameTraps": [
+    {
+      "starter": "f+4",
+      "trap": "df+1:2*"
+    },
+    {
+      "starter": "F,n,d,df+4",
+      "trap": "b+4"
+    },
+    {
+      "starter": "1",
+      "trap": "1,b+2,2"
+    },
+    {
+      "starter": "db+2",
+      "trap": "ws+4,4 | ff+1+2"
+    },
+    {
+      "starter": "FUJ.1+3",
+      "trap": "d+1,2"
+    }
+  ],
+  "gameplan": [
+    "Heihachi Mishima is a powerhouse character that excels at doing high-damage combos and pressuring you with high coverage mids. Heihachi, of course, has classic Mishima tools like a wave dash (\"f,n,d,df\") and an EWGF (\"f,n,d,df:2\").",
+    "Heat System: Heihachi in heat becomes even more damaging and makes you think twice before trying to sidestep him. Heat grants him extensions to his homing moves \"H. b3,3,2\", \"H.",
+    "Some of the best standing punishment in the game with his i10f wallsplatting \"1,1,2\" and his i12f \"f1+2\" headbutt that guarantees any mid up to i14f that he wants"
+  ],
+  "keyMoves": [
+    {
+      "id": "heihachi-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Heihachi has an amazing jab with his hit confirmable \"1,1,2\" that wallsplats. He has \"1,b2\" which is only -2 on block and can transition into \"FUJ\" stance, \"1,b2,2\" is also a…",
+      "tip": "Heihachi has an amazing jab with his hit confirmable \"1,1,2\" that wallsplats. He has \"1,b2\" which is only -2 on block and can transition into \"FUJ\" stance, \"1,b2,2\" is also a guaranteed on counter hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-2",
+      "name": "df+1",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-5",
+      "onHit": "+7",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "While on its own, \"df1\" is an average poke being -5 on block, he has two extensions, \"df1,1\", which is -2 on block, making it an excellent poke.",
+      "tip": "While on its own, \"df1\" is an average poke being -5 on block, he has two extensions, \"df1,1\", which is -2 on block, making it an excellent poke. The 2nd hit can be ducked, which makes his other extension \"df1,2\" that hits mid very useful.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-3",
+      "name": "Electric Wind God Fist",
+      "notation": "f,n,d,df:2",
+      "hitLevel": "h",
+      "startup": "i11~12",
+      "onBlock": "+5",
+      "onHit": "+39a (+29)",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Also known as EWGF, it is the staple of all Mishimas. It is an amazing whiff punish and pressure tool.",
+      "tip": "Also known as EWGF, it is the staple of all Mishimas. It is an amazing whiff punish and pressure tool. Having amazing range and being +5 makes this one of the best launchers in the game, but you need high execution to master it.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-4",
+      "name": "Indra's Kick",
+      "notation": "b+4",
+      "hitLevel": "m",
+      "startup": "i18~19",
+      "onBlock": "-8",
+      "onHit": "+30a (+4)",
+      "counterHit": "+53a",
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Chip Damage",
+        "Safe",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "This move is Heihachi's best counter hit launcher. It fully tracks to the left and has good pushback on block.",
+      "tip": "This move is Heihachi's best counter hit launcher. It fully tracks to the left and has good pushback on block. It comes out a bit slower at i18, but its range makes up for it.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-5",
+      "name": "Right Splits Kick",
+      "notation": "f+4",
+      "hitLevel": "m",
+      "startup": "i19~20",
+      "onBlock": "+4",
+      "onHit": "+7c",
+      "counterHit": "+26d",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Spike",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "This move brings all of Heihachi's pressure together really well. It's a +4 mid with a ton of utility. You can frame-trap a lot of his quick mids after it.",
+      "tip": "This move brings all of Heihachi's pressure together really well. It's a +4 mid with a ton of utility. You can frame-trap a lot of his quick mids after it. You can also transition into FUJ stance with it for added pressure.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-6",
+      "name": "b+3",
+      "notation": "b+3",
+      "hitLevel": "h",
+      "startup": "i14~15",
+      "onBlock": "-9",
+      "onHit": "+2",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Homing",
+        "Safe"
+      ],
+      "purpose": "Quick homing tool with a couple of follow-ups. He has \"b3,2\", which is only -1 on block but is a high, and \"b3,3\", which is a mid but is -12, giving him a mix between being…",
+      "tip": "Quick homing tool with a couple of follow-ups. He has \"b3,2\", which is only -1 on block but is a high, and \"b3,3\", which is a mid but is -12, giving him a mix between being punishable or barely minus.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-7",
+      "name": "f,n,d,df+4",
+      "notation": "f,n,d,df+4",
+      "hitLevel": "L",
+      "startup": "i16~17",
+      "onBlock": "-23",
+      "onHit": "+8c",
+      "counterHit": "+28a",
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "The classic Mishima low, known as the hellsweep. Heihachis hellsweep is unique as it doesn't guarantee anything on hit, instead it has a follow up mixup with a hit…",
+      "tip": "The classic Mishima low, known as the hellsweep. Heihachis hellsweep is unique as it doesn't guarantee anything on hit, instead it has a follow up mixup with a hit confirmable mid string \"f,n,d,df+4,n+4,4 (f,n,d,df+4,4,4,n+4,4)\" which can transition into…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-8",
+      "name": "Hidden Wind God Fist",
+      "notation": "FUJ.2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-10",
+      "onHit": "+75a (+59)",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Tornado",
+        "Chip Damage",
+        "High Crush",
+        "Launcher"
+      ],
+      "purpose": "A mid launcher from stance that's only -10, making it a low risk high reward tool. This move also crushes highs, making it strong when the opponent jabs or does any other…",
+      "tip": "A mid launcher from stance that's only -10, making it a low risk high reward tool. This move also crushes highs, making it strong when the opponent jabs or does any other high when you're in stance.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-9",
+      "name": "Lightning Crush",
+      "notation": "f+3",
+      "hitLevel": "m",
+      "startup": "i18~20",
+      "onBlock": "-5",
+      "onHit": "+9",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Long range mid hitting knee that can transition into stance and guarantee \"FUJ.1,1\", making it a safe option to get a heat engager.",
+      "tip": "Long range mid hitting knee that can transition into stance and guarantee \"FUJ.1,1\", making it a safe option to get a heat engager. It tracks very well to the right also, and on block you can play stance mind games.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-10",
+      "name": "Raoh Thrust",
+      "notation": "f,f+1+2",
+      "hitLevel": "m",
+      "startup": "i13",
+      "onBlock": "-8",
+      "onHit": "+22a (+12)",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "This advancing mid heat engager is a great neutral tool to cover space and can catch opponents stepping right with its big hitbox. It's safe and has good pushback on block.",
+      "tip": "This advancing mid heat engager is a great neutral tool to cover space and can catch opponents stepping right with its big hitbox. It's safe and has good pushback on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-11",
+      "name": "Hell Axle",
+      "notation": "uf+3,4",
+      "hitLevel": "m, m",
+      "startup": "i28~29, i20~21",
+      "onBlock": "+4",
+      "onHit": "+30a (+23)",
+      "counterHit": null,
+      "damage": 37,
+      "damageText": "17, 20",
+      "properties": [
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Slow but powerful jumping launcher that is plus on block, making it great for pressure, and is great when you read a low from your opponent.",
+      "tip": "Slow but powerful jumping launcher that is plus on block, making it great for pressure, and is great when you read a low from your opponent.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-12",
+      "name": "Rapid Crush Combo",
+      "notation": "df+4,2",
+      "hitLevel": "m, m",
+      "startup": "i13~14, i20",
+      "onBlock": "-12",
+      "onHit": "+9a (+0)",
+      "counterHit": "+55a",
+      "damage": 33,
+      "damageText": "10, 23",
+      "properties": [
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Hit confirmable mid string that wallsplats. The second hit also launches on counter hit, making \"df4\" a great poke on its own as your opponent takes a risk trying to press.",
+      "tip": "Hit confirmable mid string that wallsplats. The second hit also launches on counter hit, making \"df4\" a great poke on its own as your opponent takes a risk trying to press.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-13",
+      "name": "Hidden Thunder God Fist",
+      "notation": "RAI.1",
+      "hitLevel": "M",
+      "startup": "i17~18",
+      "onBlock": "-11",
+      "onHit": "+12a (+2)",
+      "counterHit": null,
+      "damage": 38,
+      "damageText": "38",
+      "properties": [
+        "High Crush",
+        "Low Crush",
+        "Launcher"
+      ],
+      "purpose": "After heat smash, this move is used to mixup the opponent. It's a mid wallsplatting uppercut that is very useful when your opponent's back is against the wall.",
+      "tip": "After heat smash, this move is used to mixup the opponent. It's a mid wallsplatting uppercut that is very useful when your opponent's back is against the wall.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "heihachi-km-14",
+      "name": "Thunder Cutter",
+      "notation": "RAI.2",
+      "hitLevel": "h",
+      "startup": "i17~18",
+      "onBlock": "+10",
+      "onHit": "+51a",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Homing",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Guard break that leaves you +10, guaranteeing \"1,1,2\" to wallsplat your opponent. You can duck this move, but when used with \"RAI.1,\" it becomes a deadly 50/50.",
+      "tip": "Guard break that leaves you +10, guaranteeing \"1,1,2\" to wallsplat your opponent. You can duck this move, but when used with \"RAI.1,\" it becomes a deadly 50/50.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,1,2",
+      "name": "Flash Punch Combo",
+      "damage": 27,
+      "damageText": "5, 6, 16",
+      "notes": "Wall splats. One of the best jab punishes in the game · h, h, m · Hit +19a (+9)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,2,2",
+      "name": "Back Fist Combo",
+      "damage": 25,
+      "damageText": "5, 8, 12",
+      "notes": "Useful for when you aren't near a wall, can also go into FUJ stance. · h, h, h · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "f+1+2",
+      "name": "Chrome Dome",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "You can follow up with any i14f or quicker mid. Can guarantee a heat engager, a wallsplat, and even a launcher in Warrior Instinct. · h · Hit +14c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+2,1",
+      "name": "Reverse Muso Renken",
+      "damage": 28,
+      "damageText": "8, 20",
+      "notes": "Launches in Warrior Instinct, outside of that, just use f1+2 · m, m · Hit +12a (+5)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+4,2",
+      "name": "Rapid Crush Combo",
+      "damage": 33,
+      "damageText": "10, 23",
+      "notes": "Wall splats, combo scales less than doing \"f1+2\" first, so try to use this instead if they're -13 · m, m · Hit +9a (+0)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "qcf+2",
+      "name": "Iron Hand",
+      "damage": 30,
+      "damageText": "30",
+      "notes": "Heat engages and wallsplats, doing \"f1+2\" first does more damage but scales more if you get a wall splat combo · m · Hit +18a (+8)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+3,1+2,1",
+      "name": "Gokotai Rampage",
+      "damage": 44,
+      "damageText": "10, 3,3,3, 25",
+      "notes": "Good damage string, Heihachi doesn't have a i15 launcher. · m, h,m,m, m · Hit +20a (+15)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4,4",
+      "name": "Tsunami Kick",
+      "damage": 29,
+      "damageText": "13, 16",
+      "notes": "Can go into FUJ stance · m, m · Hit +0c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1",
+      "name": "Quick Iron Fist",
+      "damage": 17,
+      "damageText": "17",
+      "notes": "Guarantees a grounded hitting follow-up or qcf+2 · m · Hit +35d (+27)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "FC.df+2",
+      "name": "Ascension Upper",
+      "damage": 17,
+      "damageText": "17",
+      "notes": "Launcher · m · Hit +37a (+27)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "heihachi-beg-1",
+      "name": "Beginner Staple · f,f+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "f,f+2",
+      "fullNotation": "f,f+2 > uf+4 > f+3 > b+1,4 > uf+3,4 > uf+2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,f+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+1,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "uf+3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+2,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde F,f+2 | F,f+3 | CH b4.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-beg-2",
+      "name": "Beginner Staple · F,n,d,df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "F,n,d,df+2",
+      "fullNotation": "f,n,d,df+2 > f+3 > df+1 > f+3,d > RAI.2 > ss+2,f > RAI.1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,n,d,df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+3,d",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "RAI.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "ss+2,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "RAI.1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde F,n,d,df+2.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-beg-3",
+      "name": "Beginner Staple · F,n,d,df+4,4,n+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "F,n,d,df+4,4,n+4",
+      "fullNotation": "F,n,d,df+4,4,n+4 > b+1,4 > uf+3,4 > uf+2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "F,n,d,df+4,4,n+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+1,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+2,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde F,n,d,df+4,4,n+4.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-opt-1",
+      "name": "Community BnB · F,n,d,df:2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "F,n,d,df:2",
+      "fullNotation": "f,n,d,df:2 > f,n,d,df:2 > f+3 > df+1 > f+3,d > FUJ.2 > ss+2,f > RAI.1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,n,d,df:2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f,n,d,df:2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f+3,d",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "FUJ.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "ss+2,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "RAI.1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde F,n,d,df:2 | F,f+2.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-opt-2",
+      "name": "Community BnB · b+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "b+4",
+      "fullNotation": "b+4 > f,n,d,df:2 > f+3,d > df+4,4,1 > f+3,d > FUJ.2 > b:2* > qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f,n,d,df:2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+3,d",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+4,4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f+3,d",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "FUJ.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "b:2*",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH b4 | F,f+3 | Fc.df+2.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-opt-3",
+      "name": "Community BnB · FUJ.2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "FUJ.2",
+      "fullNotation": "FUJ.2 > f,n,d,df:2 > f+3,d > df+4,4,1 > f+3,d > FUJ.2 | b:2* > f,n,d,df+4,4,1 > 1,b+2,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "FUJ.2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f,n,d,df:2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+3,d",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+4,4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f+3,d",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "FUJ.2 | b:2*",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "f,n,d,df+4,4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "1,b+2,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde FUJ.2 | Low parry.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-opt-4",
+      "name": "Community BnB · F,n,d,df+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "F,n,d,df+4",
+      "fullNotation": "F,n,d,df+4 > f,n,d,df:2 > f+3,d > df+4,4,1 > f+3,d > FUJ.2 > ss+2,f > RAI.1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "F,n,d,df+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f,n,d,df:2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+3,d",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+4,4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f+3,d",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "FUJ.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "ss+2,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "RAI.1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH F,n,d,df+4 | F,n,d,df+4,4.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "b+3,2",
+      "fullNotation": "b+3,2 > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "b+3,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "ff+2",
+      "fullNotation": "ff+2 > 1+2 > df+3,1+2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "ff+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "df+3,1+2,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-mini-1",
+      "name": "Mini-Combo · Ws+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "Ws+2",
+      "fullNotation": "Ws+2 > qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH Ws+2 | F1+2.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-mini-2",
+      "name": "Mini-Combo · Ws+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "Ws+2",
+      "fullNotation": "Ws+2 > df+1:2*",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "df+1:2*",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH Ws+2 | F1+2.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    },
+    {
+      "id": "heihachi-mini-3",
+      "name": "Mini-Combo · ws+1",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ws+1",
+      "fullNotation": "ws+1 > f,n,d,df:1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,n,d,df:1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar Ws1.",
+      "source": "TekkenDocs Guide v3.02 (Trunkiez)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "heihachi-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,1,2)",
+      "notation": "1,1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Heihachi Mishima: 1,1,2 (i10, 5, 6, 16 dmg). Wall splats. One of the best jab punishes in the game · h, h, m · Hit +19a (+9).",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 27
+    },
+    {
+      "id": "heihachi-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, +1 en bloque, 5 dmg). Heihachi has an amazing jab with his hit confirmable \"1,1,2\" that wallsplats. He has \"1,b2\" which is only -2 on block and can transition into \"FUJ\" stance, \"1,b2,2\" is also a…",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Heihachi has an amazing jab with his hit confirmable \"1,1,2\" that wallsplats. He has \"1,b2\" which is only -2 on block and can transition into \"FUJ\" stance, \"1,b",
+      "expectedDamage": 5
+    },
+    {
+      "id": "heihachi-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (f+1+2)",
+      "notation": "f+1+2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Heihachi Mishima: f+1+2 (i12, 15 dmg). You can follow up with any i14f or quicker mid. Can guarantee a heat engager, a wallsplat, and even a launcher in Warrior Instinct. · h · Hit +14c.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 15
+    },
+    {
+      "id": "heihachi-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4,4)",
+      "notation": "ws+4,4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4,4 (i11, 13, 16 dmg). Can go into FUJ stance · m, m · Hit +0c.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 29
+    },
+    {
+      "id": "heihachi-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Raoh Thrust (f,f+1+2)",
+      "notation": "f,f+1+2",
+      "targetReps": 3,
+      "explanation": "f,f+1+2 (m, i13, -8 en bloque, 22 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Heihachi in heat becomes even more damaging and makes you think twice before trying to sidestep him. Heat grants him extensions to his homing moves \"H. b3,3,2\", \"H. uf4,1\", and his",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 22
+    },
+    {
+      "id": "heihachi-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · f,f+2",
+      "notation": "f,f+2 > uf+4 > f+3 > b+1,4 > uf+3,4 > uf+2,1",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.02 (Trunkiez)): f,f+2 > uf+4 > f+3 > b+1,4 > uf+3,4 > uf+2,1.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde F,f+2 | F,f+3 | CH b4.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "heihachi-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "b+3,2 > 1+2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.02 (Trunkiez)): b+3,2 > 1+2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

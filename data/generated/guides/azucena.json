@@ -1,0 +1,955 @@
+{
+  "id": "azucena",
+  "name": "Azucena",
+  "portraitUrl": "/fighters/azucena.webp",
+  "archetype": "Counter-Hit Rushdown / Libertador Stance",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#f59e0b",
+  "summary": "Azucena is the self-proclaimed coffee queen of Tekken. She's easy to pick up character, perfect for new players that want to try out a character with easy to understand stance options, \"WR.3,2\" is an excellent tool to close the gap between her and the opponent and go on the offensive, she's gifted with arguably the…",
+  "guideSource": "TekkenDocs Community Guide (v3.01.01)",
+  "guideAuthor": "Koenji",
+  "guideVersion": "3.01.01",
+  "guideUpdated": "2026-06-17",
+  "strengths": [
+    "Very strong 10F standing punishment.",
+    "Explosive 50/50 mixup options from Libertador with other options that allows her to safely push pressure.",
+    "Very strong counter hit tools that are relatively safe (\"ws+1\" / \"1+2\") or even plus (\"d+1\")",
+    "Great panic tools thanks to her backswing blow (\"db3+4\") and other evasive options."
+  ],
+  "weaknesses": [
+    "Relatively easy to step against due to her key moves outside of stance having little to no tracking, even when she's applying these tools with plus frames.",
+    "Weaker heat usage compared to other characters in the roster, especially after the heat nerfs that she recieved in Season 3.",
+    "Weak neutral outside of \"df+1,4\" requires her to take risks."
+  ],
+  "heatTips": [
+    "Has access to an enhanced version of Libertador, strengthened auto evasion for Highs and Lows, and the addition of d+3+4 (\"H. LIB d+3+4\")",
+    "Enhanced ways to enter in Libertador (\"H. f3+4\", \"H. b+2,f\", \"H. b+1,1,2,f\")"
+  ],
+  "frameTraps": [
+    {
+      "starter": "db+3",
+      "trap": "BT.1+2"
+    },
+    {
+      "starter": "d+1",
+      "trap": "ws+1"
+    },
+    {
+      "starter": "1,1",
+      "trap": "LIB.2"
+    },
+    {
+      "starter": "ws+4,1,f",
+      "trap": "LIB.2"
+    }
+  ],
+  "gameplan": [
+    "Azucena is the self-proclaimed coffee queen of Tekken. She's easy to pick up character, perfect for new players that want to try out a character with easy to understand stance options, \"WR.3,2\" is an excellent tool to close the gap between…",
+    "Heat System: Has access to an enhanced version of Libertador, strengthened auto evasion for Highs and Lows, and the addition of d+3+4 (\"H. LIB d+3+4\")",
+    "Very strong 10F standing punishment."
+  ],
+  "keyMoves": [
+    {
+      "id": "azucena-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "\"1,2\" is a powerful 10F punish that can be used to wallsplat an opponent from a distance or start Azucena's offense.",
+      "tip": "\"1,2\" is a powerful 10F punish that can be used to wallsplat an opponent from a distance or start Azucena's offense. \"1,1\" is a powerful string that sets her up for LIB pressure.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-2",
+      "name": "df+1,4",
+      "notation": "df+1,4",
+      "hitLevel": "m, h",
+      "startup": "i13~14, i17~18",
+      "onBlock": "-7",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 24,
+      "damageText": "11, 13",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Azucena's key poking string, df+1,4 is a natural, safe, jailing poking string that is her go-to in a lot of neutral situations.",
+      "tip": "Azucena's key poking string, df+1,4 is a natural, safe, jailing poking string that is her go-to in a lot of neutral situations. On hit, it can be used to push for more pressure, transition into BT, or pressure with follow-up options.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-3",
+      "name": "Ortiz Molino",
+      "notation": "uf+3+4",
+      "hitLevel": "m,M",
+      "startup": "i21~22, i10~12",
+      "onBlock": "+4~+6",
+      "onHit": "+8c",
+      "counterHit": null,
+      "damage": 28,
+      "damageText": "10,18",
+      "properties": [
+        "Spike",
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Azucena's flips towards her opponent leaving herself in LIB, if it connects you'll have 8F's of advantage, allowing you to perform \"LIB.2\" for free, on block you'll have 4F's…",
+      "tip": "Azucena's flips towards her opponent leaving herself in LIB, if it connects you'll have 8F's of advantage, allowing you to perform \"LIB.2\" for free, on block you'll have 4F's of advantage, giving you enough frames to initate Azucena's mixup.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-4",
+      "name": "Pedalada Tron",
+      "notation": "LIB.d+3",
+      "hitLevel": "m",
+      "startup": "i24~26",
+      "onBlock": "+2",
+      "onHit": "+13a",
+      "counterHit": "+38a",
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "High Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "This new move for Season 2 is a game changer. Azucena instantly drops low, and hooks her heel onto the opponent.",
+      "tip": "This new move for Season 2 is a game changer. Azucena instantly drops low, and hooks her heel onto the opponent. Although slow, it instantly knocks down, wall splats, ground splats on a low splat, crushes highs, and is +2 on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-5",
+      "name": "Boomerang Scythe",
+      "notation": "1+2",
+      "hitLevel": "h",
+      "startup": "i15",
+      "onBlock": "-8",
+      "onHit": "+13g",
+      "counterHit": "+56a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "High Crush",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A different take on Steve's b+1. It's 2F slower but offers high crushing properties 8F's in, allowing her to slip under potential retaliation attempts.",
+      "tip": "A different take on Steve's b+1. It's 2F slower but offers high crushing properties 8F's in, allowing her to slip under potential retaliation attempts. On normal hit, it also causes a ballerina spin, allowing more pressure to be applied.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-6",
+      "name": "Gold Mountain Fist",
+      "notation": "ws+1",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-8",
+      "onHit": "+6",
+      "counterHit": "+32a (+26)",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "One of azucena's best poking tools in neutrals, 13F's, safe, CH launching move that you throw out at any given timing to check your opponent.",
+      "tip": "One of azucena's best poking tools in neutrals, 13F's, safe, CH launching move that you throw out at any given timing to check your opponent. This button can benefit both aggressive and defense orientated Azucena's given it's speed and safety.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-7",
+      "name": "Hand Drip Hammer",
+      "notation": "d+1",
+      "hitLevel": "m",
+      "startup": "i20~21",
+      "onBlock": "+4",
+      "onHit": "+7c",
+      "counterHit": "+44a",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Spike",
+        "Plus on Block",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A safe, counter-hit launching elbow. This move has been buffed to now be +7 OH and +4 OB in Season 2 making it a powerful mid-check tool in neutral.",
+      "tip": "A safe, counter-hit launching elbow. This move has been buffed to now be +7 OH and +4 OB in Season 2 making it a powerful mid-check tool in neutral. As well as an easy way to trap your opponent trying to press in both block and hit situations.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-8",
+      "name": "db+3",
+      "notation": "db+3",
+      "hitLevel": "L",
+      "startup": "i16~17",
+      "onBlock": "-7",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A psuedo-homing low poke that transitions her into BT after the move is completed, allowing her to use her backturn options with plus frames behind them on hit.",
+      "tip": "A psuedo-homing low poke that transitions her into BT after the move is completed, allowing her to use her backturn options with plus frames behind them on hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-9",
+      "name": "Golpe Cappuccino",
+      "notation": "LIB.2",
+      "hitLevel": "m",
+      "startup": "i14~15",
+      "onBlock": "-8",
+      "onHit": "+21~22cg",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Heat Engager",
+        "Safe"
+      ],
+      "purpose": "Azucena's go-to mid poking option from LIB, after \"1,1\" it will naturally protect you against Rage Art attempts and armor moves, whilst being safe.",
+      "tip": "Azucena's go-to mid poking option from LIB, after \"1,1\" it will naturally protect you against Rage Art attempts and armor moves, whilst being safe. Heat engages and on hit becomes a full Heat dash launcher with heat.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-10",
+      "name": "Golpe Affogato",
+      "notation": "BT.1+2",
+      "hitLevel": "m",
+      "startup": "i14~15",
+      "onBlock": "-11",
+      "onHit": "+3",
+      "counterHit": "+58a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A fast counter hit launcher from backturn. When paired with \"db+3\", it creates a deadly frame trap against jabs, allowing her to get a full launch off of the trade with…",
+      "tip": "A fast counter hit launcher from backturn. When paired with \"db+3\", it creates a deadly frame trap against jabs, allowing her to get a full launch off of the trade with \"f,f+3\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-11",
+      "name": "Bitter Low Kick",
+      "notation": "db+4",
+      "hitLevel": "L",
+      "startup": "i19",
+      "onBlock": "-14",
+      "onHit": "-3",
+      "counterHit": "+12g",
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "A mini stature kick that crushes highs. The damage has been nerfed in comparison to how it was in Season 1, but on counter hit it has enough frame advantage (+12) to perform…",
+      "tip": "A mini stature kick that crushes highs. The damage has been nerfed in comparison to how it was in Season 1, but on counter hit it has enough frame advantage (+12) to perform a free \"WR.3,2\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-12",
+      "name": "Espresso Agresión",
+      "notation": "f,f,f+3,2",
+      "hitLevel": "m, h",
+      "startup": "i15~16, i10~12",
+      "onBlock": "+2",
+      "onHit": "+25a (-1)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "10, 20",
+      "properties": [
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "The infamous running move. Although heavily nerfed in comparison to how it originally debuted, the move is still very useful at applying pressure on the opponent and pushing…",
+      "tip": "The infamous running move. Although heavily nerfed in comparison to how it originally debuted, the move is still very useful at applying pressure on the opponent and pushing your opponent towards the wall, also a guaranteed option after heat engager against…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-13",
+      "name": "Sumatra Patadas",
+      "notation": "f+3,4",
+      "hitLevel": "m, m",
+      "startup": "i17, i24~25",
+      "onBlock": "-11",
+      "onHit": "+8",
+      "counterHit": "+52a",
+      "damage": 36,
+      "damageText": "15, 21",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "In Season 1, \"f+3\" only had \"f+3,2\" as an extension, this made it so that if you tried to whiff punish from a long distance and failed, you'd be heavily punished.",
+      "tip": "In Season 1, \"f+3\" only had \"f+3,2\" as an extension, this made it so that if you tried to whiff punish from a long distance and failed, you'd be heavily punished.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "azucena-km-15",
+      "name": "Aero Press Pegar",
+      "notation": "f+1+2",
+      "hitLevel": "h",
+      "startup": "i16~17",
+      "onBlock": "-9",
+      "onHit": "+23a (+18)",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Power Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Her infamous power crush. A long-range behemoth that can effectively punish deathfists, demon uppercuts, and other moves with ridiculous push-back, whilst absorbing…",
+      "tip": "Her infamous power crush. A long-range behemoth that can effectively punish deathfists, demon uppercuts, and other moves with ridiculous push-back, whilst absorbing everything in its path and being naturally safe regardless of the situation.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,2",
+      "name": "High Roast Combo",
+      "damage": 28,
+      "damageText": "5, 23",
+      "notes": "Wall splats, Can hold back to transition into BT. · h, h · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "4,1",
+      "name": "Guapuño",
+      "damage": 29,
+      "damageText": "15, 14",
+      "notes": "Enters backturn. · h, h · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+1,4",
+      "name": "df+1,4",
+      "damage": 24,
+      "damageText": "11, 13",
+      "notes": "Can hold back to transition into BT. · m, h · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "3,3",
+      "name": "Groovy Punalada",
+      "damage": 36,
+      "damageText": "13, 23",
+      "notes": "Wall splats, Heat engager · m, h · Hit +17cg",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Mount Rainier",
+      "damage": 12,
+      "damageText": "12",
+      "notes": "Generic launcher. · m · Hit +28a (+18)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "FC d+1",
+      "name": "FC d+1",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Castigo crouching i10",
+      "verifiedSource": null
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4,1",
+      "name": "ws+4,1",
+      "damage": 23,
+      "damageText": "13, 10",
+      "notes": "stance transition, +8 LIB situation · m, h · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "crouching",
+      "notation": "d+1+3",
+      "name": "Smell the Coffee",
+      "damage": 35,
+      "damageText": "35",
+      "notes": "only works on crouch recovering opponents. · t(m) · Hit +0d",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1",
+      "name": "Gold Mountain Fist",
+      "damage": 17,
+      "damageText": "17",
+      "notes": "counter-hit launcher, bad punish · m · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Rainbow Mountain Swing",
+      "damage": 14,
+      "damageText": "14",
+      "notes": "launcher · m · Hit +32a (+22)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 20,
+      "stance": "crouching",
+      "notation": "ws+3",
+      "name": "Viento Fuerte",
+      "damage": 23,
+      "damageText": "23",
+      "notes": "pressure tool, bad punish · m · Hit +16cg",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "azucena-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > 4,3 > d+2,3 > LIB.1+2 > f+2,1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "4,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "LIB.1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2,1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+2 | ws+2.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "azucena-beg-2",
+      "name": "Beginner Staple · db+1+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "db+1+2",
+      "fullNotation": "db+1+2 > d+2,3 > LIB.4,1,2 > dash > f+2,1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "db+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "d+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "LIB.4,1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2,1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde db+1+2 | f,f+3 | LIB.1+2 | uf+4 | CH 1+2 | CH df+3.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "azucena-beg-3",
+      "name": "Beginner Staple · Low Parry",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "Low Parry",
+      "fullNotation": "Low Parry > d+2,3 > LIB.4,1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Low Parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "d+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "LIB.4,1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde Low Parry .",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "azucena-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > df+3 > d+2,3 > LIB.3+4 > dash > db+3,4 > f+2,1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "LIB.3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "db+3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2,1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df+2 | uf+4 | CH ws+1.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "azucena-opt-2",
+      "name": "Community BnB · ws+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > f+3,4 > d+2,3 > LIB.3+4 > f,f+3 > f+2,1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "LIB.3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f,f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2,1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde ws+2 | f,f+3 | db+1+2 | LIB.1+2 | CH d+1 | CH 1+2 | CH df+3.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "azucena-opt-3",
+      "name": "Community BnB · Low Parry",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "Low Parry",
+      "fullNotation": "Low Parry > f+3,4 > d+4,1~2 > dash > d+2,3 > uf+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Low Parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+4,1~2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "d+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Low Parry.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "azucena-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "f,f+3 t!",
+      "fullNotation": "f,f+3 t! > df+1,4,1~2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Tornado (T!)",
+          "notation": "f,f+3 t!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "df+1,4,1~2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "azucena-mini-1",
+      "name": "Mini-Combo · uf+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "uf+2",
+      "fullNotation": "uf+2 > 3,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar uf+2.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "azucena-mini-2",
+      "name": "Mini-Combo · f,f+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f,f+4",
+      "fullNotation": "f,f+4 > d+1+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,f+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "d+1+3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar f,f+4 | CH BT.3 | FC.df+3 (CH).",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "azucena-mini-3",
+      "name": "Mini-Combo · f+3,2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f+3,2",
+      "fullNotation": "f+3,2 > f,f+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+3,2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f+3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar f+3,2 | 4,3 (2nd hit).",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "azucena-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,2)",
+      "notation": "1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Azucena: 1,2 (i10, 5, 23 dmg). Wall splats, Can hold back to transition into BT. · h, h · Hit +8.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 28
+    },
+    {
+      "id": "azucena-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, +1 en bloque, 5 dmg). \"1,2\" is a powerful 10F punish that can be used to wallsplat an opponent from a distance or start Azucena's offense.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "\"1,2\" is a powerful 10F punish that can be used to wallsplat an opponent from a distance or start Azucena's offense. \"1,1\" is a powerful string that sets her up",
+      "expectedDamage": 5
+    },
+    {
+      "id": "azucena-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (4,1)",
+      "notation": "4,1",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Azucena: 4,1 (i12, 15, 14 dmg). Enters backturn. · h, h · Hit +4.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 29
+    },
+    {
+      "id": "azucena-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (FC d+1)",
+      "notation": "FC d+1",
+      "targetReps": 3,
+      "explanation": "While Standing real: FC d+1 (i10, - dmg). Castigo crouching i10.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+    },
+    {
+      "id": "azucena-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Golpe Cappuccino (LIB.2)",
+      "notation": "LIB.2",
+      "targetReps": 3,
+      "explanation": "LIB.2 (m, i14~15, -8 en bloque, 22 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Has access to an enhanced version of Libertador, strengthened auto evasion for Highs and Lows, and the addition of d+3+4 (\"H. LIB d+3+4\")",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 22
+    },
+    {
+      "id": "azucena-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > 4,3 > d+2,3 > LIB.1+2 > f+2,1,4",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.01.01 (Koenji)): df+2 > 4,3 > d+2,3 > LIB.1+2 > f+2,1,4.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df+2 | ws+2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "azucena-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Tornado)",
+      "notation": "f,f+3 t! > df+1,4,1~2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.01.01 (Koenji)): f,f+3 t! > df+1,4,1~2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

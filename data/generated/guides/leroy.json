@@ -1,0 +1,1315 @@
+{
+  "id": "leroy",
+  "name": "Leroy Smith",
+  "portraitUrl": "/fighters/leroy.webp",
+  "archetype": "Wing Chun Parries / Close-Range Poking",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#eab308",
+  "summary": "Leroy Smith is a defensive counter hit character that has the ability to dictate the pace of the match with the use of his strong turn stealing options (Parries and Reversals), as well as his strong ch tools when calling out the timing of his opponents (\"B1+2\", \"F3,1+2,4\", \"Db3\", etc).",
+  "guideSource": "TekkenDocs Community Guide (v3.03.1)",
+  "guideAuthor": "SYRAXSLAYER",
+  "guideVersion": "3.03.1",
+  "guideUpdated": "2026-11-14",
+  "strengths": [
+    "Lows: Leroy has a combination of some of the best lows in the game (\"D4\", \"Db3\", \"D2\", \"FC df4\", etc).",
+    "Defensive Tools: Leroy's strong defensive tools make it difficult for an opponent who wants to constantly play on immediate timing but doesn't have the frames to beat Leroy's parries or sabakis.",
+    "Combo Damage: Leroy's combos do some of the highest damage in the game.",
+    "Ch Tools: Leroy's ch tools have a large range of utility.",
+    "Comeback Potential(1 time): Leroy's comeback potential is arguably number 1 in the game thanks to low cane and mid cane. If you can utilize both of these tools correctly, you basically gets 1 free round."
+  ],
+  "weaknesses": [
+    "Approach Game: Leroy struggles with getting in vs most of the cast, and his approach tools are relatively linear.",
+    "Linearity: Struggles with tracking in low frame advantage situations. While s3 buff to f2,3 by making FULLY tracks, the left side definitely is a great help, he still has problem with lackluster homing options(b4 is…",
+    "Weak Mid Game: Leroy's generic mid poking isn't particularly strong, moves like his \"df1\" is -6 on block and steppable to both directions.",
+    "Unsafe launchers: Leroy's faster launchers from standing are both launch oB (\"df2,1+2\" being -18 and \"ff2,2\" being -15). Leroy often takes risks to whiff-punish his opponents, which can be very costly."
+  ],
+  "heatTips": [
+    "Leroy's heat system is designed to buff both his offensive and defensive tools. all the moves that involve Wing Chun punches gets a slight buff to damage (\"df1,1+2\", \"f3,1+2,4\", \"HRM 1+2, 1\", \"1+2, 1+2, 1\", etc) since season 3.01 chain punch will also lose heat on hit not only…"
+  ],
+  "frameTraps": [
+    {
+      "starter": "2,1",
+      "trap": "2,1"
+    },
+    {
+      "starter": "SS4",
+      "trap": "1,1,1+2,1"
+    },
+    {
+      "starter": "db+3",
+      "trap": "Hrm 4"
+    },
+    {
+      "starter": "d+3,2",
+      "trap": "Hrm 1+2"
+    }
+  ],
+  "gameplan": [
+    "Leroy Smith is a defensive counter hit character that has the ability to dictate the pace of the match with the use of his strong turn stealing options (Parries and Reversals), as well as his strong ch tools when calling out the timing of…",
+    "Heat System: Leroy's heat system is designed to buff both his offensive and defensive tools. all the moves that involve Wing Chun punches gets a slight buff to damage (\"df1,1+2\", \"f3,1+2,4\", \"HRM 1+2, 1\", \"1+2, 1+2, 1\", etc) since season 3.01 chain…",
+    "Lows: Leroy has a combination of some of the best lows in the game (\"D4\", \"Db3\", \"D2\", \"FC df4\", etc)."
+  ],
+  "keyMoves": [
+    {
+      "id": "leroy-km-1",
+      "name": "2,1",
+      "notation": "2,1",
+      "hitLevel": "h, m",
+      "startup": "i12, i12~13",
+      "onBlock": "-7~-6",
+      "onHit": "+4~+5",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "10, 12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "2,1 is a really strong high mid jab string with a start up of 12f and a high level of coverage. 2,1 catches sidestep to both directions against most of the cast and typically…",
+      "tip": "2,1 is a really strong high mid jab string with a start up of 12f and a high level of coverage. 2,1 catches sidestep to both directions against most of the cast and typically only loses to sidewalk left.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-2",
+      "name": "Outcast Arrow",
+      "notation": "b+1+2",
+      "hitLevel": "m",
+      "startup": "i12",
+      "onBlock": "-10",
+      "onHit": "+2",
+      "counterHit": "+60a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "B1+2 is the only standing mid 12f ch launcher in the game, which is really strong when it comes to punishing your opponent for playing out of frame and is only -10 on block.",
+      "tip": "B1+2 is the only standing mid 12f ch launcher in the game, which is really strong when it comes to punishing your opponent for playing out of frame and is only -10 on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-3",
+      "name": "Amputation Kick",
+      "notation": "db+3",
+      "hitLevel": "L",
+      "startup": "i20~21",
+      "onBlock": "-8~-7",
+      "onHit": "+5~+6",
+      "counterHit": "+14c",
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "High Crush",
+        "Safe"
+      ],
+      "purpose": "Db3 is an i20 high crushing low with great range and some tracking to both directions (often loses to side walking both ways), also +5 on hit, allowing for a mixup from…",
+      "tip": "Db3 is an i20 high crushing low with great range and some tracking to both directions (often loses to side walking both ways), also +5 on hit, allowing for a mixup from stance (hrm 4 beats powercrush attempts, while \"HRM 1+2\" typically beats most other mash…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-4",
+      "name": "Strike of the Five Precepts",
+      "notation": "f+3,1+2,4",
+      "hitLevel": "m, h,h,h, m",
+      "startup": "i14~15, ,i20~21",
+      "onBlock": "-16~-15",
+      "onHit": "+13a (+6)",
+      "counterHit": null,
+      "damage": 49,
+      "damageText": "14, 5,5,5, 20",
+      "properties": [
+        "Tornado",
+        "Launcher"
+      ],
+      "purpose": "F3,1+2,4 is one of Leroy’s most important ch tools and arguably the best i14 mid ch in the game, doing 51 damage on ch, leaving no recoverable health and being relatively…",
+      "tip": "F3,1+2,4 is one of Leroy’s most important ch tools and arguably the best i14 mid ch in the game, doing 51 damage on ch, leaving no recoverable health and being relatively easy to confirm on ch.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-6",
+      "name": "3 | 3,3",
+      "notation": "3",
+      "hitLevel": "m",
+      "startup": "i15",
+      "onBlock": "-8",
+      "onHit": "+3",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Stand 3 is another important mid and in most cases is used for poking over Leroy's df1 due to its strong tracking to Leroy's strong side (stops even evasive characters from…",
+      "tip": "Stand 3 is another important mid and in most cases is used for poking over Leroy's df1 due to its strong tracking to Leroy's strong side (stops even evasive characters from moving to Leroy's strong side, the only exception is Steve right sway), while also…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-7",
+      "name": "f+2 | f+2,3",
+      "notation": "f+2",
+      "hitLevel": "h",
+      "startup": "i14~16",
+      "onBlock": "-9~-7",
+      "onHit": "+2~+4",
+      "counterHit": null,
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "F2 is important high and string. In conjuction with standing 3, it will make sure that opponent doesn't move freely against leroy who's otherwise quite weak in terms of…",
+      "tip": "F2 is important high and string. In conjuction with standing 3, it will make sure that opponent doesn't move freely against leroy who's otherwise quite weak in terms of tracking.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-8",
+      "name": "Chanhui Zhang",
+      "notation": "d+1+2",
+      "hitLevel": "m",
+      "startup": "i17~18",
+      "onBlock": "-4~-3",
+      "onHit": "+6c",
+      "counterHit": null,
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Heat Engager",
+        "Safe"
+      ],
+      "purpose": "D1+2 is one of the main mids used when dealing with movement to Leroy's weak side. On top of D1+2 being a heat engager, it also becomes a launcher in heat after heatdash.",
+      "tip": "D1+2 is one of the main mids used when dealing with movement to Leroy's weak side. On top of D1+2 being a heat engager, it also becomes a launcher in heat after heatdash.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-9",
+      "name": "Twin Dragon Gate",
+      "notation": "b+2",
+      "hitLevel": "sp",
+      "startup": "-",
+      "onBlock": "-",
+      "onHit": "-",
+      "counterHit": null,
+      "damage": 0,
+      "damageText": "-",
+      "properties": [],
+      "purpose": "The strength of Leroy's b+2 scales with the knowledge of the player piloting Leroy. B+2 has the ability to parry punches, kicks, knees, elbows, and weapons, making it very…",
+      "tip": "The strength of Leroy's b+2 scales with the knowledge of the player piloting Leroy. B+2 has the ability to parry punches, kicks, knees, elbows, and weapons, making it very versatile.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-11",
+      "name": "D+2",
+      "notation": "d+2",
+      "hitLevel": "L",
+      "startup": "i15~16",
+      "onBlock": "-13~-12",
+      "onHit": "-2~-1",
+      "counterHit": "+3~+4",
+      "damage": 11,
+      "damageText": "11",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "D+2 is a i15 high crushing low that has strong tracking to Leroy's weakside. On ch this low becomes +3 and forces crouch.",
+      "tip": "D+2 is a i15 high crushing low that has strong tracking to Leroy's weakside. On ch this low becomes +3 and forces crouch. D+2 also has an extension (\"d2,4\") and also has ch properties of its own and knocks down on ch.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-12",
+      "name": "D+4",
+      "notation": "d+4",
+      "hitLevel": "L",
+      "startup": "i14~15",
+      "onBlock": "-12~-11",
+      "onHit": "-1~0",
+      "counterHit": null,
+      "damage": 9,
+      "damageText": "9",
+      "properties": [],
+      "purpose": "Much like d+2 Leroy's d+4 is a strong low poke that tracks well to his weak side, while also having a mid extension that becomes natural on ch (D+4,4).",
+      "tip": "Much like d+2 Leroy's d+4 is a strong low poke that tracks well to his weak side, while also having a mid extension that becomes natural on ch (D+4,4). D+4,4 is really strong for closing out rounds against unsuspecting opponents.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-14",
+      "name": "1+2",
+      "notation": "1+2",
+      "hitLevel": "h,h,h",
+      "startup": "i14",
+      "onBlock": "-2",
+      "onHit": "4",
+      "counterHit": null,
+      "damage": 9,
+      "damageText": "9",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "1+2 operates very similarly to \"hrm 1+2\", the biggest difference being that it's a high instead of a mid, but still retains the same oB properties of hrm 1+2 (-2 oB), which…",
+      "tip": "1+2 operates very similarly to \"hrm 1+2\", the biggest difference being that it's a high instead of a mid, but still retains the same oB properties of hrm 1+2 (-2 oB), which is really strong for Leroy.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-15",
+      "name": "Zhuan Shen Jiao",
+      "notation": "b+4",
+      "hitLevel": "m",
+      "startup": "i17~18",
+      "onBlock": "-9",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 16,
+      "damageText": "16",
+      "properties": [
+        "Homing",
+        "Safe"
+      ],
+      "purpose": "i17 homing mid, which is very essential for Leroy when addressing his issue with tracking in low frame advantage situations, the only downside being the reward on hit isn't…",
+      "tip": "i17 homing mid, which is very essential for Leroy when addressing his issue with tracking in low frame advantage situations, the only downside being the reward on hit isn't the best (b4 having pushback on hit makes it hard for Leroy to keep his turn).",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-16",
+      "name": "Dragon Elbow Crash",
+      "notation": "f+1+2",
+      "hitLevel": "m",
+      "startup": "i17~18",
+      "onBlock": "-13",
+      "onHit": "+20a (+15)",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Power Crush",
+        "Launcher"
+      ],
+      "purpose": "While at first sight this power crush doesn't seem that good, this is actually one of the better mid power crush in the game.",
+      "tip": "While at first sight this power crush doesn't seem that good, this is actually one of the better mid power crush in the game. It has very good range, even compared to other power crush. The fastest mid power crush(same speed as nina f1+2).",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leroy-km-17",
+      "name": "Twin Snake Strike",
+      "notation": "d+3,2",
+      "hitLevel": "L, h",
+      "startup": "i16, i24~25",
+      "onBlock": "-3~-2",
+      "onHit": "+8~+9",
+      "counterHit": null,
+      "damage": 19,
+      "damageText": "8, 11",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "D3,2 provides Leroy with one of his strongest situations from hrm being +8 forces the opponent into a true guess (most options beat mash attempts aside from his slower moves…",
+      "tip": "D3,2 provides Leroy with one of his strongest situations from hrm being +8 forces the opponent into a true guess (most options beat mash attempts aside from his slower moves like hrm b+1 and hrm f+4).",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,2,4",
+      "name": "Front Palm Snap Kick",
+      "damage": 25,
+      "damageText": "5, 9, 11",
+      "notes": "high damage i10 punish that transitions into hrm at +3 (not an ideal mixing situation, hrm 4 is used to check mashers). · h, h, m · Hit +3",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "2,2",
+      "name": "Needle Elbow",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "Best situation on hit leaving your opponent at range 0 and Leroy at +7 you have a number of options here. · h, h · Hit +7~+8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "4,4",
+      "name": "Falling Bamboo",
+      "damage": 28,
+      "damageText": "15, 13",
+      "notes": "Ideal for punishing moves that are punishable but have pushback on block. · h, m · Hit +3~+4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+1+4",
+      "name": "df+1+4",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "i13 punish but is outclassed by 2,2 in most scenerios due to the lower damage, weaker frame advantage, and +3 forced hrm transition on hit.",
+      "verifiedSource": null
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "uf+3+4,1+2",
+      "name": "Biting Dragons",
+      "damage": 46,
+      "damageText": "8,10, 17 (11)",
+      "notes": "Typically used in situations when you don't want pop heat or used to punish -14 moves that leave you in fc. · m,m, m · Hit +23a (+13)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "1+2,1+2,1",
+      "name": "Chain Punch: Stem",
+      "damage": 38,
+      "damageText": "9, 9, 20",
+      "notes": "fully confirmable i14 wallsplatting string that also heat engages. Leads to some of Leroy.s highest damage combos. · h,h,h, h,h,h, m · Hit +7a(-2)~+8a(-1)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2,1+2",
+      "name": "Rising Dragons",
+      "damage": 22,
+      "damageText": "7, 5,10",
+      "notes": "Leroy's standing i15 launcher. Like most of leroys launchers it deals high damage but is also very risky if blocked. · m, h,m · Hit +33a (+23)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "f,f+2,2",
+      "name": "Cleansing Arrow",
+      "damage": 21,
+      "damageText": "8, 13",
+      "notes": "One of the furthest reaching i15 launchers in the game used to punish moves like Asuka/Jun b+3 even at tip range. · m, m · Hit +55~+56",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "d+1,2,4",
+      "name": "Ru Huan Snap Kick",
+      "damage": 24,
+      "damageText": "5, 8, 11",
+      "notes": "D1,2,4 also functions as an i10 punish for moves that are at least -10 on block, force crouch on block, and leaves the opponent recovered in crouch. Ideal for punishing moves that are -10 to -12 like Lars sen 1 or Kazuya ws df3+4. · sl, m, m · Hit +3",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Toe Smash",
+      "damage": 16,
+      "damageText": "16",
+      "notes": "m · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,4",
+      "name": "Elbow Slash Snap Kick",
+      "damage": 30,
+      "damageText": "14, 16",
+      "notes": "Hit confirmable mid mid i13 ws punish that leaves Leroy in hrm at +3 · m, m · Hit +3",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "uf+3+4,1+2",
+      "name": "Biting Dragons",
+      "damage": 46,
+      "damageText": "8,10, 17 (11)",
+      "notes": "Can be used from ws as a i14 punish due to the \"Uf' input. · m,m, m · Hit +23a (+13)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Arrow Shower",
+      "damage": 21,
+      "damageText": "21",
+      "notes": "m · Hit +51a",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "leroy-beg-1",
+      "name": "Beginner Staple · df+2,1+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2,1+2",
+      "fullNotation": "df+2,1+2 > f+2,3,4 > hrm 2,3 > dash > hrm 1,2 > b+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2,1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+2,3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "hrm 2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "hrm 1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde Df2,1+2 | WS+2 | CH b1+2 | Qcf2.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-beg-2",
+      "name": "Beginner Staple · df+3+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+3+4",
+      "fullNotation": "df+3+4 > SSR f+2,3,4 > hrm 2,3 > uf+3+4,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "SSR f+2,3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "hrm 2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3+4,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde Df3+4.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-beg-3",
+      "name": "Beginner Staple · (ff+4),2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "(ff+4),2",
+      "fullNotation": "(ff+4),2 > b+3 > hrm 2 > f+3,1+2,4 > dash > hrm 1,2 > b+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "(ff+4),2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "hrm 2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+3,1+2,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "hrm 1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH (ff4),2.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-beg-4",
+      "name": "Beginner Staple · (db+1),1+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "(db+1),1+2",
+      "fullNotation": "(db+1),1+2 > (db+1),2 > db+1,3 > uf+3+4,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "(db+1),1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "(db+1),2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "db+1,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3+4,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH (Db1),1+2.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-opt-1",
+      "name": "Community BnB · df+2,1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2,1+2",
+      "fullNotation": "df+2,1+2 > qcf+2 > 2,2 > f+3,1+2,4 > dash > hrm 1,2 > b+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2,1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+3,1+2,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "hrm 1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Df2,1+2 | WS+2.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-opt-2",
+      "name": "Community BnB · df+3+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+3+4",
+      "fullNotation": "df+3+4 > qcf+2 > df+4,3 > df+3,1 > dash > uf+3+4,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+3,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3+4,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Df3+4.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-opt-3",
+      "name": "Community BnB · d,df,f+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "d,df,f+2",
+      "fullNotation": "d,df,f+2 > 2,2 > f+3,1+2,4 > dash > hrm 1,2 > ff+3 > b+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "d,df,f+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+3,1+2,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "hrm 1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "ff+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde d,df,f+2.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-opt-4",
+      "name": "Community BnB · (ff+4),2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "(ff+4),2",
+      "fullNotation": "(ff+4),2 > uf+3 > 2,2 > f+3,1+2,4 > dash > hrm 1,2 > b+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "(ff+4),2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+3,1+2,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "hrm 1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH (ff4),2.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-opt-5",
+      "name": "Community BnB · (db+1),1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "(db+1),1+2",
+      "fullNotation": "(db+1),1+2 > (db+1),2 > dash > ssr > qcf+2 > 2 > df+3,1 > dash > uf+3+4,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "(db+1),1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "(db+1),2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "ssr",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "qcf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "df+3,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3+4,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH (Db1),1+2.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "Hrm f+4",
+      "fullNotation": "Hrm f+4 > db+2,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "Hrm f+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "db+2,1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "1+2,",
+      "fullNotation": "1+2, > 1+2, > 1 > (delay > the > \"1\" > by > about > a > frame > for > max > damage > and > oki).",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "1+2,",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "1+2,",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "(delay",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 5",
+          "notation": "the",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 6",
+          "notation": "\"1\"",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 7",
+          "notation": "by",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 8",
+          "notation": "about",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 9",
+          "notation": "a",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 10",
+          "notation": "frame",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 11",
+          "notation": "for",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 12",
+          "notation": "max",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 13",
+          "notation": "damage",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 14",
+          "notation": "and",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 15",
+          "notation": "oki).",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-wall-3",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "2",
+      "fullNotation": "2 > uf+3+4,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "uf+3+4,1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-mini-1",
+      "name": "Mini-Combo · b+1+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "b+1+2",
+      "fullNotation": "b+1+2 > 1+2,1+2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+2,1+2,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH b1+2.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-mini-2",
+      "name": "Mini-Combo · ub+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ub+2",
+      "fullNotation": "ub+2 > Dash > uf+3+4,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ub+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "Dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3+4,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH ub+2 | CH (df4),3.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    },
+    {
+      "id": "leroy-mini-3",
+      "name": "Mini-Combo · (f+2,3),4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "(f+2,3),4",
+      "fullNotation": "(f+2,3),4 > Hrm f+4 > db+2,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "(f+2,3),4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "Hrm f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "db+2,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH (f2,3),4.",
+      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "leroy-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,2,4)",
+      "notation": "1,2,4",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Leroy Smith: 1,2,4 (i10, 5, 9, 11 dmg). high damage i10 punish that transitions into hrm at +3 (not an ideal mixing situation, hrm 4 is used to check mashers). · h, h, m · Hit +3.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 25
+    },
+    {
+      "id": "leroy-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "2,1 (2,1)",
+      "notation": "2,1",
+      "targetReps": 3,
+      "explanation": "2,1 (h, m, i12, i12~13, -7~-6 en bloque, 10, 12 dmg). 2,1 is a really strong high mid jab string with a start up of 12f and a high level of coverage. 2,1 catches sidestep to both directions against most of the cast and typically…",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "2,1 is a really strong high mid jab string with a start up of 12f and a high level of coverage. 2,1 catches sidestep to both directions against most of the cast",
+      "expectedDamage": 22
+    },
+    {
+      "id": "leroy-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (2,2)",
+      "notation": "2,2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Leroy Smith: 2,2 (i12, 10, 20 dmg). Best situation on hit leaving your opponent at range 0 and Leroy at +7 you have a number of options here. · h, h · Hit +7~+8.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 30
+    },
+    {
+      "id": "leroy-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (d+1,2,4)",
+      "notation": "d+1,2,4",
+      "targetReps": 3,
+      "explanation": "While Standing real: d+1,2,4 (i10, 5, 8, 11 dmg). D1,2,4 also functions as an i10 punish for moves that are at least -10 on block, force crouch on block, and leaves the opponent recovered in crouch. Ideal for punishing moves that are -10 to -12 like Lars sen 1 or Kazuya ws df3+4. · sl, m, m · Hit +3.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 24
+    },
+    {
+      "id": "leroy-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Chanhui Zhang (d+1+2)",
+      "notation": "d+1+2",
+      "targetReps": 3,
+      "explanation": "d+1+2 (m, i17~18, -4~-3 en bloque, 21 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Leroy's heat system is designed to buff both his offensive and defensive tools. all the moves that involve Wing Chun punches gets a slight buff to damage (\"df1,1+2\", \"f3,1+2,4\", \"H",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 21
+    },
+    {
+      "id": "leroy-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2,1+2",
+      "notation": "df+2,1+2 > f+2,3,4 > hrm 2,3 > dash > hrm 1,2 > b+3+4",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.03.1 (SYRAXSLAYER)): df+2,1+2 > f+2,3,4 > hrm 2,3 > dash > hrm 1,2 > b+3+4.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde Df2,1+2 | WS+2 | CH b1+2 | Qcf2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "leroy-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "Hrm f+4 > db+2,1+2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.03.1 (SYRAXSLAYER)): Hrm f+4 > db+2,1+2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

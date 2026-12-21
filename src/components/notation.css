@@ -1,0 +1,95 @@
+.notation, .command, .chord {
+  display: inline-flex;
+  align-items: center;
+  gap: .09em;
+  vertical-align: middle;
+  color: #f5f8ff;
+}
+.notation { flex-wrap: wrap; font-size: 34px; line-height: 1; row-gap: 8px; }
+.notation.sm { font-size: 26px; }
+.notation.lg { font-size: clamp(46px, 5vw, 76px); }
+.notation svg { width: 1em; height: 1em; flex: none; }
+.notation .direction { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.72)); }
+.notation .sequence { width: .48em; height: .58em; color: #8b95aa; }
+.notation .sequence.t8-gap { width: .12em; height: .12em; }
+.notation .route-break { width: .72em; color: var(--cyan); margin: 0 .22em; }
+.notation .plus { width: .45em; height: .45em; stroke-width: 3; color: #c4cbd7; }
+
+/* Authentic Tekken 8 In-Game 4-Button Cluster */
+.notation .t8-cluster {
+  width: 1.18em;
+  height: 1.18em;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.75));
+}
+.t8-cluster circle.unlit {
+  fill: #a8b0bf;
+  stroke: #1e222b;
+  stroke-width: 2.3;
+}
+.t8-cluster circle.lit {
+  fill: #ffffff;
+  stroke: #1b1f28;
+  stroke-width: 2.3;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.6));
+}
+
+.face {
+  color: var(--limb);
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ffffff1f, #ffffff00 55%), #11111b;
+  box-shadow: inset 0 0 .2em color-mix(in srgb, currentColor 32%, transparent), 0 2px 3px #000b;
+}
+.limb-1 { --limb: #ff84d2; }
+.limb-2 { --limb: #4ef9c6; }
+.limb-3 { --limb: #78b5ff; }
+.limb-4 { --limb: #ff6569; }
+.xbox.limb-1 { --limb: #55b3ff; }
+.xbox.limb-2 { --limb: #ffcf40; }
+.xbox.limb-3 { --limb: #8de85f; }
+.notation kbd, .modifier {
+  font: 700 .62em/1 var(--hud);
+  text-transform: uppercase;
+  border-radius: .18em;
+  padding: .18em .3em;
+  text-align: center;
+}
+.notation kbd {
+  background: linear-gradient(#fff, #dce5f2);
+  color: #121720;
+  min-width: 1.48em;
+  border-bottom: .14em solid #8291a4;
+}
+.modifier {
+  font-size: max(.44em, 12px);
+  color: #e6eef8;
+  border: 1px solid #49566e;
+  background: #232b3a;
+}
+.modifier.property { color: #ffd57d; border-color: #835621; background: #331e16; }
+.lg .command { padding: .16em .18em; position: relative; }
+.lg .current { filter: drop-shadow(0 0 12px #00d4ff55); }
+.command.matched { filter: drop-shadow(0 0 6px #00ecff99); animation: ignite .35s ease-out; }
+.lg .matched::after, .lg .current::after {
+  content: ''; position: absolute; inset: auto 8% 0; height: 2px;
+  background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
+}
+.lg .matched::after { background: #70ffd9; height: 4px; }
+.lg .queued { opacity: .63; }
+@keyframes ignite { from { filter: brightness(2.4); transform: scale(1.09); } }
+
+/* Inline painted move pill inside Live Coach comments, feedback bullets & chat */
+.inline-move {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  padding: 2px 7px;
+  margin: -2px 3px 0;
+  border-radius: 5px;
+  background: #171d2c;
+  border: 1px solid #39445c;
+  line-height: 1;
+}
+.inline-move .notation.sm {
+  font-size: 21px;
+  row-gap: 2px;
+}

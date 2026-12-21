@@ -1,0 +1,707 @@
+{
+  "id": "panda",
+  "name": "Panda",
+  "portraitUrl": "/fighters/panda.webp",
+  "archetype": "Bear Keepout / Tricky Range & Unblockables",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#22c55e",
+  "summary": "Panda — Bear Keepout / Tricky Range & Unblockables. Datos reales del último parche (132 movimientos oficiales de TekkenDocs).",
+  "guideSource": "Wavu Wiki Community + TekkenDocs API",
+  "guideAuthor": "Wavu Wiki + TekkenDocs Frame Data",
+  "guideVersion": "Latest Patch",
+  "guideUpdated": "",
+  "strengths": [
+    "Frame data oficial verificada (132 movimientos en TekkenDocs último parche).",
+    "Heat Engagers clave: 1+2, b+1+2, d,df,f+2,1, f,f,F+1+2.",
+    "Herramientas con ventaja en bloqueo (+): 2+3, H.uf+3+4, H.2+3, 1."
+  ],
+  "weaknesses": [
+    "Revisa los castigos negativos en bloque en la tabla oficial de Frame Data para evitar regalar launchers."
+  ],
+  "heatTips": [],
+  "frameTraps": [],
+  "gameplan": [
+    "Frame data oficial verificada (132 movimientos en TekkenDocs último parche)."
+  ],
+  "keyMoves": [
+    {
+      "id": "panda-wkm-1",
+      "name": "G-Clef Cannon",
+      "notation": "1,1,1",
+      "hitLevel": "h, m, m",
+      "startup": "i10, ,i22~23",
+      "onBlock": "-16",
+      "onHit": "+69a (+23)",
+      "counterHit": null,
+      "damage": 27,
+      "damageText": "5, 8, 14",
+      "properties": [
+        "Tornado",
+        "Launcher"
+      ],
+      "purpose": "Wavu Wiki Core Move · h, m, m (i10, ,i22~23) · Block -16 · Hit +69a (+23)",
+      "tip": "Tornado",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "panda-wkm-2",
+      "name": "Demon Uppercut",
+      "notation": "f,f+2",
+      "hitLevel": "m",
+      "startup": "i19~21",
+      "onBlock": "-19",
+      "onHit": "+45a (+35)",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Launcher"
+      ],
+      "purpose": "Wavu Wiki Core Move · m (i19~21) · Block -19 · Hit +45a (+35)",
+      "tip": "Dato oficial TekkenDocs: 23 dmg.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "panda-wkm-3",
+      "name": "Demon Bear Breath",
+      "notation": "1+2",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-13",
+      "onHit": "+18cg",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Heat Engager"
+      ],
+      "purpose": "Wavu Wiki Core Move · m (i13~14) · Block -13 · Hit +18cg",
+      "tip": "Balcony Break",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "panda-wkm-4",
+      "name": "Rabid Bear",
+      "notation": "f,f,f+1+2",
+      "hitLevel": "m",
+      "startup": "i20~24",
+      "onBlock": "+3",
+      "onHit": "+35d (-23)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "30",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Wavu Wiki Core Move · m (i20~24) · Block +3 · Hit +35d (-23)",
+      "tip": "Balcony Break",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "panda-wkm-5",
+      "name": "Falling Bear",
+      "notation": "f,f+1+2",
+      "hitLevel": "m",
+      "startup": "i37~38",
+      "onBlock": "+8 HBS / +5 ROL",
+      "onHit": "52a HBS / +49a ROL",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "30",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Wavu Wiki Core Move · m (i37~38) · Block +8 HBS / +5 ROL · Hit 52a HBS / +49a ROL",
+      "tip": "Chip damage",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "panda-wkm-6",
+      "name": "Bear Lariat",
+      "notation": "db+2",
+      "hitLevel": "L",
+      "startup": "i18",
+      "onBlock": "-15",
+      "onHit": "-1",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "Wavu Wiki Core Move · L (i18) · Block -15 · Hit -1",
+      "tip": "Transition to HBS with D or 3+4 (-17/-3)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "panda-wkm-7",
+      "name": "Anger Hook",
+      "notation": "b,f+2",
+      "hitLevel": "h",
+      "startup": "i15~17",
+      "onBlock": "-5",
+      "onHit": "+17a (+8)",
+      "counterHit": "+62a (+42)",
+      "damage": 26,
+      "damageText": "26",
+      "properties": [
+        "Chip Damage",
+        "Safe",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Wavu Wiki Core Move · h (i15~17) · Block -5 · Hit +17a (+8)",
+      "tip": "Balcony Break",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "panda-wkm-8",
+      "name": "Bear X",
+      "notation": "b+1+2",
+      "hitLevel": "h,m",
+      "startup": "i18~19 i12~13",
+      "onBlock": "-8",
+      "onHit": "+13d",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "10,20",
+      "properties": [
+        "Heat Engager",
+        "Homing",
+        "Chip Damage",
+        "Safe"
+      ],
+      "purpose": "Wavu Wiki Core Move · h,m (i18~19 i12~13) · Block -8 · Hit +13d",
+      "tip": "Heat Engager",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "panda-wkm-9",
+      "name": "Kuma Musou",
+      "notation": "df+2,1",
+      "hitLevel": "m, m",
+      "startup": "i15~16, i20~21",
+      "onBlock": "-16",
+      "onHit": "+35a (+25)",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "10, 12",
+      "properties": [
+        "Launcher"
+      ],
+      "purpose": "Wavu Wiki Core Move · m, m (i15~16, i20~21) · Block -16 · Hit +35a (+25)",
+      "tip": "Combo from 1st hit with 4F delay",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "panda-wkm-10",
+      "name": "Spinning Kuma",
+      "notation": "db+4",
+      "hitLevel": "l",
+      "startup": "i21~22",
+      "onBlock": "-23",
+      "onHit": "+6",
+      "counterHit": "+74a (+58)",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Tornado",
+        "High Crush",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Wavu Wiki Core Move · l (i21~22) · Block -23 · Hit +6",
+      "tip": "Tornado",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "2,1,2",
+      "name": "Bear Combo Middle",
+      "damage": 43,
+      "damageText": "10, 11, 22",
+      "notes": "h, m, m · Block -14 · Hit +31a (+21)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "Back throw",
+      "name": "Swing Swung",
+      "damage": 70,
+      "damageText": "70",
+      "notes": "th(h) · Block - · Hit +1",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "db+1,2**",
+      "name": "Fresh Wild Slap",
+      "damage": 41,
+      "damageText": "11, 30",
+      "notes": "h, M · Block +3 · Hit +42a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "b+2,2,1",
+      "name": "Salmon Massacre",
+      "damage": 52,
+      "damageText": "12, 15, 25",
+      "notes": "m, m, m · Block -15 · Hit +25a (+15)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Paw Smash",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "m · Block -6 · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,2**",
+      "name": "Fresh Killing Claws",
+      "damage": 51,
+      "damageText": "13, 38",
+      "notes": "m, m · Block +3 · Hit +27a (-9)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Mad Angler",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "m · Block -12 · Hit +29a (+19)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "panda-wavu-1",
+      "name": "Bread n' butter · Regular launch (e.g. df+2,1)",
+      "difficulty": "Beginner",
+      "category": "optimal",
+      "starter": "Regular launch",
+      "fullNotation": "u+1+2,3+4 > HBS.1 > b+2,2,1 > T! > uf+2 > b+1",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "u+1+2,3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "HBS.1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+2,2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "uf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Bread n' butter — Regular launch (e.g. df+2,1)).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "panda-wavu-2",
+      "name": "Staples · df+2",
+      "difficulty": "Beginner",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "combo > for > df+2 > here",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "combo",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "for",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "here",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Staples — df+2).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "panda-wavu-3",
+      "name": "Wall · Regular carry (30% scaling)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "Regular carry",
+      "fullNotation": "combo > here",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "combo",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "here",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Wall — Regular carry (30% scaling)).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "panda-wavu-4",
+      "name": "Float · 1",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "1",
+      "fullNotation": "combo > when > you > anti-air > with > jab > here",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "combo",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "when",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "you",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "anti-air",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "with",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "jab",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "here",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Float — 1).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "panda-wavu-5",
+      "name": "Back-turned opponent · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "combo > when > you > hit > df+2 > in > the > back",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "combo",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "when",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "you",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "hit",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "in",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "the",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "back",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Back-turned opponent — df+2).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "panda-wavu-6",
+      "name": "Stage hazard · Secluded Training Ground",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "Secluded Training Ground",
+      "fullNotation": "big > boy > break > all > the > walls > combo > here",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "big",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "boy",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "break",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "all",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "the",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "walls",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "combo",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "here",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Stage hazard — Secluded Training Ground).",
+      "source": "Wavu Wiki Community"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "panda-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (2,1,2)",
+      "notation": "2,1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Panda: 2,1,2 (i10, 10, 11, 22 dmg). h, m, m · Block -14 · Hit +31a (+21).",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 43
+    },
+    {
+      "id": "panda-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Rabid Bear (f,f,f+1+2)",
+      "notation": "f,f,f+1+2",
+      "targetReps": 3,
+      "explanation": "f,f,f+1+2 (m, i20~24, +3 en bloque, 30 dmg). Wavu Wiki Core Move · m (i20~24) · Block +3 · Hit +35d (-23)",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Balcony Break",
+      "expectedDamage": 30
+    },
+    {
+      "id": "panda-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (Back throw)",
+      "notation": "Back throw",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Panda: Back throw (i12, 70 dmg). th(h) · Block - · Hit +1.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 70
+    },
+    {
+      "id": "panda-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4)",
+      "notation": "ws+4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4 (i11, 20 dmg). m · Block -6 · Hit +5.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 20
+    },
+    {
+      "id": "panda-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Demon Bear Breath (1+2)",
+      "notation": "1+2",
+      "targetReps": 3,
+      "explanation": "1+2 (m, i13~14, -13 en bloque, 25 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Activa el modo Heat con ventaja enorme (+17g) para forzar tu mixup.",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 25
+    },
+    {
+      "id": "panda-tut-combo",
+      "module": "Staple Combos",
+      "title": "Bread n' butter · Regular launch (e.g. df+2,1)",
+      "notation": "u+1+2,3+4 > HBS.1 > b+2,2,1 > T! > uf+2 > b+1",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (Wavu Wiki Community): u+1+2,3+4 > HBS.1 > b+2,2,1 > T! > uf+2 > b+1.",
+      "whyItMatters": "Combo de comunidad Wavu Wiki (Bread n' butter — Regular launch (e.g. df+2,1)).",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "panda-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall · Regular carry (30% scaling)",
+      "notation": "combo > here",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (Wavu Wiki Community): combo > here.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

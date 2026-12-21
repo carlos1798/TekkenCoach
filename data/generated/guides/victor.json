@@ -1,0 +1,1248 @@
+{
+  "id": "victor",
+  "name": "Victor Chevalier",
+  "portraitUrl": "/fighters/victor.webp",
+  "archetype": "Weapon Space Control / Iai Stance & Chip",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#f59e0b",
+  "summary": "Victor Chevalier is a weapons-based fighter who overwhelms opponents with his relentless stance pressure, while simultaneously boasting strong keep-out options. Victor's game plan aims to score high impact counter hits from moves like \"1+2\" and \"f,f,f+2\", which enable his high-travel wall carry.",
+  "guideSource": "TekkenDocs Community Guide (v3.00.02)",
+  "guideAuthor": "Yung_P",
+  "guideVersion": "3.00.02",
+  "guideUpdated": "2026-05-10",
+  "strengths": [
+    "Strong keep-out tools in \"1+2\", \"b+1+2\", \"db+4\", and \"b+2\".",
+    "Effective rush-down tools in \"f,f,f+2\", and \"f,f,f+1+2\".",
+    "High travel wall carry and potent wall pressure.",
+    "Very little execution required."
+  ],
+  "weaknesses": [
+    "Boasts a susceptibility to SSR.",
+    "Very mediocre/bad low pokes.",
+    "Weak throw game, as Victor doesn't have access to a 2-break throw.",
+    "Innately, he must take large risks."
+  ],
+  "heatTips": [
+    "Victor's heat system primarily enhances his Katana, the Takemikazuchi. This gives him access to a low-hitting heat smash that breaks & activates wall-stage hazards."
+  ],
+  "frameTraps": [
+    {
+      "starter": "1",
+      "trap": "1,1 | 1,2."
+    },
+    {
+      "starter": "1,1 | 1,2",
+      "trap": "1+2."
+    },
+    {
+      "starter": "db+4 | PRF.1",
+      "trap": "ws+1+2."
+    },
+    {
+      "starter": "ws+1+2",
+      "trap": "1+2."
+    }
+  ],
+  "gameplan": [
+    "Victor Chevalier is a weapons-based fighter who overwhelms opponents with his relentless stance pressure, while simultaneously boasting strong keep-out options.",
+    "Heat System: Victor's heat system primarily enhances his Katana, the Takemikazuchi. This gives him access to a low-hitting heat smash that breaks & activates wall-stage hazards.",
+    "Strong keep-out tools in \"1+2\", \"b+1+2\", \"db+4\", and \"b+2\"."
+  ],
+  "keyMoves": [
+    {
+      "id": "victor-km-1",
+      "name": "Llawfrodedd",
+      "notation": "d+2",
+      "hitLevel": "m",
+      "startup": "i18",
+      "onBlock": "+0",
+      "onHit": "+4c",
+      "counterHit": null,
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Safe"
+      ],
+      "purpose": "Perhaps Victor's most versatile move. \"d+2\" is a downward knife slash that enables both defensive and offensive plays.",
+      "tip": "Perhaps Victor's most versatile move. \"d+2\" is a downward knife slash that enables both defensive and offensive plays. It is a heat engager on hit, and nets a full combo when heat dash cancelled.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-2",
+      "name": "Asterism of Virtue",
+      "notation": "f,f,f+2",
+      "hitLevel": "m",
+      "startup": "i18~19",
+      "onBlock": "+2",
+      "onHit": "+8cg",
+      "counterHit": "+61a (+45a)",
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Victor's main approach tool, a plus on block weapon attack that is similar to Dragunov's f,f,f+2 in principle.",
+      "tip": "Victor's main approach tool, a plus on block weapon attack that is similar to Dragunov's f,f,f+2 in principle. It launches on counter hit, is slightly plus on block, and can be cancelled into IAI stance for even more plus frames.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-3",
+      "name": "Tear Drop Cut",
+      "notation": "f,f,f+1+2",
+      "hitLevel": "L,L",
+      "startup": "i18, i14~15",
+      "onBlock": "-14",
+      "onHit": "+4 IAI",
+      "counterHit": "+15g IAI",
+      "damage": 24,
+      "damageText": "10,14",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "An advancing series of low knife slashes that are +4 on hit, and +15g on counter hit. Automatically transitions into Victor's IAI stance, except on whiff.",
+      "tip": "An advancing series of low knife slashes that are +4 on hit, and +15g on counter hit. Automatically transitions into Victor's IAI stance, except on whiff.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-4",
+      "name": "Eden",
+      "notation": "1+2",
+      "hitLevel": "m",
+      "startup": "i15",
+      "onBlock": "-9",
+      "onHit": "+4",
+      "counterHit": "+46a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A quick, mid, weapon-based shove that is +4 on hit, and -9 on block. Although having stubby range and seeming underwhelming at a surface level, \"1+2\" nets a full combo on…",
+      "tip": "A quick, mid, weapon-based shove that is +4 on hit, and -9 on block. Although having stubby range and seeming underwhelming at a surface level, \"1+2\" nets a full combo on counter hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-5",
+      "name": "Welcome Sweep",
+      "notation": "db+4",
+      "hitLevel": "l",
+      "startup": "i20~21",
+      "onBlock": "-26",
+      "onHit": "+4c",
+      "counterHit": "+49a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "High Crush",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A somewhat fast low kick that high crushes, leaving Victor +4 in full crouch, as well as putting the opponent into full crouch.",
+      "tip": "A somewhat fast low kick that high crushes, leaving Victor +4 in full crouch, as well as putting the opponent into full crouch. It has pretty decent range and behaves very similarly to Lars's \"db+4\", as it nets a full combo on counter hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-6",
+      "name": "Failnaught",
+      "notation": "b+1+2",
+      "hitLevel": "h",
+      "startup": "i19~20",
+      "onBlock": "-9",
+      "onHit": "+16cg",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Chip Damage",
+        "Power Crush",
+        "Safe"
+      ],
+      "purpose": "Victor's power crush, a i19 high knife jab that also wall splats. It's -9 on block, and knocks down the opponent on hit.",
+      "tip": "Victor's power crush, a i19 high knife jab that also wall splats. It's -9 on block, and knocks down the opponent on hit. \"b+1+2\" is another great defensive tool, and should be used similarly to how \"db+4\" is used.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-7",
+      "name": "Strobing Memories",
+      "notation": "b+2",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "-6",
+      "onHit": "+5",
+      "counterHit": "+14",
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A high, i10 parry-esque move that utilizes gadgetry to alleviate pressure up-close. The move acts somewhat similarly in principle to Yoshimitsu's \"1+4\", and on counter hit…",
+      "tip": "A high, i10 parry-esque move that utilizes gadgetry to alleviate pressure up-close. The move acts somewhat similarly in principle to Yoshimitsu's \"1+4\", and on counter hit, the opponent is stunned and can't block for 14 frames.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-8",
+      "name": "Durandal",
+      "notation": "f+1+2",
+      "hitLevel": "m",
+      "startup": "i24~25",
+      "onBlock": "+3",
+      "onHit": "+1a",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "30",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "\"f+1+2\" is a long-range, slow, big damage, downward slash that nets a small amount of advantage on block.",
+      "tip": "\"f+1+2\" is a long-range, slow, big damage, downward slash that nets a small amount of advantage on block. It's also a heat engager and hits grounded opponents, making it a great oki tool.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-9",
+      "name": "Pearly Gates",
+      "notation": "ws+1+2",
+      "hitLevel": "m,m",
+      "startup": "i13~14,i9~10",
+      "onBlock": "-8",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "10,12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A i13 mid-mid knife string that is +8 on hit, -8 on block. It complements nicely with Victor's \"fc.1+2\", encompassing his main full-crouch mixup.",
+      "tip": "A i13 mid-mid knife string that is +8 on hit, -8 on block. It complements nicely with Victor's \"fc.1+2\", encompassing his main full-crouch mixup. By holding forward after the move comes out, Victor transitions into his PRF stance.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-11",
+      "name": "Hengroen",
+      "notation": "PRF.1+2",
+      "hitLevel": "m",
+      "startup": "i25~27",
+      "onBlock": "+6",
+      "onHit": "+14a",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "A slow, plus on block sheath slam that also knocks down on hit. This is one of Victor's best oki tools, as it not only hits grounded opponents, but can transition into IAI…",
+      "tip": "A slow, plus on block sheath slam that also knocks down on hit. This is one of Victor's best oki tools, as it not only hits grounded opponents, but can transition into IAI stance as well.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-12",
+      "name": "Maceration",
+      "notation": "PRF.1",
+      "hitLevel": "L",
+      "startup": "i19~20",
+      "onBlock": "-12",
+      "onHit": "+4c",
+      "counterHit": "+14g",
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "A somewhat fast, low knife slash that also hits grounded opponents. \"PRF.1\" is a great low option for Victor, as its traits are exceptional.",
+      "tip": "A somewhat fast, low knife slash that also hits grounded opponents. \"PRF.1\" is a great low option for Victor, as its traits are exceptional. Being -12 on block and +4 on hit is great, and combined with it being a weapon low that puts both Victor and the…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-13",
+      "name": "PRF.2,2",
+      "notation": "PRF.2,2",
+      "hitLevel": "m, m",
+      "startup": "i12~13, i13~14",
+      "onBlock": "-4 IAI",
+      "onHit": "+5 IAI",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "9, 13",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A two-hit mid knife series that leaves Victor in IAI stance. \"PRF.2,2\" is a fairly good option in neutral, being a potential mix-up option with \"PRF.1\".",
+      "tip": "A two-hit mid knife series that leaves Victor in IAI stance. \"PRF.2,2\" is a fairly good option in neutral, being a potential mix-up option with \"PRF.1\". However, \"PRF.2,2\" leaves Victor -4 in IAI stance when blocked.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-14",
+      "name": "Gringolet",
+      "notation": "uf+1,1",
+      "hitLevel": "m, m",
+      "startup": "i13, i25~26",
+      "onBlock": "-14",
+      "onHit": "+15gc",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "9, 21",
+      "properties": [
+        "Tornado"
+      ],
+      "purpose": "A sheath double-thrust that is very fast and wall splats. Not only this, but it is fairly easy to hit confirm. However, it doesn't have any tracking to speak of.",
+      "tip": "A sheath double-thrust that is very fast and wall splats. Not only this, but it is fairly easy to hit confirm. However, it doesn't have any tracking to speak of.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "victor-km-15",
+      "name": "Spumador",
+      "notation": "IAI.1,1",
+      "hitLevel": "m, m",
+      "startup": "i13~14, i25~26",
+      "onBlock": "-14",
+      "onHit": "+15g",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "9, 21",
+      "properties": [
+        "Tornado"
+      ],
+      "purpose": "This is essentially the same move as \"uf+1,1\", however, in IAI it has a high extension in \"IAI.1,1+2\", which is a natural combo/plus on block.",
+      "tip": "This is essentially the same move as \"uf+1,1\", however, in IAI it has a high extension in \"IAI.1,1+2\", which is a natural combo/plus on block. \"IAI.1,1\" is Victor's fastest option from IAI stance, being your primary way to check opponents challenging you…",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,1,2",
+      "name": "Double Cabochon Cut",
+      "damage": 22,
+      "damageText": "5, 5, 5,7",
+      "notes": "Great damage for a i10 punish, can transition into PRF at +7. · h, h, h,h · Hit +3",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "2,2,2",
+      "name": "Crybaby Sophia",
+      "damage": 32,
+      "damageText": "10, 5,5, 12",
+      "notes": "Forces Victor into IAI, gives decent plus frames. · h, m,m, h · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "3,1+2",
+      "name": "Good Communication",
+      "damage": 30,
+      "damageText": "11, 9,10",
+      "notes": "Less damage than 2,2,2, but grants 1 more frame of advantage. Mostly inferior to 2,2,2. · h, h,h · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "uf+1,1",
+      "name": "Gringolet",
+      "damage": 30,
+      "damageText": "9, 21",
+      "notes": "Wall splats, forces crouch, and is easily hit confirmable. Can be cancelled into PRF stance. · m, m · Hit +15gc",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "f+4,1",
+      "name": "Carving Cameo",
+      "damage": 36,
+      "damageText": "15, 21",
+      "notes": "Heat engages and wall splats. · m, h · Hit +18a (+9)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "df+3+4",
+      "name": "Llamrei",
+      "damage": 28,
+      "damageText": "28",
+      "notes": "Wall splats, but doesn't heat engage. Does less damage. Considered inferior to f+4,1. · m · Hit +16a (+11)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Arcadia",
+      "damage": 14,
+      "damageText": "14",
+      "notes": "Launch punish with above-average range. · m · Hit +31a (+21)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 17,
+      "stance": "standing",
+      "notation": "b+3,1",
+      "name": "Caval",
+      "damage": 40,
+      "damageText": "15, 25",
+      "notes": "For unsafe moves with large amounts of pushback like Kuma/Panda's f,f+2. · m, m · Hit +21a (+16)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Praise Smash",
+      "damage": 16,
+      "damageText": "16",
+      "notes": "Standard i11 punish. · m · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "uf+1,1",
+      "name": "Gringolet",
+      "damage": 30,
+      "damageText": "9, 21",
+      "notes": "We can use uf,1,1 as a ws punisher, given the uf input. The go-to -13 ws punish. · m, m · Hit +15gc",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1+2",
+      "name": "Pearly Gates",
+      "damage": 22,
+      "damageText": "10,12",
+      "notes": "Less damage than uf+1,1, without anything to warrant using it as a punisher. Inferior to \"uf+1,1\". · m,m · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "ws+3,2",
+      "name": "Iridescence of Faith",
+      "damage": 39,
+      "damageText": "16, 23",
+      "notes": "Deals 9 more damage than uf+1,1, and knocks down. Doesn't go into stance/doesn't entail a guaranteed mix-up like uf+1,1. Used when more immediate damage is needed. · h, sm · Hit +17a (+10a)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+1",
+      "name": "Oval Cut",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "Chunky, launching mid. Your go-to for -15 punishes. · m · Hit +53a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "\"uf+4\"",
+      "name": "\"uf+4\"",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "8 more damage than ws+1, but tail spins early. Considered inferior to ws+1.",
+      "verifiedSource": null
+    }
+  ],
+  "combos": [
+    {
+      "id": "victor-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > df+3,4 > db+1,1,f > PRF.2,2 > IAI.2 T! > b+3,1.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "db+1,1,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "PRF.2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "IAI.2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3,1.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+2 | f,f+2 | ws+1 | CH 1+2 | CH ws+2.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-beg-2",
+      "name": "Beginner Staple · db+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "db+4",
+      "fullNotation": "db+4 > ws+2 > df+3,4 > db+1,1,f > PRF.2,2 > IAI.2 T! > b+3,1.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "db+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ws+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "db+1,1,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "PRF.2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "IAI.2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3,1.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH db+4.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-beg-3",
+      "name": "Beginner Staple · db+3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "db+3",
+      "fullNotation": "db+3 > f+3 > PRF.2,2,1 > db+1,1 > PRF.2,2 > IAI.1,2,2.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "db+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "PRF.2,2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "db+1,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "PRF.2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "IAI.1,2,2.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde db+3.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-beg-4",
+      "name": "Beginner Staple · low parry",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "low parry",
+      "fullNotation": "low parry > df+3,4 > db+1,1,f > PRF.2,2 > IAI.1,2,2.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "low parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "db+1,1,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "PRF.2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "IAI.1,2,2.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde low parry.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > df+4,2 > IAI.4,2 > db+1,1,f > PRF.2,2 > IAI.2 > b+3,1.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "IAI.4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "db+1,1,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "PRF.2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "IAI.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3,1.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df+2 | f,f+2 | ws+1 | CH ws+2 .",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-opt-2",
+      "name": "Community BnB · db+3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "db+3",
+      "fullNotation": "db+3 > dash df+4,2 > IAI.4,2 > db+1,1,f > PRF.2,2 > IAI.1,2,2.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "db+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "dash df+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "IAI.4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "db+1,1,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "PRF.2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "IAI.1,2,2.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde  db+3 | CH f,f,f+2.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-opt-3",
+      "name": "Community BnB · ch.db+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ch.db+4",
+      "fullNotation": "ch.db+4 > ws+2 > df+4,2 > IAI.4,2 > db+1,1,f > PRF.2,2 > IAI.2 T! > b+3,1.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ch.db+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ws+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "IAI.4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "db+1,1,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "PRF.2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "IAI.2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3,1.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde ch.db+4 | CH 1+2 .",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-opt-4",
+      "name": "Community BnB · uf+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > 3+4 > IAI.4,2 > df+3 > db+1,1,f > PRF.2,2 > IAI. 1,2,2.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "IAI.4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "db+1,1,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "PRF.2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "IAI. 1,2,2.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde uf+4.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-opt-5",
+      "name": "Community BnB · low parry",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "low parry",
+      "fullNotation": "low parry > df+4,2 > IAI.4,2 > db+1,1,f > PRF.2,2 > IAI.1,2,2.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "low parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "IAI.4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "db+1,1,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "PRF.2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "IAI.1,2,2.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde low parry.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "1",
+      "fullNotation": "1 > f+4,2,d",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "f+4,2,d",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "uf+1,1 T!",
+      "fullNotation": "uf+1,1 T! > f+2,2,1,1.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Tornado (T!)",
+          "notation": "uf+1,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "f+2,2,1,1.",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-mini-1",
+      "name": "Mini-Combo · b+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "b+2",
+      "fullNotation": "b+2 > f+4,1 > or > uf+1,1.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "or",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+1,1.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH b+2.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-mini-2",
+      "name": "Mini-Combo · b+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "b+4",
+      "fullNotation": "b+4 > f+4,1 > or > uf+1,1.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "or",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+1,1.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar b+4.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    },
+    {
+      "id": "victor-mini-3",
+      "name": "Mini-Combo · PRF 4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "PRF 4",
+      "fullNotation": "PRF 4 > f+4,1 > or > uf+1,1.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "PRF 4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "or",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+1,1.",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar PRF 4.",
+      "source": "TekkenDocs Guide v3.00.02 (Yung_P)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "victor-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,1,2)",
+      "notation": "1,1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Victor Chevalier: 1,1,2 (i10, 5, 5, 5,7 dmg). Great damage for a i10 punish, can transition into PRF at +7. · h, h, h,h · Hit +3.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 22
+    },
+    {
+      "id": "victor-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Llawfrodedd (d+2)",
+      "notation": "d+2",
+      "targetReps": 3,
+      "explanation": "d+2 (m, i18, +0 en bloque, 21 dmg). Perhaps Victor's most versatile move. \"d+2\" is a downward knife slash that enables both defensive and offensive plays.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Perhaps Victor's most versatile move. \"d+2\" is a downward knife slash that enables both defensive and offensive plays. It is a heat engager on hit, and nets a f",
+      "expectedDamage": 21
+    },
+    {
+      "id": "victor-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (2,2,2)",
+      "notation": "2,2,2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Victor Chevalier: 2,2,2 (i12, 10, 5,5, 12 dmg). Forces Victor into IAI, gives decent plus frames. · h, m,m, h · Hit +4.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 32
+    },
+    {
+      "id": "victor-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4)",
+      "notation": "ws+4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4 (i11, 16 dmg). Standard i11 punish. · m · Hit +5.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 16
+    },
+    {
+      "id": "victor-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > df+3,4 > db+1,1,f > PRF.2,2 > IAI.2 T! > b+3,1.",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.00.02 (Yung_P)): df+2 > df+3,4 > db+1,1,f > PRF.2,2 > IAI.2 T! > b+3,1..",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df+2 | f,f+2 | ws+1 | CH 1+2 | CH ws+2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "victor-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "1 > f+4,2,d",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.00.02 (Yung_P)): 1 > f+4,2,d.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

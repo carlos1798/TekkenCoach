@@ -1,0 +1,656 @@
+import crypto from 'node:crypto';
+import { execFile } from 'node:child_process';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { promisify } from 'node:util';
+import type {
+  ActivePracticeMode,
+  CharacterGuide,
+  CoachingSessionPlan,
+  CodexModelId,
+  CodexStatus,
+  DrillMatchProgress,
+  InputFrame,
+  LiveComment,
+  LiveGameHudState,
+  RankTierId,
+  SessionStats,
+  StructuredCoachFeedback,
+} from '../shared/types.js';
+import { getRankByNumber } from '../data/ranks.js';
+import { formatInputFrame } from './notation.js';
+
+const execFileAsync = promisify(execFile);
+
+const STRUCTURED_FEEDBACK_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'headline',
+    'whatYouDidWell',
+    'whatYouAreMissing',
+    'comboAndExecutionFixes',
+    'nextDrill',
+  ],
+  properties: {
+    headline: { type: 'string' },
+    whatYouDidWell: {
+      type: 'array',
+      items: { type: 'string' },
+    },
+    whatYouAreMissing: {
+      type: 'array',
+      items: { type: 'string' },
+    },
+    comboAndExecutionFixes: {
+      type: 'array',
+      items: { type: 'string' },
+    },
+    nextDrill: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['title', 'notation', 'goal'],
+      properties: {
+        title: { type: 'string' },
+        notation: { type: 'string' },
+        goal: { type: 'string' },
+      },
+    },
+  },
+};
+
+const FAIR_PLAY_BLOCK_PATTERNS = [
+  /auto[\s-]?block/i,
+  /auto[\s-]?duck/i,
+  /auto[\s-]?throw[\s-]?break/i,
+  /read\s+memory/i,
+  /cheat\s+engine/i,
+  /live\s+ranked\s+overlay/i,
+  /macro\s+script/i,
+];
+
+export function isFairPlayViolation(text: string): boolean {
+  return FAIR_PLAY_BLOCK_PATTERNS.some((rx) => rx.test(text));
+}
+
+function getCodexBinary(): string {
+  return process.platform === 'win32' ? 'codex.exe' : 'codex';
+}
+
+export async function checkCodexStatus(): Promise<CodexStatus> {
+  const bin = getCodexBinary();
+  try {
+    const [verRes, loginRes] = await Promise.allSettled([
+      execFileAsync(bin, ['--version'], { timeout: 6000, windowsHide: true }),
+      execFileAsync(bin, ['login', 'status'], { timeout: 6000, windowsHide: true }),
+    ]);
+
+    const version =
+      verRes.status === 'fulfilled' ? verRes.value.stdout.trim() : null;
+    const loginOut =
+      loginRes.status === 'fulfilled'
+        ? `${loginRes.value.stdout} ${loginRes.value.stderr}`.trim()
+        : '';
+
+    const loggedIn =
+      loginRes.status === 'fulfilled' &&
+      /logged in/i.test(loginOut);
+
+    return {
+      installed: Boolean(version),
+      version,
+      loggedIn,
+      authSummary: loggedIn
+        ? loginOut
+        : version
+          ? 'Codex CLI installed — run `codex login` to connect your ChatGPT subscription'
+          : 'Codex CLI not found in PATH',
+      executablePath: version ? bin : null,
+    };
+  } catch {
+    return {
+      installed: false,
+      version: null,
+      loggedIn: false,
+      authSummary: 'Codex CLI not detected',
+      executablePath: null,
+    };
+  }
+}
+
+export interface CoachRequestContext {
+  character: CharacterGuide;
+  drill: DrillMatchProgress;
+  stats: SessionStats;
+  recentInputs: InputFrame[];
+  userQuestion?: string;
+  screenshotPath?: string | null;
+  mode: 'session_review' | 'screenshot_review' | 'chat';
+  activePracticeMode?: ActivePracticeMode;
+  activeComboName?: string;
+  activeComboRoute?: string;
+  liveHud?: LiveGameHudState;
+  model?: CodexModelId;
+  language?: 'es' | 'en';
+  recentComments?: LiveComment[];
+}
+
+function buildCoachingPrompt(ctx: CoachRequestContext): string {
+  const { character, drill, stats, recentInputs, userQuestion, mode } = ctx;
+
+  const recentNotation = recentInputs
+    .slice(-20)
+    .map((f) => formatInputFrame(f))
+    .join(' -> ');
+
+  const keyMovesSummary = character.keyMoves
+    .map((m) => `- ${m.notation} (${m.name}): ${m.hitLevel}, ${m.startup}, ${m.onBlock} on block, ${m.onHit} on hit — ${m.purpose}`)
+    .join('\n');
+
+  const punishersSummary = character.punishers
+    .map((p) => `- i${p.frames} (${p.stance}): ${p.notation} (${p.damage} dmg) — ${p.notes}`)
+    .join('\n');
+
+  const combosSummary = character.combos
+    .map((c) => `- ${c.name} [${c.difficulty}]${c.damage != null ? ` (${c.damage} dmg)` : ''}: ${c.fullNotation}`)
+    .join('\n');
+
+  const comboHistorySummary =
+    stats.comboPracticeHistory.length > 0
+      ? stats.comboPracticeHistory
+          .slice(0, 5)
+          .map(
+            (h) =>
+              `- ${h.comboName}: ${h.completed ? 'COMPLETED' : `DROPPED at seg ${h.reachedSegment}/${h.totalSegments}`} (${h.estimatedDamage}/${h.optimalDamage} dmg) — ${h.diagnostic}`
+          )
+          .join('\n')
+      : 'No combo attempts logged yet.';
+
+  const accuracy =
+    stats.totalAttempts > 0
+      ? `${Math.round((stats.totalSuccesses / stats.totalAttempts) * 100)}% (${stats.totalSuccesses}/${stats.totalAttempts})`
+      : 'No completed drill attempts yet';
+
+  return `You are TekkenCoach, an elite, encouraging, practical Tekken 8 coach powered by the player's local Codex subscription.
+STRICT FAIR-PLAY POLICY: You ONLY coach for Practice Mode, Replays, and general Tekken 8 improvement. Never provide cheating tools, memory-reading instructions, or automated reaction scripts.
+Respond in ${ctx.language === 'en' ? 'English' : 'Spanish (natural FGC Spanish, concise and direct)'} unless the user explicitly writes in another language. Be specific, concise, and grounded in exact Tekken 8 notation and frame data.
+
+=== ACTIVE CHARACTER: ${character.name} (${character.archetype}) ===
+Summary: ${character.summary}
+Key Moves:
+${keyMovesSummary}
+
+Punishers:
+${punishersSummary}
+
+Staple Combos:
+${combosSummary}
+
+=== LIVE PRACTICE TELEMETRY ===
+Current Drill: ${drill.notation} | Progress: ${drill.completedReps}/${drill.targetReps} reps | Status: ${drill.status}
+Last Diagnostic: ${drill.lastDiagnostic ?? 'None'}
+Recent Missed Inputs: ${drill.missedInputs.slice(0, 5).join('; ') || 'None'}
+Session Drill Accuracy: ${accuracy}
+Completed Tutorial Steps: ${stats.completedStepIds.length}/${character.tutorial.length}
+Recent Input History: ${recentNotation || 'No inputs recorded yet'}
+Recent Combo Practice:
+${comboHistorySummary}
+
+=== REQUEST TYPE: ${mode.toUpperCase()} ===
+${
+  mode === 'screenshot_review'
+    ? 'An image of Tekken 8 Practice Mode or Replay Mode is attached. Inspect the frame data bar, health/heat gauges, positioning, command history, and combo damage visible on screen. Tell the player clearly: (1) what they are doing well, (2) what they are missing (missed punishes, unsafe moves, spacing, unused Heat, or missed combo damage), (3) specific combo/execution fixes, and (4) one concrete next Practice drill.'
+    : mode === 'session_review'
+      ? 'Review the player’s live Practice session telemetry above. Highlight what they are executing well, what gaps or missed combos/punishes they should address next, exact execution tips for their missed inputs, and recommend the single best next drill.'
+      : `The player asks: "${userQuestion ?? 'How do I improve right now?'}"\nAnswer directly as their Tekken 8 coach using their character data and live telemetry.`
+}`;
+}
+
+export async function runCodexStructuredCoach(
+  ctx: CoachRequestContext
+): Promise<StructuredCoachFeedback> {
+  if (ctx.userQuestion && isFairPlayViolation(ctx.userQuestion)) {
+    return {
+      headline: 'Fair-Play Guardrail Active',
+      whatYouDidWell: ['Keeping your Tekken 8 training focused on real skill growth.'],
+      whatYouAreMissing: [
+        'TekkenCoach never assists with live online cheats, auto-blocks, throw-break automation, or memory hacks.',
+      ],
+      comboAndExecutionFixes: [
+        'Use Practice Mode or Replay Mode instead — capture your replay screen and ask Codex which punishes or duckable strings you missed!',
+      ],
+      nextDrill: {
+        title: 'Fair-Play Punishment Lab',
+        notation: ctx.character.punishers[0]?.notation ?? '2,4',
+        goal: 'Record an unsafe move in Practice Mode and punish it cleanly 5 times in a row.',
+      },
+      fairPlayNote: 'TekkenCoach strictly enforces non-cheating Practice & Replay coaching.',
+    };
+  }
+
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'tekkencoach-'));
+  const schemaPath = path.join(tmpDir, 'schema.json');
+  const outPath = path.join(tmpDir, 'out.json');
+
+  try {
+    await fs.writeFile(schemaPath, JSON.stringify(STRUCTURED_FEEDBACK_SCHEMA, null, 2), 'utf8');
+
+    const prompt = buildCoachingPrompt(ctx);
+    const chosenModel = ctx.model ?? 'gpt-6-luna';
+    const args = [
+      'exec',
+      '--ephemeral',
+      '--skip-git-repo-check',
+      '--ignore-user-config',
+      '--ignore-rules',
+      '--no-subagents',
+      '--sandbox',
+      'read-only',
+      '-m',
+      chosenModel,
+      '-c',
+      'model_reasoning_effort="low"',
+      '--output-schema',
+      schemaPath,
+      '-o',
+      outPath,
+    ];
+
+    if (ctx.screenshotPath) {
+      args.push('-i', ctx.screenshotPath);
+    }
+
+    // Pass prompt via stdin ("-") to avoid Windows command-line length/escaping issues
+    args.push('-');
+
+    await new Promise<void>((resolve, reject) => {
+      const child = execFile(
+        getCodexBinary(),
+        args,
+        {
+          timeout: 90_000,
+          maxBuffer: 4 * 1024 * 1024,
+          windowsHide: true,
+        },
+        (error, _stdout, stderr) => {
+          if (error) {
+            reject(new Error(stderr?.trim() || error.message));
+          } else {
+            resolve();
+          }
+        }
+      );
+      child.stdin?.write(prompt);
+      child.stdin?.end();
+    });
+
+    const raw = await fs.readFile(outPath, 'utf8');
+    const parsed = JSON.parse(raw) as StructuredCoachFeedback;
+    return parsed;
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
+export async function runCodexChat(ctx: CoachRequestContext): Promise<string> {
+  if (ctx.userQuestion && isFairPlayViolation(ctx.userQuestion)) {
+    return 'TekkenCoach only supports fair-play Practice & Replay coaching (no live online hacks, memory reading, or automated reactions). Ask me about your character’s punishers, combos, matchups, or drop a Practice/Replay capture for real coaching!';
+  }
+
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'tekkencoach-chat-'));
+  const outPath = path.join(tmpDir, 'reply.txt');
+
+  try {
+    const prompt = buildCoachingPrompt(ctx);
+    const chosenModel = ctx.model ?? 'gpt-6-luna';
+    const args = [
+      'exec',
+      '--ephemeral',
+      '--skip-git-repo-check',
+      '--ignore-user-config',
+      '--ignore-rules',
+      '--no-subagents',
+      '--sandbox',
+      'read-only',
+      '-m',
+      chosenModel,
+      '-c',
+      'model_reasoning_effort="low"',
+      '-o',
+      outPath,
+    ];
+
+    if (ctx.screenshotPath) {
+      args.push('-i', ctx.screenshotPath);
+    }
+
+    args.push('-');
+
+    await new Promise<void>((resolve, reject) => {
+      const child = execFile(
+        getCodexBinary(),
+        args,
+        {
+          timeout: 90_000,
+          maxBuffer: 4 * 1024 * 1024,
+          windowsHide: true,
+        },
+        (error, _stdout, stderr) => {
+          if (error) {
+            reject(new Error(stderr?.trim() || error.message));
+          } else {
+            resolve();
+          }
+        }
+      );
+      child.stdin?.write(prompt);
+      child.stdin?.end();
+    });
+
+    const reply = await fs.readFile(outPath, 'utf8');
+    return reply.trim();
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
+/**
+ * Ultra-fast Live Commentary burst powered by Codex (`gpt-6-luna`, low effort).
+ * Designed to fire in background every few reps/drops or on a live Practice/Replay frame
+ * without blocking gameplay.
+ */
+export async function runCodexLiveComment(
+  ctx: CoachRequestContext
+): Promise<{ text: string; tone: LiveComment['tone']; latencyMs: number }> {
+  const startedAt = Date.now();
+  const lang = ctx.language ?? 'es';
+  const recentNotation = ctx.recentInputs
+    .slice(-16)
+    .map((f) => formatInputFrame(f))
+    .join(' -> ');
+
+  const priorNotes = (ctx.recentComments ?? [])
+    .slice(0, 4)
+    .map((c) => `- ${c.text}`)
+    .join('\n');
+
+  const topCombos = ctx.character.combos
+    .slice(0, 4)
+    .map((c) => `${c.name}: ${c.fullNotation}${c.damage != null ? ` (${c.damage} dmg)` : ''}`)
+    .join(' | ');
+
+  const prompt = `You are TekkenCoach LIVE — an energetic, razor-sharp Tekken 8 esports coach & live commentator speaking directly to the player while they practice ${ctx.character.name}.
+Respond in ${lang === 'es' ? 'natural Spanish (Spain/LatAm FGC vibe, punchy, direct, motivating)' : 'punchy English FGC coaching style'}.
+STRICT LIMIT: Maximum 2 short sentences (under 32 words total). No markdown headers, no bullet lists, no preamble.
+ALWAYS write move inputs in clean Tekken notation like df+2, qcf+2, d+4,2,1+2, b+1,2, 2+3 (never spell them out in words like "abajo-adelante + 2"), because our UI automatically renders those tokens as visual Tekken 8 controller buttons!
+Give ONE concrete, high-value live reaction: praise what they nailed OR pinpoint the exact input/timing/combo/punish they are missing right now.
+Do NOT repeat these recent comments:
+${priorNotes || '(none)'}
+
+Character: ${ctx.character.name}
+Active Mode: ${ctx.activePracticeMode ?? 'tutorial'}
+${ctx.activePracticeMode === 'combos' && ctx.activeComboName ? `Active Combo Being Practiced: ${ctx.activeComboName} (${ctx.activeComboRoute ?? ''})` : `Active Tutorial Drill: ${ctx.drill.notation} (${ctx.drill.completedReps}/${ctx.drill.targetReps}, status=${ctx.drill.status}, diag=${ctx.drill.lastDiagnostic ?? 'none'})`}
+Key Combos: ${topCombos}
+Recent Missed Inputs: ${ctx.drill.missedInputs.slice(0, 4).join('; ') || 'none'}
+Recent Combo Attempts: ${ctx.stats.comboPracticeHistory.slice(0, 2).map((h) => `${h.comboName} (${h.completed ? 'OK' : 'DROP'}: ${h.diagnostic})`).join(' | ') || 'none'}
+Live Tekken 8 Practice HUD (REAL in-game telemetry): ${
+    ctx.liveHud?.synced
+      ? `TotalDmg=${ctx.liveHud.totalDamage}, MaxCombo=${ctx.liveHud.maxComboDamage}, LastCombo=${ctx.liveHud.lastComboHits} hits / ${ctx.liveHud.lastComboDamage} dmg, LastHit=${ctx.liveHud.lastHitDamage ?? '?'} (${ctx.liveHud.hitProperty}), Startup=${ctx.liveHud.startupFrames || '?'}, Advantage=${ctx.liveHud.frameAdvantage || '?'}, Status=${ctx.liveHud.status || '?'}, Distance=${ctx.liveHud.distance ?? '?'}`
+      : 'Not synced'
+  }
+Recent Inputs: ${recentNotation || 'waiting for inputs'}
+${ctx.screenshotPath ? 'A live Tekken 8 Practice/Replay screenshot is attached — react directly to what you see on screen (frame bar, positioning, combo counter, heat bar, punish missed)!' : ''}`;
+
+  const chosenModel = ctx.model ?? 'gpt-6-luna';
+  const args = [
+    'exec',
+    '--ephemeral',
+    '--skip-git-repo-check',
+    '--ignore-user-config',
+    '--ignore-rules',
+    '--no-subagents',
+    '--sandbox',
+    'read-only',
+    '-m',
+    chosenModel,
+    '-c',
+    'model_reasoning_effort="low"',
+    '--json',
+  ];
+
+  if (ctx.screenshotPath) {
+    args.push('-i', ctx.screenshotPath);
+  }
+  args.push('-');
+
+  const stdout = await new Promise<string>((resolve, reject) => {
+    const child = execFile(
+      getCodexBinary(),
+      args,
+      {
+        timeout: 35_000,
+        maxBuffer: 2 * 1024 * 1024,
+        windowsHide: true,
+      },
+      (error, out, stderr) => {
+        if (error) {
+          reject(new Error(stderr?.trim() || error.message));
+        } else {
+          resolve(out);
+        }
+      }
+    );
+    child.stdin?.write(prompt);
+    child.stdin?.end();
+  });
+
+  let text = '';
+  for (const line of stdout.split(/\r?\n/)) {
+    if (!line.startsWith('{')) continue;
+    try {
+      const evt = JSON.parse(line);
+      if (evt.type === 'item.completed' && evt.item?.type === 'agent_message' && evt.item?.text) {
+        text = String(evt.item.text).trim();
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  const latencyMs = Date.now() - startedAt;
+  const tone: LiveComment['tone'] =
+    ctx.drill.status === 'missed'
+      ? 'warning'
+      : ctx.drill.status === 'step_complete' || ctx.drill.status === 'rep_complete'
+        ? 'hype'
+        : 'coach';
+
+  return {
+    text:
+      text ||
+      (lang === 'es'
+        ? `¡Buen ritmo con ${ctx.character.name}! Mantén limpio ${ctx.drill.notation}.`
+        : `Good pace with ${ctx.character.name}! Keep ${ctx.drill.notation} crisp.`),
+    tone,
+    latencyMs,
+  };
+}
+
+const SESSION_PLAN_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['title', 'focusTag', 'briefing', 'winCondition', 'scenarios'],
+  properties: {
+    title: { type: 'string' },
+    focusTag: { type: 'string' },
+    briefing: { type: 'string' },
+    winCondition: { type: 'string' },
+    scenarios: {
+      type: 'array',
+      minItems: 2,
+      maxItems: 4,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: [
+          'title',
+          'kind',
+          'notation',
+          'targetReps',
+          'expectedDamage',
+          'dummySetup',
+          'objective',
+          'coachTip',
+        ],
+        properties: {
+          title: { type: 'string' },
+          kind: { type: 'string', enum: ['combo', 'punish', 'scenario', 'wall', 'heat', 'defense'] },
+          notation: { type: 'string' },
+          targetReps: { type: 'integer', minimum: 2, maximum: 5 },
+          expectedDamage: { type: 'integer', minimum: 10, maximum: 130 },
+          dummySetup: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['action', 'guard', 'position', 'counterHit'],
+            properties: {
+              action: { type: 'string' },
+              guard: { type: 'string' },
+              position: { type: 'string' },
+              counterHit: { type: 'boolean' },
+            },
+          },
+          objective: { type: 'string' },
+          coachTip: { type: 'string' },
+        },
+      },
+    },
+  },
+};
+
+/**
+ * Asks Codex (`gpt-6-luna` / `gpt-6.3-astra`) to design a LIVE PLAYABLE Coaching Session
+ * with 2-4 trackable combos or Practice Mode scenarios calibrated to the player's Tekken 8 rank.
+ */
+export async function generateCodexCoachingSession(params: {
+  character: CharacterGuide;
+  goal: string;
+  rankNumber: number;
+  language: 'es' | 'en';
+  model?: CodexModelId;
+}): Promise<CoachingSessionPlan> {
+  const { character, goal, rankNumber, language, model = 'gpt-6-luna' } = params;
+  const rank = getRankByNumber(rankNumber);
+
+  if (isFairPlayViolation(goal)) {
+    throw new Error('Fair-play policy: coaching sessions are for Practice Mode & Replay training only.');
+  }
+
+  const movesRef = character.keyMoves
+    .map((m) => `${m.notation} (${m.name}, ${m.startup}, block ${m.onBlock})`)
+    .join('; ');
+  const combosRef = character.combos
+    .map((c) => `${c.name}: ${c.fullNotation}${c.damage != null ? ` (${c.damage} dmg)` : ''}`)
+    .join('\n');
+  const punishRef = character.punishers
+    .map((p) => `i${p.frames} ${p.stance}: ${p.notation} (${p.damage} dmg)`)
+    .join('; ');
+
+  const prompt = `You are an elite Tekken 8 coach setting up a live interactive Practice Mode coaching session for ${character.name}.
+Player current rank: #${rank.number} ${rank.name} (${rank.tierLabel}).
+Player request / focus: "${goal}"
+Language: ${language === 'es' ? 'Spanish (natural FGC Spanish)' : 'English'}.
+
+GROUNDED ${character.name.toUpperCase()} DATA:
+Key Moves: ${movesRef}
+Punishers: ${punishRef}
+Verified Combos:
+${combosRef}
+
+STRICT NOTATION RULES (CRITICAL so our live controller tracker can track every input!):
+- Every scenario's "notation" MUST use ONLY clean Tekken tokens separated by "," or ">":
+  directions (f, b, d, u, df, db, uf, ub, n, qcf, qcb, ws) and buttons (1, 2, 3, 4, 1+2, 3+4, 2+3, 1+4).
+  Valid examples: "df+2", "qcf+2", "d+4,2,1+2", "b+1,2", "df+2 > df+4 > b+1,2 > qcf+2", "3,2,b > 4 > qcf+2", "3,2 > d+1+2".
+- Do NOT put words like "(CH)" or "Dash" inside the "notation" field (put Counter Hit in dummySetup.counterHit=true and mention dash in coachTip).
+- Always reference moves in objective & coachTip using exact Tekken notation (e.g. df+2, qcf+2, d+4,2,1+2) so our UI renders visual Tekken 8 buttons!
+- Create 3 progressive, fun, high-impact scenarios/combos calibrated to ${rank.name} rank.`;
+
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'tekkencoach-sess-'));
+  const schemaPath = path.join(tmpDir, 'session-schema.json');
+  const outPath = path.join(tmpDir, 'session-out.json');
+
+  try {
+    await fs.writeFile(schemaPath, JSON.stringify(SESSION_PLAN_SCHEMA, null, 2), 'utf8');
+    const args = [
+      'exec',
+      '--ephemeral',
+      '--skip-git-repo-check',
+      '--ignore-user-config',
+      '--ignore-rules',
+      '--no-subagents',
+      '--sandbox',
+      'read-only',
+      '-m',
+      model,
+      '-c',
+      'model_reasoning_effort="low"',
+      '--output-schema',
+      schemaPath,
+      '-o',
+      outPath,
+      '-',
+    ];
+
+    await new Promise<void>((resolve, reject) => {
+      const child = execFile(
+        getCodexBinary(),
+        args,
+        { timeout: 60_000, maxBuffer: 4 * 1024 * 1024, windowsHide: true },
+        (error, _stdout, stderr) => {
+          if (error) reject(new Error(stderr?.trim() || error.message));
+          else resolve();
+        }
+      );
+      child.stdin?.write(prompt);
+      child.stdin?.end();
+    });
+
+    const raw = JSON.parse(await fs.readFile(outPath, 'utf8')) as {
+      title: string;
+      focusTag: string;
+      briefing: string;
+      winCondition: string;
+      scenarios: Array<{
+        title: string;
+        kind: CoachingSessionPlan['scenarios'][number]['kind'];
+        notation: string;
+        targetReps: number;
+        expectedDamage: number;
+        dummySetup: { action: string; guard: string; position: string; counterHit: boolean };
+        objective: string;
+        coachTip: string;
+      }>;
+    };
+
+    const id = `ai-session-${crypto.randomUUID().slice(0, 8)}`;
+    return {
+      id,
+      characterId: character.id,
+      title: raw.title,
+      rankTier: rank.tier as RankTierId,
+      rankRangeLabel: `${rank.name} Custom Session`,
+      minRankNumber: rank.number,
+      targetRankNumber: rank.number,
+      isAiGenerated: true,
+      focusTag: raw.focusTag,
+      briefing: raw.briefing,
+      winCondition: raw.winCondition,
+      scenarios: raw.scenarios.map((s, idx) => ({
+        id: `${id}-sc-${idx + 1}`,
+        ...s,
+      })),
+    };
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+  }
+}

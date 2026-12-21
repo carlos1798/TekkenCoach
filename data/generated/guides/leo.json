@@ -1,0 +1,1316 @@
+{
+  "id": "leo",
+  "name": "Leo",
+  "portraitUrl": "/fighters/leo.webp",
+  "archetype": "Balanced All-Rounder / KNK & BOK Stances",
+  "difficulty": "Intermediate",
+  "accentColor": "#0d9488",
+  "summary": "Leo Kliesen is an all-rounder in Tekken 8, thanks to being able to poke effectively, be an absolute menace at the wall and play a really frustrating keepout game/ hit and run style thanks to the character having a back step evasive tool with \"b3+4\", the character has a plethora of evasive tools and stances that all…",
+  "guideSource": "TekkenDocs Community Guide (v3.01.01)",
+  "guideAuthor": "AyoRichie, StrikeMist",
+  "guideVersion": "3.01.01",
+  "guideUpdated": "2026-7-18",
+  "strengths": [
+    "Incredible \"df2\"",
+    "Evasion: \"db3\", \"f2+3\", \"b3+4\", \"d1+2\"",
+    "Wide range of parries",
+    "Pressure at the wall with and without heat is obnoxious",
+    "\"Bok 3+4\" and \"f4\" are incredible attacks near the wall when paired with heat options"
+  ],
+  "weaknesses": [
+    "No single hit heat engager, limiting long combos and meaning some characters can deter mindless heat usage that they wouldn’t be able to against most other characters",
+    "Relying on slower tracking options to stay afloat leaves a lot of room to be interrupted by fast buttons, since Leo’s faster options are all pretty steppable",
+    "No jab string to mindlessly throw out and give your opponent something to fear in the neutral. Sidestep right will blow up Leo if they become careless with jab strings",
+    "Extremely hard to lock your opponent down without taking moderate risks in your + frames"
+  ],
+  "heatTips": [
+    "The options for Leo while in heat are really sublime. You can play a rushdown style by looping \"f4\"’s on your opponents guard threatening the heat smash or low powered up lightning glare move every single time, or you can loop + frames with the power of \"LTG f+2,4,3\" which can…",
+    "Leo’s heat doesn’t only go as far as just offense and wall situations, you can also take your foot off the gas and try and hit confirm a full launcher with \"db2,4\" at any point of your heat gauge which is extremely good when playing that hit and run style with Leo, \"LTG b3,1,2\"…"
+  ],
+  "frameTraps": [
+    {
+      "starter": "2,2",
+      "trap": "df+2"
+    },
+    {
+      "starter": "f,f,f+3",
+      "trap": "db+2,4"
+    },
+    {
+      "starter": "f+4",
+      "trap": "KNK.2"
+    },
+    {
+      "starter": "df+2+3",
+      "trap": "ws+3,1,2"
+    }
+  ],
+  "gameplan": [
+    "Leo Kliesen is an all-rounder in Tekken 8, thanks to being able to poke effectively, be an absolute menace at the wall and play a really frustrating keepout game/ hit and run style thanks to the character having a back step evasive tool…",
+    "Heat System: The options for Leo while in heat are really sublime. You can play a rushdown style by looping \"f4\"’s on your opponents guard threatening the heat smash or low powered up lightning glare move every single time, or you can loop + frames…",
+    "Incredible \"df2\""
+  ],
+  "keyMoves": [
+    {
+      "id": "leo-km-1",
+      "name": "f+2",
+      "notation": "f+2",
+      "hitLevel": "h",
+      "startup": "i14~16",
+      "onBlock": "0~+2",
+      "onHit": "+6",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "An incredible button at 14frames, tracking to Leo’s weakside, is +6 on hit, 0 on block and has really nice extensions, \"f2,4\" and \"f2,4, df\" with the 4 jailing and locking…",
+      "tip": "An incredible button at 14frames, tracking to Leo’s weakside, is +6 on hit, 0 on block and has really nice extensions, \"f2,4\" and \"f2,4, df\" with the 4 jailing and locking your opponent down at either +7 on hit or -1 on block giving Leo access to either…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-2",
+      "name": "Bei Zhan Juan Long Jiao",
+      "notation": "db+2,4",
+      "hitLevel": "m, h",
+      "startup": "i16~17, i24~26",
+      "onBlock": "-9~-7",
+      "onHit": "+12a (+3)",
+      "counterHit": null,
+      "damage": 40,
+      "damageText": "16, 24",
+      "properties": [
+        "Heat Engager",
+        "Low Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Range 2.5, hit confirmable Mid High Heat Engager, launcher in heat.",
+      "tip": "Range 2.5, hit confirmable Mid High Heat Engager, launcher in heat.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-3",
+      "name": "Yue Bu Si Quan",
+      "notation": "uf+2,1",
+      "hitLevel": "m, m",
+      "startup": "i18~21, i25~26",
+      "onBlock": "-8~-7",
+      "onHit": "+4",
+      "counterHit": "+32d",
+      "damage": 32,
+      "damageText": "15, 17",
+      "properties": [
+        "Low Crush",
+        "Safe"
+      ],
+      "purpose": "‘Safe’ normal hit launcher. Heat Burst connects for an easy pickup, or you can save Heat Burst by picking up with iws3.",
+      "tip": "‘Safe’ normal hit launcher. Heat Burst connects for an easy pickup, or you can save Heat Burst by picking up with iws3. Has counterplay, but you can transition into stance by doing \"uf2,d\" to opt for stance options, or just use uf2 by itself into mixup to…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-4",
+      "name": "Lei Zhang",
+      "notation": "qcf+1",
+      "hitLevel": "L",
+      "startup": "i18~19",
+      "onBlock": "-13~-12",
+      "onHit": "-1",
+      "counterHit": "+11",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "-1 on hit, -13 on block. +11 on counter hit, guaranteeing \"ws4,1+2\" heat engager, pseudo-homing",
+      "tip": "-1 on hit, -13 on block. +11 on counter hit, guaranteeing \"ws4,1+2\" heat engager, pseudo-homing",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-6",
+      "name": "Sheng Pao",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-13~-12",
+      "onHit": "+28a (+18)",
+      "counterHit": null,
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "Launcher"
+      ],
+      "purpose": "Situational tracking launcher. Tracks both ways when you are +5, not including Lili.",
+      "tip": "Situational tracking launcher. Tracks both ways when you are +5, not including Lili.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-7",
+      "name": "Gui Xi",
+      "notation": "df+2+3",
+      "hitLevel": "L",
+      "startup": "i21~22",
+      "onBlock": "-12~-11",
+      "onHit": "+5",
+      "counterHit": "+21a",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "High Crush",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "High crush counter hit launcher -12 on block, +5 on hit, and sets up Leo’s pretty solid full crouch options with \"ws 3,1,2\" being a solid frame trap with the option to go…",
+      "tip": "High crush counter hit launcher -12 on block, +5 on hit, and sets up Leo’s pretty solid full crouch options with \"ws 3,1,2\" being a solid frame trap with the option to go into stance from the second hit by pressing down and also \"ws3\" by itself usually…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-8",
+      "name": "Cuo Zhang",
+      "notation": "b+1+4",
+      "hitLevel": "h,l",
+      "startup": "i19, i2",
+      "onBlock": "-12~-10",
+      "onHit": "+3",
+      "counterHit": "+14",
+      "damage": 18,
+      "damageText": "6,12",
+      "properties": [],
+      "purpose": "+14 on counter hit and +15 vs Powercrushes",
+      "tip": "+14 on counter hit and +15 vs Powercrushes",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-10",
+      "name": "Lightning Spear",
+      "notation": "qcf+2,1",
+      "hitLevel": "m, m",
+      "startup": "i17, i18~19",
+      "onBlock": "-6~-5",
+      "onHit": "+10g",
+      "counterHit": "+59a",
+      "damage": 31,
+      "damageText": "14, 17",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Approaching safe mid mid CH crumple stun launcher on 2nd hit.Difficult to sidestep in neutral. +10 on hit with high pushback. -6 on block with parry situation.",
+      "tip": "Approaching safe mid mid CH crumple stun launcher on 2nd hit.Difficult to sidestep in neutral. +10 on hit with high pushback. -6 on block with parry situation. Wall crush is +22g, so you get a free wr3 or straight uninterruptible 50/50 mix",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-11",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "This tool comes with a plethora of extensions making it really difficult to guess what the Leo player is planning, whenever it’s thrown out \"1,2\", \"1,4\", \"1,2,4\", \"1,2,1\"…",
+      "tip": "This tool comes with a plethora of extensions making it really difficult to guess what the Leo player is planning, whenever it’s thrown out \"1,2\", \"1,4\", \"1,2,4\", \"1,2,1\", \"1,2,1,1\" and \"1,2,1,4\" all having solid uses from Leo’s fastest standing option makes…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-12",
+      "name": "Sao Tang Ti",
+      "notation": "d+4",
+      "hitLevel": "L",
+      "startup": "i16~17",
+      "onBlock": "-11~-10",
+      "onHit": "+0",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [],
+      "purpose": "i16, 0 on hit, -11 on block. Crucial low poke with great tracking, and a follow-up with \"d+4,2\", in which the follow-up can give Leo the install if 1+2 is input after the…",
+      "tip": "i16, 0 on hit, -11 on block. Crucial low poke with great tracking, and a follow-up with \"d+4,2\", in which the follow-up can give Leo the install if 1+2 is input after the attack connects on hit",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-13",
+      "name": "Yue Bu San Jing Ti",
+      "notation": "uf+4",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-13~-12",
+      "onHit": "+33a (+23)",
+      "counterHit": null,
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "Low Crush",
+        "Launcher"
+      ],
+      "purpose": "Low crushing launcher",
+      "tip": "Low crushing launcher",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-14",
+      "name": "Swallow Step",
+      "notation": "qcf+3+4",
+      "hitLevel": "m,m",
+      "startup": "i18~20 i22~24",
+      "onBlock": "-6~-4",
+      "onHit": "+13g",
+      "counterHit": null,
+      "damage": 26,
+      "damageText": "6,20",
+      "properties": [
+        "Homing",
+        "Low Crush",
+        "Safe"
+      ],
+      "purpose": "Flexible attack since you can use it after tools like heat smash +df f2,4df, knk 4df, f4df 1,4df, also after \"b3+4,df\" and then the input itself qcf3+4, which is +13 on hit…",
+      "tip": "Flexible attack since you can use it after tools like heat smash +df f2,4df, knk 4df, f4df 1,4df, also after \"b3+4,df\" and then the input itself qcf3+4, which is +13 on hit and -6 on block while being a true homing attack that can wall-splat by the wall",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-15",
+      "name": "Chuan Pao",
+      "notation": "df+3",
+      "hitLevel": "m",
+      "startup": "i17~19",
+      "onBlock": "-9~-7",
+      "onHit": "+6a (-3)",
+      "counterHit": "+27a (-9)",
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Homing",
+        "Safe",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Your standing mid homing attack that knocks down and is safe on block at -9. i17, which is huge since there will be times where \"qcf+3+4\" will be too slow for the situation…",
+      "tip": "Your standing mid homing attack that knocks down and is safe on block at -9. i17, which is huge since there will be times where \"qcf+3+4\" will be too slow for the situation, but df3 will suffice, giving away your turn in the process, but rightfully so",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "leo-km-16",
+      "name": "Xiang Long Shi Chong Tian Zhang",
+      "notation": "2,1",
+      "hitLevel": "h, h",
+      "startup": "i11, i16~17",
+      "onBlock": "-7~-6",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 21,
+      "damageText": "9, 12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A tool of Leo’s I’ve been raving about since season 1, with the 2 jab having a great hitbox, the follow-up having incredible tracking, just to get your opponent to not be…",
+      "tip": "A tool of Leo’s I’ve been raving about since season 1, with the 2 jab having a great hitbox, the follow-up having incredible tracking, just to get your opponent to not be able to mindlessly move around your movelist, but will force them to at least block…",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,4",
+      "name": "Lian Tan Jin Ji Du Li",
+      "damage": 22,
+      "damageText": "5, 17",
+      "notes": "Forces stance at +11. \"Knk 4\" and \"knk 3 \"become uninterruptible by jab and downjab, making this mixup more devastating than f4 on block · h, h · Hit +11",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,2",
+      "name": "He Zi Shou",
+      "damage": 15,
+      "damageText": "5, 10",
+      "notes": "At +8, you can threaten a lot more of the move list rather than just relying on a mix. Notable options are d4 and d1, since these options are unavoidable · h, h · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "standing",
+      "notation": "2,2",
+      "name": "Xiang Long Shi Ling Zhou",
+      "damage": 29,
+      "damageText": "9, 20",
+      "notes": "+6 and leaves you close enough to your opponent to attempt a hellsweep with db4,1. You can mix this sequence up by going for uf2,1 as a mid launcher, and if you want to catch powercrushes, go for b1+4 for a full launch. Notable frame traps are df1, standing 4, df4, df2, 1+3/2+4/uf1+2, and d4 · h, m · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "uf+1,2",
+      "name": "Chuan Chong Quan",
+      "damage": 33,
+      "damageText": "8, 25",
+      "notes": "Wall-splatting punisher that allows Leo to gain the character's unique install when 1+2 is pressed simultaneously \nDf4 punish for moves with too much pushback for uf1,2 to reach. Space for Leo’s strong whiff punishment to be a factor after it connects · h, m · Hit +37d (-21)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "b+2,1+2",
+      "name": "Er Lang Dan Shan",
+      "damage": 32,
+      "damageText": "11, 21",
+      "notes": "Heat engager and heat dash launcher, designed to punish your opponent very heavily if they take risks while you’re in heat. +8 and forces crouch outside of heat, dealing 32 damage · m, m · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "f+2,2",
+      "name": "Heng Da Er Lang Dan Shan",
+      "damage": 35,
+      "damageText": "14, 21",
+      "notes": "+8 high mid attack with a lot of pushback on hit, but does 35 damage, which is strong when heat launchers and Leo’s install is not available. However, you won’t be punishing with this very often due to heat and install being very common, still solid nonetheless · h, m · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Sheng Pao",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "Mid launcher with good range to start combos after blocking your opponent's risky attacks · m · Hit +28a (+18)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "uf+4",
+      "name": "Yue Bu San Jing Ti",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "Serves the same purpose as df2, but just with a bit less range · m · Hit +33a (+23)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 16,
+      "stance": "standing",
+      "notation": "db+2,4",
+      "name": "Bei Zhan Juan Long Jiao",
+      "damage": 40,
+      "damageText": "16, 24",
+      "notes": "Heat Engager and heat dash launcher. Incredible range and perfect for moves with insane pushback. This move also wall-splats point-blank and a little hit away from the wall · m, h · Hit +12a (+3)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 18,
+      "stance": "standing",
+      "notation": "uf+2,1",
+      "name": "Yue Bu Si Quan",
+      "damage": 32,
+      "damageText": "15, 17",
+      "notes": "Furthest range punish if you want to launch your opponent. Can convert this combo with a heat burst or a well-timed QCF3. Isn’t too many times you’ll be using this as a punish · m, m · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4,1+2",
+      "name": "Rising Bei Zhe Kao",
+      "damage": 26,
+      "damageText": "8, 18",
+      "notes": "26 damage (Heat Engager) + (Heat Dash mini combo) · m, m · Hit +4d",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1+2",
+      "name": "Le Kua Kao",
+      "damage": 25,
+      "damageText": "25",
+      "notes": "25 damage, +22. \"d2\" is completely unavoidable after this move connects. Mixup potential is really high here · m · Hit +22g",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1+2, 1+2",
+      "name": "ws+1+2, 1+2",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Preserves Heat, gives Install",
+      "verifiedSource": null
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Shang Bu Gua Shan",
+      "damage": 17,
+      "damageText": "17",
+      "notes": "Full combo · m · Hit +28a (+18)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "leo-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > b+1,4 > KNK.1+2 T! > dash > f+4 > KNK.df > CD.2,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+1,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "KNK.1+2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "KNK.df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "CD.2,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+2 | uf+4 | KNK.3 | f,f+4 | CH KNK.2 | CH d+2 | CH SS+1+2 | CH ub3.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-beg-2",
+      "name": "Beginner Staple · f,f+4,3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "f,f+4,3",
+      "fullNotation": "f,f+4,3 > f+2 > b+1,4 > KNK.1+2 T! > dash > f+4 > KNK.df > CD.2,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,f+4,3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+1,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "KNK.1+2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "KNK.df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "CD.2,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde f,f+4,3.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-beg-3",
+      "name": "Beginner Staple · BOK.2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "BOK.2",
+      "fullNotation": "BOK.2 > f+3 > b+1,1+2~D > BOK.1,2 T! > dash > f+4 > KNK.df > CD.2,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "BOK.2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+1,1+2~D",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BOK.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "KNK.df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "CD.2,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde BOK.2 | db+3.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-beg-4",
+      "name": "Beginner Staple · Low Parry",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "Low Parry",
+      "fullNotation": "Low Parry > b+1,4 > KNK.1,4~D > BOK.4 > KNK.df > CD.2,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Low Parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+1,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "KNK.1,4~D",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "BOK.4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "KNK.df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "CD.2,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde Low Parry.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > b+1,4 > KNK.1,4~D > BOK.4 > KNK.1+2 T! > dash > SSL > b+1+2,1+2,qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+1,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "KNK.1,4~D",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "BOK.4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "KNK.1+2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "SSL",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+1+2,1+2,qcf+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df+2 | uf+4 | KNK.3 | f,f+4 | CH KNK.2 | CH d+2 | CH SS+1+2 | CH ub3.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-opt-2",
+      "name": "Community BnB · f,f+4,3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "f,f+4,3",
+      "fullNotation": "f,f+4,3 > f+2 > b+1,1+2~D > BOK.1,2 T! > dash > b+1+2,1+2,qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,f+4,3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+1,1+2~D",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BOK.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+1+2,1+2,qcf+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde f,f+4,3.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-opt-3",
+      "name": "Community BnB · BOK.2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "BOK.2",
+      "fullNotation": "BOK.2 > f+3 > f+2 > b+1,1+2~D > BOK.1,2 T! > dash > b+1+2,1+2,qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "BOK.2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+1,1+2~D",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BOK.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+1+2,1+2,qcf+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde BOK.2 | db+3.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-opt-4",
+      "name": "Community BnB · Low Parry",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "Low Parry",
+      "fullNotation": "Low Parry > 4 > b+1,1+2~D > BOK.4 > KNK.1,4~D > BOK.2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Low Parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+1,1+2~D",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "BOK.4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "KNK.1,4~D",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "BOK.2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Low Parry.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-opt-5",
+      "name": "Community BnB · uf+2,1",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "uf+2,1",
+      "fullNotation": "uf+2,1 > HB > b+1,4 > KNK.1,4~D > BOK.1,2 T! > dash > b+1+2,1+2,qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+2,1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "HB",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+1,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "KNK.1,4~D",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BOK.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+1+2,1+2,qcf+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde uf+2,1.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "b+1,4",
+      "fullNotation": "b+1,4 > KNK.1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "b+1,4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "KNK.1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "b+1,4",
+      "fullNotation": "b+1,4 > KNK.3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "b+1,4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "KNK.3+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "b+1,4",
+      "fullNotation": "b+1,4 > KNK. > u+1 T! > BOK.1+2 > df+2+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "b+1,4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "KNK.",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "u+1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "BOK.1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 5",
+          "notation": "df+2+3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-mini-1",
+      "name": "Mini-Combo · d+1",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "d+1",
+      "fullNotation": "d+1 > uf+1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "d+1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH d+1.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-mini-2",
+      "name": "Mini-Combo · 4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "4",
+      "fullNotation": "4 > BOK.2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "BOK.2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH 4.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    },
+    {
+      "id": "leo-mini-3",
+      "name": "Mini-Combo · FC.df+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "FC.df+3",
+      "fullNotation": "FC.df+3 > BOK.2 | HB > 323 > BOK.1+2 > df+2+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "FC.df+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "BOK.2 | HB",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "323",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "BOK.1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "df+2+3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar FC.df+3.",
+      "source": "TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "leo-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,4)",
+      "notation": "1,4",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Leo: 1,4 (i10, 5, 17 dmg). Forces stance at +11. \"Knk 4\" and \"knk 3 \"become uninterruptible by jab and downjab, making this mixup more devastating than f4 on block · h, h · Hit +11.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 22
+    },
+    {
+      "id": "leo-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "f+2 (f+2)",
+      "notation": "f+2",
+      "targetReps": 3,
+      "explanation": "f+2 (h, i14~16, 0~+2 en bloque, 14 dmg). An incredible button at 14frames, tracking to Leo’s weakside, is +6 on hit, 0 on block and has really nice extensions, \"f2,4\" and \"f2,4, df\" with the 4 jailing and locking…",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "An incredible button at 14frames, tracking to Leo’s weakside, is +6 on hit, 0 on block and has really nice extensions, \"f2,4\" and \"f2,4, df\" with the 4 jailing ",
+      "expectedDamage": 14
+    },
+    {
+      "id": "leo-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i13 (uf+1,2)",
+      "notation": "uf+1,2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Leo: uf+1,2 (i13, 8, 25 dmg). Wall-splatting punisher that allows Leo to gain the character's unique install when 1+2 is pressed simultaneously \nDf4 punish for moves with too much pushback for uf1,2 to reach. Space for Leo’s strong whiff punishment to be a factor after it connects · h, m · Hit +37d (-21).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 33
+    },
+    {
+      "id": "leo-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4,1+2)",
+      "notation": "ws+4,1+2",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4,1+2 (i11, 8, 18 dmg). 26 damage (Heat Engager) + (Heat Dash mini combo) · m, m · Hit +4d.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 26
+    },
+    {
+      "id": "leo-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Bei Zhan Juan Long Jiao (db+2,4)",
+      "notation": "db+2,4",
+      "targetReps": 3,
+      "explanation": "db+2,4 (m, h, i16~17, i24~26, -9~-7 en bloque, 16, 24 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "The options for Leo while in heat are really sublime. You can play a rushdown style by looping \"f4\"’s on your opponents guard threatening the heat smash or low powered up lightning",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 40
+    },
+    {
+      "id": "leo-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > b+1,4 > KNK.1+2 T! > dash > f+4 > KNK.df > CD.2,4",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)): df+2 > b+1,4 > KNK.1+2 T! > dash > f+4 > KNK.df > CD.2,4.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df+2 | uf+4 | KNK.3 | f,f+4 | CH KNK.2 | CH d+2 | CH SS+1+2 | CH ub3.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "leo-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "b+1,4 > KNK.1+2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.01.01 (AyoRichie, StrikeMist)): b+1,4 > KNK.1+2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

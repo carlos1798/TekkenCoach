@@ -1,0 +1,1035 @@
+{
+  "id": "miary-zo",
+  "name": "Miary Zo",
+  "portraitUrl": "/fighters/miary-zo.webp",
+  "archetype": "Tekken 8 DLC Specialist / Dynamic Offense",
+  "difficulty": "Intermediate",
+  "accentColor": "#14b8a6",
+  "summary": "Miary is a versatile character that can be played in a variety of different ways. For beginners, she's a great starting point for learning how to play Tekken 8 as she has all the tools necessary for a well-rounded character.",
+  "guideSource": "TekkenDocs Community Guide (v3.01.01)",
+  "guideAuthor": "Koenji",
+  "guideVersion": "3.01.01",
+  "guideUpdated": "2026-06-23",
+  "strengths": [
+    "Heat increases the strength behind Miary’s poking ability, giving her more damage behind some of her best tools \"H.f,f+2,2\", \"H.uf3,2\" and \"H.u3,2\".",
+    "Very good at controlling space. With buttons \"df2\" and \"df4\", Miary can deploy a playstyle that easily makes her opponent second-guess themselves.",
+    "Has a unique affinity with stages unlike any other character in the game, she can steer her opponent towards nearby walls (\"f4,2\"), her generics and command throw (\"uf1+2\") can break floors and walls respectively, and…"
+  ],
+  "weaknesses": [
+    "Miary is paired with one of the worst backdashes in the game, which can hinder her ability to create space in situations other characters can.",
+    "BAO stance is one of the weaker stances in the game, with the opponent having options to interrupt the stance even in situations where it would be relatively safe for you to continue pushing some form of pressure, for…",
+    "Although equipped with relatively safe and strong neutral tools, she can struggle at times due to her main options being too slow (\"WR.3\"), extremely linear (\"Uf3\"), or very short (\"b2,3\")."
+  ],
+  "heatTips": [
+    "Activating heat with Miary gives her access to additional moves \"H.uf+3,2\" and \"H.u+3,2\".",
+    "Miary's Fighting God moves (\"f+4,2\", \"f,f+2\") are also buffed to do additional damage whilst having better properties.",
+    "Additionally, Miary gains a buff to Tromba (\"b+3+4\", \"u+3+4\", \"d+3+4\"), which allows her to enter her wall stick stance without the presence of a wall."
+  ],
+  "frameTraps": [
+    {
+      "starter": "1",
+      "trap": "1,2,2"
+    },
+    {
+      "starter": "wr+3",
+      "trap": "BAO.1,4"
+    },
+    {
+      "starter": "wr+2,1",
+      "trap": "MOR.1,2"
+    },
+    {
+      "starter": "u+1+2",
+      "trap": "ws+1,4"
+    }
+  ],
+  "gameplan": [
+    "Miary is a versatile character that can be played in a variety of different ways. For beginners, she's a great starting point for learning how to play Tekken 8 as she has all the tools necessary for a well-rounded character.",
+    "Heat System: Activating heat with Miary gives her access to additional moves \"H.uf+3,2\" and \"H.u+3,2\".",
+    "Heat increases the strength behind Miary’s poking ability, giving her more damage behind some of her best tools \"H.f,f+2,2\", \"H.uf3,2\" and \"H.u3,2\"."
+  ],
+  "keyMoves": [
+    {
+      "id": "miary-zo-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Miary's 1 jab is your average jab on block and hit, but is paired with some solid string options. \"1,1,2\" is her go-to 10 frame punish that transitions her into Morengy…",
+      "tip": "Miary's 1 jab is your average jab on block and hit, but is paired with some solid string options. \"1,1,2\" is her go-to 10 frame punish that transitions her into Morengy (MOR).",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-2",
+      "name": "Mid Check",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i13",
+      "onBlock": "-2",
+      "onHit": "+5",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Your go-to mid check, alongside being a solid poking option, df1 is equipped with \"df1,1\", a hefty extension that is one of her key transition options into MOR.",
+      "tip": "Your go-to mid check, alongside being a solid poking option, df1 is equipped with \"df1,1\", a hefty extension that is one of her key transition options into MOR.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-3",
+      "name": "Sifaka An'ala",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-7",
+      "onHit": "+34a (+24)",
+      "counterHit": null,
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "A generic safe launcher that doesn’t launch crouchers, having a safe df2 in this game is very strong and Miary's is no exception, df2 can be used aggressively against…",
+      "tip": "A generic safe launcher that doesn’t launch crouchers, having a safe df2 in this game is very strong and Miary's is no exception, df2 can be used aggressively against opponents on immediate timing to fish for a safe counter hit attempt, or it can be used…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-4",
+      "name": "Rano Masina",
+      "notation": "f,f+2,2",
+      "hitLevel": "m, m",
+      "startup": "i15~16, i22~23 i5 i5",
+      "onBlock": "-9",
+      "onHit": "+32a (+6)",
+      "counterHit": null,
+      "damage": 42,
+      "damageText": "14, 14,4,10",
+      "properties": [
+        "Chip Damage",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "A safe, multi-hitting move that’s similar to Jin’s demon paw, the safety behind the move makes it a great approach option and can be used as a free wallsplat attempt if your…",
+      "tip": "A safe, multi-hitting move that’s similar to Jin’s demon paw, the safety behind the move makes it a great approach option and can be used as a free wallsplat attempt if your opponent's back is against the wall.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-5",
+      "name": "Diavolana",
+      "notation": "d+3",
+      "hitLevel": "L",
+      "startup": "i20",
+      "onBlock": "-14",
+      "onHit": "+1",
+      "counterHit": "+12g",
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "A potential contender for one of the best poking lows in the game, almost hits at range 3, cannot be low parried, and on counter hit, it allows Miary to freely push pressure.",
+      "tip": "A potential contender for one of the best poking lows in the game, almost hits at range 3, cannot be low parried, and on counter hit, it allows Miary to freely push pressure.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-6",
+      "name": "Daka Varatra",
+      "notation": "df+4",
+      "hitLevel": "m",
+      "startup": "i16",
+      "onBlock": "-4",
+      "onHit": "+5",
+      "counterHit": "+57a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "One of Miary's best moves in her whole kit, the move is a counter hit launcher and can transition into MOR by holding forward; the magic, however, with this move is when you…",
+      "tip": "One of Miary's best moves in her whole kit, the move is a counter hit launcher and can transition into MOR by holding forward; the magic, however, with this move is when you don't transition into MOR, df+4 will naturally create a gap between you and your…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-7",
+      "name": "Tora-bato",
+      "notation": "u+1+2",
+      "hitLevel": "m",
+      "startup": "i22",
+      "onBlock": "+4",
+      "onHit": "+13c",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Floor Break",
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "A jumping mid that advances Miary forward, allowing her to further push her pressure at an advantage (+4) from crouching.",
+      "tip": "A jumping mid that advances Miary forward, allowing her to further push her pressure at an advantage (+4) from crouching. On hit, it allows for Miary to combo into \"ws1,4\", which is a heat engager.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-8",
+      "name": "Hazavana",
+      "notation": "u+3",
+      "hitLevel": "m",
+      "startup": "i17~18",
+      "onBlock": "-9",
+      "onHit": "+27g",
+      "counterHit": "+40a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A jumping tail swipe that's safe on block. This move is severely underrated and arguably one of Miary’s best moves in her toolkit even after being nerfed in Season 3.",
+      "tip": "A jumping tail swipe that's safe on block. This move is severely underrated and arguably one of Miary’s best moves in her toolkit even after being nerfed in Season 3.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-9",
+      "name": "b+2,3",
+      "notation": "b+2,3",
+      "hitLevel": "h, h",
+      "startup": "i13, i18~19",
+      "onBlock": "-9",
+      "onHit": "+2",
+      "counterHit": null,
+      "damage": 26,
+      "damageText": "10, 16",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A fast, double-hitting high that is jailing, preventing the opponent from ducking after blocking the first hit. You can also transition into MOR after the second hit.",
+      "tip": "A fast, double-hitting high that is jailing, preventing the opponent from ducking after blocking the first hit. You can also transition into MOR after the second hit. On hit, Miary is at the same amount of advantage as you would be after connecting \"1,1,2\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-10",
+      "name": "3,1",
+      "notation": "3,1",
+      "hitLevel": "m, m",
+      "startup": "i13~14, i18~19",
+      "onBlock": "-10",
+      "onHit": "+1",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "12, 10",
+      "properties": [],
+      "purpose": "A safe go to double mid check. On the surface, 3,1 can seem unassuming. On hit, you barely have any advantage (+1), and it’s punishable on block (-10).",
+      "tip": "A safe go to double mid check. On the surface, 3,1 can seem unassuming. On hit, you barely have any advantage (+1), and it’s punishable on block (-10).",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-11",
+      "name": "Daka Rahona",
+      "notation": "b+4",
+      "hitLevel": "m",
+      "startup": "i19",
+      "onBlock": "-2",
+      "onHit": "+22a (+13)",
+      "counterHit": "+39a",
+      "damage": 19,
+      "damageText": "19",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A safe, swiping kick from her pole that has strong tracking properties against opponents trying to move left, whilst having slight jumping properties.",
+      "tip": "A safe, swiping kick from her pole that has strong tracking properties against opponents trying to move left, whilst having slight jumping properties. On counter hit, b+4 will knockdown for a free follow-up with \"d+1+2\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-12",
+      "name": "Dandrok'ady",
+      "notation": "d+1+2",
+      "hitLevel": "M",
+      "startup": "i19~20",
+      "onBlock": "-17",
+      "onHit": "+35a (+25)",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Tornado",
+        "Chip Damage",
+        "High Crush",
+        "Launcher"
+      ],
+      "purpose": "Miary’s ogre horn flip, a strong launcher you could rip out in neutral if you don't care about risk, but your mileage will vary in how useful that would be given that it's…",
+      "tip": "Miary’s ogre horn flip, a strong launcher you could rip out in neutral if you don't care about risk, but your mileage will vary in how useful that would be given that it's launch punishable.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-13",
+      "name": "Fanasin'ny Mpamsavy",
+      "notation": "f+3+4,2",
+      "hitLevel": "m, m",
+      "startup": "i18, i29~30",
+      "onBlock": "-20",
+      "onHit": "+64a (+48)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "10, 20",
+      "properties": [
+        "Tornado",
+        "Chip Damage",
+        "Low Crush",
+        "Launcher"
+      ],
+      "purpose": "A long-range punisher that flings Miary forward, instantly tornadoing her opponent. This move is very strong if you can hone in on using it for its specific block punish…",
+      "tip": "A long-range punisher that flings Miary forward, instantly tornadoing her opponent. This move is very strong if you can hone in on using it for its specific block punish niches or even in whiff punish situations if you're confident in your abilities!",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "miary-zo-km-14",
+      "name": "Maritoa Afo",
+      "notation": "db+1+2",
+      "hitLevel": "h",
+      "startup": "i18",
+      "onBlock": "+3",
+      "onHit": "+13c",
+      "counterHit": null,
+      "damage": 18,
+      "damageText": "18",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "A spinning arm swipe that has strong tracking against opponents who are trying to step right against her.",
+      "tip": "A spinning arm swipe that has strong tracking against opponents who are trying to step right against her. On block, this move leaves you advantageous (+3), and on hit, you’re given a free heat engager follow-up with \"3,2\".",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,1,2",
+      "name": "Mandihy ny Aye-aye",
+      "damage": 22,
+      "damageText": "5, 5, 4,8",
+      "notes": "Transitions into MOR for a mixup. · h, h, h,h · Hit +2",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "standing",
+      "notation": "2,2",
+      "name": "Lefon'aina",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "More damage than i10, wall splats. · h, h · Hit +14d",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "b+1,4",
+      "name": "Vavaky ny Avana",
+      "damage": 31,
+      "damageText": "10, 21",
+      "notes": "wall splats. · h, h · Hit +16a (-1)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "3,2",
+      "name": "Basy Lelafo",
+      "damage": 32,
+      "damageText": "12, 20",
+      "notes": "Heat engager punish, wall splats. · m, h · Hit +24a (+14)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "f+1+2,1+2,3+4",
+      "name": "Oram-Baratra",
+      "damage": 30,
+      "damageText": "3,3, 3,2,2, 5,12",
+      "notes": "Slightly less damage than \"3,2\" but can be done to avoid spending heat. · m,m, m,m,m, m,m · Hit +6a (-11)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Sifaka An'ala",
+      "damage": 12,
+      "damageText": "12",
+      "notes": "Safe generic launcher, doesn't launch crouching targets · m · Hit +34a (+24)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "uf+4",
+      "name": "uf+4",
+      "damage": 10,
+      "damageText": "10",
+      "notes": "Launches crouches, but instant tornadoes. · m · Hit -7s",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 17,
+      "stance": "standing",
+      "notation": "qcf+1",
+      "name": "Ranomandry",
+      "damage": 25,
+      "damageText": "25",
+      "notes": "Long-range whiff punisher that can punish Paul's deathfist (qcf+2) · m · Hit +25a (+15)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 18,
+      "stance": "standing",
+      "notation": "f+3+4,2",
+      "name": "Fanasin'ny Mpamsavy",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "Super long range whiff punisher that can easily punish moves like Bear ff+2 · m, m · Hit +64a (+48)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Toe Smash",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "m · Hit +7",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,4",
+      "name": "Volamena Roa",
+      "damage": 32,
+      "damageText": "12, 20",
+      "notes": "Heat engager punish, wall splats. · m, m · Hit +18a (+9)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Daroka Henjana",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "Launcher. · m · Hit +32a (+22)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "miary-zo-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > u+3 > df+4,f > MOR.u+1+2 > 4,4 > BAO.2 > B+3,4,2f > MOR.1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "u+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "MOR.u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "4,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "BAO.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "B+3,4,2f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "MOR.1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+2 | Ws+2 | CH df+4 | CH SS.2 | CH WS.3 | d1+2 | CH d2 | MOR.1+2.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "miary-zo-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > u+3 > df+4,f > MOR.u+1+2 > 4,4 > BAO.2 > B+3,4,2f > db > uf+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "u+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "MOR.u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "4,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "BAO.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "B+3,4,2f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "db",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df+2 | Ws+2 | CH df+4 | CH SS.2 | CH WS.3 | d1+2 | CH d2 | MOR.1+2.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "miary-zo-opt-2",
+      "name": "Community BnB · uf+3+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "uf+3+4",
+      "fullNotation": "uf+3+4 > df+4,f > MOR.1,4 > BAO.4 > b+3,4,2f > db > uf+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+4,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "MOR.1,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "BAO.4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "b+3,4,2f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "db",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde uf3+4.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "miary-zo-opt-3",
+      "name": "Community BnB · uf+4,4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "uf+4,4",
+      "fullNotation": "uf+4,4 > f,f+3 > df+4f > MOR.u+1+2 > dash b+3,4,2f > db > uf+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+4,4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f,f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "MOR.u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash b+3,4,2f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "db",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde uf+4,4 | CH b1,4.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "miary-zo-opt-4",
+      "name": "Community BnB · MOR.2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "MOR.2",
+      "fullNotation": "MOR.2 > f,f+3 > df+4f > MOR.u+1+2 > dash b+3,4,2f > db > uf+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "MOR.2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f,f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "MOR.u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash b+3,4,2f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "db",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH MOR.2.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "miary-zo-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "1",
+      "fullNotation": "1 > df+1 > f+3+4,3+4,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "df+1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "f+3+4,3+4,1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "miary-zo-wall-2",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "d+1+2",
+      "fullNotation": "d+1+2 > 1 > 3,1,(delay)2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "d+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "3,1,(delay)2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "miary-zo-mini-1",
+      "name": "Mini-Combo · f+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f+2",
+      "fullNotation": "f+2 > qcf+1 > | > b+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar f2 (Sabaki).",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "miary-zo-mini-2",
+      "name": "Mini-Combo · db+1+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "db+1+2",
+      "fullNotation": "db+1+2 > 3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "db+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar db1+2.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    },
+    {
+      "id": "miary-zo-mini-3",
+      "name": "Mini-Combo · wr+2,1~f",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "wr+2,1~f",
+      "fullNotation": "wr+2,1~f > MOR.1+2b",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "wr+2,1~f",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "MOR.1+2b",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar WR.2,1~f.",
+      "source": "TekkenDocs Guide v3.01.01 (Koenji)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "miary-zo-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,1,2)",
+      "notation": "1,1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Miary Zo: 1,1,2 (i10, 5, 5, 4,8 dmg). Transitions into MOR for a mixup. · h, h, h,h · Hit +2.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 22
+    },
+    {
+      "id": "miary-zo-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, +1 en bloque, 5 dmg). Miary's 1 jab is your average jab on block and hit, but is paired with some solid string options. \"1,1,2\" is her go-to 10 frame punish that transitions her into Morengy…",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Miary's 1 jab is your average jab on block and hit, but is paired with some solid string options. \"1,1,2\" is her go-to 10 frame punish that transitions her into",
+      "expectedDamage": 5
+    },
+    {
+      "id": "miary-zo-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (b+1,4)",
+      "notation": "b+1,4",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Miary Zo: b+1,4 (i12, 10, 21 dmg). wall splats. · h, h · Hit +16a (-1).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 31
+    },
+    {
+      "id": "miary-zo-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4)",
+      "notation": "ws+4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4 (i11, 15 dmg). m · Hit +7.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 15
+    },
+    {
+      "id": "miary-zo-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Basy Lelafo (3,2)",
+      "notation": "3,2",
+      "targetReps": 3,
+      "explanation": "3,2 (m, h, i13~14, i26~28, -6 en bloque, 12, 20 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Activating heat with Miary gives her access to additional moves \"H.uf+3,2\" and \"H.u+3,2\".",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 32
+    },
+    {
+      "id": "miary-zo-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > u+3 > df+4,f > MOR.u+1+2 > 4,4 > BAO.2 > B+3,4,2f > MOR.1,2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.01.01 (Koenji)): df+2 > u+3 > df+4,f > MOR.u+1+2 > 4,4 > BAO.2 > B+3,4,2f > MOR.1,2.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df+2 | Ws+2 | CH df+4 | CH SS.2 | CH WS.3 | d1+2 | CH d2 | MOR.1+2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "miary-zo-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "1 > df+1 > f+3+4,3+4,1+2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.01.01 (Koenji)): 1 > df+1 > f+3+4,3+4,1+2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

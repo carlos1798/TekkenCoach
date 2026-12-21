@@ -1,0 +1,911 @@
+{
+  "id": "fahkumram",
+  "name": "Fahkumram",
+  "portraitUrl": "/fighters/fahkumram.webp",
+  "archetype": "Muay Thai Range / Guard Break & Mixups",
+  "difficulty": "Intermediate",
+  "accentColor": "#b91c1c",
+  "summary": "Fahkumram is a character with clear strengths and weaknesses. He has an unique design that requires a unique concept in terms of movement and mix-ups. You will need to learn how to side STEP ( not side WALK) with this character.",
+  "guideSource": "TekkenDocs Community Guide (v3.00.02)",
+  "guideAuthor": "Leemishima",
+  "guideVersion": "3.00.02",
+  "guideUpdated": "2026-04-24",
+  "strengths": [
+    "Best range in the game",
+    "Big damage",
+    "Good tracking to stop opponents from sidewalking and sidestepping"
+  ],
+  "weaknesses": [
+    "Bad sidewalk",
+    "Bad frames on lows",
+    "Risky mix-ups"
+  ],
+  "heatTips": [
+    "Gets access to his Garuda install, with moves like \"GRF df+3+4,3\" and \"GRF f+2,1,2\"",
+    "Guard breaks on \"3,4~3*\" (hold) and \"4,3~4*\" (hold) into rama stance"
+  ],
+  "frameTraps": [
+    {
+      "starter": "1",
+      "trap": "1,1"
+    },
+    {
+      "starter": "f,f,f+3",
+      "trap": "3"
+    },
+    {
+      "starter": "f,f+3",
+      "trap": "df+3+4"
+    },
+    {
+      "starter": "3,4~4",
+      "trap": "d+2"
+    }
+  ],
+  "gameplan": [
+    "Fahkumram is a character with clear strengths and weaknesses. He has an unique design that requires a unique concept in terms of movement and mix-ups. You will need to learn how to side STEP ( not side WALK) with this character.",
+    "Heat System: Gets access to his Garuda install, with moves like \"GRF df+3+4,3\" and \"GRF f+2,1,2\"",
+    "Best range in the game"
+  ],
+  "keyMoves": [
+    {
+      "id": "fahkumram-km-1",
+      "name": "Ayutthaya",
+      "notation": "3",
+      "hitLevel": "m",
+      "startup": "i13",
+      "onBlock": "-9",
+      "onHit": "+2",
+      "counterHit": "+9",
+      "damage": 11,
+      "damageText": "11",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "13 f mid poke with great range and follow-ups, \"3, 1\" is mid high combo and is +7 on hit. It is the best follow up if the oponent dosen't duck.",
+      "tip": "13 f mid poke with great range and follow-ups, \"3, 1\" is mid high combo and is +7 on hit. It is the best follow up if the oponent dosen't duck. \"3, 4~3\" is a mid mid counter hit combo with good damage.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-2",
+      "name": "Heavy Middle Kick",
+      "notation": "3+4",
+      "hitLevel": "m",
+      "startup": "i18~19",
+      "onBlock": "-9",
+      "onHit": "+18a (+9)",
+      "counterHit": "+58a",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Safe",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "18 f mid, great tracking to the left. Counter hit launcher and wallsplat",
+      "tip": "18 f mid, great tracking to the left. Counter hit launcher and wallsplat",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-3",
+      "name": "Aiyara",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-3",
+      "onHit": "+6",
+      "counterHit": null,
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "15 f mid, tracking to the left with follow-ups like \"df+1,4\", \"df+1,4~3\", and \"df+1,4~4\"",
+      "tip": "15 f mid, tracking to the left with follow-ups like \"df+1,4\", \"df+1,4~3\", and \"df+1,4~4\"",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-4",
+      "name": "Crushing Middle",
+      "notation": "df+4",
+      "hitLevel": "m",
+      "startup": "i16",
+      "onBlock": "-6",
+      "onHit": "+3",
+      "counterHit": null,
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "16 f mid, great range, tracking to the right and follow-ups with \"df+4,1\" (safe high) and \"df+4,3\" (-12 mid)",
+      "tip": "16 f mid, great range, tracking to the right and follow-ups with \"df+4,1\" (safe high) and \"df+4,3\" (-12 mid)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-5",
+      "name": "Lashing Squall",
+      "notation": "b,f+4",
+      "hitLevel": "h",
+      "startup": "i18~19",
+      "onBlock": "+6",
+      "onHit": "+47a",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Normal launcher with great range and great tracking to the right",
+      "tip": "Normal launcher with great range and great tracking to the right",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-6",
+      "name": "Rumbling Thunder",
+      "notation": "d+4",
+      "hitLevel": "L",
+      "startup": "i14",
+      "onBlock": "-15",
+      "onHit": "-4",
+      "counterHit": "+0d",
+      "damage": 18,
+      "damageText": "18",
+      "properties": [],
+      "purpose": "Fast low, -15 on block and -4 on hit, with great range, great tracking. It hits grounded, and transitions to a throw on counter-hit",
+      "tip": "Fast low, -15 on block and -4 on hit, with great range, great tracking. It hits grounded, and transitions to a throw on counter-hit",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-7",
+      "name": "Flash Channel",
+      "notation": "f,f+3",
+      "hitLevel": "L",
+      "startup": "i21",
+      "onBlock": "-14",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [],
+      "purpose": "Low with great range. -14 on block and +4 on hit. Tracks to the left and htst grounded",
+      "tip": "Low with great range. -14 on block and +4 on hit. Tracks to the left and htst grounded",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-8",
+      "name": "Thundershock Kick",
+      "notation": "b+3",
+      "hitLevel": "h",
+      "startup": "i16~17",
+      "onBlock": "-7",
+      "onHit": "+15a (+6)",
+      "counterHit": null,
+      "damage": 27,
+      "damageText": "27",
+      "properties": [
+        "Heat Engager",
+        "Homing",
+        "Chip Damage",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Fast high homing, heat engager, and wall splats",
+      "tip": "Fast high homing, heat engager, and wall splats",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-9",
+      "name": "Lightning Elbow",
+      "notation": "d+1",
+      "hitLevel": "M",
+      "startup": "i18~19",
+      "onBlock": "-5",
+      "onHit": "+8c",
+      "counterHit": "+13c",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Mid. Combo on counter hit with \"ws 1,2\". Can not be parried and hits grounded",
+      "tip": "Mid. Combo on counter hit with \"ws 1,2\". Can not be parried and hits grounded",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-10",
+      "name": "Gale Force",
+      "notation": "f,f,f+3",
+      "hitLevel": "m",
+      "startup": "i19~22",
+      "onBlock": "+6",
+      "onHit": "+15a (+5)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "30",
+      "properties": [
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "mid +6. Great range, wallsplats, and can not be parried",
+      "tip": "mid +6. Great range, wallsplats, and can not be parried",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-11",
+      "name": "Heavy Teep",
+      "notation": "b+3+4",
+      "hitLevel": "m",
+      "startup": "i17~18",
+      "onBlock": "-13",
+      "onHit": "+3",
+      "counterHit": "+33d (+25)",
+      "damage": 22,
+      "damageText": "22",
+      "properties": [],
+      "purpose": "Mid with an amazing range, -13 on block. Counter-hit combo with \"ff+1+2\" or \"f+2,1\" ( with install \"GRF f+2,1,2\" )",
+      "tip": "Mid with an amazing range, -13 on block. Counter-hit combo with \"ff+1+2\" or \"f+2,1\" ( with install \"GRF f+2,1,2\" )",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "fahkumram-km-13",
+      "name": "Erawan Tusk",
+      "notation": "uf+3",
+      "hitLevel": "m",
+      "startup": "i14~15",
+      "onBlock": "-14",
+      "onHit": "+9a (+0)",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Heat Engager",
+        "Low Crush",
+        "Launcher"
+      ],
+      "purpose": "14 frame startup and great range",
+      "tip": "14 frame startup and great range",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,4",
+      "name": "Jab > High Kick",
+      "damage": 22,
+      "damageText": "5, 17",
+      "notes": "22 dmg +8 · h, h · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "2,1",
+      "name": "Double Elbow Strike",
+      "damage": 33,
+      "damageText": "13, 20",
+      "notes": "33 dmg wall splat knd · h, h · Hit +15a (+6)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "3,1",
+      "name": "3,1",
+      "damage": 23,
+      "damageText": "11, 12",
+      "notes": "mid 23 dmg +7 great range · m, h · Hit +7",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "b+1",
+      "name": "Surging Elbow",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "great range combo with ff1+2 · m · Hit +34a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2,3",
+      "name": "Searing High Switch",
+      "damage": 21,
+      "damageText": "10, 11",
+      "notes": "mid high launcher on hit · m, h · Hit +52cs",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Toe Smash",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "generic ws4 · m · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "Khorat Combination",
+      "damage": 37,
+      "damageText": "12, 25",
+      "notes": "heat enganger wall splat · m, h · Hit +20a (11)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "ws+2,4",
+      "name": "Demonbreaker",
+      "damage": 33,
+      "damageText": "13, 20",
+      "notes": "combo with ff 1+2 and wall splat · m, m · Hit +34a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+3",
+      "name": "Sumeru Knee",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "ws launcher · m · Hit +55a",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "fahkumram-beg-1",
+      "name": "Beginner Staple · df+2,3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2,3",
+      "fullNotation": "df+2,3 > b+1 > d+3,4,3~4 > uf+4 T!",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2,3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+3,4,3~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "uf+4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+2,3.",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    },
+    {
+      "id": "fahkumram-beg-2",
+      "name": "Beginner Staple · df+2,3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2,3",
+      "fullNotation": "df+2,3 > 3,4~4 > 3,4~4 > uf+4 T!",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2,3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3,4~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "3,4~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "uf+4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+2,3.",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    },
+    {
+      "id": "fahkumram-opt-1",
+      "name": "Community BnB · df+2,3",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "df+2,3",
+      "fullNotation": "df+2,3 > df+3~4 > b+1 > d+3,4,3~4 > uf+4 T!",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2,3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+3~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "d+3,4,3~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "uf+4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df+2,3.",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    },
+    {
+      "id": "fahkumram-opt-2",
+      "name": "Community BnB · ws+3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+3",
+      "fullNotation": "ws+3 > df+3~4 > 3,4~4 > dash > 3,4~4 > uf+4 T!",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+3~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "3,4~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "3,4~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "uf+4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde WS 3.",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    },
+    {
+      "id": "fahkumram-opt-3",
+      "name": "Community BnB · b,f+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "b,f+4",
+      "fullNotation": "b,f+4 > df+3~4 > 3,4~4 > dash > 3,4~4 > dash > 3,4~3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b,f+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+3~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "3,4~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "3,4~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,4~3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde b,f+4.",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    },
+    {
+      "id": "fahkumram-opt-4",
+      "name": "Community BnB · 3+4",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "3+4",
+      "fullNotation": "3+4 > df+3~4 > 3,4~4 > dash > b+4 f+3,2,4~3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+3~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "3,4~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+4 f+3,2,4~3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH 3+4.",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    },
+    {
+      "id": "fahkumram-wall-2",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "uf+4 T!",
+      "fullNotation": "uf+4 T! > b+4,3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Tornado (T!)",
+          "notation": "uf+4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "b+4,3,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    },
+    {
+      "id": "fahkumram-wall-3",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "3,1",
+      "fullNotation": "3,1 > uf+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "3,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "uf+3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    },
+    {
+      "id": "fahkumram-mini-1",
+      "name": "Mini-Combo · b+1",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "b+1",
+      "fullNotation": "b+1 > ff+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "ff+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar b+1.",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    },
+    {
+      "id": "fahkumram-mini-2",
+      "name": "Mini-Combo · ws+2,4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ws+2,4",
+      "fullNotation": "ws+2,4 > ff+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2,4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "ff+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar WS 2,4.",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    },
+    {
+      "id": "fahkumram-mini-3",
+      "name": "Mini-Combo · FC df+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "FC df+2",
+      "fullNotation": "FC df+2 > ff+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "FC df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "ff+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH FC df+2 .",
+      "source": "TekkenDocs Guide v3.00.02 (Leemishima)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "fahkumram-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,4)",
+      "notation": "1,4",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Fahkumram: 1,4 (i10, 5, 17 dmg). 22 dmg +8 · h, h · Hit +8.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 22
+    },
+    {
+      "id": "fahkumram-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Ayutthaya (3)",
+      "notation": "3",
+      "targetReps": 3,
+      "explanation": "3 (m, i13, -9 en bloque, 11 dmg). 13 f mid poke with great range and follow-ups, \"3, 1\" is mid high combo and is +7 on hit. It is the best follow up if the oponent dosen't duck.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "13 f mid poke with great range and follow-ups, \"3, 1\" is mid high combo and is +7 on hit. It is the best follow up if the oponent dosen't duck. \"3, 4~3\" is a mi",
+      "expectedDamage": 11
+    },
+    {
+      "id": "fahkumram-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (2,1)",
+      "notation": "2,1",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Fahkumram: 2,1 (i12, 13, 20 dmg). 33 dmg wall splat knd · h, h · Hit +15a (+6).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 33
+    },
+    {
+      "id": "fahkumram-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4)",
+      "notation": "ws+4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4 (i11, 20 dmg). generic ws4 · m · Hit +5.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 20
+    },
+    {
+      "id": "fahkumram-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Thundershock Kick (b+3)",
+      "notation": "b+3",
+      "targetReps": 3,
+      "explanation": "b+3 (h, i16~17, -7 en bloque, 27 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Gets access to his Garuda install, with moves like \"GRF df+3+4,3\" and \"GRF f+2,1,2\"",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 27
+    },
+    {
+      "id": "fahkumram-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2,3",
+      "notation": "df+2,3 > b+1 > d+3,4,3~4 > uf+4 T!",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.00.02 (Leemishima)): df+2,3 > b+1 > d+3,4,3~4 > uf+4 T!.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df+2,3.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "fahkumram-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Tornado)",
+      "notation": "uf+4 T! > b+4,3,2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.00.02 (Leemishima)): uf+4 T! > b+4,3,2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

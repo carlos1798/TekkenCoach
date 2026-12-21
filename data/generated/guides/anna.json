@@ -1,0 +1,1344 @@
+{
+  "id": "anna",
+  "name": "Anna Williams",
+  "portraitUrl": "/fighters/anna.webp",
+  "archetype": "High-Risk 50/50 / Stance Mixup",
+  "difficulty": "Intermediate",
+  "accentColor": "#dc2626",
+  "summary": "Anna Williams is an oppressive, well-rounded character with a devastating 50/50 mix-up game, strong pokes, and great lockdown tools. Anna’s main gameplay is to overwhelm the opponent with her offensive pokes and pressure, while also making them guess with her numerous 50/50 launchers.",
+  "guideSource": "TekkenDocs Community Guide (v3.00.02)",
+  "guideAuthor": "Joi",
+  "guideVersion": "3.00.02",
+  "guideUpdated": "2026-05-08",
+  "strengths": [
+    "Pokes: Anna's pokes are quick, safe, oppressive, and leave her very + on hit.",
+    "50/50: Anna has strong 50/50 launchers through her FC that give her a big reward if the opponent guesses wrong",
+    "Lockdown: Anna has strong tools that keep the opponent at bay while she continues initiating offense. Many of her moves force the opponent to stay in crouch.",
+    "Damage: Anna has very high damaging combos and strings"
+  ],
+  "weaknesses": [
+    "Most of Anna's key pokes, and moves in CJM and FC are steppable to the left. Hammer Chance strings are steppable to the right (with the exception of \"HAM3\" and \"HAM4\")",
+    "Below-average punishment",
+    "Lacks CH launchers and guaranteed followups on CH",
+    "Struggles against characters with strong and quick parries, strong movement, and quick WS launchers"
+  ],
+  "heatTips": [
+    "Anna's heat system quite literally \"overbuffs\" her moves and strings that involve her using her bazooka. Some strings make her fire more bazooka shots and become safe on block (\"H. CJM 3,2\", \"H. WR3,2\", \"H. 1,2,1,2\"). Other moves in heat give her a bazooka extension (\"H."
+  ],
+  "frameTraps": [
+    {
+      "starter": "df+4",
+      "trap": "db+2"
+    },
+    {
+      "starter": "SS3",
+      "trap": "b+2,2"
+    },
+    {
+      "starter": "HAM 1",
+      "trap": "db+2"
+    },
+    {
+      "starter": "CJM1+2",
+      "trap": "ws+3"
+    }
+  ],
+  "gameplan": [
+    "Anna Williams is an oppressive, well-rounded character with a devastating 50/50 mix-up game, strong pokes, and great lockdown tools. Anna’s main gameplay is to overwhelm the opponent with her offensive pokes and pressure, while also making…",
+    "Heat System: Anna's heat system quite literally \"overbuffs\" her moves and strings that involve her using her bazooka. Some strings make her fire more bazooka shots and become safe on block (\"H. CJM 3,2\", \"H. WR3,2\", \"H. 1,2,1,2\").",
+    "Pokes: Anna's pokes are quick, safe, oppressive, and leave her very + on hit."
+  ],
+  "keyMoves": [
+    {
+      "id": "anna-km-1",
+      "name": "Uppercut Jab",
+      "notation": "df+1,2",
+      "hitLevel": "m, h",
+      "startup": "i13~14, i16",
+      "onBlock": "-5",
+      "onHit": "+2",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "10, 10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Anna's most important poke tool. It is an i13 jailing mid, high string that can transition to Hammer Chance, or can be extended with \"DF1,2,4\", or \"DF1,2,3\".",
+      "tip": "Anna's most important poke tool. It is an i13 jailing mid, high string that can transition to Hammer Chance, or can be extended with \"DF1,2,4\", or \"DF1,2,3\". \"DF 1,2\" is -5 on block but becomes 0 on block when transitioning to HAM by holding forward.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-2",
+      "name": "2",
+      "notation": "2",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "-3",
+      "onHit": "+3",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "An incredibly useful i10 high poke that has various extensions and can quickly transition to HAM. In Season 3, \"2\" lost its CH property and CH follow-ups when she uses her…",
+      "tip": "An incredibly useful i10 high poke that has various extensions and can quickly transition to HAM. In Season 3, \"2\" lost its CH property and CH follow-ups when she uses her extensions and transitions to HAM, but it retained everything else, including its…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-3",
+      "name": "Right Low Kick > Back Spin Chop",
+      "notation": "d+4,1",
+      "hitLevel": "l, h",
+      "startup": "i12, i25",
+      "onBlock": "+0",
+      "onHit": "+6",
+      "counterHit": "+11",
+      "damage": 16,
+      "damageText": "6, 10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A very useful low-high string to interrupt aggressive opponents and initiate offense. \"D4\" itself is an i12 high crushing low that was left unchanged in Season 3.",
+      "tip": "A very useful low-high string to interrupt aggressive opponents and initiate offense. \"D4\" itself is an i12 high crushing low that was left unchanged in Season 3.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-4",
+      "name": "Scorned Mistress",
+      "notation": "db+4",
+      "hitLevel": "L",
+      "startup": "i17~18",
+      "onBlock": "-13",
+      "onHit": "+6",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [],
+      "purpose": "One of the few lows that Anna has that isn't launch punishable on block. In Season 3, it lost its CH property, but retained everything else.",
+      "tip": "One of the few lows that Anna has that isn't launch punishable on block. In Season 3, it lost its CH property, but retained everything else. It is an i17 low that has decent range, decent tracking to the right, is -13 on block, and +6 on hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-5",
+      "name": "Ocelot Claw",
+      "notation": "db+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-9",
+      "onHit": "+8g",
+      "counterHit": "+36a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "The definition of \"low risk-high reward\": This mid poke is i15 that is -9 on block with decent range.",
+      "tip": "The definition of \"low risk-high reward\": This mid poke is i15 that is -9 on block with decent range. \"DB2\" is also one of only a few moves that transitions to Pleasure Time, albeit on hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-6",
+      "name": "Left Right Slap",
+      "notation": "1,2",
+      "hitLevel": "h, h",
+      "startup": "i10, i10",
+      "onBlock": "-3",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "5, 8",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Anna's second important i10 poke. \"1,2\" itself is +8 on hit and -3 on block, but not incredibly rewarding, as it has low damage, and can be stepped.",
+      "tip": "Anna's second important i10 poke. \"1,2\" itself is +8 on hit and -3 on block, but not incredibly rewarding, as it has low damage, and can be stepped. However, it has a plethora of follow-ups that make her incredibly oppressive and overwhelming.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-8",
+      "name": "Open Sesame",
+      "notation": "1+2",
+      "hitLevel": "m",
+      "startup": "i16~18",
+      "onBlock": "+1",
+      "onHit": "+9",
+      "counterHit": "+14",
+      "damage": 10,
+      "damageText": "[5;5]",
+      "properties": [
+        "Homing",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Anna's homing guard break. It is i16, +1 on block and +9 on hit. While the move itself doesn't do any damage, it sets Anna up for many opportunities to create pressure and…",
+      "tip": "Anna's homing guard break. It is i16, +1 on block and +9 on hit. While the move itself doesn't do any damage, it sets Anna up for many opportunities to create pressure and give Anna a chance to go on the offensive.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-9",
+      "name": "Gancanagh's Pipe",
+      "notation": "f,f+3,2",
+      "hitLevel": "m, M",
+      "startup": "i15, i28~29",
+      "onBlock": "-7",
+      "onHit": "+20d",
+      "counterHit": null,
+      "damage": 34,
+      "damageText": "14, 20",
+      "properties": [
+        "Heat Engager",
+        "Spike",
+        "Chip Damage",
+        "Safe"
+      ],
+      "purpose": "Anna's mid-mid heat engager. It is -7 on block, can wallsplat in the neutral, can floor splat in combos, and can initiate a combo after a heat dash.",
+      "tip": "Anna's mid-mid heat engager. It is -7 on block, can wallsplat in the neutral, can floor splat in combos, and can initiate a combo after a heat dash.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-11",
+      "name": "Headless Horseman",
+      "notation": "f,f+2",
+      "hitLevel": "h",
+      "startup": "i17~18",
+      "onBlock": "+4",
+      "onHit": "+2a",
+      "counterHit": null,
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Homing",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "A great keepout tool for Anna. While it has below-average whiff recovery and no longer guarantees a followup on hit, it covers great range between her and the opponent, is…",
+      "tip": "A great keepout tool for Anna. While it has below-average whiff recovery and no longer guarantees a followup on hit, it covers great range between her and the opponent, is homing, and is +4 on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-12",
+      "name": "Face Wash",
+      "notation": "ws+3",
+      "hitLevel": "m",
+      "startup": "i11~12",
+      "onBlock": "-3",
+      "onHit": "+8",
+      "counterHit": "+12",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Anna's 11f WS move that automatically transitions to her CJM stance on hit or on block. It is -3 on block, +8 on hit.",
+      "tip": "Anna's 11f WS move that automatically transitions to her CJM stance on hit or on block. It is -3 on block, +8 on hit. On block, Anna is exposed to being hit, but can use \"CJM 4\" to catch opponents trying to punish her with anything apart from lows.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-13",
+      "name": "Rising Palm",
+      "notation": "ws+2",
+      "hitLevel": "m",
+      "startup": "i16~17",
+      "onBlock": "-13",
+      "onHit": "+27a (+17)",
+      "counterHit": null,
+      "damage": 16,
+      "damageText": "16",
+      "properties": [
+        "Tornado",
+        "Launcher"
+      ],
+      "purpose": "One of Anna's mid options from FC. It is an i16 mid launcher, tracks to Anna's left side, and is -13 on block.",
+      "tip": "One of Anna's mid options from FC. It is an i16 mid launcher, tracks to Anna's left side, and is -13 on block. It is Anna's riskiest mid from FC but gives her the highest reward and most damage. It is useful when holding FC and forcing the opponent to guess.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-15",
+      "name": "Wine Opener",
+      "notation": "df+4",
+      "hitLevel": "L",
+      "startup": "i16~17",
+      "onBlock": "-15",
+      "onHit": "+5c",
+      "counterHit": "+25d",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [],
+      "purpose": "Anna's fastest low. It is i16 that is +5 on hit and forces crouch. On CH, it gives a knockdown with a guaranteed stomp (D3+4).",
+      "tip": "Anna's fastest low. It is i16 that is +5 on hit and forces crouch. On CH, it gives a knockdown with a guaranteed stomp (D3+4). It is unreactable, damaging, and has strong tracking properties to her right side.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-16",
+      "name": "Treading Water",
+      "notation": "f,f+3+4",
+      "hitLevel": "m,m,m",
+      "startup": "i15~16 i8~11 i7~8",
+      "onBlock": "+0",
+      "onHit": "+9",
+      "counterHit": "+30a (+23)",
+      "damage": 26,
+      "damageText": "8,8,10",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Anna's 3-hit, \"butterly kicks\". This move is an alternative to her \"FF3,2\" string, forcing her into CJM on block and on hit.",
+      "tip": "Anna's 3-hit, \"butterly kicks\". This move is an alternative to her \"FF3,2\" string, forcing her into CJM on block and on hit. It is 0 on block, +9 on hit, and is a CH launch by performing \"CJM UF4\" after the opponent gets CH.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "anna-km-17",
+      "name": "Assassin's Dagger",
+      "notation": "qcf+1",
+      "hitLevel": "h",
+      "startup": "i13~17",
+      "onBlock": "+1~+5",
+      "onHit": "+3~+7",
+      "counterHit": "+47a (+37)",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Anna's signature high elbow. It is +1 on block and +3 on hit, launches the opponent on CH, and also has a blue spark input for more damage.",
+      "tip": "Anna's signature high elbow. It is +1 on block and +3 on hit, launches the opponent on CH, and also has a blue spark input for more damage. It has strong tracking to Anna's left side and can be done in FC, which further strengthens Anna's FC mixups.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "2,3",
+      "name": "Straight Face Wash",
+      "damage": 24,
+      "damageText": "10, 14",
+      "notes": "Leaves Anna +8 on hit and forces a mixup in CJM. · h, m · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,2",
+      "name": "Left Right Slap",
+      "damage": 13,
+      "damageText": "5, 8",
+      "notes": "Leaves Anna +11 on hit into HAM stance, forcing a mixup. Has many extensions. · h, h · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "b+2,2",
+      "name": "Double Slap",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "Decent damage and leaves Anna +5. Jails. · h, h · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+1,2",
+      "name": "Uppercut Jab",
+      "damage": 20,
+      "damageText": "10, 10",
+      "notes": "Can use mid or high extension or transition to HAM. +7 on hit to HAM, +2 when not transitioing. · m, h · Hit +2",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "3+4",
+      "name": "Aphrodite's Scorn",
+      "damage": 26,
+      "damageText": "26",
+      "notes": "Heat engager, and wallsplats. Knocks down after heat dash. Has good tracking. · m · Hit +9a (+0)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "3,2",
+      "name": "Serval Cleaver",
+      "damage": 37,
+      "damageText": "17, 20",
+      "notes": "Decent damage and leaves Anna +4 and in crouch, forcing a mixup. · m, m · Hit +4c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "f+2,3",
+      "name": "Poison Wire",
+      "damage": 34,
+      "damageText": "14, 20",
+      "notes": "Decent damage and wallsplats. Jails if not delayed. · h, h · Hit +12g",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Step-in Uppercut",
+      "damage": 12,
+      "damageText": "12",
+      "notes": "Launches on normal hit and is -12. · m · Hit +32a (+22)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+3",
+      "name": "Face Wash",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "Decent damage and leaves Anna +8 in CJM. Forces a mixup. Tracks to the right. · m · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Toe Smash",
+      "damage": 16,
+      "damageText": "16",
+      "notes": "Safer and less damaging version of WS3. Doesn't leave Anna in CJM. -6 in block, +5 on hit. Tracks to the left. · m · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "Ocelot Frenzy",
+      "damage": 27,
+      "damageText": "10, 17",
+      "notes": "Delayable 2 hit string that transitions to TOM. Forces a mixup. · m, M · Hit +9g",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 16,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Rising Palm",
+      "damage": 16,
+      "damageText": "16",
+      "notes": "Go-to launch punish. -13 on block. Tracks to the left. · m · Hit +27a (+17)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "anna-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > 2,2 > HAM 2,1 > b+4 > HAM 2,2 > TOM 3 > CJM 2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "HAM 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "HAM 2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "TOM 3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "CJM 2,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde DF2 | WS2.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-beg-2",
+      "name": "Beginner Staple · db+3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "db+3",
+      "fullNotation": "db+3 > uf+3 > d+4,1 > b+4 > HAM 2,1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "db+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "HAM 2,1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde DB3 | FC DF2.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-beg-3",
+      "name": "Beginner Staple · ff+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ff+4",
+      "fullNotation": "ff+4 > d+4,1 > b+4 > HAM 2,2 > TOM3 > CJM2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ff+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "d+4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "HAM 2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "TOM3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "CJM2,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde FF4.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-beg-4",
+      "name": "Beginner Staple · uf+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > df+3,2 > HAM 2,1 > b+4 > HAM 2,2 > TOM3 > dash CJM2,1 > f+3 > HAM 2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+3,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "HAM 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "HAM 2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "TOM3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "dash CJM2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "HAM 2,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde UF4 | CH QCF1.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > qcf+1 > uf+2 > HAM 2,1 > b+4 > HAM 2,2 > TOM3 > CJM uf+3 > db+2 > TOM2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "HAM 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "HAM 2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "TOM3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "CJM uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "TOM2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde DF2.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-opt-2",
+      "name": "Community BnB · ws+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > 4 > uf+2 > HAM 2,1 > b+4 > HAM 2,2 > TOM 3 > CJM uf+3 > db+2 > 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "HAM 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "HAM 2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "TOM 3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "CJM uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde WS2.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-opt-3",
+      "name": "Community BnB · db+3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "db+3",
+      "fullNotation": "db+3 > ws+3 > d+3,3 > b+4 > DB > uf+2 > HAM 2,1 > wr+3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "db+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ws+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+3,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "DB",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "uf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "HAM 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "wr+3,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde DB3 | FC DF2 | QCF2,1 | Low Parry.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-opt-4",
+      "name": "Community BnB · ff+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ff+4",
+      "fullNotation": "ff+4 > ws+3 > d+3,3 > b+4 > DB > uf+2 > HAM 2,2 > TOM 3 > CJM uf+3 > db+2 > TOM2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ff+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ws+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+3,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "DB",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "uf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "HAM 2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "TOM 3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "CJM uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "TOM2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde FF4 | CH ROLL 3 (CJM DF,3).",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-opt-5",
+      "name": "Community BnB · ROLL 4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ROLL 4",
+      "fullNotation": "ROLL 4 > qcf+1 > d+4,1 > b+4 > DB > uf+2 > HAM 2,2 > TOM 3 > CJM uf+3 > db+2 > TOM 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ROLL 4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "DB",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "uf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "HAM 2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "TOM 3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "CJM uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "TOM 2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde ROLL 4 | UF4.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "df+3,2",
+      "fullNotation": "df+3,2 > db+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "df+3,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "db+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > f+3 > HAM 2,1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "uf+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "f+3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "HAM 2,1,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-mini-1",
+      "name": "Mini-Combo · ROLL 3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ROLL 3",
+      "fullNotation": "ROLL 3 > ws+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ROLL 3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "ws+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar ROLL 3.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-mini-2",
+      "name": "Mini-Combo · D(4),1~4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "D(4),1~4",
+      "fullNotation": "D(4),1~4 > df+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "D(4),1~4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "df+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar D(4),1~4.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    },
+    {
+      "id": "anna-mini-3",
+      "name": "Mini-Combo · ws+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ws+3",
+      "fullNotation": "ws+3 > CJM > 2,1 > or > CJM > 3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "CJM",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "or",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "CJM",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH WS3 | CH (2),3.",
+      "source": "TekkenDocs Guide v3.00.02 (Joi)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "anna-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (2,3)",
+      "notation": "2,3",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Anna Williams: 2,3 (i10, 10, 14 dmg). Leaves Anna +8 on hit and forces a mixup in CJM. · h, m · Hit +8.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 24
+    },
+    {
+      "id": "anna-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Uppercut Jab (df+1,2)",
+      "notation": "df+1,2",
+      "targetReps": 3,
+      "explanation": "df+1,2 (m, h, i13~14, i16, -5 en bloque, 10, 10 dmg). Anna's most important poke tool. It is an i13 jailing mid, high string that can transition to Hammer Chance, or can be extended with \"DF1,2,4\", or \"DF1,2,3\".",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Anna's most important poke tool. It is an i13 jailing mid, high string that can transition to Hammer Chance, or can be extended with \"DF1,2,4\", or \"DF1,2,3\". \"D",
+      "expectedDamage": 20
+    },
+    {
+      "id": "anna-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i13 (b+2,2)",
+      "notation": "b+2,2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Anna Williams: b+2,2 (i13, 10, 20 dmg). Decent damage and leaves Anna +5. Jails. · h, h · Hit +5.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 30
+    },
+    {
+      "id": "anna-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+3)",
+      "notation": "ws+3",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+3 (i11, 20 dmg). Decent damage and leaves Anna +8 in CJM. Forces a mixup. Tracks to the right. · m · Hit +8.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 20
+    },
+    {
+      "id": "anna-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Gancanagh's Pipe (f,f+3,2)",
+      "notation": "f,f+3,2",
+      "targetReps": 3,
+      "explanation": "f,f+3,2 (m, M, i15, i28~29, -7 en bloque, 14, 20 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Anna's heat system quite literally \"overbuffs\" her moves and strings that involve her using her bazooka. Some strings make her fire more bazooka shots and become safe on block (\"H.",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 34
+    },
+    {
+      "id": "anna-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > 2,2 > HAM 2,1 > b+4 > HAM 2,2 > TOM 3 > CJM 2,1",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.00.02 (Joi)): df+2 > 2,2 > HAM 2,1 > b+4 > HAM 2,2 > TOM 3 > CJM 2,1.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde DF2 | WS2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "anna-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "df+3,2 > db+2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.00.02 (Joi)): df+3,2 > db+2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

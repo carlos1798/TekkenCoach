@@ -1,0 +1,1248 @@
+{
+  "id": "lili",
+  "name": "Lili",
+  "portraitUrl": "/fighters/lili.webp",
+  "archetype": "Best Sidestep / Long-Range Poking & Dew Glide",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#f472b6",
+  "summary": "Lili is the fashionista dancing diva of Tekken 8 and her gameplay shows this off with extremely long range tools that allow her to play her preferred distance which is the mid-range.",
+  "guideSource": "TekkenDocs Community Guide (v3.01.01)",
+  "guideAuthor": "DewGlider",
+  "guideVersion": "3.01.01",
+  "guideUpdated": "2026-05-30",
+  "strengths": [
+    "Lili has the best sidestep in the game, allowing her to evade and get out of situations other characters may not be able to escape as easily.",
+    "One of the most toxic wake up situations in the game while Heat is active (Feisty Rabbit, \"b3\" or \"b4\").",
+    "Lili has really strong stand-alone moves as she typically does not rely on string pressure and offense. Her mids like \"df3\", \"f4\" and \"f3\" tend to be quite chunky while her lows like \"d3\" and \"d1,2\" tend to be annoying…",
+    "She is generally a very versatile character and can be played, simple, slow and patient, baiting whiffs with her movement or lockdown heavy with her plus frames (\"df3\" , \"qcf3+4\", \"ff4b\") and long range approach tools…"
+  ],
+  "weaknesses": [
+    "Lili's tracking is generally her biggest weakness. A lot of her key pressure moves can be stepped easily.",
+    "Most of Lili's key moves revolve around the 20 frame mark which tends to make her feel slow.",
+    "This makes her fairly easy to interrupt and counter hit launch with fast moves."
+  ],
+  "heatTips": [
+    "Lili's main Heat mechanic relies on setting up her Feisty Rabbit stance (\"b3\" or \"b4\"), bunny hopping around the opponent to create dangerous 50/50 mix ups on their wake-up or after massive plus frames.",
+    "She also gets to chip the opponent down with enhanced versions of her \"ff3+4\" move and all its variations ( \"qcf1,4\" , \"1,2,4\" , \"b4,4\" and \"b3,4\"). All of these become +5 on block as of season 3, giving her a bit more advantage to play around the oppoenent and set up her slower…",
+    "As of Season 3, Lili's Feisty Rabbit as well as Heat pressure have received nerfs when it comes to timer consumption and with the removal of heat recovery, you need to be more careful and more deliberate with her mix-ups."
+  ],
+  "frameTraps": [
+    {
+      "starter": "qcf+3+4 on block",
+      "trap": "f+1+2"
+    },
+    {
+      "starter": "wr+1+2 on block",
+      "trap": "1,2 1,1 will beat powercrushes | df+4, df+1"
+    },
+    {
+      "starter": "df+3 on block",
+      "trap": "df+4"
+    },
+    {
+      "starter": "f,f+4,b on hit",
+      "trap": "bt d+2 bt 3,4 bt 1,4 bt 1,2"
+    },
+    {
+      "starter": "1,2 on hit",
+      "trap": "df+4,4"
+    }
+  ],
+  "gameplan": [
+    "Lili is the fashionista dancing diva of Tekken 8 and her gameplay shows this off with extremely long range tools that allow her to play her preferred distance which is the mid-range.",
+    "Heat System: Lili's main Heat mechanic relies on setting up her Feisty Rabbit stance (\"b3\" or \"b4\"), bunny hopping around the opponent to create dangerous 50/50 mix ups on their wake-up or after massive plus frames.",
+    "Lili has the best sidestep in the game, allowing her to evade and get out of situations other characters may not be able to escape as easily."
+  ],
+  "keyMoves": [
+    {
+      "id": "lili-km-1",
+      "name": "Submissive Heel",
+      "notation": "df+3",
+      "hitLevel": "m",
+      "startup": "i20~22",
+      "onBlock": "+3c",
+      "onHit": "+8c",
+      "counterHit": "+19a",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Floor Break",
+        "Plus on Block",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Arguably one of Lili's best counter hit tools, Submissive Heel is a 20 frame, plus on block mid that forces the opponent into a crouched state, limiting their options.",
+      "tip": "Arguably one of Lili's best counter hit tools, Submissive Heel is a 20 frame, plus on block mid that forces the opponent into a crouched state, limiting their options.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-2",
+      "name": "Élysée Le Bras Allongé",
+      "notation": "b+1",
+      "hitLevel": "m",
+      "startup": "i17",
+      "onBlock": "-8",
+      "onHit": "+2",
+      "counterHit": "+8",
+      "damage": 16,
+      "damageText": "16",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Lili players adore this move and use it as a way to pressure the opponent into making mistakes. \"B1\" by itself is -8 on block, however this 17 frame move becomes neutral or…",
+      "tip": "Lili players adore this move and use it as a way to pressure the opponent into making mistakes. \"B1\" by itself is -8 on block, however this 17 frame move becomes neutral or -2 on block if you decide to transition into her Dew Glide stance by holding forward.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-3",
+      "name": "d+1,2",
+      "notation": "d+1,2",
+      "hitLevel": "L, h",
+      "startup": "i18~19, i18",
+      "onBlock": "-8",
+      "onHit": "+3",
+      "counterHit": "+5",
+      "damage": 18,
+      "damageText": "10, 8",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "One of Lili's best lows, \"d1,2\" is a fast, unseeable low-high string that is a Natural Combo and +3 on hit.",
+      "tip": "One of Lili's best lows, \"d1,2\" is a fast, unseeable low-high string that is a Natural Combo and +3 on hit. Up close, this is an incredible tool to start up offense and chip the opponent down while being annoying in the process.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-4",
+      "name": "Peacock Waltz",
+      "notation": "3,1",
+      "hitLevel": "m, m",
+      "startup": "i15~16, i27~28",
+      "onBlock": "-13",
+      "onHit": "+14cg",
+      "counterHit": null,
+      "damage": 32,
+      "damageText": "12, 20",
+      "properties": [
+        "Heat Engager"
+      ],
+      "purpose": "Peacock Waltz is one of Lili's longest whiff punishers. As a 15 frame heat engager that launches as a heat dash, this move is a fantastic way to regain momentum by outspacing…",
+      "tip": "Peacock Waltz is one of Lili's longest whiff punishers. As a 15 frame heat engager that launches as a heat dash, this move is a fantastic way to regain momentum by outspacing and capitalising on opponents' mistakes.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-5",
+      "name": "Dominating Heel",
+      "notation": "df+4,4",
+      "hitLevel": "m, L",
+      "startup": "i13~14, i20~21",
+      "onBlock": "-13",
+      "onHit": "-2",
+      "counterHit": "+8",
+      "damage": 35,
+      "damageText": "12, 23",
+      "properties": [
+        "Floor Break"
+      ],
+      "purpose": "Dominating Heel is a mid-low 13 frame string that is a natural combo on hit and tracks very well relative to the rest of Lili's tool kit.",
+      "tip": "Dominating Heel is a mid-low 13 frame string that is a natural combo on hit and tracks very well relative to the rest of Lili's tool kit. This, along with her \"df1\", should be your fast mid checks of choice.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-7",
+      "name": "Thorn Whip",
+      "notation": "d+3",
+      "hitLevel": "L",
+      "startup": "i19~20",
+      "onBlock": "-12",
+      "onHit": "+1",
+      "counterHit": "+5c",
+      "damage": 14,
+      "damageText": "14",
+      "properties": [],
+      "purpose": "Thorn Whip is one of the longest range lows in the game and tracks very well, unlike most of her kit.",
+      "tip": "Thorn Whip is one of the longest range lows in the game and tracks very well, unlike most of her kit. Borderline unseeable, \"d3\" acts as the perfect poke to get in, chip the opponent and step away to stay safe.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-8",
+      "name": "Bélier Attaque",
+      "notation": "f+4",
+      "hitLevel": "m",
+      "startup": "i17",
+      "onBlock": "-9",
+      "onHit": "+7",
+      "counterHit": "+57a",
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Tornado",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Lili is no stranger to playing the keepout game since she prefers the mid range so \"f4\" is a brilliant tool to keep your opponent in check.",
+      "tip": "Lili is no stranger to playing the keepout game since she prefers the mid range so \"f4\" is a brilliant tool to keep your opponent in check. At -9 on block and pushback, this move creates space nicely between you and the other character as they're trying to…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-9",
+      "name": "Root of Evil",
+      "notation": "f,f+4",
+      "hitLevel": "L",
+      "startup": "i22~23",
+      "onBlock": "-12",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Floor Break"
+      ],
+      "purpose": "Root of Evil is one of Lili's most iconic lows. This move can lead to deadly backturn mix-ups at +10 on hit, demanding respect from your opponent as you stomp them down.",
+      "tip": "Root of Evil is one of Lili's most iconic lows. This move can lead to deadly backturn mix-ups at +10 on hit, demanding respect from your opponent as you stomp them down.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-10",
+      "name": "Kitty Claws",
+      "notation": "f+1+2",
+      "hitLevel": "m",
+      "startup": "i14~15",
+      "onBlock": "-7",
+      "onHit": "+4c",
+      "counterHit": "+12c",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Floor Break",
+        "Safe"
+      ],
+      "purpose": "Kitty Claws is a 14 frame pressure tool that has received an interesting makeover with the addition of a Backturn transition in Season 3.",
+      "tip": "Kitty Claws is a 14 frame pressure tool that has received an interesting makeover with the addition of a Backturn transition in Season 3. Prior to this change, this move was obscure and under-utilised but with \"f1+2b\", Lili has access to a very fast mid poke…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-12",
+      "name": "b+2,1",
+      "notation": "b+2,1",
+      "hitLevel": "h, m",
+      "startup": "i13, i20~21",
+      "onBlock": "-4",
+      "onHit": "+7",
+      "counterHit": "+9",
+      "damage": 28,
+      "damageText": "15, 13",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "At -4 on block, this high-mid string offers Lili the opportunity to go into Dew Glide by holding forward or backturn by holding back as a way to pressure the opponent.",
+      "tip": "At -4 on block, this high-mid string offers Lili the opportunity to go into Dew Glide by holding forward or backturn by holding back as a way to pressure the opponent.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-13",
+      "name": "Le Rosier Millénaire Mezzo Forte",
+      "notation": "H.2+3",
+      "hitLevel": "m,m,m,t",
+      "startup": "i16~17, i17~18, i24~25",
+      "onBlock": "+7",
+      "onHit": "+0d",
+      "counterHit": null,
+      "damage": 55,
+      "damageText": "55",
+      "properties": [
+        "Heat Smash",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Lili's new Heat Smash is a brilliant addition going into Season 2. Her old animation used to be a 23-frame startup double high, which made it almost impossible to use at high…",
+      "tip": "Lili's new Heat Smash is a brilliant addition going into Season 2. Her old animation used to be a 23-frame startup double high, which made it almost impossible to use at high level when the opponent is trained to react.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-14",
+      "name": "Zephyranthes",
+      "notation": "f,f,f+1+2",
+      "hitLevel": "h,h",
+      "startup": "i13~14 i7~8",
+      "onBlock": "+4",
+      "onHit": "+33d",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "9,16",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Zephyrantes is Lili's first proper running move. Season 2 has given her access to a very fast move that has interesting tracking the closer you are to the opponent while…",
+      "tip": "Zephyrantes is Lili's first proper running move. Season 2 has given her access to a very fast move that has interesting tracking the closer you are to the opponent while doing a few points of chip and being +4 on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-21",
+      "name": "Backflip",
+      "notation": "df+3+4",
+      "hitLevel": "M",
+      "startup": "i24~29",
+      "onBlock": "-4~+1",
+      "onHit": "+27a",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "The cartwheel is one of Lili's longest range launchers. With only being -4 on block, this move leaves you in backturn as a mind game, baiting the opponent to punish or press…",
+      "tip": "The cartwheel is one of Lili's longest range launchers. With only being -4 on block, this move leaves you in backturn as a mind game, baiting the opponent to punish or press into you. This can be risky since you and the opponent are both in a mix-up.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "lili-km-22",
+      "name": "Black Swan",
+      "notation": "3+4",
+      "hitLevel": "h,h",
+      "startup": "i23~24 i14~15",
+      "onBlock": "-2",
+      "onHit": "+20a (+11)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "10,20",
+      "properties": [
+        "Heat Engager",
+        "Homing",
+        "Chip Damage",
+        "Low Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Black Swan is Lili's longest move in this game. As a homing Heat Engaging double high, this move is very risky to throw out from its furthest range because people will see it…",
+      "tip": "Black Swan is Lili's longest move in this game. As a homing Heat Engaging double high, this move is very risky to throw out from its furthest range because people will see it coming, duck and launch you in the process or even counter hit you during the…",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,2",
+      "name": "Left Right Thrust",
+      "damage": 17,
+      "damageText": "5, 12",
+      "notes": "Jab string, leaves her at +8 · h, h · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "f+2,3",
+      "name": "Mars Sword",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "Long range knockdown/wallsplat · h, m · Hit +24a (+7)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "b+2,1",
+      "name": "b+2,1",
+      "damage": 28,
+      "damageText": "15, 13",
+      "notes": "Mix up into Dew Glide or backturn at +7 · h, m · Hit +7",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "3,1",
+      "name": "Peacock Waltz",
+      "damage": 32,
+      "damageText": "12, 20",
+      "notes": "Long range heat engager · m, m · Hit +14cg",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "FC db+1",
+      "name": "FC db+1",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Downjab",
+      "verifiedSource": null
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Cane Smash",
+      "damage": 18,
+      "damageText": "18",
+      "notes": "Safe, knockdown mid · m · Hit +20a (+13)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "ws+1,2",
+      "damage": 26,
+      "damageText": "10, 16",
+      "notes": "Hold forward to go into Dew Glide for a mix up · m, h · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "FC.df+1",
+      "name": "Slashing Vine",
+      "damage": 24,
+      "damageText": "24",
+      "notes": "Safe, knockdown mid · m · Hit +19a (+2)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+3",
+      "name": "ws+3",
+      "damage": 26,
+      "damageText": "26",
+      "notes": "Evasive instant tornado launcher · M · Hit +62a (+46)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 16,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Delicate Uprising",
+      "damage": 17,
+      "damageText": "17",
+      "notes": "Good combos for punishing stagger lows · m · Hit +39a (+29)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "lili-beg-1",
+      "name": "Beginner Staple · uf+3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "uf+3",
+      "fullNotation": "uf+3 > df+2b > BT 1,2 > ff+3,f+1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+2b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "BT 1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "ff+3,f+1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde uf3 | df2.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-beg-2",
+      "name": "Beginner Staple · ws+3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ws+3",
+      "fullNotation": "ws+3 > df+2b > bt3,4 > b+1f14",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+2b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "bt3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+1f14",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde ws3 | db4 | low parry.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-beg-3",
+      "name": "Beginner Staple · ws+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > u+3,3f3 > ff+3,f+1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "u+3,3f3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "ff+3,f+1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde ws2 | d3+4.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-beg-4",
+      "name": "Beginner Staple · u+3+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "u+3+4",
+      "fullNotation": "u+3+4 > f+4 > df+3+4 > bt3,4 > b+1f1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "u+3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "bt3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+1f1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde u3+4.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-opt-1",
+      "name": "Community BnB · uf+3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "uf+3",
+      "fullNotation": "uf+3 > df+2 > f+2,3 > df+3+4 > bt1,2 T! > u+1+2 > qcf+1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "bt1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde uf3.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-opt-2",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > f+2,3 > ff+3f3+4 > df+3+4 > bt1,2 T! > u+1+2 > qcf+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "ff+3f3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "bt1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df2.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-opt-3",
+      "name": "Community BnB · ws+3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+3",
+      "fullNotation": "ws+3 > qcf+3 > df+1 > b+2,1f3+4 > wr+1+2 > qcf+1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+2,1f3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "wr+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde ws3 | db4 | low parry.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-opt-4",
+      "name": "Community BnB · ws+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > u+3,3f3+4 > df+3+4 > bt1,2 T! > u+1+2 > qcf+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "u+3,3f3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "bt1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde ws2 | d3+4.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-opt-5",
+      "name": "Community BnB · u+3+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "u+3+4",
+      "fullNotation": "u+3+4 > qcf+3 > qcf+3 > 3,2f3+4 > wr+1+2 > qcf+1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "u+3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "qcf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "3,2f3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "wr+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde u3+4.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "ws+1,2f",
+      "fullNotation": "ws+1,2f > 3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "ws+1,2f",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-wall-3",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "2",
+      "fullNotation": "2 > db+2 > fc df+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "db+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "fc df+1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-mini-1",
+      "name": "Mini-Combo · fc df+1",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "fc df+1",
+      "fullNotation": "fc df+1 > qcf+3 > or > fc > df+1 > for > better > wake > up > situation",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "fc df+1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "or",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "fc",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "for",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "better",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "wake",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "up",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "situation",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH fc df1 | ss3 | bt3,4 | CH uf4,(3).",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-mini-2",
+      "name": "Mini-Combo · ff+4b",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ff+4b",
+      "fullNotation": "ff+4b > bt > 1,2 > for > knockdown > or > b+1,4 > for > heat > engager",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ff+4b",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "bt",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "for",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "knockdown",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "or",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "b+1,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "for",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "heat",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "engager",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH ff4b.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    },
+    {
+      "id": "lili-mini-3",
+      "name": "Mini-Combo · f+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f+3",
+      "fullNotation": "f+3 > qcf+3 > on > the > ground",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "on",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "the",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "ground",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH f+3 | db3 (on normal hit) | WR1+2.",
+      "source": "TekkenDocs Guide v3.01.01 (DewGlider)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "lili-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,2)",
+      "notation": "1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Lili: 1,2 (i10, 5, 12 dmg). Jab string, leaves her at +8 · h, h · Hit +8.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 17
+    },
+    {
+      "id": "lili-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Submissive Heel (df+3)",
+      "notation": "df+3",
+      "targetReps": 3,
+      "explanation": "df+3 (m, i20~22, +3c en bloque, 20 dmg). Arguably one of Lili's best counter hit tools, Submissive Heel is a 20 frame, plus on block mid that forces the opponent into a crouched state, limiting their options.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Arguably one of Lili's best counter hit tools, Submissive Heel is a 20 frame, plus on block mid that forces the opponent into a crouched state, limiting their o",
+      "expectedDamage": 20
+    },
+    {
+      "id": "lili-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (f+2,3)",
+      "notation": "f+2,3",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Lili: f+2,3 (i12, 10, 20 dmg). Long range knockdown/wallsplat · h, m · Hit +24a (+7).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 30
+    },
+    {
+      "id": "lili-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (FC db+1)",
+      "notation": "FC db+1",
+      "targetReps": 3,
+      "explanation": "While Standing real: FC db+1 (i10, - dmg). Downjab.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+    },
+    {
+      "id": "lili-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Peacock Waltz (3,1)",
+      "notation": "3,1",
+      "targetReps": 3,
+      "explanation": "3,1 (m, m, i15~16, i27~28, -13 en bloque, 12, 20 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Lili's main Heat mechanic relies on setting up her Feisty Rabbit stance (\"b3\" or \"b4\"), bunny hopping around the opponent to create dangerous 50/50 mix ups on their wake-up or afte",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 32
+    },
+    {
+      "id": "lili-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · uf+3",
+      "notation": "uf+3 > df+2b > BT 1,2 > ff+3,f+1,4",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.01.01 (DewGlider)): uf+3 > df+2b > BT 1,2 > ff+3,f+1,4.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde uf3 | df2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "lili-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "ws+1,2f > 3",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.01.01 (DewGlider)): ws+1,2f > 3.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

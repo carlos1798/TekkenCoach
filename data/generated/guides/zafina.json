@@ -1,0 +1,698 @@
+{
+  "id": "zafina",
+  "name": "Zafina",
+  "portraitUrl": "/fighters/zafina.webp",
+  "archetype": "Evasive Stances / Scarecrow, Mantis & Tarantula",
+  "difficulty": "Intermediate",
+  "accentColor": "#9333ea",
+  "summary": "Zafina — Evasive Stances / Scarecrow, Mantis & Tarantula. Datos reales del último parche (146 movimientos oficiales de TekkenDocs).",
+  "guideSource": "Wavu Wiki Community + TekkenDocs API",
+  "guideAuthor": "Wavu Wiki + TekkenDocs Frame Data",
+  "guideVersion": "Latest Patch",
+  "guideUpdated": "",
+  "strengths": [
+    "Frame data oficial verificada (146 movimientos en TekkenDocs último parche).",
+    "Heat Engagers clave: f+1+2, df+4,1, MNT.df+1, SCR.2,1.",
+    "Herramientas con ventaja en bloqueo (+): H.2+3, 1, f+3, b+1+3."
+  ],
+  "weaknesses": [
+    "Revisa los castigos negativos en bloque en la tabla oficial de Frame Data para evitar regalar launchers."
+  ],
+  "heatTips": [],
+  "frameTraps": [],
+  "gameplan": [
+    "Frame data oficial verificada (146 movimientos en TekkenDocs último parche)."
+  ],
+  "keyMoves": [
+    {
+      "id": "zafina-wkm-1",
+      "name": "Anzu",
+      "notation": "1,3",
+      "hitLevel": "h, h",
+      "startup": "i10, i17~18",
+      "onBlock": "-2",
+      "onHit": "+7",
+      "counterHit": null,
+      "damage": 19,
+      "damageText": "5, 14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Wavu Wiki Core Move · h, h (i10, i17~18) · Block -2 · Hit +7",
+      "tip": "Combo from 1st hit with 3f delay",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-2",
+      "name": "Ecdysis",
+      "notation": "1,4",
+      "hitLevel": "h, m",
+      "startup": "i10, i19~20",
+      "onBlock": "-5",
+      "onHit": "+8",
+      "counterHit": "+42a",
+      "damage": 22,
+      "damageText": "5, 17",
+      "properties": [
+        "Tornado",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Wavu Wiki Core Move · h, m (i10, i19~20) · Block -5 · Hit +8",
+      "tip": "Tornado",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-3",
+      "name": "1+2",
+      "notation": "1+2",
+      "hitLevel": "m",
+      "startup": "i16~17",
+      "onBlock": "-12",
+      "onHit": "+4",
+      "counterHit": "+25a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Spike",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Wavu Wiki Core Move · m (i16~17) · Block -12 · Hit +4",
+      "tip": "Spike",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-4",
+      "name": "df+1",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-5",
+      "onHit": "+7",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Wavu Wiki Core Move · m (i13~14) · Block -5 · Hit +7",
+      "tip": "Dato oficial TekkenDocs: 10 dmg.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-5",
+      "name": "Earwig Pincer",
+      "notation": "d+3",
+      "hitLevel": "L",
+      "startup": "i22",
+      "onBlock": "-15",
+      "onHit": "+5c",
+      "counterHit": "+24d",
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "Wavu Wiki Core Move · L (i22) · Block -15 · Hit +5c",
+      "tip": "Transition to MNT -13 +7c +26d r32 with D",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-6",
+      "name": "Backhand Thrust",
+      "notation": "db+2",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-13",
+      "onHit": "+3",
+      "counterHit": null,
+      "damage": 17,
+      "damageText": "17",
+      "properties": [],
+      "purpose": "Wavu Wiki Core Move · m (i13~14) · Block -13 · Hit +3",
+      "tip": "Dato oficial TekkenDocs: 17 dmg.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-7",
+      "name": "Acinaces",
+      "notation": "db+3",
+      "hitLevel": "L",
+      "startup": "i18",
+      "onBlock": "-8",
+      "onHit": "+3",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Wavu Wiki Core Move · L (i18) · Block -8 · Hit +3",
+      "tip": "Cancel SCR transition -11 +0 t48 r30 with B",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-8",
+      "name": "db+4",
+      "notation": "db+4",
+      "hitLevel": "L",
+      "startup": "i21~22",
+      "onBlock": "-12",
+      "onHit": "-3",
+      "counterHit": "+3",
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "Wavu Wiki Core Move · L (i21~22) · Block -12 · Hit -3",
+      "tip": "Transition to -13 -4 +2 MNT with D",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-9",
+      "name": "Sagaris",
+      "notation": "f,f+3",
+      "hitLevel": "m",
+      "startup": "i20~22",
+      "onBlock": "+4",
+      "onHit": "+9c",
+      "counterHit": "+14c",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Spike",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Wavu Wiki Core Move · m (i20~22) · Block +4 · Hit +9c",
+      "tip": "Spike",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-10",
+      "name": "Roundhouse Kick",
+      "notation": "f,f+4",
+      "hitLevel": "m",
+      "startup": "i17~19",
+      "onBlock": "-8",
+      "onHit": "+6",
+      "counterHit": null,
+      "damage": 16,
+      "damageText": "16",
+      "properties": [
+        "Homing",
+        "Safe"
+      ],
+      "purpose": "Wavu Wiki Core Move · m (i17~19) · Block -8 · Hit +6",
+      "tip": "Homing",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-11",
+      "name": "Leaping Side Kick",
+      "notation": "f,f,f+3",
+      "hitLevel": "m",
+      "startup": "i23~26",
+      "onBlock": "+7",
+      "onHit": "+19a (+9)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "30",
+      "properties": [
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Wavu Wiki Core Move · m (i23~26) · Block +7 · Hit +19a (+9)",
+      "tip": "Balcony Break",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "zafina-wkm-12",
+      "name": "Alraune",
+      "notation": "ws+1,2",
+      "hitLevel": "m, m",
+      "startup": "i15~16, i20~21",
+      "onBlock": "-13",
+      "onHit": "+36a (+26)",
+      "counterHit": null,
+      "damage": 16,
+      "damageText": "8, 8",
+      "properties": [
+        "Launcher"
+      ],
+      "purpose": "Wavu Wiki Core Move · m, m (i15~16, i20~21) · Block -13 · Hit +36a (+26)",
+      "tip": "Combo from 1st hit with 9f delay",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "2,2,1+2",
+      "name": "Anamalech",
+      "damage": 52,
+      "damageText": "8, 12, 7,11,14",
+      "notes": "h, m, m,m,m · Block -9c · Hit +19d (-16)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "H.2+3",
+      "name": "Curse of Azazel",
+      "damage": 51,
+      "damageText": "51",
+      "notes": "h,sm · Block +3 · Hit +0d",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+1,2,1+2",
+      "name": "Calamity Trifecta",
+      "damage": 83,
+      "damageText": "10, 16, 10,10 (7),20 (10)",
+      "notes": "m, m, sm · Block -9 · Hit +17a (+16)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+3,4",
+      "name": "Dueling Scimitars",
+      "damage": 32,
+      "damageText": "15, 17",
+      "notes": "m, h · Block -6 · Hit +22a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Bashmu",
+      "damage": 14,
+      "damageText": "14",
+      "notes": "m · Block -7 · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "Alraune",
+      "damage": 16,
+      "damageText": "8, 8",
+      "notes": "m, m · Block -13 · Hit +36a (+26)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "zafina-wavu-1",
+      "name": "Bread n' butter · Regular Launch (e.g. df+2, ws1,2)",
+      "difficulty": "Beginner",
+      "category": "optimal",
+      "starter": "Regular Launch",
+      "fullNotation": "[+53] > f,f+2 > df+1 > f+2,3 > SCR.4 > T! > dash > uf+1 > b+1&#58;1+2",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "[+53]",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f,f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "SCR.4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 7",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "uf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+1&#58;1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Bread n' butter — Regular Launch (e.g. df+2, ws1,2)).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "zafina-wavu-2",
+      "name": "Mini-combos · [13] f+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "[13] f+4",
+      "fullNotation": "[+28] > b+3,ORB1:2",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "[+28]",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3,ORB1:2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [13] f+4).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "zafina-wavu-3",
+      "name": "Mini-combos · [13] f+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "[13] f+4",
+      "fullNotation": "[+18] > b+3",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "[+18]",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [13] f+4).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "zafina-wavu-4",
+      "name": "Mini-combos · [13] f+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "[13] f+4",
+      "fullNotation": "[+17] > db+4,2",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "[+17]",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "db+4,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [13] f+4).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "zafina-wavu-5",
+      "name": "Mini-combos · [13] f+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "[13] f+4",
+      "fullNotation": "[+16] > dash > iWS2",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "[+16]",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "iWS2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [13] f+4).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "zafina-wavu-6",
+      "name": "Mini-combos · [13] f+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "[13] f+4",
+      "fullNotation": "[+11] > d+2",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "[+11]",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "d+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [13] f+4).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "zafina-wavu-7",
+      "name": "Mini-combos · [24] TRT.2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "[24] TRT.2",
+      "fullNotation": "[+28] > dash > b+3,ORB1:2",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "[+28]",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3,ORB1:2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [24] TRT.2).",
+      "source": "Wavu Wiki Community"
+    },
+    {
+      "id": "zafina-wavu-8",
+      "name": "Mini-combos · [24] TRT.2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "[24] TRT.2",
+      "fullNotation": "[+18] > dash > b+3",
+      "damage": null,
+      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "[+18]",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [24] TRT.2).",
+      "source": "Wavu Wiki Community"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "zafina-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (2,2,1+2)",
+      "notation": "2,2,1+2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Zafina: 2,2,1+2 (i10, 8, 12, 7,11,14 dmg). h, m, m,m,m · Block -9c · Hit +19d (-16).",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 52
+    },
+    {
+      "id": "zafina-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Anzu (1,3)",
+      "notation": "1,3",
+      "targetReps": 3,
+      "explanation": "1,3 (h, h, i10, i17~18, -2 en bloque, 5, 14 dmg). Wavu Wiki Core Move · h, h (i10, i17~18) · Block -2 · Hit +7",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Combo from 1st hit with 3f delay",
+      "expectedDamage": 19
+    },
+    {
+      "id": "zafina-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (H.2+3)",
+      "notation": "H.2+3",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Zafina: H.2+3 (i12, 51 dmg). h,sm · Block +3 · Hit +0d.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 51
+    },
+    {
+      "id": "zafina-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4)",
+      "notation": "ws+4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4 (i11, 14 dmg). m · Block -7 · Hit +4.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 14
+    },
+    {
+      "id": "zafina-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Malicious Nail (f+1+2)",
+      "notation": "f+1+2",
+      "targetReps": 3,
+      "explanation": "f+1+2 (m,m, i19~20 i13~14, -9 en bloque, 16,22 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Activa el modo Heat con ventaja enorme (+17g) para forzar tu mixup.",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 38
+    },
+    {
+      "id": "zafina-tut-combo",
+      "module": "Staple Combos",
+      "title": "Bread n' butter · Regular Launch (e.g. df+2, ws1,2)",
+      "notation": "[+53] > f,f+2 > df+1 > f+2,3 > SCR.4 > T! > dash > uf+1 > b+1&#58;1+2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (Wavu Wiki Community): [+53] > f,f+2 > df+1 > f+2,3 > SCR.4 > T! > dash > uf+1 > b+1&#58;1+2.",
+      "whyItMatters": "Combo de comunidad Wavu Wiki (Bread n' butter — Regular Launch (e.g. df+2, ws1,2)).",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    }
+  ],
+  "isAutoHydrated": false
+}

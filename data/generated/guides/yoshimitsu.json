@@ -1,0 +1,1014 @@
+{
+  "id": "yoshimitsu",
+  "name": "Yoshimitsu",
+  "portraitUrl": "/fighters/yoshimitsu.webp",
+  "archetype": "Unorthodox Trickster / Flash Interrupt & Stances",
+  "difficulty": "Execution Heavy",
+  "accentColor": "#06b6d4",
+  "summary": "Yoshimitsu is a character who is jack of all trades but master of none. He has a punish, setup, or a panic tool for every situation possible, making him one of the best characters in the game at everything but playing solid neutral. Yoshimitu's strengths are skewed towards keepout tools and panic tools.",
+  "guideSource": "TekkenDocs Community Guide (v3.01.01)",
+  "guideAuthor": "TrizzyTheRapper",
+  "guideVersion": "3.01.01",
+  "guideUpdated": "2026-05-30",
+  "strengths": [
+    "His Manji Spins (\"b+3\" or \"b+4\") and Flash (\"1+4\") make his panic tools better than every other character's",
+    "He has VERY long reaching keep-out tools that make it a consistent game plan",
+    "Yoshi's okizeme is endlessly confusing and also better than every other character's",
+    "Yoshimitsu's stances in T8 are much better than older games, having real 50/50's and plus frames"
+  ],
+  "weaknesses": [
+    "Yoshimitsu needs to enter stances in order to 50/50 or have real mixups",
+    "Turtling is a difficult strategy for Yoshi to stop",
+    "His pokes are mediocre plus frames or mediocre situations on hit",
+    "He can easily be sidestepped to his right side"
+  ],
+  "heatTips": [
+    "Yoshi's \"f+1+2\" is the longest reaching launcher in the game and has amazing tracking",
+    "His heat smash is massive damage with a wallbreak and also has tons of range",
+    "\"3,1\" is an extremely fast whiff punisher that is also a launcher"
+  ],
+  "frameTraps": [
+    {
+      "starter": "f,f,f+3",
+      "trap": "DGF f+1+2"
+    },
+    {
+      "starter": "3,1",
+      "trap": "DGF f+1+2"
+    },
+    {
+      "starter": "H.2+3",
+      "trap": "DGF 4"
+    },
+    {
+      "starter": "Heat Dash",
+      "trap": "1+2"
+    }
+  ],
+  "gameplan": [
+    "Yoshimitsu is a character who is jack of all trades but master of none. He has a punish, setup, or a panic tool for every situation possible, making him one of the best characters in the game at everything but playing solid neutral.",
+    "Heat System: Yoshi's \"f+1+2\" is the longest reaching launcher in the game and has amazing tracking",
+    "His Manji Spins (\"b+3\" or \"b+4\") and Flash (\"1+4\") make his panic tools better than every other character's"
+  ],
+  "keyMoves": [
+    {
+      "id": "yoshimitsu-km-1",
+      "name": "Naguri Kabuto Wari",
+      "notation": "1,1",
+      "hitLevel": "h, m",
+      "startup": "i10, i23",
+      "onBlock": "-9",
+      "onHit": "+4c",
+      "counterHit": null,
+      "damage": 24,
+      "damageText": "5, 19",
+      "properties": [
+        "Floor Break",
+        "Chip Damage",
+        "Safe"
+      ],
+      "purpose": "i10 punisher If it normal hits, you can do \"b+1+2\" to go into NSS again while they're on the ground.",
+      "tip": "i10 punisher If it normal hits, you can do \"b+1+2\" to go into NSS again while they're on the ground.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-2",
+      "name": "Tsuka Atemi",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i13",
+      "onBlock": "-4",
+      "onHit": "+5",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "I13 and -4 on block. The longest reaching df1 in the game. It sets up nicely for moves like \"f,n,d,df+2 (CD 2)\" because it goes under all highs at -4",
+      "tip": "I13 and -4 on block. The longest reaching df1 in the game. It sets up nicely for moves like \"f,n,d,df+2 (CD 2)\" because it goes under all highs at -4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-3",
+      "name": "Tobi Ushiwaka",
+      "notation": "3~4",
+      "hitLevel": "m,m",
+      "startup": "i17~18 i28~29",
+      "onBlock": "-6",
+      "onHit": "+3",
+      "counterHit": null,
+      "damage": 28,
+      "damageText": "6,22",
+      "properties": [
+        "Low Crush",
+        "Safe"
+      ],
+      "purpose": "I17 and long reaching keepout tool. It sets up for DGF stance (enter by holding up), and if they don't instantly jab, DGF is an extremely good option for what it has to offer",
+      "tip": "I17 and long reaching keepout tool. It sets up for DGF stance (enter by holding up), and if they don't instantly jab, DGF is an extremely good option for what it has to offer",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-5",
+      "name": "Soul Stealer",
+      "notation": "1+4",
+      "hitLevel": "m",
+      "startup": "i6~9",
+      "onBlock": "-20",
+      "onHit": "+14c",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [],
+      "purpose": "Flash. Panic tool. Doesn't have much range. i6 or i8 in heat or NSS stance. The fastest move in the entire game. Requires skill, or a really bad opponent.",
+      "tip": "Flash. Panic tool. Doesn't have much range. i6 or i8 in heat or NSS stance. The fastest move in the entire game. Requires skill, or a really bad opponent. Makes people think twice about pressing while also getting tons of damage.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-7",
+      "name": "Enma's Flame",
+      "notation": "3,1",
+      "hitLevel": "m, h",
+      "startup": "i15~16, i22~24",
+      "onBlock": "+7",
+      "onHit": "+18g",
+      "counterHit": null,
+      "damage": 32,
+      "damageText": "12, 20",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "i15 whiff punisher. Heat engager. In heat it becomes a full launcher",
+      "tip": "i15 whiff punisher. Heat engager. In heat it becomes a full launcher",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-9",
+      "name": "Basic Uppercut",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-7",
+      "onHit": "+34a (+24)",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "i15 startup so it's fast. Recovers extremely fast on whiff making it one of his keepout tools.",
+      "tip": "i15 startup so it's fast. Recovers extremely fast on whiff making it one of his keepout tools.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-10",
+      "name": "Kuzuryu",
+      "notation": "f+1+2",
+      "hitLevel": "M",
+      "startup": "i20",
+      "onBlock": "-12",
+      "onHit": "+8a (-1)",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Launcher"
+      ],
+      "purpose": "i20 and should only be used in heat or NSS. In NSS, this move is -7 on block. In heat, you can make this move +5 on block. It's a launcher if used in heat.",
+      "tip": "i20 and should only be used in heat or NSS. In NSS, this move is -7 on block. In heat, you can make this move +5 on block. It's a launcher if used in heat. Also extremely long range while having great tracking.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-11",
+      "name": "Side Kick",
+      "notation": "df+4",
+      "hitLevel": "m",
+      "startup": "i12",
+      "onBlock": "-7",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "i12 so it's the fastest mid poke in the game. Somewhat long reaching. Good on whiff or on block to keep opponents away or stuff their buttons.",
+      "tip": "i12 so it's the fastest mid poke in the game. Somewhat long reaching. Good on whiff or on block to keep opponents away or stuff their buttons.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-12",
+      "name": "Rising Knee",
+      "notation": "uf+3",
+      "hitLevel": "m",
+      "startup": "i15",
+      "onBlock": "-13",
+      "onHit": "+32a (+22)",
+      "counterHit": null,
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "Low Crush",
+        "Launcher"
+      ],
+      "purpose": "Hopknee. This move evades highs sometimes and even mids rarely. Panic tool.",
+      "tip": "Hopknee. This move evades highs sometimes and even mids rarely. Panic tool.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-13",
+      "name": "b+3",
+      "notation": "b+3",
+      "hitLevel": "-",
+      "startup": "-",
+      "onBlock": "-",
+      "onHit": "-",
+      "counterHit": null,
+      "damage": 0,
+      "damageText": "-",
+      "properties": [],
+      "purpose": "Manji Spin. Panic tool to get out of pressure. Takes his own hp to spin. Evades mostly every move in the game and sometimes homing moves because it moves backwards.",
+      "tip": "Manji Spin. Panic tool to get out of pressure. Takes his own hp to spin. Evades mostly every move in the game and sometimes homing moves because it moves backwards.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-14",
+      "name": "Avoiding the Puddle",
+      "notation": "uf+4",
+      "hitLevel": "m",
+      "startup": "i20~22",
+      "onBlock": "-9",
+      "onHit": "+22a",
+      "counterHit": null,
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Homing",
+        "Floor Break",
+        "Low Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "i20 low crushing move. Homing move. Low range. Has a guaranteed hit after with \"f,n,d,df+1 (CD 1)\" if you're good enough.",
+      "tip": "i20 low crushing move. Homing move. Low range. Has a guaranteed hit after with \"f,n,d,df+1 (CD 1)\" if you're good enough. It's safe, so it's good when someone delays a button or sidesteps",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-15",
+      "name": "Nozuchi Fumi",
+      "notation": "db+4",
+      "hitLevel": "L",
+      "startup": "i17",
+      "onBlock": "-12",
+      "onHit": "-1",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [],
+      "purpose": "This low hits grounded and is only -1 on hit. Faster than \"db+3,3\", and it sets up for \"f,n,d,df+2 (CD 2)\"",
+      "tip": "This low hits grounded and is only -1 on hit. Faster than \"db+3,3\", and it sets up for \"f,n,d,df+2 (CD 2)\"",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "yoshimitsu-km-17",
+      "name": "Fubuki",
+      "notation": "f,f+4",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-6",
+      "onHit": "+37a (+23)",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Launching approach tool. Leaves him backturned",
+      "tip": "Launching approach tool. Leaves him backturned",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,1",
+      "name": "Naguri Kabuto Wari",
+      "damage": 24,
+      "damageText": "5, 19",
+      "notes": "KND in NSS or Heat · h, m · Hit +4c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "standing",
+      "notation": "2,2",
+      "name": "Mushibami",
+      "damage": 28,
+      "damageText": "10, 18",
+      "notes": "Plus 15 / Can go into stance · h, h · Hit +15g",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+1,4",
+      "name": "Autumn Leaves",
+      "damage": 31,
+      "damageText": "14, 17",
+      "notes": "Plus 4 on hit · m, m · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "b+2,2",
+      "name": "Oma Kugiuchi",
+      "damage": 33,
+      "damageText": "12, 21",
+      "notes": "Heat engager · m, h · Hit +2a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Basic Uppercut",
+      "damage": 13,
+      "damageText": "13",
+      "notes": "Launcher · m · Hit +34a (+24)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Toe Smash",
+      "damage": 14,
+      "damageText": "14",
+      "notes": "Standard punish · m · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "Door Knocker to Back Knuckle",
+      "damage": 30,
+      "damageText": "12, 18",
+      "notes": "Plus 14 on hit · m, h · Hit +14g",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2,1",
+      "name": "Scowling Moon God",
+      "damage": 27,
+      "damageText": "13, 14",
+      "notes": "Launcher · m, m · Hit +36a (+26)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "yoshimitsu-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > d+2,2 > df+1,2,1 > d+2,2,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "d+2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1,2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "d+2,2,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+2 | uf+3.",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    },
+    {
+      "id": "yoshimitsu-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > Forward Dash > 1+4 > d+2,2b > df+1,2,1 > 3,2,1+2 > 3,1 for wallcarry",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "Forward Dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "1+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "d+2,2b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "df+1,2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "3,2,1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,1 for wallcarry",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df+2 | uf+3.",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    },
+    {
+      "id": "yoshimitsu-opt-2",
+      "name": "Community BnB · SS1",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "SS1",
+      "fullNotation": "SS1 > df+2 > d+2,2b > df+1,2,1 > 3,2,1+2 > 3,1 for wallcarry",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "SS1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+2,2b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+1,2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "3,2,1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,1 for wallcarry",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde SS1.",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    },
+    {
+      "id": "yoshimitsu-opt-3",
+      "name": "Community BnB · H.2+3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "H.2+3",
+      "fullNotation": "H.2+3 > SS1 > d+2,2b > df+1,2,1 > 3,2,1+2 > 3,1 for wallcarry",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "H.2+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "SS1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+2,2b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+1,2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "3,2,1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,1 for wallcarry",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde H.2+3 | NSS 1+4.",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    },
+    {
+      "id": "yoshimitsu-opt-4",
+      "name": "Community BnB · FC df+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "FC df+4",
+      "fullNotation": "FC df+4 > ws+4 > d+2,2b > df+1,2,1 > 3,2,1+2 > 3,1 for wallcarry",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "FC df+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ws+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+2,2b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+1,2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "3,2,1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,1 for wallcarry",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde FC df+4.",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    },
+    {
+      "id": "yoshimitsu-opt-5",
+      "name": "Community BnB · BDS 1",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "BDS 1",
+      "fullNotation": "BDS 1 > d+2,2b > Jab > f+3+4 > D,2,2,2 > d+2,2 > 3,1 for wallcarry",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "BDS 1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "d+2,2b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "Jab",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "D,2,2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "d+2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,1 for wallcarry",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde BDS 1 (db1+2, 1).",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    },
+    {
+      "id": "yoshimitsu-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "3,2,1+2",
+      "fullNotation": "3,2,1+2 > in > heat > or > NSS > is > max > damage",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "3,2,1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "in",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "heat",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 5",
+          "notation": "or",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 6",
+          "notation": "NSS",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 7",
+          "notation": "is",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 8",
+          "notation": "max",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 9",
+          "notation": "damage",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    },
+    {
+      "id": "yoshimitsu-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "1",
+      "fullNotation": "1 > jab > into > f+1+2 > for > okizeme",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "jab",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "into",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "f+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 5",
+          "notation": "for",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 6",
+          "notation": "okizeme",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    },
+    {
+      "id": "yoshimitsu-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "2,2",
+      "fullNotation": "2,2 > Jab > f+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "2,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "Jab",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "f+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    },
+    {
+      "id": "yoshimitsu-mini-1",
+      "name": "Mini-Combo · KIN 2,1+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "KIN 2,1+2",
+      "fullNotation": "KIN 2,1+2 > ub+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "KIN 2,1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "ub+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar KIN 2,1+2.",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    },
+    {
+      "id": "yoshimitsu-mini-3",
+      "name": "Mini-Combo · uf+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > CD 1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "CD 1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar uf+4.",
+      "source": "TekkenDocs Guide v3.01.01 (TrizzyTheRapper)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "yoshimitsu-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,1)",
+      "notation": "1,1",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Yoshimitsu: 1,1 (i10, 5, 19 dmg). KND in NSS or Heat · h, m · Hit +4c.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 24
+    },
+    {
+      "id": "yoshimitsu-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i13 (df+1,4)",
+      "notation": "df+1,4",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Yoshimitsu: df+1,4 (i13, 14, 17 dmg). Plus 4 on hit · m, m · Hit +4.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 31
+    },
+    {
+      "id": "yoshimitsu-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4)",
+      "notation": "ws+4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4 (i11, 14 dmg). Standard punish · m · Hit +5.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 14
+    },
+    {
+      "id": "yoshimitsu-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Enma's Flame (3,1)",
+      "notation": "3,1",
+      "targetReps": 3,
+      "explanation": "3,1 (m, h, i15~16, i22~24, +7 en bloque, 12, 20 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Yoshi's \"f+1+2\" is the longest reaching launcher in the game and has amazing tracking",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 32
+    },
+    {
+      "id": "yoshimitsu-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > d+2,2 > df+1,2,1 > d+2,2,2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.01.01 (TrizzyTheRapper)): df+2 > d+2,2 > df+1,2,1 > d+2,2,2.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df+2 | uf+3.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "yoshimitsu-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "3,2,1+2 > in > heat > or > NSS > is > max > damage",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.01.01 (TrizzyTheRapper)): 3,2,1+2 > in > heat > or > NSS > is > max > damage.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

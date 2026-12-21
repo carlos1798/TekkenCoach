@@ -1,0 +1,1426 @@
+{
+  "id": "xiaoyu",
+  "name": "Ling Xiaoyu",
+  "portraitUrl": "/fighters/xiaoyu.webp",
+  "archetype": "Evasive Stance Mixup / Art of Phoenix & Hypnotist",
+  "difficulty": "Execution Heavy",
+  "accentColor": "#f97316",
+  "summary": "Xiaoyu is a character that likes to dance around their opponent's feet with a lot of stance transitions and quick pokes in order to crush her opponent's highs (and dreams) and to also evade their mids with her enhanced side step in BT or her infamous \"AOP (d+1+2) (d+1+2)\".",
+  "guideSource": "TekkenDocs Community Guide (v3.01)",
+  "guideAuthor": "kanda",
+  "guideVersion": "3.01",
+  "guideUpdated": "2026-11-18",
+  "strengths": [
+    "Evasion and high crushing (\"AOP (d+1+2)\", \"Butterfly (AOP.d)\", BT side step, \"Cali Roll (BT.f+3+4,3+4)\", \"df+1\")",
+    "Great 50/50 from \"Hypnostist (db+1+2)\" stance (amplified in heat)",
+    "Pressure at the wall (even more so in heat)",
+    "Movement"
+  ],
+  "weaknesses": [
+    "Short range",
+    "Has a hard time opening opponents up when not in Heat",
+    "No good fast counter hit tools in neutral",
+    "Low poke damage"
+  ],
+  "heatTips": [
+    "Additional string extensions (\"H.f,f+1,2\", \"H.f+2,1,2\")",
+    "Powered up \"Hypnotist (db+1+2)\" stance by skipping the 1st out of 3 steps"
+  ],
+  "frameTraps": [
+    {
+      "starter": "f,f,f+3",
+      "trap": "AOP.2,1 | AOP.uf+3 | AOP.4"
+    },
+    {
+      "starter": "b+3",
+      "trap": "BT.2,2,1"
+    },
+    {
+      "starter": "1 | f+4 | db+3 | BT.db+4",
+      "trap": "4"
+    },
+    {
+      "starter": "f,f+4",
+      "trap": "HYP.2 | HYP.3 | HYP.4"
+    }
+  ],
+  "gameplan": [
+    "Xiaoyu is a character that likes to dance around their opponent's feet with a lot of stance transitions and quick pokes in order to crush her opponent's highs (and dreams) and to also evade their mids with her enhanced side step in BT or…",
+    "Heat System: Additional string extensions (\"H.f,f+1,2\", \"H.f+2,1,2\")",
+    "Evasion and high crushing (\"AOP (d+1+2)\", \"Butterfly (AOP.d)\", BT side step, \"Cali Roll (BT.f+3+4,3+4)\", \"df+1\")"
+  ],
+  "keyMoves": [
+    {
+      "id": "xiaoyu-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Standard quick jab with extensions. \"1,d+2\" puts her into BT while \"1,d+2,b\" puts her into HYP. \"1,D+2\" makes her facing forward again.",
+      "tip": "Standard quick jab with extensions. \"1,d+2\" puts her into BT while \"1,d+2,b\" puts her into HYP. \"1,D+2\" makes her facing forward again. Going into BT or front facing is a good option on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-2",
+      "name": "Belly Chop",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i14",
+      "onBlock": "-2",
+      "onHit": "+9",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "High Crush",
+        "Safe"
+      ],
+      "purpose": "Her go-to mid check, which high crushes and puts her in BT for further mixups. Especially on tip range a common follow up is \"BT.db\" to create space to set up a whiff punish…",
+      "tip": "Her go-to mid check, which high crushes and puts her in BT for further mixups. Especially on tip range a common follow up is \"BT.db\" to create space to set up a whiff punish when you often see the opponents retaliating after \"df+1\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-3",
+      "name": "Feathered Fan",
+      "notation": "db+2",
+      "hitLevel": "L",
+      "startup": "i18~19",
+      "onBlock": "-8",
+      "onHit": "+5c",
+      "counterHit": "+12",
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "High Crush",
+        "Safe"
+      ],
+      "purpose": "A long range low that high crushes and can often be made safe on block through parrying afterwards (\"BT.b+1+3\"). Also a great round ender.",
+      "tip": "A long range low that high crushes and can often be made safe on block through parrying afterwards (\"BT.b+1+3\"). Also a great round ender. On CH it guarantess her a \"BT.2,1\" for additional damage where she can enter HYP for further mix-ups.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-4",
+      "name": "Great Wall Left",
+      "notation": "b+1",
+      "hitLevel": "m",
+      "startup": "i8~13",
+      "onBlock": "-12",
+      "onHit": "+1~+6",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [],
+      "purpose": "This mid is 8 frames fast and lasts for 5 frames. A great tool to interrupt an opponent constantly pressuring you since it's the second fastest move in the game after Yoshis…",
+      "tip": "This mid is 8 frames fast and lasts for 5 frames. A great tool to interrupt an opponent constantly pressuring you since it's the second fastest move in the game after Yoshis Flash. It also limits many stance options from the opponent. E. g.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-5",
+      "name": "Phoenix",
+      "notation": "d+1+2",
+      "hitLevel": "-",
+      "startup": "-",
+      "onBlock": "-",
+      "onHit": "-",
+      "counterHit": null,
+      "damage": 0,
+      "damageText": "-",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "Her manual stance transition into AOP. Going manually into it crushes highs and evades many mids. The mid evasion is enhanced when she is already in crouch which is often…",
+      "tip": "Her manual stance transition into AOP. Going manually into it crushes highs and evades many mids. The mid evasion is enhanced when she is already in crouch which is often useful after you have been forced couched by the opponent (e.g. Hwos ws4,4).",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-6",
+      "name": "Swivel Kick",
+      "notation": "f+4",
+      "hitLevel": "h",
+      "startup": "i19~21",
+      "onBlock": "+1",
+      "onHit": "+13",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Homing",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "High and rewarding but somewhat slow homing move with decent range which guarantees \"b+4,1\" which is also +1 on block. This is a great keepout tool.",
+      "tip": "High and rewarding but somewhat slow homing move with decent range which guarantees \"b+4,1\" which is also +1 on block. This is a great keepout tool. Don't use it too often or else the opponent can get a read and therefore duck and launch you for that.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-7",
+      "name": "Soaring Blaze",
+      "notation": "f,f+4",
+      "hitLevel": "h",
+      "startup": "i20~23",
+      "onBlock": "+9",
+      "onHit": "+13cg",
+      "counterHit": "+58a (+38)",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A high with medium range which puts her automatically in HYP-stance for a free 50/50 (which is especially good against defensive players).",
+      "tip": "A high with medium range which puts her automatically in HYP-stance for a free 50/50 (which is especially good against defensive players). Although somewhat slow it's rewarding on hit, block and on CH it turns into a full launcher for big damage.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-9",
+      "name": "Phoenix Cannon",
+      "notation": "AOP.1+2",
+      "hitLevel": "m",
+      "startup": "i19",
+      "onBlock": "-1",
+      "onHit": "+19a (+10)",
+      "counterHit": "+64a",
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Tornado",
+        "Safe",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A long range CH launcher which is only -1 on block and also wall splats. Many opponents try to retaliate with a high or a linear move afterwards.",
+      "tip": "A long range CH launcher which is only -1 on block and also wall splats. Many opponents try to retaliate with a high or a linear move afterwards.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-10",
+      "name": "Raccoon Swing",
+      "notation": "f,f+3",
+      "hitLevel": "M",
+      "startup": "i14~15",
+      "onBlock": "-5~-4",
+      "onHit": "+6~+7",
+      "counterHit": "+12~+13",
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Long-range mid poke, which puts her into BT for further mixups. It's also one of her approach tools because of its speed and range.",
+      "tip": "Long-range mid poke, which puts her into BT for further mixups. It's also one of her approach tools because of its speed and range. Like \"df+1,\" it's great for fishing for whiffs when you input \"BT.db\" on tip range.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-11",
+      "name": "f+2,1",
+      "notation": "f+2,1",
+      "hitLevel": "m, h",
+      "startup": "i16~17, i20",
+      "onBlock": "-6",
+      "onHit": "+5",
+      "counterHit": "+7",
+      "damage": 26,
+      "damageText": "12, 14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A great, jailing, natural comboing string for a safe mid check Xiao should transition into HYP by inputting \"f+2,1,b\" on hit.",
+      "tip": "A great, jailing, natural comboing string for a safe mid check Xiao should transition into HYP by inputting \"f+2,1,b\" on hit. You shouldn't do this on block since you can get launched for that if you're being too predictable.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-12",
+      "name": "Birds Flock",
+      "notation": "1+2",
+      "hitLevel": "m",
+      "startup": "i20~21",
+      "onBlock": "-7",
+      "onHit": "+20a",
+      "counterHit": null,
+      "damage": 24,
+      "damageText": "24",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Although beeing a little bit slow and linear, this move is a safe launcher which can be used as a mixup option from SS with the other option being \"ss4\".",
+      "tip": "Although beeing a little bit slow and linear, this move is a safe launcher which can be used as a mixup option from SS with the other option being \"ss4\". This is especiall nice if you want to mixup defensive players once they are getting used to \"ss4\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-13",
+      "name": "f,f+1",
+      "notation": "f,f+1",
+      "hitLevel": "m",
+      "startup": "i15",
+      "onBlock": "-11",
+      "onHit": "+7c",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "Spike"
+      ],
+      "purpose": "A string with many follow ups creating a mind game. When \"ff+1,d\" hits it guarantees \"AOP.2,1\". But also on block it's helpful since you already crush highs and evade mids…",
+      "tip": "A string with many follow ups creating a mind game. When \"ff+1,d\" hits it guarantees \"AOP.2,1\". But also on block it's helpful since you already crush highs and evade mids since she is in AOP anyway.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-14",
+      "name": "b+2",
+      "notation": "b+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-6",
+      "onHit": "+5",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "Homing",
+        "Safe"
+      ],
+      "purpose": "A quick i15 homing mid with a natural comboing low extension (\"b+2,2\") which CH-launches. Both hits put her into BT.",
+      "tip": "A quick i15 homing mid with a natural comboing low extension (\"b+2,2\") which CH-launches. Both hits put her into BT. The second hit can be delayed so you can CH-confirm the string.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "xiaoyu-km-15",
+      "name": "Moonhare Palm",
+      "notation": "b+4,1",
+      "hitLevel": "m, m",
+      "startup": "i13~14, i27~28",
+      "onBlock": "-14",
+      "onHit": "+14cg",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "10, 20",
+      "properties": [
+        "Heat Engager"
+      ],
+      "purpose": "Her fastest Heat Engager (i13 startup) which is also a great tool for whiff punishing because of the fast startup and decent range.",
+      "tip": "Her fastest Heat Engager (i13 startup) which is also a great tool for whiff punishing because of the fast startup and decent range.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,d+2",
+      "name": "Fan Dance",
+      "damage": 15,
+      "damageText": "5, 10",
+      "notes": "h, m · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "f+1+2",
+      "name": "Clouded Peak",
+      "damage": 30,
+      "damageText": "30",
+      "notes": "m · Hit +15d (+10)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "b+4,1",
+      "name": "Moonhare Palm",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "heat engager · m, m · Hit +14cg",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "3",
+      "name": "Cloud Kick",
+      "damage": 17,
+      "damageText": "17",
+      "notes": "launcher · h · Hit +22a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "df+2,1+2",
+      "name": "Moon Scorched Feather Tackle",
+      "damage": 40,
+      "damageText": "15, 25",
+      "notes": "high damage wall splat · m, m · Hit +21a (+16)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "b+1+2",
+      "name": "Cross Lifting Palms",
+      "damage": 20,
+      "damageText": "8,12",
+      "notes": "M,M · Hit +29a (+19)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 20,
+      "stance": "standing",
+      "notation": "ub+3",
+      "name": "From the Ashes",
+      "damage": 23,
+      "damageText": "23",
+      "notes": "most damaging launcher · m · Hit +36a (+26)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "FC.d+1",
+      "name": "FC.d+1",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Castigo crouching i10",
+      "verifiedSource": null
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Skyscraper Kick",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "m · Hit +20a (+13)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "crouching",
+      "notation": "ws+1,4",
+      "name": "Whirlwind Cross Kick",
+      "damage": 24,
+      "damageText": "8, 16",
+      "notes": "m, m · Hit +12g",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "ws+1+2,1+2",
+      "name": "X Marks the Spot",
+      "damage": 32,
+      "damageText": "12, 20",
+      "notes": "m, m · Hit +7c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 16,
+      "stance": "crouching",
+      "notation": "uf+3",
+      "name": "Bolting Rabbit",
+      "damage": 13,
+      "damageText": "13",
+      "notes": "fastest launcher from crouch · m · Hit +29a (+19)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 20,
+      "stance": "crouching",
+      "notation": "ub+3",
+      "name": "From the Ashes",
+      "damage": 23,
+      "damageText": "23",
+      "notes": "most damaging launcher · m · Hit +36a (+26)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 22,
+      "stance": "crouching",
+      "notation": "ws+2*",
+      "name": "Jasmine Blossom",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "safe launcher · m · Hit +38a (+28)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "xiaoyu-beg-1",
+      "name": "Beginner Staple · b+1+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "b+1+2",
+      "fullNotation": "b+1+2 > f+3,1 > BT.2 > BT.1,2 T! > f+2,1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+3,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BT.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2,1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde b+1+2 | uf+3 | ws2*,f | CH AOP.1+2 | CH 3+4 | BT.4 | CH uf+4.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-beg-2",
+      "name": "Beginner Staple · BT.4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "BT.4",
+      "fullNotation": "BT.4 > b+3 > BT.2 > BT.2 > BT.1,2 T! > f+2,1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "BT.4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BT.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2,1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde BT.4 | AOP.d+1+2.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-beg-3",
+      "name": "Beginner Staple · ss4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ss4",
+      "fullNotation": "ss4 > ff+3 > BT.2 > BT.2 > BT.1,2 T! > f+2,1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ss4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ff+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BT.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2,1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH ss4.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-beg-4",
+      "name": "Beginner Staple · BT.f+3+4,3+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "BT.f+3+4,3+4",
+      "fullNotation": "BT.f+3+4,3+4 > BT.2 > BT.2 > BT.1,2 T! > f+2,1,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "BT.f+3+4,3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BT.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2,1,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde BT.f+3+4,3+4.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-opt-1",
+      "name": "Community BnB · b+1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "b+1+2",
+      "fullNotation": "b+1+2 > b+2 > BT.b+3 > f+3,1 > BT.1,2 T! > ub+1+2 > HYP.3+4 > ff+4 > HYP.2 | (max wall carry (not for Xiao & Bears:) df+1 > BT.2 > BT.f+3+4.3+4 > BT.2 > BT.1+2 > ub+3 > AOP.uf.n.3 > df+2,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "BT.b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+3,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BT.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "ub+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "HYP.3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "ff+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "HYP.2 | (max wall carry (not for Xiao & Bears:) df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 11",
+          "notation": "BT.f+3+4.3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 12",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 13",
+          "notation": "BT.1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 14",
+          "notation": "ub+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 15",
+          "notation": "",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 16",
+          "notation": "AOP.uf.n.3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 17",
+          "notation": "",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "df+2,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde b+1+2 | uf+3 | BT.4.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-opt-2",
+      "name": "Community BnB · AOP.d+1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "AOP.d+1+2",
+      "fullNotation": "AOP.d+1+2 > b+3 > BT.2 > BT.f+3+4,3+4 > BT.2 > BT.1,2 T! > ub+1+2 > HYP.3+4 > ff+4 > HYP.2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "AOP.d+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "BT.f+3+4,3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BT.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 7",
+          "notation": "ub+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "HYP.3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "ff+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "HYP.2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde AOP.d+1+2 | ws2*,f | CH ws2,f.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-opt-3",
+      "name": "Community BnB · ss4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ss4",
+      "fullNotation": "ss4 > ws+2,f > f+3,1 > BT.2 > BT.1.2 T! > ub+1+2 > HYP.3+4 > ff+4 > HYP.2 | f,f+3 > BT.2 > BT.2 > BT.2 > BT.1,2 T! > ff+4 > HYP.2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ss4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ws+2,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+3,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BT.1.2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "ub+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "HYP.3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "ff+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "HYP.2 | f,f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 11",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 12",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BT.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 14",
+          "notation": "ff+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "HYP.2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH ss4 | AOP.uf,n,3.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-opt-4",
+      "name": "Community BnB · BT.f+3+4,3+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "BT.f+3+4,3+4",
+      "fullNotation": "BT.f+3+4,3+4 > BT.2 > BT.2 > BT.2 > BT.1,2 T! > ub+1+2 > HYP.3+4 > ff+4 > HYP.2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "BT.f+3+4,3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "BT.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "BT.1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "ub+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "HYP.3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "ff+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "HYP.2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde BT.f+3+4,3+4.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-opt-5",
+      "name": "Community BnB · 3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "3",
+      "fullNotation": "3 > f,f+3 > BT.d+3,4 > ub+3 T! > AOP.uf,n,3 > dash > df+2,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f,f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "BT.d+3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "ub+3 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "AOP.uf,n,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "df+2,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde 3 | HYP.3+4.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "f+2,1,B",
+      "fullNotation": "f+2,1,B > HYP.2 | 2,1 > f+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "f+2,1,B",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "HYP.2 | 2,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "f+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "",
+      "fullNotation": "H.f+2,1<2,F > 3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "H.f+2,1<2,F",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "3+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "ub+4",
+      "fullNotation": "ub+4 > 2,1 > f+1+2 | ub+4 > ub+1+2 > HYP.2 > f+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "ub+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "2,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "f+1+2 | ub+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "ub+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 5",
+          "notation": "HYP.2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 6",
+          "notation": "f+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-mini-1",
+      "name": "Mini-Combo · f+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f+4",
+      "fullNotation": "f+4 > b+4,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+4,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar f+4.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-mini-2",
+      "name": "Mini-Combo · db+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "db+4",
+      "fullNotation": "db+4 > df+2,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "db+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "df+2,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar db+4 | CH db+3 | CH BT.db+4.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    },
+    {
+      "id": "xiaoyu-mini-3",
+      "name": "Mini-Combo · 4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "4",
+      "fullNotation": "4 > 3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH 4 | CH (BT.d+3),4 | HYP.3 (two steps) | BT.1+2,1+2 | BT.d+4 | AOP.uf,n,3.",
+      "source": "TekkenDocs Guide v3.01 (kanda)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "xiaoyu-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,d+2)",
+      "notation": "1,d+2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Ling Xiaoyu: 1,d+2 (i10, 5, 10 dmg). h, m · Hit +8.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 15
+    },
+    {
+      "id": "xiaoyu-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, +1 en bloque, 5 dmg). Standard quick jab with extensions. \"1,d+2\" puts her into BT while \"1,d+2,b\" puts her into HYP. \"1,D+2\" makes her facing forward again.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Standard quick jab with extensions. \"1,d+2\" puts her into BT while \"1,d+2,b\" puts her into HYP. \"1,D+2\" makes her facing forward again. Going into BT or front f",
+      "expectedDamage": 5
+    },
+    {
+      "id": "xiaoyu-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (f+1+2)",
+      "notation": "f+1+2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Ling Xiaoyu: f+1+2 (i12, 30 dmg). m · Hit +15d (+10).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 30
+    },
+    {
+      "id": "xiaoyu-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (FC.d+1)",
+      "notation": "FC.d+1",
+      "targetReps": 3,
+      "explanation": "While Standing real: FC.d+1 (i10, - dmg). Castigo crouching i10.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+    },
+    {
+      "id": "xiaoyu-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Moonhare Palm (b+4,1)",
+      "notation": "b+4,1",
+      "targetReps": 3,
+      "explanation": "b+4,1 (m, m, i13~14, i27~28, -14 en bloque, 10, 20 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Additional string extensions (\"H.f,f+1,2\", \"H.f+2,1,2\")",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 30
+    },
+    {
+      "id": "xiaoyu-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · b+1+2",
+      "notation": "b+1+2 > f+3,1 > BT.2 > BT.1,2 T! > f+2,1,4",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.01 (kanda)): b+1+2 > f+3,1 > BT.2 > BT.1,2 T! > f+2,1,4.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde b+1+2 | uf+3 | ws2*,f | CH AOP.1+2 | CH 3+4 | BT.4 | CH uf+4.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "xiaoyu-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "f+2,1,B > HYP.2 | 2,1 > f+1+2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.01 (kanda)): f+2,1,B > HYP.2 | 2,1 > f+1+2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

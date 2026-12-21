@@ -1,0 +1,1342 @@
+{
+  "id": "jun",
+  "name": "Jun Kazama",
+  "portraitUrl": "/fighters/jun.webp",
+  "archetype": "Defensive Keepout / High-Damage Punishment",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#e2e8f0",
+  "summary": "Jun Kazama, a woman shrouded in mystery, spiritually connected to nature, fighting to protect her family, has finally made her return to another canon Tekken title. Jun's last playable appearance was in Tekken Tag Tournament 2, and her gameplay and gameplan have had some drastic changes to help her keep up with the…",
+  "guideSource": "TekkenDocs Community Guide (v2.03.00)",
+  "guideAuthor": "Pagani",
+  "guideVersion": "2.03.00",
+  "guideUpdated": "2025-07-28",
+  "strengths": [
+    "Overal good movement, decent side step, and backdash movement to further amplify her neutral game",
+    "Strong heat game, which plays a big part in her CH game plan and offensive potential ( we'll go over this soon! )",
+    "Very solid tracking and space control, she can deny space and movement with \"DF3\", her safe KND mid homing with a lot of range, or use her poking tools like \"B2,2\" and \"D4\".",
+    "Deals big damage, this is mostly done through her CH tools ( \"DF4\", \"D3+4\", \"WS2\", \"FC DF2\" ) by using her keepout tools ( \"DF4\", \"B3\" ) or finding oppertunities to apply her uniquely strong I10 punishment ( \"UF1\", \"FC…"
+  ],
+  "weaknesses": [
+    "Mostly gains access to big damage by finding flaws in her opponent's offense. Her own game plan is her own weakness; defense really shuts her down as she needs to make big CH reads/commitments in order to get her damage…",
+    "Jun's Kazama power moves mostly have good properties, but they do deal damage to both Jun and the opponent on block (OB), with Jun losing recoverable health, or with some Kazama power moves ( \"F2, 1+2\", \"DF2, 1+2\" )…",
+    "Offense and approach tools are centered around conditioning. Jun's frame data on her multi-hit strings is not ideal, and requires mastery of mental frames (fake pressure/conditioning) in order to get her momentum going",
+    "Struggles to apply solid 50/50's and make life lead comebacks. Jun does have risk-reward lows, but they are more considered to be unorthodox and are difficult to gain access to (\"FC DF3\" having a very poor clean hit…"
+  ],
+  "heatTips": [
+    "Jun's heat furthur amplifies her CH heavy conditioning gameplan, by gaining access to \"F1+2\" which in heat turns into a parry ( parry frames start at frame 5 ) and can be turned into a combo by spending the heat on a guaranteed \"MIA 2~F\"",
+    "For most characters it's common to apply chip dmg in heat, but for jun she finally gains the ability to apply more chip dmg to the opponent then herself, making her kazama powers turn into less risk but still good reward buttons! This ability turns \"FF1+2\" into a verry strong…",
+    "Gains access to \"H.GEN 1,1+2\" which will function as an extra hellsweep, which costs 420 heat points ( it doesn't cost all of her heat ). Another move that becomes really good is her \"F2, 1+2\" which outside of heat is a heat engager, but in heat becomes a safe, hit-confirmable…"
+  ],
+  "frameTraps": [
+    {
+      "starter": "ff+3 3+4",
+      "trap": "Throws | 4"
+    },
+    {
+      "starter": "SS4",
+      "trap": "d+3+4 | df+2"
+    },
+    {
+      "starter": "GEN 4",
+      "trap": "f+1+2 | 4"
+    },
+    {
+      "starter": "ff+1+2 F",
+      "trap": "GEN 3,2 | GEN 2"
+    }
+  ],
+  "gameplan": [
+    "Jun Kazama, a woman shrouded in mystery, spiritually connected to nature, fighting to protect her family, has finally made her return to another canon Tekken title.",
+    "Heat System: Jun's heat furthur amplifies her CH heavy conditioning gameplan, by gaining access to \"F1+2\" which in heat turns into a parry ( parry frames start at frame 5 ) and can be turned into a combo by spending the heat on a guaranteed \"MIA 2~F\"",
+    "Overal good movement, decent side step, and backdash movement to further amplify her neutral game"
+  ],
+  "keyMoves": [
+    {
+      "id": "jun-km-1",
+      "name": "Kazakiri",
+      "notation": "df+3",
+      "hitLevel": "m",
+      "startup": "i17",
+      "onBlock": "-8",
+      "onHit": "+19a (+10)",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Homing",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "This is Jun's key neutral and space control move, very strong for denying movement and controlling the neutral.",
+      "tip": "This is Jun's key neutral and space control move, very strong for denying movement and controlling the neutral. \"DF3\" provides a knock-down on hit, and can wallsplat from close range, and its unique on hit (OH) animation can also provide a wallsplat from…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-2",
+      "name": "Double Lift Kicks",
+      "notation": "d+3+4",
+      "hitLevel": "l,h",
+      "startup": "i14 i24~27",
+      "onBlock": "-6",
+      "onHit": "+30a (+20)",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "5,15",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "The notorious Cancans .. Jun's strongest counterhit tool. Cancans are wildly hated, always have been, and were only made stronger in Tekken 8 as they count as an arial status…",
+      "tip": "The notorious Cancans .. Jun's strongest counterhit tool. Cancans are wildly hated, always have been, and were only made stronger in Tekken 8 as they count as an arial status move and therefore cannot be low parried.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-3",
+      "name": "ws+2 | ws+2,1",
+      "notation": "ws+2",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-8",
+      "onHit": "+5",
+      "counterHit": "+32a",
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "\"WS2\" Is a move that can be accessed from crouch. \"WS2\" has a startup frame of I13, is -8 OB, and also has very good tracking.",
+      "tip": "\"WS2\" Is a move that can be accessed from crouch. \"WS2\" has a startup frame of I13, is -8 OB, and also has very good tracking. \"WS2\" was a very good poke in TTT2, granting her a fast tracking mid with an amazing hitbox and decent range, mostly used for…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-4",
+      "name": "b+2 | b+2,2 | b+2,1,2 | b+2,1,1 | b+2,1,4",
+      "notation": "b+2",
+      "hitLevel": "m",
+      "startup": "i14~15",
+      "onBlock": "-9",
+      "onHit": "+2",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Jun's \"B2\" and its extensions are mostly used as her go-to mid check at high level. The mid follow-up or high into string enders are good ways to condition your opponent to…",
+      "tip": "Jun's \"B2\" and its extensions are mostly used as her go-to mid check at high level. The mid follow-up or high into string enders are good ways to condition your opponent to stop disrespecting \"B2\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-6",
+      "name": "Tokkei - Misogi",
+      "notation": "f,f+1+2",
+      "hitLevel": "m",
+      "startup": "i22",
+      "onBlock": "+6",
+      "onHit": "+23a (+13)",
+      "counterHit": null,
+      "damage": 32,
+      "damageText": "32",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "This is Jun's other heavy-pressure mid. \"FF1+2\" is her forward advancing pressure mid, dealing dmg to both the opponent and Jun when it lands OB.",
+      "tip": "This is Jun's other heavy-pressure mid. \"FF1+2\" is her forward advancing pressure mid, dealing dmg to both the opponent and Jun when it lands OB. \"FF1+2\" can access her two stances, Genjitsu and Miare, by holding F and B after using \"FF1+2\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-7",
+      "name": "Ame-no-Habakiri",
+      "notation": "f+2,1+2",
+      "hitLevel": "M, M",
+      "startup": "i17~18, i29~32",
+      "onBlock": "-9",
+      "onHit": "+32a (+17)",
+      "counterHit": null,
+      "damage": 40,
+      "damageText": "20, 20",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "The famous Kazama whiffpunisher, \"F2\" is I17 in startup and -18 OB, very unsafe buuuut verry rewarding OH.",
+      "tip": "The famous Kazama whiffpunisher, \"F2\" is I17 in startup and -18 OB, very unsafe buuuut verry rewarding OH. This is the Kazama whiff punish move, as it has solid range and a great hitbox.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-9",
+      "name": "Divine Exile - Heaven",
+      "notation": "uf+1",
+      "hitLevel": "h,h",
+      "startup": "i10 i26",
+      "onBlock": "-14",
+      "onHit": "+12a (+3)",
+      "counterHit": null,
+      "damage": 36,
+      "damageText": "6,30",
+      "properties": [
+        "Launcher"
+      ],
+      "purpose": "Yeah, it's two moves, but they function the same. These are Jun's I10 punishers, with her \"UF1\" granting a KND with left axis travel, and her famously known \"FC DF1\" being an…",
+      "tip": "Yeah, it's two moves, but they function the same. These are Jun's I10 punishers, with her \"UF1\" granting a KND with left axis travel, and her famously known \"FC DF1\" being an i10 KND that does crazy KND travel as an i10 low punish.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-10",
+      "name": "Spear Step > Izumo Strike",
+      "notation": "1,2,2",
+      "hitLevel": "h, h, h",
+      "startup": "i10, ,i16~17",
+      "onBlock": "+4",
+      "onHit": "+11",
+      "counterHit": "+20c",
+      "damage": 25,
+      "damageText": "5, 8, 12",
+      "properties": [
+        "Homing",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "In season 2, this i10 jab string got turned from being a counter hit (CH) confirm to a normal hit (NH) confirm, granting her that Mishima jab playstyle by hit-confirming the…",
+      "tip": "In season 2, this i10 jab string got turned from being a counter hit (CH) confirm to a normal hit (NH) confirm, granting her that Mishima jab playstyle by hit-confirming the full string.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-11",
+      "name": "Getsukankyaku",
+      "notation": "f+4",
+      "hitLevel": "h",
+      "startup": "i19~21",
+      "onBlock": "+3~+5",
+      "onHit": "+13~+15",
+      "counterHit": null,
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Homing",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Space control is one of Jun's strongest traits, so she didn't need just 1 homing move, she needed a few more ( she has 10, 12 if you count generic throws tihi ).",
+      "tip": "Space control is one of Jun's strongest traits, so she didn't need just 1 homing move, she needed a few more ( she has 10, 12 if you count generic throws tihi ). One of her strong homing tools is \"F4\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-14",
+      "name": "Iwato",
+      "notation": "uf+3",
+      "hitLevel": "m",
+      "startup": "i20~21",
+      "onBlock": "-6",
+      "onHit": "+5",
+      "counterHit": "+30a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Another TTT2 move that still provides solid value, \"UF3\" is a low profiling i20, mid, -6 OB, and becomes a launcher upon CH.",
+      "tip": "Another TTT2 move that still provides solid value, \"UF3\" is a low profiling i20, mid, -6 OB, and becomes a launcher upon CH. The move has decent tracking, and again, as it's a safe CH launcher plays into Jun's strength of dealing big dmg, as Jun can do big…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-15",
+      "name": "Katabami",
+      "notation": "df+4",
+      "hitLevel": "m",
+      "startup": "i15",
+      "onBlock": "-14",
+      "onHit": "+48a (+17)",
+      "counterHit": "+52a",
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Tornado",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "\"DF4\" is a very fast long long-reaching CH tool, having a startup of i15, and having decent tracking to Jun's weak side ( SSR ).",
+      "tip": "\"DF4\" is a very fast long long-reaching CH tool, having a startup of i15, and having decent tracking to Jun's weak side ( SSR ). this move can function as a great keepout tool, and whiff punisher tool.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-16",
+      "name": "d+4",
+      "notation": "d+4",
+      "hitLevel": "L",
+      "startup": "i15",
+      "onBlock": "-12",
+      "onHit": "-1",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [],
+      "purpose": "\"D4(,4)\" is a well-known low amongst the Jun legacy players. In TTT2 this used to be her go-to low poke, as it has fast startup frames ( i15 ), solid range, and very good…",
+      "tip": "\"D4(,4)\" is a well-known low amongst the Jun legacy players. In TTT2 this used to be her go-to low poke, as it has fast startup frames ( i15 ), solid range, and very good tracking.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-17",
+      "name": "Leg Scythe",
+      "notation": "db+3",
+      "hitLevel": "L",
+      "startup": "i18",
+      "onBlock": "-12",
+      "onHit": "+2",
+      "counterHit": "+6c",
+      "damage": 14,
+      "damageText": "14",
+      "properties": [],
+      "purpose": "\"DB3\" is a new low introduced to Tekken 8 to help Jun apply a bit more pressure during her poking.",
+      "tip": "\"DB3\" is a new low introduced to Tekken 8 to help Jun apply a bit more pressure during her poking. \"DB3\" is +2 OH and +6 on CH, however, the CH stun is very unique, and looks like it's more + than it actually is.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jun-km-18",
+      "name": "Saiuntsui",
+      "notation": "uf+3+4",
+      "hitLevel": "m,M",
+      "startup": "i20~23 i2~6",
+      "onBlock": "-8~-4",
+      "onHit": "+18a",
+      "counterHit": null,
+      "damage": 26,
+      "damageText": "5,21",
+      "properties": [
+        "Spike",
+        "Low Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "My last one, and a bit of a biased choice, \"UF3+4\" is a long-range mid with the 2nd hit having very fast follow-up frames.",
+      "tip": "My last one, and a bit of a biased choice, \"UF3+4\" is a long-range mid with the 2nd hit having very fast follow-up frames. The first hit counts as i20 ~ 23 and the 2nd hit as i2 ~ 6.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,2,2",
+      "name": "Spear Step > Izumo Strike",
+      "damage": 25,
+      "damageText": "5, 8, 12",
+      "notes": "Hitconfirm into stance pressure, +11 OH, and grants a little health when landed successfully. Would consider using \"1,2,2\" over UF1 when you're low on health, and there are no walls nearby for a KND · h, h, h · Hit +11",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "uf+1",
+      "name": "Divine Exile - Heaven",
+      "damage": 36,
+      "damageText": "6,30",
+      "notes": "KND punish · h,h · Hit +12a (+3)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "2,1,4,1",
+      "name": "Byakuren Tsukinuki",
+      "damage": 58,
+      "damageText": "7, 9, 12, 30",
+      "notes": "Hitconfirm 3 hit string, does 28 dmg, can end the full string OB to deal +2 chip dmg, but you'll be -9 with pushback. Just doing 2,1,4 leaves you at -1 on close range · h, m, m, m · Hit +10a (+1)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "1+2",
+      "name": "Shunkei",
+      "damage": 26,
+      "damageText": "26",
+      "notes": "Heat engager · m · Hit +28a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "b+4,2",
+      "name": "Shirabyoushi",
+      "damage": 31,
+      "damageText": "14, 17",
+      "notes": "Situational hitconfirm punish, leaves you +6 OH · m, M · Hit +12g",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "db+1,1,1+2",
+      "name": "Hourai's Dance",
+      "damage": 45,
+      "damageText": "7, 8, 5,5,20",
+      "notes": "hitconfirm 45 dmg into KND, grants healing when landed successfully. hitconfirm must be done with db1,1, which will leave you at -11 · m, m, m,m,m · Hit +21a (+11)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 16,
+      "stance": "standing",
+      "notation": "df+2,1+2",
+      "name": "Ame-no-Murakumo",
+      "damage": 26,
+      "damageText": "14, 12",
+      "notes": "Best launcher out of the 3 i16 launch options, does the most dmg and grants you the best combo routes · m, M · Hit +38a (+28)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 17,
+      "stance": "standing",
+      "notation": "f+2",
+      "name": "Demon Slayer",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "Long ranged launcher · M · Hit +33a (+23)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "FC df+1",
+      "name": "FC df+1",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "I10 KND with far wall travel, does 36 dmg and inflicts 18 dmg. If this punish can't kill, and you're low on health with no walls, I would recommend WS4, but if the wall is nearby, always go for this punish",
+      "verifiedSource": null
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Ichikaku",
+      "damage": 21,
+      "damageText": "21",
+      "notes": "KND punish with good oki · m · Hit +18a (+11)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+2,1",
+      "name": "Hyakkaou",
+      "damage": 32,
+      "damageText": "12, 20",
+      "notes": "KND punish with wallsplat properties, recommended option if the wall is right behind the opponent, so you don't have to spend health for a wallsplat · m, m · Hit +19a (10)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "ws+3",
+      "name": "Gioh",
+      "damage": 16,
+      "damageText": "16",
+      "notes": "Her fastest WS launcher · M · Hit +25a (+5)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 16,
+      "stance": "crouching",
+      "notation": "uf+4,3",
+      "name": "Housenka - Misogi",
+      "damage": 38,
+      "damageText": "10, 8,20",
+      "notes": "Hopkick launcher, would only recommend when your opponent is on a weird off-axis angle · m, m,M · Hit +84a (+68)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 18,
+      "stance": "crouching",
+      "notation": "ws+3+4",
+      "name": "Flowing Moon Scent",
+      "damage": 23,
+      "damageText": "23",
+      "notes": "Strongest WS launcher, granting big dmg · m · Hit +38a (+28)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "jun-beg-1",
+      "name": "Beginner Staple · f+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "f+2",
+      "fullNotation": "f+2 > F 3 > 1,1 > IZU 1,1 T! > (f+1) IZU 1,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "F 3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "1,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "IZU 1,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "(f+1) IZU 1,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde F2.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-beg-2",
+      "name": "Beginner Staple · d+3+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "d+3+4",
+      "fullNotation": "d+3+4 > 4 > f+1 > IZU 1,1 T! > (f+1) IZU 1,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "d+3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "IZU 1,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "(f+1) IZU 1,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde D3+4.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-beg-3",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > 4 > 1,1 > IZU 1,1 T! > (f+1) IZU 1,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "1,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "IZU 1,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "(f+1) IZU 1,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde DF2.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-beg-4",
+      "name": "Beginner Staple · df+2, 1+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2, 1+2",
+      "fullNotation": "df+2, 1+2 > uf+3 > 1,1 > IZU 1,1 T! > (f+1) IZU 1,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2, 1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "1,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "IZU 1,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "(f+1) IZU 1,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde DF2, 1+2 | WS 3+4.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-opt-1",
+      "name": "Community BnB · f+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "f+2",
+      "fullNotation": "f+2 > f+4 > ff+2,B > MIA 1+2 > f+3 > b+2,1 B > MIA 1+2 > IZU 2 T! > GEN 3, DELAY 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "ff+2,B",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "MIA 1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "b+2,1 B",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "MIA 1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "IZU 2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "GEN 3, DELAY 2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde F2 | IZU 2.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-opt-2",
+      "name": "Community BnB · df+2, 1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2, 1+2",
+      "fullNotation": "df+2, 1+2 > f+4 > b+4,2 > f+3 > b+2,1,B > MIA 1+2 > IZU 2 T! > GEN 3, DELAY 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2, 1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "b+2,1,B",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "MIA 1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "IZU 2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "GEN 3, DELAY 2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde DF2, 1+2 | WS 3+4.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-opt-3",
+      "name": "Community BnB · d+1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "d+1+2",
+      "fullNotation": "d+1+2 > GEN 4 > b+4,2 > f+3 > b+2,1,B > MIA 1+2 > IZU 1,F > GEN ( SLIGHT DELAY ) 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "d+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "GEN 4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "b+2,1,B",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "MIA 1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "IZU 1,F",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "GEN ( SLIGHT DELAY ) 2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde D1+2 | MIA 1 | CH UF2 | CH B2,1,2.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-opt-4",
+      "name": "Community BnB · uf+3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "uf+3",
+      "fullNotation": "uf+3 > d+1+2 T! > GEN 4 > f+3 > B,2,1,B > MIA 1+2 > IZU 1,F > GEN 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "d+1+2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 3",
+          "notation": "GEN 4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "B,2,1,B",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "MIA 1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "IZU 1,F",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "GEN 2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH UF3 | CH WS2 | CH WS 1+2 | CH DF4.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-opt-5",
+      "name": "Community BnB · b+3,2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "b+3,2",
+      "fullNotation": "b+3,2 > GEN 4 > f+3 > B,2,1,B > MIA 1+2 > IZU 1,F > GEN 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+3,2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "GEN 4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "B,2,1,B",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "MIA 1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "IZU 1,F",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "GEN 2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde B3,2 | UF4,3.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "1+4,",
+      "fullNotation": "1+4, > 2, > 4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "1+4,",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "2,",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "db+1,",
+      "fullNotation": "db+1, > 1, > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "db+1,",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "1,",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-wall-3",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "uf+4,3",
+      "fullNotation": "uf+4,3 > MIA > 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "uf+4,3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "MIA",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-mini-1",
+      "name": "Mini-Combo · FC df+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "FC df+3",
+      "fullNotation": "FC df+3 > d+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "FC df+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "d+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar FC DF3 | CH SS2 | CH4 | CH (DF3+4) 4 | (FF3 )3+4 | (WS3+4) 3 .",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-mini-2",
+      "name": "Mini-Combo · f+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f+4",
+      "fullNotation": "f+4 > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar F4.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    },
+    {
+      "id": "jun-mini-3",
+      "name": "Mini-Combo · UF 3+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "UF 3+4",
+      "fullNotation": "UF 3+4 > Dash > in > f+2 > ( > can > also > do: > CC > d+1+2 > )",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "UF 3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "Dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "in",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "(",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "can",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "also",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "do:",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "CC",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "d+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": ")",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar UF 3+4 | (WS1,4) 2 | CH GEN 1.",
+      "source": "TekkenDocs Guide v2.03.00 (Pagani)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "jun-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,2,2)",
+      "notation": "1,2,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Jun Kazama: 1,2,2 (i10, 5, 8, 12 dmg). Hitconfirm into stance pressure, +11 OH, and grants a little health when landed successfully. Would consider using \"1,2,2\" over UF1 when you're low on health, and there are no walls nearby for a KND · h, h, h · Hit +11.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 25
+    },
+    {
+      "id": "jun-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Kazakiri (df+3)",
+      "notation": "df+3",
+      "targetReps": 3,
+      "explanation": "df+3 (m, i17, -8 en bloque, 22 dmg). This is Jun's key neutral and space control move, very strong for denying movement and controlling the neutral.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "This is Jun's key neutral and space control move, very strong for denying movement and controlling the neutral. \"DF3\" provides a knock-down on hit, and can wall",
+      "expectedDamage": 22
+    },
+    {
+      "id": "jun-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (2,1,4,1)",
+      "notation": "2,1,4,1",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Jun Kazama: 2,1,4,1 (i12, 7, 9, 12, 30 dmg). Hitconfirm 3 hit string, does 28 dmg, can end the full string OB to deal +2 chip dmg, but you'll be -9 with pushback. Just doing 2,1,4 leaves you at -1 on close range · h, m, m, m · Hit +10a (+1).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 58
+    },
+    {
+      "id": "jun-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (FC df+1)",
+      "notation": "FC df+1",
+      "targetReps": 3,
+      "explanation": "While Standing real: FC df+1 (i10, - dmg). I10 KND with far wall travel, does 36 dmg and inflicts 18 dmg. If this punish can't kill, and you're low on health with no walls, I would recommend WS4, but if the wall is nearby, always go for this punish.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+    },
+    {
+      "id": "jun-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Ame-no-Habakiri (f+2,1+2)",
+      "notation": "f+2,1+2",
+      "targetReps": 3,
+      "explanation": "f+2,1+2 (M, M, i17~18, i29~32, -9 en bloque, 20, 20 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Jun's heat furthur amplifies her CH heavy conditioning gameplan, by gaining access to \"F1+2\" which in heat turns into a parry ( parry frames start at frame 5 ) and can be turned in",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 40
+    },
+    {
+      "id": "jun-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · f+2",
+      "notation": "f+2 > F 3 > 1,1 > IZU 1,1 T! > (f+1) IZU 1,1",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v2.03.00 (Pagani)): f+2 > F 3 > 1,1 > IZU 1,1 T! > (f+1) IZU 1,1.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde F2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "jun-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "1+4, > 2, > 4",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v2.03.00 (Pagani)): 1+4, > 2, > 4.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

@@ -1,0 +1,851 @@
+{
+  "id": "kuma",
+  "name": "Kuma",
+  "portraitUrl": "/fighters/kuma.webp",
+  "archetype": "Bear Keepout / Explosive Heat Chip",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#92400e",
+  "summary": "Kuma is a very cool character and differs in a few ways from the other characters in Tekken 8. Kuma is a large character with a large hitbox, which means that Kuma can be hit more often by many characters and thus takes more damage.",
+  "guideSource": "TekkenDocs Community Guide (v2.09)",
+  "guideAuthor": "Nino",
+  "guideVersion": "2.09",
+  "guideUpdated": "2026-02-12",
+  "strengths": [
+    "Amazing chip damage, with moves like \"WR 1+2\", \"b+1+2\", and \"b,f+2\".",
+    "High combo damage, especially with walls, since \"df+1,2,1+2\" guarantees \"d+1+2\" at the end",
+    "Strong moves from Hunting Bear Stance (\"HBS df+1\", \"HBS.1,2*\", \"HBS f+1+2\")"
+  ],
+  "weaknesses": [
+    "Kuma's weakness is definitely his lack of movement. He can dodge attacks to the right and left less effectively than others. Therefore, Kuma has to guess and block more in certain situations.",
+    "Large hitbox. Characters like Nina get a much better combo against Kuma and can thus inflict more damage."
+  ],
+  "heatTips": [
+    "Kuma has a special move in heat, \"H.df+2+3\". It's an electric mid plus 5 on block and a launcher. He can charge the electric so that it becomes plus 8. Both electrics can be stepped to the right. The pushback has been increased for the electric.",
+    "The roll itself (HBS f,f, etc.) becomes a mid special attack",
+    "\"ROL 1\" becomes a guard break"
+  ],
+  "frameTraps": [
+    {
+      "starter": "U 1+2 into hbs 1+2",
+      "trap": "This is really good but risky. The HBS 1+2 is a launcher that crushes highs and some mids, like df 1 from Dragunov"
+    },
+    {
+      "starter": "Running 1+2 into hbs 1, 2",
+      "trap": "Running 1+2 is plus 3 on block, and the \"HBS 1, 2\" is i12 start up, so if the opponent presses, you win because it's a frame trap"
+    }
+  ],
+  "gameplan": [
+    "Kuma is a very cool character and differs in a few ways from the other characters in Tekken 8. Kuma is a large character with a large hitbox, which means that Kuma can be hit more often by many characters and thus takes more damage.",
+    "Heat System: Kuma has a special move in heat, \"H.df+2+3\". It's an electric mid plus 5 on block and a launcher. He can charge the electric so that it becomes plus 8. Both electrics can be stepped to the right.",
+    "Amazing chip damage, with moves like \"WR 1+2\", \"b+1+2\", and \"b,f+2\"."
+  ],
+  "keyMoves": [
+    {
+      "id": "kuma-km-1",
+      "name": "Anger Hook",
+      "notation": "b,f+2",
+      "hitLevel": "h",
+      "startup": "i15~17",
+      "onBlock": "-5",
+      "onHit": "+17a (+8)",
+      "counterHit": "+62a (+42)",
+      "damage": 26,
+      "damageText": "26",
+      "properties": [
+        "Chip Damage",
+        "Safe",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A very good move. It has a 15-frame startup and launches on CH. Furthermore, it has very good range and tracks very well to the right.",
+      "tip": "A very good move. It has a 15-frame startup and launches on CH. Furthermore, it has very good range and tracks very well to the right.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "kuma-km-2",
+      "name": "Kuma Musou",
+      "notation": "df+2,1",
+      "hitLevel": "m, m",
+      "startup": "i15~16, i20~21",
+      "onBlock": "-16",
+      "onHit": "+35a (+25)",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "10, 12",
+      "properties": [
+        "Launcher"
+      ],
+      "purpose": "One of the best 15-frame launchers in the game. This launcher has such a long range that it can launch moves like Heihachi's f,f+2.",
+      "tip": "One of the best 15-frame launchers in the game. This launcher has such a long range that it can launch moves like Heihachi's f,f+2. Furthermore, this move is one of the best whiff punishers in the game.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "kuma-km-3",
+      "name": "Bear X",
+      "notation": "b+1+2",
+      "hitLevel": "h,m",
+      "startup": "i18~19 i12~13",
+      "onBlock": "-8",
+      "onHit": "+13d",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "10,20",
+      "properties": [
+        "Heat Engager",
+        "Homing",
+        "Chip Damage",
+        "Safe"
+      ],
+      "purpose": "One of the best moves in the game. 18-frame start-up, high-mid homing, and heat engager. After a heat dash, it even launches. The move also has very good range.",
+      "tip": "One of the best moves in the game. 18-frame start-up, high-mid homing, and heat engager. After a heat dash, it even launches. The move also has very good range.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "kuma-km-5",
+      "name": "Rabid Bear",
+      "notation": "f,f,f+1+2",
+      "hitLevel": "m",
+      "startup": "i20~24",
+      "onBlock": "+3",
+      "onHit": "+9c",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "30",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "This move is one of the best moves in the game. This move high crushes and is plus 3 on block and a heat engager.",
+      "tip": "This move is one of the best moves in the game. This move high crushes and is plus 3 on block and a heat engager.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "kuma-km-6",
+      "name": "Big Bear Attack",
+      "notation": "u+1+2",
+      "hitLevel": "m",
+      "startup": "i18~23",
+      "onBlock": "-8f",
+      "onHit": "+6",
+      "counterHit": "+8a",
+      "damage": 24,
+      "damageText": "24",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "This move is very strong because you can knowledge check very well, because this move is only -3, and you can go into hunting stance",
+      "tip": "This move is very strong because you can knowledge check very well, because this move is only -3, and you can go into hunting stance",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "kuma-km-8",
+      "name": "Fresh Wild Slap",
+      "notation": "db+1,2**",
+      "hitLevel": "h, M",
+      "startup": "i14~15, i47~48",
+      "onBlock": "+3",
+      "onHit": "+42a",
+      "counterHit": null,
+      "damage": 41,
+      "damageText": "11, 30",
+      "properties": [
+        "Spike",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Plus 3 on block if you fully charge it, and you can go in the hunting stance",
+      "tip": "Plus 3 on block if you fully charge it, and you can go in the hunting stance",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "kuma-km-11",
+      "name": "Angry Lumberjack",
+      "notation": "1,2",
+      "hitLevel": "h, h",
+      "startup": "i10, i22~24",
+      "onBlock": "-5",
+      "onHit": "+11 (+2)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "5, 25",
+      "properties": [
+        "Chip Damage",
+        "Safe"
+      ],
+      "purpose": "Good 10 Frame CH move. Long range, wallsplats, and safe on block",
+      "tip": "Good 10 Frame CH move. Long range, wallsplats, and safe on block",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "kuma-km-12",
+      "name": "Demon Bear Breath",
+      "notation": "1+2",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-13",
+      "onHit": "+18cg",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Heat Engager"
+      ],
+      "purpose": "13-frame Heat engager and wallsplat",
+      "tip": "13-frame Heat engager and wallsplat",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "kuma-km-13",
+      "name": "Headbutt",
+      "notation": "uf+1+2",
+      "hitLevel": "th(h)",
+      "startup": "i12~14",
+      "onBlock": "0",
+      "onHit": "+26d (+7)",
+      "counterHit": null,
+      "damage": 35,
+      "damageText": "35",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Wallsplat brab",
+      "tip": "Wallsplat brab",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "kuma-km-14",
+      "name": "Spinning Kuma",
+      "notation": "db+4",
+      "hitLevel": "l",
+      "startup": "i21~22",
+      "onBlock": "-23",
+      "onHit": "+6",
+      "counterHit": "+74a (+38)",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Tornado",
+        "High Crush",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "CH Launcher and plus 3 on hit",
+      "tip": "CH Launcher and plus 3 on hit",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "kuma-km-17",
+      "name": "Falling Bear",
+      "notation": "f,f+1+2",
+      "hitLevel": "M",
+      "startup": "i37~38",
+      "onBlock": "+8 HBS",
+      "onHit": "+52a HBS",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "30",
+      "properties": [
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Really strong move, which is plus on block, and you go into HBS. This move doesn't have good tracking, so be careful.",
+      "tip": "Really strong move, which is plus on block, and you go into HBS. This move doesn't have good tracking, so be careful.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "2,1",
+      "name": "2,1",
+      "damage": 21,
+      "damageText": "10, 11",
+      "notes": "Good 10 Frame punish · h, m · Hit +2",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "f+2,1",
+      "name": "Wild Lumberjack",
+      "damage": 31,
+      "damageText": "11, 20",
+      "notes": "Good damage and wallsplat · h, h · Hit +36a (+10)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "1+2",
+      "name": "Demon Bear Breath",
+      "damage": 25,
+      "damageText": "25",
+      "notes": "Wallsplat and heat engage · m · Hit +18cg",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "d+1+2",
+      "name": "Hip Smash",
+      "damage": 23,
+      "damageText": "23",
+      "notes": "Wallsplat and OK damage · M · Hit +13d (+3)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2,1",
+      "name": "Kuma Musou",
+      "damage": 22,
+      "damageText": "10, 12",
+      "notes": "Best whiffpunisher from Kuma · m, m · Hit +35a (+25)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Paw Smash",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "Plus on hit and nice damage · m · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "Killing Claws",
+      "damage": 33,
+      "damageText": "13, 20",
+      "notes": "No wallsplat, but plus on hit · m, m · Hit +6 (+20g)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Mad Angler",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "His 15 frame launch · m · Hit +29a (+19)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "kuma-beg-1",
+      "name": "Beginner Staple · ws+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > 1,1,1 T! > f,f,f+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "1,1,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde WS 2.",
+      "source": "TekkenDocs Guide v2.09 (Nino)"
+    },
+    {
+      "id": "kuma-beg-2",
+      "name": "Beginner Staple · HBS df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "HBS df+2",
+      "fullNotation": "HBS df+2 > b+2,2,1T! > uf+2 > b,f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "HBS df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "b+2,2,1T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b,f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde HBS df+2.",
+      "source": "TekkenDocs Guide v2.09 (Nino)"
+    },
+    {
+      "id": "kuma-opt-1",
+      "name": "Community BnB · df+2,1",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2,1",
+      "fullNotation": "df+2,1 > b+2,1 > b+2,2,1 T! > f,f,f+1+2 | u+1+2~d > HBS 1 > b+2,2,1 T! > dash > u+3+4 > SIT 1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2,1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "b+2,2,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f,f,f+1+2 | u+1+2~d",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "HBS 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "b+2,2,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 7",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "u+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "SIT 1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df+2,1.",
+      "source": "TekkenDocs Guide v2.09 (Nino)"
+    },
+    {
+      "id": "kuma-opt-2",
+      "name": "Community BnB · uf+3",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "uf+3",
+      "fullNotation": "uf+3 > b+2,2,1 T! > b+2,1,1+2 | b+2,1 > b+2, 2, 1+2 t! > f,f,f+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "b+2,2,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+2,1,1+2 | b+2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "b+2, 2, 1+2 t!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde uf+3.",
+      "source": "TekkenDocs Guide v2.09 (Nino)"
+    },
+    {
+      "id": "kuma-opt-3",
+      "name": "Community BnB · f,f+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "f,f+2",
+      "fullNotation": "f,f+2 > u+1+2~d > HBS 1 > b+2,2,1 T! > f,f,f+1+2 | uf+2 > 2+3 > f+1+2 1+2 > f,f,f+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,f+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "u+1+2~d",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "HBS 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "b+2,2,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f,f,f+1+2 | uf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "2+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "f+1+2 1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde f,f+2.",
+      "source": "TekkenDocs Guide v2.09 (Nino)"
+    },
+    {
+      "id": "kuma-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "df+1,2,1+2",
+      "fullNotation": "df+1,2,1+2 > d+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "df+1,2,1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "d+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.09 (Nino)"
+    },
+    {
+      "id": "kuma-mini-1",
+      "name": "Mini-Combo · uf+1",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "uf+1",
+      "fullNotation": "uf+1 > f,f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar uf+1.",
+      "source": "TekkenDocs Guide v2.09 (Nino)"
+    },
+    {
+      "id": "kuma-mini-2",
+      "name": "Mini-Combo · (df,1,2),1+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "(df,1,2),1+2",
+      "fullNotation": "(df,1,2),1+2 > db+2+3 > | > d+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "(df,1,2),1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "db+2+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "d+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar (df,1,2),1+2 | CH 4.",
+      "source": "TekkenDocs Guide v2.09 (Nino)"
+    },
+    {
+      "id": "kuma-mini-3",
+      "name": "Mini-Combo · H. ROL 1",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "H. ROL 1",
+      "fullNotation": "H. ROL 1 > f+2,1 > | > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "H. ROL 1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar H. ROL 1.",
+      "source": "TekkenDocs Guide v2.09 (Nino)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "kuma-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (2,1)",
+      "notation": "2,1",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Kuma: 2,1 (i10, 10, 11 dmg). Good 10 Frame punish · h, m · Hit +2.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 21
+    },
+    {
+      "id": "kuma-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Anger Hook (b,f+2)",
+      "notation": "b,f+2",
+      "targetReps": 3,
+      "explanation": "b,f+2 (h, i15~17, -5 en bloque, 26 dmg). A very good move. It has a 15-frame startup and launches on CH. Furthermore, it has very good range and tracks very well to the right.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "A very good move. It has a 15-frame startup and launches on CH. Furthermore, it has very good range and tracks very well to the right.",
+      "expectedDamage": 26
+    },
+    {
+      "id": "kuma-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (f+2,1)",
+      "notation": "f+2,1",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Kuma: f+2,1 (i12, 11, 20 dmg). Good damage and wallsplat · h, h · Hit +36a (+10).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 31
+    },
+    {
+      "id": "kuma-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4)",
+      "notation": "ws+4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4 (i11, 20 dmg). Plus on hit and nice damage · m · Hit +5.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 20
+    },
+    {
+      "id": "kuma-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Bear X (b+1+2)",
+      "notation": "b+1+2",
+      "targetReps": 3,
+      "explanation": "b+1+2 (h,m, i18~19 i12~13, -8 en bloque, 10,20 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Kuma has a special move in heat, \"H.df+2+3\". It's an electric mid plus 5 on block and a launcher. He can charge the electric so that it becomes plus 8. Both electrics can be steppe",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 30
+    },
+    {
+      "id": "kuma-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · ws+2",
+      "notation": "ws+2 > 1,1,1 T! > f,f,f+1+2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v2.09 (Nino)): ws+2 > 1,1,1 T! > f,f,f+1+2.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde WS 2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "kuma-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "df+1,2,1+2 > d+1+2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v2.09 (Nino)): df+1,2,1+2 > d+1+2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

@@ -1,0 +1,1730 @@
+{
+  "id": "nina",
+  "name": "Nina Williams",
+  "portraitUrl": "/fighters/nina.webp",
+  "archetype": "Relentless Rushdown / Strings & Chip Pressure",
+  "difficulty": "Execution Heavy",
+  "accentColor": "#c026d3",
+  "summary": "Nina Williams is very well-rounded and has some of the best small Tekken in the game. She is a jack of all trades while excelling at range 0 poking. Her main game plan is to overwhelm and suffocate opponents at range 0 and search for counter hits while making reads.",
+  "guideSource": "TekkenDocs Community Guide (v3.01)",
+  "guideAuthor": "Lalo",
+  "guideVersion": "3.01",
+  "guideUpdated": "2026-04-04",
+  "strengths": [
+    "Rushdown and Lockdown: Nina has the tools to stay in her opponent's face and lock them down with buttons like \"sidestep 1 (SS 1)\"",
+    "Nina is super well-rounded and specializes in poking/small Tekken",
+    "She has a full throw game and the ability to delete gray health from them",
+    "Amazing combo game and wall carry",
+    "Very strong heat options and chip damage from buttons like \"H.f3+4, 2\", \"H.b1+2\", etc."
+  ],
+  "weaknesses": [
+    "Characters with 14f launchers can be difficult to deal with, since she has a lot of moves that are -14 on block",
+    "Very demanding in execution: Nina requires a lot of practice and cannot simply be picked up immediately. Stuff like perfect korean backdash, ss1 cancels, Hayashida step, and her high damage combos need a lot of time to…",
+    "Characters with strong keepout: Nina excels at range 0, so she has trouble against characters that can create space and keep her out easily",
+    "She requires you to make a lot of reads and condition your opponent to block, since pressure from a lot of her buttons can be challenged/interrupted"
+  ],
+  "heatTips": [
+    "Nina has a very good heat game, mainly because she gains access to her amplified guns. Buttons like \"f3+4,2\", \"b1+2\", \"1,2,1, 1+2\", \"df1,2,1,1+2\", \"ws1,1+2\" and \"b3+4, 1+2\" become a nightmare to deal with.",
+    "The fact that Nina has multiple options to delete gray health makes her heat and chip damage even better.(chain throws,\"df2+4\", \"b1+2\" , \"FC df+2\")",
+    "Nina's heatsmash is fast, high crushes, floor breaks, giving a full combo and fully tracks to her weakside!"
+  ],
+  "frameTraps": [
+    {
+      "starter": "db+3 | wr+1+2",
+      "trap": "f+3+4, 2 | df+1,2"
+    },
+    {
+      "starter": "ss4 | CH d+4,1",
+      "trap": "df+2"
+    },
+    {
+      "starter": "ff+2~f",
+      "trap": "qcf+2"
+    },
+    {
+      "starter": "d+2~f",
+      "trap": "ws+4 | on counterhit ws+4,3,1+2"
+    },
+    {
+      "starter": "df+1",
+      "trap": "df+2 | f+3+4,2"
+    }
+  ],
+  "gameplan": [
+    "Nina Williams is very well-rounded and has some of the best small Tekken in the game. She is a jack of all trades while excelling at range 0 poking.",
+    "Heat System: Nina has a very good heat game, mainly because she gains access to her amplified guns. Buttons like \"f3+4,2\", \"b1+2\", \"1,2,1, 1+2\", \"df1,2,1,1+2\", \"ws1,1+2\" and \"b3+4, 1+2\" become a nightmare to deal with.",
+    "Rushdown and Lockdown: Nina has the tools to stay in her opponent's face and lock them down with buttons like \"sidestep 1 (SS 1)\""
+  ],
+  "keyMoves": [
+    {
+      "id": "nina-km-2",
+      "name": "Uppercut > Jab",
+      "notation": "df+1,2",
+      "hitLevel": "m, h",
+      "startup": "i13~14, i16",
+      "onBlock": "-5",
+      "onHit": "+2",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "10, 10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "The iconic Williams sisters df1. A 13-frame mid with a high extension that jails on block. Nina has a lot she can do from this move.",
+      "tip": "The iconic Williams sisters df1. A 13-frame mid with a high extension that jails on block. Nina has a lot she can do from this move. She can finish the string with \"4 (1,2,4)\" (high) to go for a CH launch or \"1+2 (1,2,1+2)\" (mid) to go for a wall splat or…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-3",
+      "name": "Backhand Combo",
+      "notation": "b+2,2,2",
+      "hitLevel": "h, h, h",
+      "startup": "i12, ,i25~26",
+      "onBlock": "-9",
+      "onHit": "+9g",
+      "counterHit": "+14c",
+      "damage": 44,
+      "damageText": "12, 12, 20",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A 12-frame homing high high high string where the first 2 hits jail, the 3rd hit is also delayable, and on CH leaves Nina at +14 for a guaranteed \"f3+4, 1\" heat engager.",
+      "tip": "A 12-frame homing high high high string where the first 2 hits jail, the 3rd hit is also delayable, and on CH leaves Nina at +14 for a guaranteed \"f3+4, 1\" heat engager.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-4",
+      "name": "Left Right Combo",
+      "notation": "1,2",
+      "hitLevel": "h, h",
+      "startup": "i10, i10",
+      "onBlock": "-3",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 15,
+      "damageText": "5, 10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "10f high high jailing jab string with a 4 extension (high) that counter hit launches and a 1+2 extension (mid) that wall splats and knocks down on hit/counterhit.",
+      "tip": "10f high high jailing jab string with a 4 extension (high) that counter hit launches and a 1+2 extension (mid) that wall splats and knocks down on hit/counterhit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-5",
+      "name": "Silent Uppercut",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-7",
+      "onHit": "+34a (+24)",
+      "counterHit": null,
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "A standard 15f safe mid launcher. It doesn’t launch crouching, doesn’t have any high crushing, and doesn’t have much tracking.",
+      "tip": "A standard 15f safe mid launcher. It doesn’t launch crouching, doesn’t have any high crushing, and doesn’t have much tracking. It has the least range out of any df2 in the game. That being said it is still absolutely an amazing move to have.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-6",
+      "name": "f+3+4",
+      "notation": "f+3+4",
+      "hitLevel": "m",
+      "startup": "i14",
+      "onBlock": "-6",
+      "onHit": "+1",
+      "counterHit": "+6",
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A 14f mid knee that has 2 extensions, \"F+3+4,1\" is a mid heat engage that’s -14 oB and parryable, and \"f+3+4,2\" is mid guns that are safe on block and amplified in heat…",
+      "tip": "A 14f mid knee that has 2 extensions, \"F+3+4,1\" is a mid heat engage that’s -14 oB and parryable, and \"f+3+4,2\" is mid guns that are safe on block and amplified in heat, guaranteed if the f3+4 CHs, and can be armoured through.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-7",
+      "name": "Stiletto Heel",
+      "notation": "db+3",
+      "hitLevel": "L",
+      "startup": "i20",
+      "onBlock": "-13",
+      "onHit": "+4c",
+      "counterHit": "+13a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Nina's main standing low poke. A 20f low that is +4 on hit and -13 oB. On counter hit knocks down for a guaranteed \"ff3\" (or \"qcf2\", depending on if they are at the wall or…",
+      "tip": "Nina's main standing low poke. A 20f low that is +4 on hit and -13 oB. On counter hit knocks down for a guaranteed \"ff3\" (or \"qcf2\", depending on if they are at the wall or not). It is also worth noting that it hits grounded as well.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-8",
+      "name": "Spiral Bombshell Blast",
+      "notation": "f,f,f+1+2",
+      "hitLevel": "m",
+      "startup": "i20~21",
+      "onBlock": "+4",
+      "onHit": "+12a (+3)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "30",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Nina's main running move. A +4 oB heat engage mid that deals some chip damage. It is extremely linear and can be floated since it leaves her airborne during the startup.",
+      "tip": "Nina's main running move. A +4 oB heat engage mid that deals some chip damage. It is extremely linear and can be floated since it leaves her airborne during the startup.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-9",
+      "name": "Hellbringer",
+      "notation": "qcf+1",
+      "hitLevel": "h",
+      "startup": "i14~16",
+      "onBlock": "+1~+3",
+      "onHit": "+3~+5",
+      "counterHit": "+47a (+37)",
+      "damage": 19,
+      "damageText": "19",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A 14f +1 oB high that CH launches and does some chip damage. Very good for fishing for counter hits since it has a decent amount of range.",
+      "tip": "A 14f +1 oB high that CH launches and does some chip damage. Very good for fishing for counter hits since it has a decent amount of range.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-10",
+      "name": "Shut Up",
+      "notation": "qcf+2",
+      "hitLevel": "M",
+      "startup": "i16~17",
+      "onBlock": "-8",
+      "onHit": "+32a (+17)",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Heat Engager",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Safe wallsplatting mid heat engager (launches in heat) that tracks to her weakside! It also has good range, so it can be used in neutral.",
+      "tip": "Safe wallsplatting mid heat engager (launches in heat) that tracks to her weakside! It also has good range, so it can be used in neutral. This move also hits grounded and fully flips them, which gives Nina really good oki",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-11",
+      "name": "Right Backhand Body Blow",
+      "notation": "db+2",
+      "hitLevel": "m",
+      "startup": "i24~25",
+      "onBlock": "-5",
+      "onHit": "+8",
+      "counterHit": "+61a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Homing",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Long range counterhit launching homing mid that's only -5 on block. However, it is really slow, starting at 24f. It is also her main combo tool",
+      "tip": "Long range counterhit launching homing mid that's only -5 on block. However, it is really slow, starting at 24f. It is also her main combo tool",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-14",
+      "name": "Blonde Bomb",
+      "notation": "f+1+2",
+      "hitLevel": "m",
+      "startup": "i17",
+      "onBlock": "-14",
+      "onHit": "+11a (+2)",
+      "counterHit": null,
+      "damage": 24,
+      "damageText": "24",
+      "properties": [
+        "Power Crush",
+        "Launcher"
+      ],
+      "purpose": "17f mid powercrush that wallsplats and can be done from crouching.-14 on block",
+      "tip": "17f mid powercrush that wallsplats and can be done from crouching.-14 on block",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-15",
+      "name": "f+2,1",
+      "notation": "f+2,1",
+      "hitLevel": "h, m",
+      "startup": "i13, i19~20",
+      "onBlock": "-13",
+      "onHit": "-6s",
+      "counterHit": null,
+      "damage": 24,
+      "damageText": "12, 12",
+      "properties": [],
+      "purpose": "A fast counterhit launcher (13f) with a safe high extension and a -15 mid extension. It is hit confirmable but not easy at all (it is definitely worth practicing).",
+      "tip": "A fast counterhit launcher (13f) with a safe high extension and a -15 mid extension. It is hit confirmable but not easy at all (it is definitely worth practicing). F2 also has good range. It can be used both in neutral and up close for counterhit fishing",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-17",
+      "name": "Aconite",
+      "notation": "f+4,2",
+      "hitLevel": "m, h",
+      "startup": "i21~22, i18",
+      "onBlock": "-9",
+      "onHit": "+13c",
+      "counterHit": null,
+      "damage": 37,
+      "damageText": "15, 22",
+      "properties": [
+        "Heat Engager",
+        "Safe"
+      ],
+      "purpose": "mid high natural heat engager that can be hit-confirmed and also canceled into a sidestep. It wallplats and also heatdash launches",
+      "tip": "mid high natural heat engager that can be hit-confirmed and also canceled into a sidestep. It wallplats and also heatdash launches",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "nina-km-18",
+      "name": "Shockwave Palm",
+      "notation": "b+1+2",
+      "hitLevel": "m,m",
+      "startup": "i16 i8~10",
+      "onBlock": "-4",
+      "onHit": "+5a",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "5,20",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "-4 mid that gives Nina a guaranteed follow-up on hit (\"ff3\") and deletes gray health. In heat, it gets amplified and becomes +2 on block, wallsplats, and does much more…",
+      "tip": "-4 mid that gives Nina a guaranteed follow-up on hit (\"ff3\") and deletes gray health. In heat, it gets amplified and becomes +2 on block, wallsplats, and does much more damage/chip damage",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,4",
+      "name": "PK Combo",
+      "damage": 22,
+      "damageText": "5, 17",
+      "notes": "You usually use 1,4 for 10f punishes; however, it's only +1 on hit. 1,2 does less damage but is more plus on hit and can be canceled into sidestep to start her pressure · h, h · Hit +1",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "standing",
+      "notation": "db+1+2",
+      "name": "Reverberation Palm Bomb",
+      "damage": 27,
+      "damageText": "5,22",
+      "notes": "11f High mid heatengager that wallsplats.One of the best punishers and should be your go-to punish if you want to heat engager. · h,m · Hit +10a (+1)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "b+1,4",
+      "name": "Throat Slasher > Glass Jaw",
+      "damage": 32,
+      "damageText": "10, 22",
+      "notes": "High damage and long range 12f punish, and it's +7 on hit. It is your go-to punish if you don't want to heat engager · h, M · Hit +7",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "f+3+4,1",
+      "name": "Impact Palm Bomb",
+      "damage": 34,
+      "damageText": "12, 22",
+      "notes": "Mid mid heat engager that wallsplats and has a lot of range. It does more damage than db1+2 · m, m · Hit +10a (+1)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "b+3+4,1+2",
+      "name": "Out of Sight > Kiss Shot",
+      "damage": 34,
+      "damageText": "16, 6,6,6",
+      "notes": "This is her most damaging punish. It is twitch confirmable, and it gets amplified in heat and wallsplats from very far away. You go for this punish if you are already in heat or near a wall · h, h,h,h · Hit +8cg",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Silent Uppercut",
+      "damage": 12,
+      "damageText": "12",
+      "notes": "safe df2 normal hit launcher. However, it does not launch crouching opponents! · m · Hit +34a (+24)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "b+1+4",
+      "name": "Reverse Ivory Cutter",
+      "damage": 18,
+      "damageText": "4,14",
+      "notes": "Long-range normal hit launcher. Does more damage than df2, but it's -15 on block! · m,m · Hit +34a (+24)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 18,
+      "stance": "standing",
+      "notation": "db+3+4",
+      "name": "Geyser Cannon",
+      "damage": 21,
+      "damageText": "21",
+      "notes": "Long range mid and leads into very high damaging combos. Used to punish stuff like Law WS 2 and Kazuya db1+2 · m · Hit +36a (+26)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Toe Smash",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "Classic Ws 4 punish. +7 on hit, but it does have an extension \"ws4,3,1+2\", and that is all guaranteed on counterhit (can be used, for example, to interrupt Kazuya 1,2,4,3 · m · Hit +7",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,1+2",
+      "name": "Fluttering Kiss Shot",
+      "damage": 35,
+      "damageText": "17, 6,6,6",
+      "notes": "mid high (doesn't jail) that wallsplats.It gets amplified in heat, which causes it to do way more damage and wallsplat from further away · m, h,h,h · Hit +8c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "FC df+2",
+      "name": "FC df+2",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "New season 3 addition. It deletes gray health and gives her a bit of oki. Use it if there aren't any walls around and you're not in heat",
+      "verifiedSource": null
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Palm Uppercut",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "classic 15f normal hit launcher. -13 on block · m · Hit +28a (+18)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 18,
+      "stance": "crouching",
+      "notation": "ws+3+4",
+      "name": "Geyser Cannon",
+      "damage": 21,
+      "damageText": "21",
+      "notes": "Her most damaging and longest range punish. Usually used to punish hellsweeps or if a low whiffs after backdash ducking. Launch punishable on block · m · Hit +36a (+26)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "nina-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > uf+4 > uf+3 > df+32 > b+3+4 > 3 > tornado > qcf+43 > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+32",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "b+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "tornado",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 8",
+          "notation": "qcf+43",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df2.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-beg-2",
+      "name": "Beginner Staple · ws+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > uf+3 > df+32~ws+1 > df+32~b+4 > db+2 > qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+32~ws+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+32~b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde ws2.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-beg-3",
+      "name": "Beginner Staple · qcf+3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "qcf+3",
+      "fullNotation": "qcf+3 > d+41 > df+32 > b+3+4 > 3 > tornado > qcf+43 > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "qcf+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "d+41",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+32",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "tornado",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 7",
+          "notation": "qcf+43",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH qcf3.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-beg-4",
+      "name": "Beginner Staple · A combo you should be trying to learn",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "A combo you should be trying to learn",
+      "fullNotation": "A combo you should be trying to learn > uf+3 > df+32~ss1~db+2 > ff > df+32~b+4 > tornado > db+2 > ff > 1+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "A combo you should be trying to learn",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+32~ss1~db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "ff",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "df+32~b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "tornado",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 7",
+          "notation": "db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "ff",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde A combo you should be trying to learn.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > uf+4 > uf+3 > df+32~db+2 > ff > df+32~b+4 > tornado > db+2 > qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+32~db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "ff",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "df+32~b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "tornado",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 8",
+          "notation": "db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df2.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-opt-2",
+      "name": "Community BnB · ws+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > uf+3 > df+32~ss1~db+2 > ff > df+32~b+4 > tornado > qcf+43 > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+32~ss1~db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "ff",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "df+32~b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "tornado",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 7",
+          "notation": "qcf+43",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Ws2.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-opt-3",
+      "name": "Community BnB · 4,4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "4,4",
+      "fullNotation": "4,4 > d+41 > df+32~db+2 > ff > db+3+4 > tornado > db+2 > 1+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "4,4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "d+41",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+32~db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "ff",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "db+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "tornado",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 7",
+          "notation": "db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH 4,4.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-opt-4",
+      "name": "Community BnB · f+3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "f+3",
+      "fullNotation": "f+3 > same > combo > as > ws+3 > or > qcf > 1 > qcf+1 > df+32~db+2 > ff > df+32~b+4 > tornado > ss1~qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "same",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "combo",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "as",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "ws+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "or",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "qcf",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "df+32~db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 11",
+          "notation": "ff",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 12",
+          "notation": "df+32~b+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "tornado",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "ss1~qcf+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH f3.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-opt-5",
+      "name": "Community BnB · Low parry",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "Low parry",
+      "fullNotation": "Low parry > qcf+1 > qcf+1 > df+32~db+2 > ff > df+32~db+2 > ff > 1+4.If > it's > too > hard > skip > one > qcf+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Low parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+32~db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "ff",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "df+32~db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "ff",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "1+4.If",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "it's",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "too",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 11",
+          "notation": "hard",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 12",
+          "notation": "skip",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 13",
+          "notation": "one",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Low parry | CH FC df+4.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "ss1~df+1",
+      "fullNotation": "ss1~df+1 > d+3+4.If > you > don't > want > to > do > ss1 > u > can > replace > it > with > 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "ss1~df+1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "d+3+4.If",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "you",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "don't",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 5",
+          "notation": "want",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 6",
+          "notation": "to",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 7",
+          "notation": "do",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 8",
+          "notation": "ss1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 9",
+          "notation": "u",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 10",
+          "notation": "can",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 11",
+          "notation": "replace",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 12",
+          "notation": "it",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 13",
+          "notation": "with",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 14",
+          "notation": "2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-wall-2",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "b+3+4",
+      "fullNotation": "b+3+4 > 3 > tornado > then > ss1 > ~12 > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "b+3+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "tornado",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "then",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 5",
+          "notation": "ss1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 6",
+          "notation": "~12",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 7",
+          "notation": "1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-wall-3",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "df+32~qcf+2",
+      "fullNotation": "df+32~qcf+2 > gives > a > flipover > and > is > a > decent > mix > of > damage > and > oki",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "df+32~qcf+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "gives",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "a",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "flipover",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 5",
+          "notation": "and",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 6",
+          "notation": "is",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 7",
+          "notation": "a",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 8",
+          "notation": "decent",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 9",
+          "notation": "mix",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 10",
+          "notation": "of",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 11",
+          "notation": "damage",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 12",
+          "notation": "and",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 13",
+          "notation": "oki",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-mini-1",
+      "name": "Mini-Combo · FC df+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "FC df+4",
+      "fullNotation": "FC df+4 > ss > d+3+4 > | > ss > qcf+2 > | > ff+3 > | > ws+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "FC df+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ss",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "d+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "ss",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "qcf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "ff+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 11",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "ws+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar FC DF4.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-mini-2",
+      "name": "Mini-Combo · ss1+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ss1+2",
+      "fullNotation": "ss1+2 > Run > in > db+43 > can > give > a > full > combo. > If > it's > too > hard, > do > qcf+2 > or > d+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ss1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "Run",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "in",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "db+43",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "can",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "give",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "a",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "full",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "combo.",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "If",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 11",
+          "notation": "it's",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 12",
+          "notation": "too",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 13",
+          "notation": "hard,",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 14",
+          "notation": "do",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 15",
+          "notation": "qcf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 16",
+          "notation": "or",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "d+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH ss1+2.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    },
+    {
+      "id": "nina-mini-3",
+      "name": "Mini-Combo · b+3,4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "b+3,4",
+      "fullNotation": "b+3,4 > f+3+4,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+3,4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+3+4,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar b3,4.",
+      "source": "TekkenDocs Guide v3.01 (Lalo)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "nina-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,4)",
+      "notation": "1,4",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Nina Williams: 1,4 (i10, 5, 17 dmg). You usually use 1,4 for 10f punishes; however, it's only +1 on hit. 1,2 does less damage but is more plus on hit and can be canceled into sidestep to start her pressure · h, h · Hit +1.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 22
+    },
+    {
+      "id": "nina-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Uppercut > Jab (df+1,2)",
+      "notation": "df+1,2",
+      "targetReps": 3,
+      "explanation": "df+1,2 (m, h, i13~14, i16, -5 en bloque, 10, 10 dmg). The iconic Williams sisters df1. A 13-frame mid with a high extension that jails on block. Nina has a lot she can do from this move.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "The iconic Williams sisters df1. A 13-frame mid with a high extension that jails on block. Nina has a lot she can do from this move. She can finish the string w",
+      "expectedDamage": 20
+    },
+    {
+      "id": "nina-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (b+1,4)",
+      "notation": "b+1,4",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Nina Williams: b+1,4 (i12, 10, 22 dmg). High damage and long range 12f punish, and it's +7 on hit. It is your go-to punish if you don't want to heat engager · h, M · Hit +7.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 32
+    },
+    {
+      "id": "nina-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4)",
+      "notation": "ws+4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4 (i11, 15 dmg). Classic Ws 4 punish. +7 on hit, but it does have an extension \"ws4,3,1+2\", and that is all guaranteed on counterhit (can be used, for example, to interrupt Kazuya 1,2,4,3 · m · Hit +7.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 15
+    },
+    {
+      "id": "nina-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Spiral Bombshell Blast (f,f,f+1+2)",
+      "notation": "f,f,f+1+2",
+      "targetReps": 3,
+      "explanation": "f,f,f+1+2 (m, i20~21, +4 en bloque, 30 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Nina has a very good heat game, mainly because she gains access to her amplified guns. Buttons like \"f3+4,2\", \"b1+2\", \"1,2,1, 1+2\", \"df1,2,1,1+2\", \"ws1,1+2\" and \"b3+4, 1+2\" become ",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 30
+    },
+    {
+      "id": "nina-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > uf+4 > uf+3 > df+32 > b+3+4 > 3 > tornado > qcf+43 > 1+2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.01 (Lalo)): df+2 > uf+4 > uf+3 > df+32 > b+3+4 > 3 > tornado > qcf+43 > 1+2.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "nina-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "ss1~df+1 > d+3+4.If > you > don't > want > to > do > ss1 > u > can > replace > it > with > 2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.01 (Lalo)): ss1~df+1 > d+3+4.If > you > don't > want > to > do > ss1 > u > can > replace > it > with > 2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

@@ -1,0 +1,1003 @@
+{
+  "id": "asuka",
+  "name": "Asuka Kazama",
+  "portraitUrl": "/fighters/asuka.webp",
+  "archetype": "Defensive Keepout / Parries & Panic Moves",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#2563eb",
+  "summary": "Asuka excels in her ability to turn steal vs the opponent with her plethora of defensive tools such as \"d+3+4\", sabakis (\"b+2+3\", \"f+2+3\"), reversals (\"b+1+3\"), \"f+1+2\" power crush heat engager and fast counter tools with her 11f \"4\" and \"1,2,4\" CH jab string.",
+  "guideSource": "TekkenDocs Community Guide (v3.01.01)",
+  "guideAuthor": "fergus2k8",
+  "guideVersion": "3.01.01",
+  "guideUpdated": "2026-06-12",
+  "strengths": [
+    "Amazing turn stealing options to make the opponent pressure her less",
+    "Amazing counter-hit game with a plethora of options"
+  ],
+  "weaknesses": [
+    "Prone to being stepped, her tracking is fairly weak on her pokes",
+    "Bad generics such as her jab and no natural combo followups after df1",
+    "Slower lows which means she can be prone to be counter-hit out of her poking"
+  ],
+  "heatTips": [
+    "Can infinitely use her Naniwa gusto (NWG) moves as long as she has heat bar active. \"f,f+1+2\", \"WR1+2\" and \"u+1+2\""
+  ],
+  "frameTraps": [
+    {
+      "starter": "f+4",
+      "trap": "df+1,2"
+    },
+    {
+      "starter": "wr+1+2",
+      "trap": "df+1,2"
+    },
+    {
+      "starter": "f,f+1",
+      "trap": "d+3+4"
+    }
+  ],
+  "gameplan": [
+    "Asuka excels in her ability to turn steal vs the opponent with her plethora of defensive tools such as \"d+3+4\", sabakis (\"b+2+3\", \"f+2+3\"), reversals (\"b+1+3\"), \"f+1+2\" power crush heat engager and fast counter tools with her 11f \"4\" and…",
+    "Heat System: Can infinitely use her Naniwa gusto (NWG) moves as long as she has heat bar active. \"f,f+1+2\", \"WR1+2\" and \"u+1+2\"",
+    "Amazing turn stealing options to make the opponent pressure her less"
+  ],
+  "keyMoves": [
+    {
+      "id": "asuka-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "-2",
+      "onHit": "+9",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Annoy them with \"1,3\" (low) and \"1,1,3\" (another mid to \"1,1\"). All these are great for frustrating your opponent with little damage pokes and canned mixups.",
+      "tip": "Annoy them with \"1,3\" (low) and \"1,1,3\" (another mid to \"1,1\"). All these are great for frustrating your opponent with little damage pokes and canned mixups.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-2",
+      "name": "df+1",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-3",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A generic df1. Asuka’s df1 is pretty good as she has follow-ups guaranteed on CH with \"df+1,2\" and \"df+1,4\".",
+      "tip": "A generic df1. Asuka’s df1 is pretty good as she has follow-ups guaranteed on CH with \"df+1,2\" and \"df+1,4\". df1 on block into the followups cannot be interrupted so it can be worth it to chuck them out at times in accordance to your opponent.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-3",
+      "name": "Ikutama Bash",
+      "notation": "uf+1,2",
+      "hitLevel": "h, m",
+      "startup": "i13, i26~27",
+      "onBlock": "-11",
+      "onHit": "+13g",
+      "counterHit": null,
+      "damage": 31,
+      "damageText": "12, 19",
+      "properties": [],
+      "purpose": "New move in Season 2, it's mainly her 13f punisher, unsafe without NWG but with NWG it becomes an extremely powerful tool that gives a free \"F+3+4\" on hit and it tracks…",
+      "tip": "New move in Season 2, it's mainly her 13f punisher, unsafe without NWG but with NWG it becomes an extremely powerful tool that gives a free \"F+3+4\" on hit and it tracks extremely well at + frames. Very abusable",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-4",
+      "name": "Enchanted Circle",
+      "notation": "db+3",
+      "hitLevel": "L",
+      "startup": "i20",
+      "onBlock": "-12",
+      "onHit": "+4c",
+      "counterHit": "+14g",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [],
+      "purpose": "A good ranged low. It’s +4 and it leaves your opponent in crouching. There is pushback on hit so if your opponent likes to press buttons afterward, you can easily create…",
+      "tip": "A good ranged low. It’s +4 and it leaves your opponent in crouching. There is pushback on hit so if your opponent likes to press buttons afterward, you can easily create space and whiff punish with \"f+2\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-5",
+      "name": "Dragon Wheel Kick",
+      "notation": "b+3",
+      "hitLevel": "m",
+      "startup": "i16~17",
+      "onBlock": "-19",
+      "onHit": "+22a (+12)",
+      "counterHit": null,
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "Low Crush",
+        "Launcher"
+      ],
+      "purpose": "A very strong keepout move that can be awkward for characters to punish it and for people who aren’t ready for it.",
+      "tip": "A very strong keepout move that can be awkward for characters to punish it and for people who aren’t ready for it. It can be hit-confirmed into \"b+3,4,3\" for a followup combo. It has some high and low crush properties throughout the animation.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-6",
+      "name": "Double Lift Kicks",
+      "notation": "d+3+4",
+      "hitLevel": "l,h",
+      "startup": "i14 i9~12",
+      "onBlock": "-8",
+      "onHit": "+30a (+20)",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "5,15",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "14f CH launcher that low crushes very early, almost like a safe hopkick. Can throw it out during your opponent's offense if you sense a low coming or if they’re pressing…",
+      "tip": "14f CH launcher that low crushes very early, almost like a safe hopkick. Can throw it out during your opponent's offense if you sense a low coming or if they’re pressing buttons at a disadvantage.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-7",
+      "name": "Mist Palm Thrust",
+      "notation": "SS.2",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-13",
+      "onHit": "+13a (+4)",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Heat Engager",
+        "Launcher"
+      ],
+      "purpose": "lol this move, it’s an extremely evasive mid that's unsafe on block. Makes the opponent hesitate in attacking Asuka, heat engager so can shift the momentum completely back in…",
+      "tip": "lol this move, it’s an extremely evasive mid that's unsafe on block. Makes the opponent hesitate in attacking Asuka, heat engager so can shift the momentum completely back in her favour.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-8",
+      "name": "Exorcisor",
+      "notation": "f+1+2",
+      "hitLevel": "h",
+      "startup": "i15~16",
+      "onBlock": "-9",
+      "onHit": "+19a (+9)",
+      "counterHit": null,
+      "damage": 26,
+      "damageText": "26",
+      "properties": [
+        "Power Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Amazing to steal momentum from your opponent,it’s a very fast powercrush and has some jab evasion, definitely strong to use as a panic move and as a keepout tool.",
+      "tip": "Amazing to steal momentum from your opponent,it’s a very fast powercrush and has some jab evasion, definitely strong to use as a panic move and as a keepout tool.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-9",
+      "name": "Inner Strength",
+      "notation": "1+2",
+      "hitLevel": "m",
+      "startup": "i16",
+      "onBlock": "-9",
+      "onHit": "+27a",
+      "counterHit": null,
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "A safe mid launcher that launches crouching opponents, very abusable. Especially after moves like her jab on hit as they cannot step or press buttons vs it.",
+      "tip": "A safe mid launcher that launches crouching opponents, very abusable. Especially after moves like her jab on hit as they cannot step or press buttons vs it. This is your main mid option in the 50/50.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-10",
+      "name": "Sashiro",
+      "notation": "d+1+2",
+      "hitLevel": "L",
+      "startup": "i20",
+      "onBlock": "-18",
+      "onHit": "+3a",
+      "counterHit": null,
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Floor Break",
+        "High Crush",
+        "Launcher"
+      ],
+      "purpose": "Her foot punch knockdown low always gives her a guaranteed \"f+2\" at the wall only. It gives her the install, which goes back into her strong approaching + frames game.",
+      "tip": "Her foot punch knockdown low always gives her a guaranteed \"f+2\" at the wall only. It gives her the install, which goes back into her strong approaching + frames game. It's your main low for comebacks and mixups.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-11",
+      "name": "Aizen Swing",
+      "notation": "f,f,f+1+2",
+      "hitLevel": "h",
+      "startup": "i17~18",
+      "onBlock": "+4",
+      "onHit": "+32a (+6)",
+      "counterHit": "+67a (+51)",
+      "damage": 24,
+      "damageText": "24",
+      "properties": [
+        "Tornado",
+        "Homing",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "This move is Asuka’s main approach tool. Make the opponent scared to interrupt Asuka as it’s a nasty CH launcher, due ot the + frames and chip damage, Asuka can really bully…",
+      "tip": "This move is Asuka’s main approach tool. Make the opponent scared to interrupt Asuka as it’s a nasty CH launcher, due ot the + frames and chip damage, Asuka can really bully with the move, especially with the install.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-12",
+      "name": "Iwato",
+      "notation": "uf+3",
+      "hitLevel": "m",
+      "startup": "i20~21",
+      "onBlock": "-3",
+      "onHit": "+8",
+      "counterHit": "+33a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A fast recovering mid CH launcher with good range, can be used to approach the opponent and since it's only -3 on block, Asuka can still force a mind game on block",
+      "tip": "A fast recovering mid CH launcher with good range, can be used to approach the opponent and since it's only -3 on block, Asuka can still force a mind game on block",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-13",
+      "name": "Demon Slayer",
+      "notation": "f+2",
+      "hitLevel": "M",
+      "startup": "i17~18",
+      "onBlock": "-18",
+      "onHit": "+33a (+23)",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Launcher"
+      ],
+      "purpose": "Asuka's main whiff punisher at range, can also cancel it to use it as an gap closer",
+      "tip": "Asuka's main whiff punisher at range, can also cancel it to use it as an gap closer",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "asuka-km-14",
+      "name": "Rising Palm",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-6",
+      "onHit": "+35a (+25)",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Safe generic launcher, hard to whiff punish, useful for keepout or clipping your opponent upclose",
+      "tip": "Safe generic launcher, hard to whiff punish, useful for keepout or clipping your opponent upclose",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,3",
+      "name": "Jab Low Kick",
+      "damage": 15,
+      "damageText": "5, 10",
+      "notes": "1,3 for damage or 1,2 for +6 · h, l · Hit +0",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "standing",
+      "notation": "4",
+      "name": "High Kick",
+      "damage": 18,
+      "damageText": "18",
+      "notes": "h · Hit +7",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "2,3",
+      "name": "Mizu Basho",
+      "damage": 29,
+      "damageText": "9, 20",
+      "notes": "h, m · Hit +11a (-6)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "uf+1,2",
+      "name": "Ikutama Bash",
+      "damage": 31,
+      "damageText": "12, 19",
+      "notes": "With NWG, gives F3+4 followup · h, m · Hit +13g",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "uf+2",
+      "name": "Rangetsu",
+      "damage": 45,
+      "damageText": "20,25",
+      "notes": "h,t · Hit +0d",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Rising Palm",
+      "damage": 14,
+      "damageText": "14",
+      "notes": "m · Hit +35a (+25)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 17,
+      "stance": "standing",
+      "notation": "f+2",
+      "name": "Demon Slayer",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "M · Hit +33a (+23)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "FC d+1",
+      "name": "FC d+1",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Castigo crouching i10",
+      "verifiedSource": null
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Toe Smash",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "m · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+2,1",
+      "name": "ws+2,1",
+      "damage": 28,
+      "damageText": "18, 10",
+      "notes": "m, h · Hit +9",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+2,1+2",
+      "name": "Kohaku",
+      "damage": 30,
+      "damageText": "18, 12",
+      "notes": "into destabilizer · m, t · Hit +17",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "ws+1,4",
+      "name": "Shikeitai",
+      "damage": 32,
+      "damageText": "12, 20",
+      "notes": "Guarantees \"f+3+4\" follow up · m, h · Hit +37a (+29)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 18,
+      "stance": "crouching",
+      "notation": "ws+3",
+      "name": "Moon Scent",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "m · Hit +35a (+25)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "asuka-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > db+4,3 > 2,1,2 t! > f,f+2,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "db+4,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "2,1,2 t!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f+2,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+2 | f+2 | 1+2 | WS+3 | CH b+4.",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    },
+    {
+      "id": "asuka-beg-2",
+      "name": "Beginner Staple · d+3+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "d+3+4",
+      "fullNotation": "d+3+4 > b+2,1,3 > 2,1,2 t! > ff+2,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "d+3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+2,1,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "2,1,2 t!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "ff+2,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH d+3+4.",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    },
+    {
+      "id": "asuka-beg-3",
+      "name": "Beginner Staple · Low Parry",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "Low Parry",
+      "fullNotation": "Low Parry > db+4,3 > 2,1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Low Parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "db+4,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "2,1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde Low Parry .",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    },
+    {
+      "id": "asuka-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > ff+2,3 > db+1,4 t! > 1,2,3 > uf+1,2 > f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ff+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "db+1,4 t!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 4",
+          "notation": "1,2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "uf+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df+2 | f+2 | WS+3 | 1+2 | CH d+3+4 | CH df+(1),4 | CH WS1+2.",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    },
+    {
+      "id": "asuka-opt-2",
+      "name": "Community BnB · b+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "b+4",
+      "fullNotation": "b+4 > b+2,4,3 > db+1,4 t! > 1,2,3 > uf+1,2 > f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+2,4,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "db+1,4 t!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 4",
+          "notation": "1,2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "uf+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH b+4.",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    },
+    {
+      "id": "asuka-opt-3",
+      "name": "Community BnB · b+3",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "b+3",
+      "fullNotation": "b+3,4,3 > 2,1,2 t! > uf+1,2 > f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+3,4,3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "2,1,2 t!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde b+3.",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    },
+    {
+      "id": "asuka-opt-4",
+      "name": "Community BnB · (or NWG) wr+1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "(or NWG) wr+1+2",
+      "fullNotation": "(or NWG) wr+1+2 > wr+3 > 1+4 > 1+4 > uf+1,2 > f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "(or NWG) wr+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "wr+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "1+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "1+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "uf+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH (or NWG) WR1+2 | CH (or NWG) f,f+1+2 | 3~4.",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    },
+    {
+      "id": "asuka-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "db+2",
+      "fullNotation": "db+2 > t! > 1+4,2,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "db+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "t!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "1+4,2,4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    },
+    {
+      "id": "asuka-mini-1",
+      "name": "Mini-Combo · 4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "4",
+      "fullNotation": "4 > f+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH 4 | CH f,f+3.",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    },
+    {
+      "id": "asuka-mini-2",
+      "name": "Mini-Combo · FC df+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "FC df+3",
+      "fullNotation": "FC df+3 > f+2 > | > df+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "FC df+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "df+3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar FC df+3 | CH (3),1 | d+1+2.",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    },
+    {
+      "id": "asuka-mini-3",
+      "name": "Mini-Combo · (1,1),3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "(1,1),3",
+      "fullNotation": "(1,1),3 > db+1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "(1,1),3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "db+1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH (1,1),3.",
+      "source": "TekkenDocs Guide v3.01.01 (fergus2k8)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "asuka-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,3)",
+      "notation": "1,3",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Asuka Kazama: 1,3 (i10, 5, 10 dmg). 1,3 for damage or 1,2 for +6 · h, l · Hit +0.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 15
+    },
+    {
+      "id": "asuka-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, -2 en bloque, 5 dmg). Annoy them with \"1,3\" (low) and \"1,1,3\" (another mid to \"1,1\"). All these are great for frustrating your opponent with little damage pokes and canned mixups.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Annoy them with \"1,3\" (low) and \"1,1,3\" (another mid to \"1,1\"). All these are great for frustrating your opponent with little damage pokes and canned mixups.",
+      "expectedDamage": 5
+    },
+    {
+      "id": "asuka-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (2,3)",
+      "notation": "2,3",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Asuka Kazama: 2,3 (i12, 9, 20 dmg). h, m · Hit +11a (-6).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 29
+    },
+    {
+      "id": "asuka-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (FC d+1)",
+      "notation": "FC d+1",
+      "targetReps": 3,
+      "explanation": "While Standing real: FC d+1 (i10, - dmg). Castigo crouching i10.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+    },
+    {
+      "id": "asuka-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Mist Palm Thrust (SS.2)",
+      "notation": "SS.2",
+      "targetReps": 3,
+      "explanation": "SS.2 (m, i13~14, -13 en bloque, 23 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Can infinitely use her Naniwa gusto (NWG) moves as long as she has heat bar active. \"f,f+1+2\", \"WR1+2\" and \"u+1+2\"",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 23
+    },
+    {
+      "id": "asuka-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > db+4,3 > 2,1,2 t! > f,f+2,1+2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.01.01 (fergus2k8)): df+2 > db+4,3 > 2,1,2 t! > f,f+2,1+2.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df+2 | f+2 | 1+2 | WS+3 | CH b+4.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "asuka-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Tornado)",
+      "notation": "db+2 > t! > 1+4,2,4",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.01.01 (fergus2k8)): db+2 > t! > 1+4,2,4.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

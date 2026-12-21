@@ -1,0 +1,1028 @@
+{
+  "id": "hwoarang",
+  "name": "Hwoarang",
+  "portraitUrl": "/fighters/hwoarang.webp",
+  "archetype": "Relentless Flamingo Rushdown / Plus Frames",
+  "difficulty": "Execution Heavy",
+  "accentColor": "#ea580c",
+  "summary": "Hwoarang has always been one of the most offensive and aggressive characters in the Tekken series. The gameplay style of Tekken 8 fits Hwoarang extremely well. His greatest strength is applying constant pressure on the opponent and using his deadly 50/50 mixups to finish rounds.",
+  "guideSource": "TekkenDocs Community Guide (v3.01.01)",
+  "guideAuthor": "Kicking Machine",
+  "guideVersion": "3.01.01",
+  "guideUpdated": "2026-06-25",
+  "strengths": [
+    "He is one of the best characters in the game when it comes to pressure. He has strong plus frame moves, dangerous 50/50 mixups, He he have a very strong wall pressure, also has a safe mid wall splat, a solid throw game…",
+    "Counter hit. Hwoarang Unfortunately, with Season 3, received a lot of CH nerfs.While he used to be one of the best counter-hit characters in the game in Season 2, he has now fallen behind quite a bit."
+  ],
+  "weaknesses": [
+    "Even though Hwoarang is a character with many plus frame moves, he does have some clear weaknesses. With Season 3, playing Hwoarang at a high level has become much more difficult.",
+    "While in stance, Hwoarang is also very vulnerable to sidesteps and sidewalking, which can put him in a really bad position sometimes, even costing you the round.",
+    "Hwoarang is a high-risk, high-reward character. Moves like his 2 RFS f+4,4 or \"d3,4\" rely heavily on high attacks, which means your opponent can duck and launch-punish you if they make the right read.",
+    "Also, you can’t rely too much on lows. Against characters who can launch punish lows, you have to be especially careful with your pressure."
+  ],
+  "heatTips": [
+    "Hwoarang has several safe launchers that work well with the Heat System. Examples include \"LFS f+3\", \"RFS b+3\" Or FF4 launcher.",
+    "One of Hwoarang’s most common ways to activate Heat is through \"d+3,4\", followed by a mix-up. After that, you can go for \"RFS d+4,3,4\" (hellsweep), and if it hits, it gives you high wall splat range or the potential to break walls and balconies for extended combos.",
+    "The 13-frame \"d/f+3+4\" is another very useful Heat engager. It gives you strong combo and okizeme opportunities near the wall, and it also allows you to punish the opponent and apply pressure with plus frames by entering Heat."
+  ],
+  "frameTraps": [
+    {
+      "starter": "ff+3",
+      "trap": "ff+4"
+    },
+    {
+      "starter": "RFF 3~4",
+      "trap": "b+4 | df+2"
+    }
+  ],
+  "gameplan": [
+    "Hwoarang has always been one of the most offensive and aggressive characters in the Tekken series. The gameplay style of Tekken 8 fits Hwoarang extremely well.",
+    "Heat System: Hwoarang has several safe launchers that work well with the Heat System. Examples include \"LFS f+3\", \"RFS b+3\" Or FF4 launcher.",
+    "He is one of the best characters in the game when it comes to pressure. He has strong plus frame moves, dangerous 50/50 mixups, He he have a very strong wall pressure, also has a safe mid wall splat, a solid throw game…"
+  ],
+  "keyMoves": [
+    {
+      "id": "hwoarang-km-1",
+      "name": "Smash Low Right",
+      "notation": "d+3,4",
+      "hitLevel": "l, h",
+      "startup": "i17, i21~23",
+      "onBlock": "+8g~+10g",
+      "onHit": "+14g~+16g",
+      "counterHit": "+19~+21",
+      "damage": 20,
+      "damageText": "7, 13",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Very strong low, high move, and you can follow up with mix-ups like \"RFS df4\", or \"RFS d+4,3\"",
+      "tip": "Very strong low, high move, and you can follow up with mix-ups like \"RFS df4\", or \"RFS d+4,3\"",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-2",
+      "name": "Lethal Sky Rocket",
+      "notation": "f,n,df:4",
+      "hitLevel": "m",
+      "startup": "i16",
+      "onBlock": "-8",
+      "onHit": "+59a (+49)",
+      "counterHit": null,
+      "damage": 18,
+      "damageText": "18",
+      "properties": [
+        "Tornado",
+        "Chip Damage",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "JFSR is one of his best moves, high crush, safe, good tracking, mid launcher, and crazy good damage",
+      "tip": "JFSR is one of his best moves, high crush, safe, good tracking, mid launcher, and crazy good damage",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-3",
+      "name": "Dark Halberd",
+      "notation": "d+3+4",
+      "hitLevel": "L",
+      "startup": "i21~22",
+      "onBlock": "-14",
+      "onHit": "+6 LFS",
+      "counterHit": null,
+      "damage": 18,
+      "damageText": "18",
+      "properties": [
+        "Homing",
+        "High Crush"
+      ],
+      "purpose": "New homing move, high crush, and after that move you will stay in LFS, so you can do \"LFS d+3,4\" or \"LFS f+3\" for example",
+      "tip": "New homing move, high crush, and after that move you will stay in LFS, so you can do \"LFS d+3,4\" or \"LFS f+3\" for example",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-4",
+      "name": "Right Uppercut",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-7",
+      "onHit": "+34a (+24)",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Safe good mid launcher,",
+      "tip": "Safe good mid launcher,",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-5",
+      "name": "Right Left Kick Combo",
+      "notation": "4,3",
+      "hitLevel": "h, m",
+      "startup": "i11~12, i22",
+      "onBlock": "-6",
+      "onHit": "+5",
+      "counterHit": "+20a (+11)",
+      "damage": 30,
+      "damageText": "14, 16",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "11f punish and good safe move",
+      "tip": "11f punish and good safe move",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-7",
+      "name": "Left Plasma Blade",
+      "notation": "b+3",
+      "hitLevel": "M",
+      "startup": "i16~17",
+      "onBlock": "-19",
+      "onHit": "+35a (+25)",
+      "counterHit": null,
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Tornado",
+        "Launcher"
+      ],
+      "purpose": "One of the best wiff punishers in the game",
+      "tip": "One of the best wiff punishers in the game",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-8",
+      "name": "Db+4",
+      "notation": "db+4",
+      "hitLevel": "L",
+      "startup": "i16",
+      "onBlock": "-12",
+      "onHit": "-8",
+      "counterHit": "-1",
+      "damage": 14,
+      "damageText": "14",
+      "properties": [],
+      "purpose": "Good low for mix-ups and CH follow ups with heat \"db+4~f\" to \"H.RFS f+4,4\"",
+      "tip": "Good low for mix-ups and CH follow ups with heat \"db+4~f\" to \"H.RFS f+4,4\"",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-11",
+      "name": "Knife Hand Strike",
+      "notation": "u+2",
+      "hitLevel": "h",
+      "startup": "i13~15",
+      "onBlock": "-9",
+      "onHit": "+15g",
+      "counterHit": null,
+      "damage": 18,
+      "damageText": "18",
+      "properties": [
+        "Homing",
+        "Safe"
+      ],
+      "purpose": "High, homing, wall splat.",
+      "tip": "High, homing, wall splat.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-12",
+      "name": "Right Back Elbow",
+      "notation": "b+2",
+      "hitLevel": "h",
+      "startup": "i14",
+      "onBlock": "-4",
+      "onHit": "+6",
+      "counterHit": "+14c",
+      "damage": 18,
+      "damageText": "18",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Counter hit plus 14f, good for range",
+      "tip": "Counter hit plus 14f, good for range",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-13",
+      "name": "Middle Claymore",
+      "notation": "df+4",
+      "hitLevel": "m",
+      "startup": "i16~17",
+      "onBlock": "-8~-7",
+      "onHit": "+8~+9",
+      "counterHit": "+18a (+9)",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Homing",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Homing and safe mid 16f",
+      "tip": "Homing and safe mid 16f",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-14",
+      "name": "Double Claymore",
+      "notation": "df+3,4",
+      "hitLevel": "m, m",
+      "startup": "i22~23, i24~25",
+      "onBlock": "-14",
+      "onHit": "+4a",
+      "counterHit": null,
+      "damage": 32,
+      "damageText": "12, 20",
+      "properties": [
+        "Launcher"
+      ],
+      "purpose": "Power crush you can delay the move also",
+      "tip": "Power crush you can delay the move also",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-16",
+      "name": "uf 3+4",
+      "notation": "uf+3+4",
+      "hitLevel": "m,h",
+      "startup": "i14,i9",
+      "onBlock": "-10",
+      "onHit": "+1",
+      "counterHit": null,
+      "damage": 18,
+      "damageText": "10,8",
+      "properties": [
+        "Low Crush"
+      ],
+      "purpose": "Good for wall carry of if you press f you stay on lfs stance",
+      "tip": "Good for wall carry of if you press f you stay on lfs stance",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "hwoarang-km-17",
+      "name": "Flying Eagle",
+      "notation": "3~4",
+      "hitLevel": "m,m",
+      "startup": "i22,i7",
+      "onBlock": "-3",
+      "onHit": "+26a (+16)",
+      "counterHit": null,
+      "damage": 32,
+      "damageText": "11,21",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Mid wall splat and good move",
+      "tip": "Mid wall splat and good move",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "2,f+3",
+      "name": "Right Jab Side Kick",
+      "damage": 23,
+      "damageText": "9, 14",
+      "notes": "good damage and mix-ups · h, m · Hit +9",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "standing",
+      "notation": "4,3",
+      "name": "Right Left Kick Combo",
+      "damage": 30,
+      "damageText": "14, 16",
+      "notes": "safe punish 2, hit wall splat on ch · h, m · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+1,3",
+      "name": "Left Uppercut & Middle Kick",
+      "damage": 25,
+      "damageText": "10, 15",
+      "notes": "m, m · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "uf+3+4,4",
+      "name": "Flashing Trident",
+      "damage": 31,
+      "damageText": "10,8, 13",
+      "notes": "m,h, m · Hit +7",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Right Uppercut",
+      "damage": 13,
+      "damageText": "13",
+      "notes": "m · Hit +34a (+24)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 16,
+      "stance": "standing",
+      "notation": "b+3",
+      "name": "Left Plasma Blade",
+      "damage": 17,
+      "damageText": "17",
+      "notes": "one of the best wiff punish · M · Hit +35a (+25)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "FC d+1",
+      "name": "FC d+1",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Castigo crouching i10",
+      "verifiedSource": null
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "4,4",
+      "name": "4,4",
+      "damage": 27,
+      "damageText": "14, 13",
+      "notes": "After hit, gives you mix-ups · h, h · Hit +10g",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "crouching",
+      "notation": "1,4",
+      "name": "1,4",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Plus frames and mix-ups",
+      "verifiedSource": null
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "3",
+      "name": "3",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "after hit guaranteed 14f punish · h · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "2,3",
+      "name": "2,3",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "mid high launcher",
+      "verifiedSource": null
+    }
+  ],
+  "combos": [
+    {
+      "id": "hwoarang-beg-1",
+      "name": "Beginner Staple · b+3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "b+3",
+      "fullNotation": "b+3 > f+4 > uf+4 > uf+3,4,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3,4,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde b3.",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-beg-2",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > 4,4,4,4 > uf+3,4,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "4,4,4,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3,4,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df2.",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-opt-1",
+      "name": "Community BnB · b+3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "b+3",
+      "fullNotation": "b+3 > f+4 > RFS 3~4 > uf+3+4~f > LFS uf+4 T! > deep dash > uf+3,4,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "RFS 3~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "uf+3+4~f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "LFS uf+4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "deep dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3,4,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde b3.",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-opt-2",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > u+3 > LFS 2 > RFF 3,4 > (delay) RFS u+4, 4 T! > dash > f+3+4 > f+4~3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "u+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "LFS 2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "RFF 3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "(delay) RFS u+4, 4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "f+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+4~3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df2.",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-opt-3",
+      "name": "Community BnB · f,n,df:4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "f,n,df:4",
+      "fullNotation": "f,n,df:4 > 3+4 > RFF 3~4 > dash > 4,4,4,4 T! > uf+3+4~f > uf+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,n,df:4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "RFF 3~4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "4,4,4,4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "uf+3+4~f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde f,n,df:4 (JSFR).",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-opt-4",
+      "name": "Community BnB · Low parry",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "Low parry",
+      "fullNotation": "Low parry > f+3+4 > RFF f+3 > LFS 2 > RFF f+3 > LFS uf+3+4 > ub+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Low parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "RFF f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "LFS 2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "RFF f+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "LFS uf+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "ub+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Low parry.",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "SS 3,3",
+      "fullNotation": "SS 3,3 > LFS 3~f > LFS f+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "SS 3,3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "LFS 3~f",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "LFS f+3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "SS 3,3",
+      "fullNotation": "SS 3,3 > LFS 3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "SS 3,3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "LFS 3,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-wall-3",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "3+4",
+      "fullNotation": "3+4 > RFF f+3 > LFS f+3 > LFS 3,f+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "3+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "RFF f+3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "LFS f+3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "LFS 3,f+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-mini-1",
+      "name": "Mini-Combo · f,f,f+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f,f,f+3",
+      "fullNotation": "f,f,f+3 > f,f,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,f,f+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar f,f,f+3.",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-mini-2",
+      "name": "Mini-Combo · RFF 3~4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "RFF 3~4",
+      "fullNotation": "RFF 3~4 > dash > b+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "RFF 3~4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar RFF 3~4 (backlash).",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    },
+    {
+      "id": "hwoarang-mini-3",
+      "name": "Mini-Combo · ws+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ws+3",
+      "fullNotation": "ws+3 > uf+3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar WS 3.",
+      "source": "TekkenDocs Guide v3.01.01 (Kicking Machine)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "hwoarang-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (2,f+3)",
+      "notation": "2,f+3",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Hwoarang: 2,f+3 (i10, 9, 14 dmg). good damage and mix-ups · h, m · Hit +9.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 23
+    },
+    {
+      "id": "hwoarang-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Smash Low Right (d+3,4)",
+      "notation": "d+3,4",
+      "targetReps": 3,
+      "explanation": "d+3,4 (l, h, i17, i21~23, +8g~+10g en bloque, 7, 13 dmg). Very strong low, high move, and you can follow up with mix-ups like \"RFS df4\", or \"RFS d+4,3\"",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Very strong low, high move, and you can follow up with mix-ups like \"RFS df4\", or \"RFS d+4,3\"",
+      "expectedDamage": 20
+    },
+    {
+      "id": "hwoarang-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i13 (df+1,3)",
+      "notation": "df+1,3",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Hwoarang: df+1,3 (i13, 10, 15 dmg). m, m · Hit +6.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 25
+    },
+    {
+      "id": "hwoarang-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (FC d+1)",
+      "notation": "FC d+1",
+      "targetReps": 3,
+      "explanation": "While Standing real: FC d+1 (i10, - dmg). Castigo crouching i10.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+    },
+    {
+      "id": "hwoarang-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Ignition Barrage (df+3+4)",
+      "notation": "df+3+4",
+      "targetReps": 3,
+      "explanation": "df+3+4 (m,h,m, i13,i14,i24~25, -14 en bloque, 7,4,17 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Hwoarang has several safe launchers that work well with the Heat System. Examples include \"LFS f+3\", \"RFS b+3\" Or FF4 launcher.",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 28
+    },
+    {
+      "id": "hwoarang-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · b+3",
+      "notation": "b+3 > f+4 > uf+4 > uf+3,4,3",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.01.01 (Kicking Machine)): b+3 > f+4 > uf+4 > uf+3,4,3.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde b3.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "hwoarang-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "SS 3,3 > LFS 3~f > LFS f+3",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.01.01 (Kicking Machine)): SS 3,3 > LFS 3~f > LFS f+3.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

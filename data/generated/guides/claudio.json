@@ -1,0 +1,992 @@
+{
+  "id": "claudio",
+  "name": "Claudio Serafino",
+  "portraitUrl": "/fighters/claudio.webp",
+  "archetype": "Compact Toolkit / Starburst Pressure",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#38bdf8",
+  "summary": "Claudio is a simple character that controls the mid range perfectly with his tools such as \"b+1\" a homing safe mid knockdown or fast approaches like \"f,F+4\" and \"f,f,F+2\". His strengths are his strong mid attacks and his unique Starburst (STB) mechanic which gives additional properties to some of his moves for example…",
+  "guideSource": "TekkenDocs Community Guide (v03.02.02)",
+  "guideAuthor": "Tetsu",
+  "guideVersion": "03.02.02",
+  "guideUpdated": "2026-11-04",
+  "strengths": [
+    "Very strong mids (\"b+1\",\"df+3,1\", \"f,f+4\" \"STB.f+1+2,1+2\")",
+    "One of the strongest wall 50/50 by mixing up ss \"b+1\" with \"SS.4\" and hitconfirming \"df+3,1\"",
+    "In general a very low risk character",
+    "Can be played oppressive and defensive"
+  ],
+  "weaknesses": [
+    "Very weak lows either having huge risk or being slow or locked behind sidestep",
+    "Generics are not the best framewise"
+  ],
+  "heatTips": [
+    "Has access to Starburst during heat making him able to mixup the opponent a lot with his safe mid launcher \"STB.f+1+2,1+2\", and low risk low heatsmash \"H.2+3\"."
+  ],
+  "frameTraps": [
+    {
+      "starter": "f+4",
+      "trap": "df+2"
+    },
+    {
+      "starter": "f,f,f+2",
+      "trap": "b+3,n,3"
+    },
+    {
+      "starter": "SS.4",
+      "trap": "df+3,1"
+    },
+    {
+      "starter": "uf+2",
+      "trap": "df+2"
+    }
+  ],
+  "gameplan": [
+    "Claudio is a simple character that controls the mid range perfectly with his tools such as \"b+1\" a homing safe mid knockdown or fast approaches like \"f,F+4\" and \"f,f,F+2\".",
+    "Heat System: Has access to Starburst during heat making him able to mixup the opponent a lot with his safe mid launcher \"STB.f+1+2,1+2\", and low risk low heatsmash \"H.2+3\".",
+    "Very strong mids (\"b+1\",\"df+3,1\", \"f,f+4\" \"STB.f+1+2,1+2\")"
+  ],
+  "keyMoves": [
+    {
+      "id": "claudio-km-1",
+      "name": "Vanishing Storm",
+      "notation": "b+1",
+      "hitLevel": "m",
+      "startup": "i18~19",
+      "onBlock": "-8",
+      "onHit": "+9a",
+      "counterHit": null,
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Homing",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "A safe mid homing knockdown move that is -8 on block and has pushback. Very hard to whiffpunish as he moves back in the animation so has little to no risk to throw out.",
+      "tip": "A safe mid homing knockdown move that is -8 on block and has pushback. Very hard to whiffpunish as he moves back in the animation so has little to no risk to throw out.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-2",
+      "name": "Cross Arm Impact Burst",
+      "notation": "STB.f+1+2,1+2",
+      "hitLevel": "m, m",
+      "startup": "i16, i18",
+      "onBlock": "-9",
+      "onHit": "+64a",
+      "counterHit": null,
+      "damage": 24,
+      "damageText": "8, 16",
+      "properties": [
+        "Chip Damage",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "The main safe mid launcher of Claudio. Much bigger range than \"STB.db1+2\", but comes with the drawback of being -9 on block, so you are stuck in a mixup situation afterward.",
+      "tip": "The main safe mid launcher of Claudio. Much bigger range than \"STB.db1+2\", but comes with the drawback of being -9 on block, so you are stuck in a mixup situation afterward. Can go under jabs with bad hitboxes",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-3",
+      "name": "Dispel Magic",
+      "notation": "df+3,1",
+      "hitLevel": "m, m",
+      "startup": "i14, i17~19",
+      "onBlock": "-14",
+      "onHit": "+29a (+14)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "12, 18",
+      "properties": [
+        "Tornado",
+        "Launcher"
+      ],
+      "purpose": "Another one of his best tools. It's a fairly fast (14f) mid that is hitconfirmable meaning you don't need to throw it out completely.",
+      "tip": "Another one of his best tools. It's a fairly fast (14f) mid that is hitconfirmable meaning you don't need to throw it out completely. You can press \"df+3\" and visually confirm if it hits to do the second hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-4",
+      "name": "Burning Core",
+      "notation": "b+3",
+      "hitLevel": "m",
+      "startup": "i13",
+      "onBlock": "-4",
+      "onHit": "+7",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "His basic 13f mid poke which is equivalent to other characters df+1. It has worse framedata than generic df+1's but comes with the perk of being a knee so regular parries…",
+      "tip": "His basic 13f mid poke which is equivalent to other characters df+1. It has worse framedata than generic df+1's but comes with the perk of being a knee so regular parries don't work on that move and it has an extension thats only -12 and gives you a free heat…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-5",
+      "name": "Ira",
+      "notation": "f,f,f+2",
+      "hitLevel": "h",
+      "startup": "i13~16",
+      "onBlock": "+6",
+      "onHit": "+24a (+19)",
+      "counterHit": null,
+      "damage": 40,
+      "damageText": "40",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Your offense starter. It is one of the fastes while running moves in the game and gives you a huge frame advantage on block with being +6.",
+      "tip": "Your offense starter. It is one of the fastes while running moves in the game and gives you a huge frame advantage on block with being +6. However, it is a high attack so learning to do it from range 0 is key in not getting ducked.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-6",
+      "name": "Invidia",
+      "notation": "f,f+4",
+      "hitLevel": "m",
+      "startup": "i15~17",
+      "onBlock": "-1~+1",
+      "onHit": "+6~+8",
+      "counterHit": "+13~+15",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Low Crush",
+        "Safe"
+      ],
+      "purpose": "Mid approach tool complementary to his \"f,f,f+2\". It is only -1 on block allowing you to do moves freely afterwards and guarantees you \"f+2,2\" on counterhit granting access…",
+      "tip": "Mid approach tool complementary to his \"f,f,f+2\". It is only -1 on block allowing you to do moves freely afterwards and guarantees you \"f+2,2\" on counterhit granting access to Starburst",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-7",
+      "name": "Luxuria",
+      "notation": "SS.4",
+      "hitLevel": "L",
+      "startup": "i20~21",
+      "onBlock": "-12",
+      "onHit": "+6c",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [],
+      "purpose": "Your best low poke. Locked behind sidestep makes it slow but it does a good chunk of damage and is heavily plus on hit. Best used at the wall.",
+      "tip": "Your best low poke. Locked behind sidestep makes it slow but it does a good chunk of damage and is heavily plus on hit. Best used at the wall.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-8",
+      "name": "Stella Cadente",
+      "notation": "H.2+3",
+      "hitLevel": "L,M",
+      "startup": "i18~19, i32~33",
+      "onBlock": "-14",
+      "onHit": "+11d",
+      "counterHit": null,
+      "damage": 62,
+      "damageText": "12,10 (40/45)",
+      "properties": [
+        "Heat Smash",
+        "Chip Damage"
+      ],
+      "purpose": "Probably top 2 low heatsmashes in the game as it has good range good tracking and is only -14 on block. Fits perfectly into his moveset having safe mid launchers to mix it up.",
+      "tip": "Probably top 2 low heatsmashes in the game as it has good range good tracking and is only -14 on block. Fits perfectly into his moveset having safe mid launchers to mix it up.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-9",
+      "name": "Sky Slash Nova",
+      "notation": "uf+4",
+      "hitLevel": "m",
+      "startup": "i15~17",
+      "onBlock": "-13",
+      "onHit": "+33a (+23)",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "Low Crush",
+        "Launcher"
+      ],
+      "purpose": "One of the best hopkicks in the game. Great panic button as it can evade highs and your go to whiffpunisher to launch the opponent. Also has great range",
+      "tip": "One of the best hopkicks in the game. Great panic button as it can evade highs and your go to whiffpunisher to launch the opponent. Also has great range",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-10",
+      "name": "Meteor Storm",
+      "notation": "uf+2",
+      "hitLevel": "m",
+      "startup": "i21",
+      "onBlock": "+4c",
+      "onHit": "+20a",
+      "counterHit": null,
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Heat Engager",
+        "Spike",
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Plus 4 on block low crushing and high evading mid. You can choose to either stay standing or go crouch by pressing down. Its a good offense starter and approach tool.",
+      "tip": "Plus 4 on block low crushing and high evading mid. You can choose to either stay standing or go crouch by pressing down. Its a good offense starter and approach tool. uf+2~d into ws4 is unsteppable by the majority of the cast.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-11",
+      "name": "2,1",
+      "notation": "2,1",
+      "hitLevel": "h, m",
+      "startup": "i12, i20",
+      "onBlock": "-6",
+      "onHit": "+5",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "10, 13",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Fast high mid string that has an extension again leading to mental frame advantage. Tracks his weak side.",
+      "tip": "Fast high mid string that has an extension again leading to mental frame advantage. Tracks his weak side.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-12",
+      "name": "Into the Abyss",
+      "notation": "f+4",
+      "hitLevel": "m",
+      "startup": "i22~23",
+      "onBlock": "+4c",
+      "onHit": "+4c",
+      "counterHit": "+28d",
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "An axe kick that gives you a frame advantage on block. Can be used after a sidestep to mix it up with \"SS.4\" as well to maintain pressure afterwards and grants a guaranteed…",
+      "tip": "An axe kick that gives you a frame advantage on block. Can be used after a sidestep to mix it up with \"SS.4\" as well to maintain pressure afterwards and grants a guaranteed \"db+3\" on counterhit",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-13",
+      "name": "Lagrange Needle",
+      "notation": "db+4,3",
+      "hitLevel": "L, h",
+      "startup": "i15, i18",
+      "onBlock": "-11",
+      "onHit": "+0",
+      "counterHit": null,
+      "damage": 17,
+      "damageText": "7, 10",
+      "properties": [],
+      "purpose": "His second best low being very fast but not doing the most amount of damage and being launch punishable on block. Use it against heavily defensive players to open them up.",
+      "tip": "His second best low being very fast but not doing the most amount of damage and being launch punishable on block. Use it against heavily defensive players to open them up.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "claudio-km-14",
+      "name": "Chaos Fist",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i14",
+      "onBlock": "-13",
+      "onHit": "+5",
+      "counterHit": "+57a",
+      "damage": 19,
+      "damageText": "19",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Fast mid counterhit tool. Unsafe but launches on counterhit and tracks pretty well",
+      "tip": "Fast mid counterhit tool. Unsafe but launches on counterhit and tracks pretty well",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,2",
+      "name": "Scattered Ashes",
+      "damage": 17,
+      "damageText": "5, 12",
+      "notes": "h, h · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "f+2,2",
+      "name": "Deadly Sin",
+      "damage": 29,
+      "damageText": "9, 20",
+      "notes": "Grants STB on hit · h, m · Hit +18a (-13)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "3,2",
+      "name": "Requiescat",
+      "damage": 36,
+      "damageText": "14, 22",
+      "notes": "Heat engager · m, h · Hit +25a (+16)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "uf+4",
+      "name": "Sky Slash Nova",
+      "damage": 13,
+      "damageText": "13",
+      "notes": "m · Hit +33a (+23)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 17,
+      "stance": "standing",
+      "notation": "b+4,2",
+      "name": "Shining Ray",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "Deathfist punisher · m, m · Hit +29a (+3)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "FC d+1",
+      "name": "FC d+1",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Castigo crouching i10",
+      "verifiedSource": null
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Holy Smash",
+      "damage": 18,
+      "damageText": "18",
+      "notes": "m · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "crouching",
+      "notation": "ws+1,1",
+      "name": "Noble Step",
+      "damage": 27,
+      "damageText": "12, 15",
+      "notes": "STB.ws1,2 for wallsplat · m, h · Hit +19g c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "FC.df+2,1+2",
+      "name": "FC.df+2,1+2",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Grants STB on hit",
+      "verifiedSource": null
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Sylvia",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "m · Hit +26a (+16)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "claudio-beg-1",
+      "name": "Beginner Staple · df+1,2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+1,2",
+      "fullNotation": "df+1,2 > b+2 T! > f,f,f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+1,2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "b+2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+1,2 | uf+4 | CH df+2 | STB.f+1+2,1+2.",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    },
+    {
+      "id": "claudio-beg-2",
+      "name": "Beginner Staple · STB.db+1+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "STB.db+1+2",
+      "fullNotation": "STB.db+1+2 > ff+4 > b+3 > f+2 > f+2 > b+4,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "STB.db+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ff+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+4,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH STB.db+1+2 | low parry.",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    },
+    {
+      "id": "claudio-beg-3",
+      "name": "Beginner Staple · ws+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > b+3 > b+3 > db+1+2 > f,f,f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "db+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde ws2.",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    },
+    {
+      "id": "claudio-opt-1",
+      "name": "Community BnB · df+1,2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+1,2",
+      "fullNotation": "df+1,2 > b+2 T! > f,f+4 > b+3 > f+2 > b+4,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+1,2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "b+2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 3",
+          "notation": "f,f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+4,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df+1,2 | uf+4 | CH df+2 | STB.f+1+2,1+2.",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    },
+    {
+      "id": "claudio-opt-2",
+      "name": "Community BnB · STB.db+1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "STB.db+1+2",
+      "fullNotation": "STB.db+1+2 > f,f+4 > b+3 > f+2 > f,f+4 > 3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "STB.db+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f,f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "f,f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH STB.db+1+2 | low parry.",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    },
+    {
+      "id": "claudio-opt-3",
+      "name": "Community BnB · ws+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > b+3 > 1 > f,f+4 > b+3 > d+1,2 T! > f,f,f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f,f+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "d+1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde ws2.",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    },
+    {
+      "id": "claudio-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "df+3,2",
+      "fullNotation": "df+3,2 > , > uf+3+4,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "df+3,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": ",",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "uf+3+4,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    },
+    {
+      "id": "claudio-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "d+1,2",
+      "fullNotation": "d+1,2 > T! > b+3 > d+1+2,",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "d+1,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "b+3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "d+1+2,",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    },
+    {
+      "id": "claudio-mini-1",
+      "name": "Mini-Combo · STB.db+1+2, CH f+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "STB.db+1+2, CH f+4",
+      "fullNotation": "STB.db+1+2, CH f+4 > 3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "STB.db+1+2, CH f+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar STB.db+1+2, CH f+4 .",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    },
+    {
+      "id": "claudio-mini-2",
+      "name": "Mini-Combo · f,f+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f,f+4",
+      "fullNotation": "f,f+4 > f+2,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,f+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH f,f+4.",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    },
+    {
+      "id": "claudio-mini-3",
+      "name": "Mini-Combo · f+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f+3",
+      "fullNotation": "f+3 > 3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH f+3 | CH (b3,n),3.",
+      "source": "TekkenDocs Guide v03.02.02 (Tetsu)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "claudio-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,2)",
+      "notation": "1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Claudio Serafino: 1,2 (i10, 5, 12 dmg). h, h · Hit +8.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 17
+    },
+    {
+      "id": "claudio-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Vanishing Storm (b+1)",
+      "notation": "b+1",
+      "targetReps": 3,
+      "explanation": "b+1 (m, i18~19, -8 en bloque, 17 dmg). A safe mid homing knockdown move that is -8 on block and has pushback. Very hard to whiffpunish as he moves back in the animation so has little to no risk to throw out.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "A safe mid homing knockdown move that is -8 on block and has pushback. Very hard to whiffpunish as he moves back in the animation so has little to no risk to th",
+      "expectedDamage": 17
+    },
+    {
+      "id": "claudio-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (f+2,2)",
+      "notation": "f+2,2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Claudio Serafino: f+2,2 (i12, 9, 20 dmg). Grants STB on hit · h, m · Hit +18a (-13).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 29
+    },
+    {
+      "id": "claudio-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (FC d+1)",
+      "notation": "FC d+1",
+      "targetReps": 3,
+      "explanation": "While Standing real: FC d+1 (i10, - dmg). Castigo crouching i10.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+    },
+    {
+      "id": "claudio-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Ira (f,f,f+2)",
+      "notation": "f,f,f+2",
+      "targetReps": 3,
+      "explanation": "f,f,f+2 (h, i13~16, +6 en bloque, 40 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Has access to Starburst during heat making him able to mixup the opponent a lot with his safe mid launcher \"STB.f+1+2,1+2\", and low risk low heatsmash \"H.2+3\".",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 40
+    },
+    {
+      "id": "claudio-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+1,2",
+      "notation": "df+1,2 > b+2 T! > f,f,f+2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v03.02.02 (Tetsu)): df+1,2 > b+2 T! > f,f,f+2.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df+1,2 | uf+4 | CH df+2 | STB.f+1+2,1+2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "claudio-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "df+3,2 > , > uf+3+4,2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v03.02.02 (Tetsu)): df+3,2 > , > uf+3+4,2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

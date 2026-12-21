@@ -1,0 +1,1037 @@
+{
+  "id": "law",
+  "name": "Marshall Law",
+  "portraitUrl": "/fighters/law.webp",
+  "archetype": "Fast Poking / DSS Pressure & Slide Mixup",
+  "difficulty": "Intermediate",
+  "accentColor": "#facc15",
+  "summary": "Law is a rushdown control character that uses various rekka's (3-hit delayable strings) to get people to respect his offense. He is one of three \"slide\" (\"FC df,d,df+3\") characters in the game, which is a full crouch low used to get responses from your opponent and control the tempo of the match.",
+  "guideSource": "TekkenDocs Community Guide (v2.06)",
+  "guideAuthor": "Landon D",
+  "guideVersion": "2.06",
+  "guideUpdated": "2026-01-23",
+  "strengths": [
+    "Amazing small-tekken: While the range on Law's jab isn't that far, the hitbox isn't crazy. The properties and strings that come from his small options are really good. His \"df1\" and \"b1\" are also really strong too.",
+    "Plus frames for days: Dragon hammer (\"f+1+2\") and \"db+3\" are super annoying and really safe options. \"ws3\", \"ws4\", \"wr3\", \"f2~1\", and \"f3,1\" are all plus with DSS, and if something isn't plus, then there's a follow-up.",
+    "Solid whiff punishment: \"3+4,4\" (i14) - \"b+2,2\" (i16) - and \"b+4,3\" (i14) at the wall are good whiff punish options. \"1+2\" in heat mode is BROKEN.",
+    "Infinite money glitch: Law recovers heat meter whenever he lands Tornado Claw (\"1+2\") or \"uf+2\". This means if you ever land a slide, which guarantees a \"1+2\" 99% of the time, or if you just are right with any of your…"
+  ],
+  "weaknesses": [
+    "Naturally aggressive: By design, Law gets almost no value playing defensively. This doesn't mean you aren't supposed to block or set up shimmies, it means you need to be actively forcing reactions out of your opponent…",
+    "Through the Fire and Flames: You cannot contest some characters without your heat mode. If you aren't good at managing your meter, then you will struggle",
+    "Wolverine: Law is at his strongest at range 0. Characters that have extremely high reward mids, long range zoning keepout, very consistent jab evasion, or weapons force the Law player to get creative with his movement…",
+    "Chinese boxing: Law's parry does not work versus knees, elbows, shoulders, weapons, Heihachi's forehead, or Kuma and Anna's butt"
+  ],
+  "heatTips": [
+    "\"1+2\" becomes a safe normal hit launcher at -8 with pushback",
+    "\"uf+2\" becomes +4 and knocksdown on normal hit",
+    "Law automatically parries all punches while in dragon charge stance (DSS)"
+  ],
+  "frameTraps": [
+    {
+      "starter": "f+1+2,d",
+      "trap": "ws+4"
+    },
+    {
+      "starter": "wr+3",
+      "trap": "1+2"
+    },
+    {
+      "starter": "db+3 | f+1+2",
+      "trap": "b+4 (this isn't technically a frame trap, but this sequence is so op and has so much option coverage it might as well be. They have to crouch jab to beat this and ws+4 trades and leaves you plus. Doing b+4 after db+3"
+    }
+  ],
+  "gameplan": [
+    "Law is a rushdown control character that uses various rekka's (3-hit delayable strings) to get people to respect his offense. He is one of three \"slide\" (\"FC df,d,df+3\") characters in the game, which is a full crouch low used to get…",
+    "Heat System: \"1+2\" becomes a safe normal hit launcher at -8 with pushback",
+    "Amazing small-tekken: While the range on Law's jab isn't that far, the hitbox isn't crazy. The properties and strings that come from his small options are really good. His \"df1\" and \"b1\" are also really strong too."
+  ],
+  "keyMoves": [
+    {
+      "id": "law-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Law's jab defines how you are supposed to play him. I cannot stress how important it is that you need to get in range to pressure with his jab.",
+      "tip": "Law's jab defines how you are supposed to play him. I cannot stress how important it is that you need to get in range to pressure with his jab. Against some matchups you don't want to be pressing this a whole lot.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-2",
+      "name": "Dragon Hammer",
+      "notation": "f+1+2",
+      "hitLevel": "m",
+      "startup": "i20",
+      "onBlock": "+3c",
+      "onHit": "+8c",
+      "counterHit": "+55a",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Plus on Block",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "This is \"THE MID\". \"f1+2\" is +3, forces crouch on block, and is a counter-hit launcher. You can choose to go into crouch by holding down during the animation, and on hit, it…",
+      "tip": "This is \"THE MID\". \"f1+2\" is +3, forces crouch on block, and is a counter-hit launcher. You can choose to go into crouch by holding down during the animation, and on hit, it is +8.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-3",
+      "name": "Shin Crusher",
+      "notation": "db+3",
+      "hitLevel": "l",
+      "startup": "i17",
+      "onBlock": "-13",
+      "onHit": "+3c",
+      "counterHit": "+13g",
+      "damage": 15,
+      "damageText": "15",
+      "properties": [],
+      "purpose": "The low you want to use to mix with \"f+1+2\" to piss people off. It forces crouch like f+1+2, tracks to his left really well and to his right just a little bit, and is +3 on…",
+      "tip": "The low you want to use to mix with \"f+1+2\" to piss people off. It forces crouch like f+1+2, tracks to his left really well and to his right just a little bit, and is +3 on hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-4",
+      "name": "Low Crush",
+      "notation": "ss3",
+      "hitLevel": "l",
+      "startup": "i18",
+      "onBlock": "-13",
+      "onHit": "+7",
+      "counterHit": "+16c",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [],
+      "purpose": "Basically super \"db+3\", but instead of forcing crouch, it puts you into stance. On counter-hit, you can link into \"DSS f+1\" or \"3+4.4\". In heat mode you can link into 1+2.",
+      "tip": "Basically super \"db+3\", but instead of forcing crouch, it puts you into stance. On counter-hit, you can link into \"DSS f+1\" or \"3+4.4\". In heat mode you can link into 1+2.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-5",
+      "name": "Dragon Storm",
+      "notation": "b+1,2,2",
+      "hitLevel": "m, m, m",
+      "startup": "i14, ,i18~19",
+      "onBlock": "-14",
+      "onHit": "+12a (+5)",
+      "counterHit": null,
+      "damage": 46,
+      "damageText": "12, 12, 22",
+      "properties": [
+        "Heat Engager",
+        "Launcher"
+      ],
+      "purpose": "Very cheap rekka. He can cancel into DSS from either of the first two hits and in heat mode it becomes a full launcher.",
+      "tip": "Very cheap rekka. He can cancel into DSS from either of the first two hits and in heat mode it becomes a full launcher. For an i14 mid that tracks to his right really well it's a pretty insane string to have.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-6",
+      "name": "Dragon Raise",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-7",
+      "onHit": "+34a (+24)",
+      "counterHit": null,
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "I know this is a generic launcher, but whatever juice they put into Law's df+2 is just different. I've played so many other characters with safe df+2's, but for some reason…",
+      "tip": "I know this is a generic launcher, but whatever juice they put into Law's df+2 is just different. I've played so many other characters with safe df+2's, but for some reason, Law has this cursed energy around his.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-7",
+      "name": "Dragon's Fury",
+      "notation": "uf+3",
+      "hitLevel": "m",
+      "startup": "i18",
+      "onBlock": "-8",
+      "onHit": "+16c",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Heat Engager",
+        "Low Crush",
+        "Safe"
+      ],
+      "purpose": "This move is BROKEN. In order to succeed in Tekken 8, it's really important to know which moves you need to abuse and why.",
+      "tip": "This move is BROKEN. In order to succeed in Tekken 8, it's really important to know which moves you need to abuse and why. Law doesn't have any heat-engager punishers, they all require a counter-hit, punishable, or from stance.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-8",
+      "name": "ws+4",
+      "notation": "ws+4",
+      "hitLevel": "m",
+      "startup": "i11",
+      "onBlock": "-4",
+      "onHit": "+4",
+      "counterHit": "+5",
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "This is the move that makes Law really scary when you let him in. Law's full croush ws+4 is +4 on block into DSS and gives him so many more opportunities to build space for…",
+      "tip": "This is the move that makes Law really scary when you let him in. Law's full croush ws+4 is +4 on block into DSS and gives him so many more opportunities to build space for slide or to start doing \"ws+3\". Check the stance guide for more info on DSS.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-9",
+      "name": "b+2",
+      "notation": "b+2",
+      "hitLevel": "m",
+      "startup": "i16",
+      "onBlock": "-8",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "I have to mention this move with Law because he needs it to get in. The rest of the string is there just to make sure the other person blocks after it.",
+      "tip": "I have to mention this move with Law because he needs it to get in. The rest of the string is there just to make sure the other person blocks after it.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-10",
+      "name": "Dragon's Poke",
+      "notation": "f,f+2",
+      "hitLevel": "m",
+      "startup": "i14~16",
+      "onBlock": "-6",
+      "onHit": "+2",
+      "counterHit": "+7",
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "This move can get you in and also doubles as a hit confirm with ff+2,3. You can also do ff+2, f1+2 if they aren't moving or jabbing, and it will counter hit them",
+      "tip": "This move can get you in and also doubles as a hit confirm with ff+2,3. You can also do ff+2, f1+2 if they aren't moving or jabbing, and it will counter hit them",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-11",
+      "name": "Tornado Claw",
+      "notation": "1+2",
+      "hitLevel": "M",
+      "startup": "i16~17",
+      "onBlock": "-13~12",
+      "onHit": "+12a (+5)",
+      "counterHit": "+66a (+50)",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Tornado",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "You step Law's small options like his jab strings, df+1, and b+1 to the right (or Law's left). db+3 tracks to Law's left and sometimes df+2 tracks that way aswell.",
+      "tip": "You step Law's small options like his jab strings, df+1, and b+1 to the right (or Law's left). db+3 tracks to Law's left and sometimes df+2 tracks that way aswell.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-12",
+      "name": "df+1",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i13",
+      "onBlock": "-1",
+      "onHit": "+5",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Ever since he got the follow-up with \"df+1,2\", he can press df+1 more. If you're having trouble spacing with Law, just get close enough to land this move, and you'll be good.",
+      "tip": "Ever since he got the follow-up with \"df+1,2\", he can press df+1 more. If you're having trouble spacing with Law, just get close enough to land this move, and you'll be good.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-14",
+      "name": "Side Kick",
+      "notation": "ws+3",
+      "hitLevel": "h",
+      "startup": "i16",
+      "onBlock": "+16g",
+      "onHit": "+18",
+      "counterHit": null,
+      "damage": 16,
+      "damageText": "16",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "It's +16 and has so many natural hit links from it. When people are reacting to the movement before your slide this move is amazing, you just have to be very close to use it.",
+      "tip": "It's +16 and has so many natural hit links from it. When people are reacting to the movement before your slide this move is amazing, you just have to be very close to use it. DSS f2~1 and DSS4 are a GODLIKE mid/low mixup after this, and so is \"DSS 4\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "law-km-15",
+      "name": "Running Side Kick",
+      "notation": "f,f,f+3",
+      "hitLevel": "m",
+      "startup": "i20~28",
+      "onBlock": "+6",
+      "onHit": "+9c",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "30",
+      "properties": [
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "While it doesn't leave you point blank, very linear, and it isn't as plus as it was last game, I think Law's wr3 is very strong.",
+      "tip": "While it doesn't leave you point blank, very linear, and it isn't as plus as it was last game, I think Law's wr3 is very strong. It is one of his most plus mids he has at +6 and wallsplats too.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,1,2",
+      "name": "Knuckle Barrage Combo",
+      "damage": 22,
+      "damageText": "5, 5, 12",
+      "notes": "Standard i10 punish that goes into stance · h, h, h · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "3,4",
+      "name": "High Kick > Bloody Cleaver",
+      "damage": 32,
+      "damageText": "12, 20",
+      "notes": "Knockdown good damage. Uf+1 is really situational · h, h · Hit +19a (+10)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+1,2",
+      "name": "Blast Claw",
+      "damage": 34,
+      "damageText": "10, 24",
+      "notes": "In most cases his 3,4 is his optimal punish but there will be situations where you'll need to use df+1 and 4,3 · m, h · Hit +9",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "3+4,4",
+      "name": "Wild Dragon's Flight",
+      "damage": 40,
+      "damageText": "5,10, 25",
+      "notes": "Your main whiff punishers. b+4,3 is better near a wall. · m,m, h · Hit +5c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Dragon Raise",
+      "damage": 12,
+      "damageText": "12",
+      "notes": "You'll need to hopkick to punish things like Eddy b3,3 since it leaves him in crouch · m · Hit +34a (+24)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 19,
+      "stance": "standing",
+      "notation": "uf,n,4",
+      "name": "Dragon's Rising Cannon",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "m · Hit +30a (+20)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "db+1",
+      "name": "Crouch Jab",
+      "damage": 5,
+      "damageText": "5",
+      "notes": "Crouch jab · sl · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "ws+4",
+      "damage": 14,
+      "damageText": "14",
+      "notes": "m · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "Flash Fist",
+      "damage": 35,
+      "damageText": "10, 25",
+      "notes": "m, h · Hit +14c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "ws+3+4",
+      "name": "Catapult Kick",
+      "damage": 30,
+      "damageText": "30",
+      "notes": "If you really want to · m · Hit +0a (-17)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Dragon Uppercut",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "m · Hit +31a (+21)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "law-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > 4,u+3 > 4,3~f DSS uf+2 > dash 1+2 > dash 4,3~f DSS f+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "4,u+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "4,3~f DSS uf+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash 1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash 4,3~f DSS f+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+2 | uf+4 | ws+2 | CH f+1+2 (easy combo for literally anything that launches them).",
+      "source": "TekkenDocs Guide v2.06 (Landon D)"
+    },
+    {
+      "id": "law-beg-2",
+      "name": "Beginner Staple · uf+4,3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "uf+4,3",
+      "fullNotation": "uf+4,3 > dash 4,u+3 > 4,3~f DSS f+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+4,3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "dash 4,u+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "4,3~f DSS f+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde uf4,3.",
+      "source": "TekkenDocs Guide v2.06 (Landon D)"
+    },
+    {
+      "id": "law-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > 4,u+3 > dash df+1,2 > ff+4 > (dash) 1+2 T! > 4,3~f DSS f+4 | 4,u+3 > dash df+1,2 > ff+4 > (dash) 1+2 T! > df+1,2 > ff+4 | 4,u+3 > dash df+1,2 > ff+4 > (dash) 1+2 T! > df+1,2 > dash HEAT BURST > df+1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "4,u+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "dash df+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "ff+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "(dash) 1+2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "4,3~f DSS f+4 | 4,u+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "dash df+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "ff+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "(dash) 1+2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 10",
+          "notation": "df+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 11",
+          "notation": "ff+4 | 4,u+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 12",
+          "notation": "dash df+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 13",
+          "notation": "ff+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "(dash) 1+2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 15",
+          "notation": "df+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 16",
+          "notation": "dash HEAT BURST",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "df+1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde df2 | uf4 | ws2 | literally anything that launches them in the air and you still have your tailspin. I'm not even joking.",
+      "source": "TekkenDocs Guide v2.06 (Landon D)"
+    },
+    {
+      "id": "law-opt-2",
+      "name": "Community BnB · 1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "1+2",
+      "fullNotation": "1+2 > d+1+2 dss 3 > b+2,3,4~f DSS f+4 | d+1+2 dss 3 > b+2 > 2,2,2~f > DSS 1+2 | (df+1),2 > f+3,1~f > DSS~df ws+4~f > 3+4,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "d+1+2 dss 3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+2,3,4~f DSS f+4 | d+1+2 dss 3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "2,2,2~f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "DSS 1+2 | (df+1),2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "f+3,1~f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "DSS~df ws+4~f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "3+4,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH 1+2 | ws4,3 (single hits).",
+      "source": "TekkenDocs Guide v2.06 (Landon D)"
+    },
+    {
+      "id": "law-opt-3",
+      "name": "Community BnB · uf+4,3",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "uf+4,3",
+      "fullNotation": "uf+4,3 > SSL dash d+1+2 DSS 3 > b+2,3,4~f DSS f+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+4,3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "SSL dash d+1+2 DSS 3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+2,3,4~f DSS f+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde uf4,3.",
+      "source": "TekkenDocs Guide v2.06 (Landon D)"
+    },
+    {
+      "id": "law-wall-1",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "b+2,3,4~f",
+      "fullNotation": "b+2,3,4~f > DSS uf+2_f3_3 > 1,2,2 delay 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "b+2,3,4~f",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "DSS uf+2_f3_3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "1,2,2 delay 1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.06 (Landon D)"
+    },
+    {
+      "id": "law-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "4,3~f",
+      "fullNotation": "4,3~f > DSS > f+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "4,3~f",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "DSS",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "f+3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.06 (Landon D)"
+    },
+    {
+      "id": "law-mini-1",
+      "name": "Mini-Combo · ff+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ff+3",
+      "fullNotation": "ff+3 > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ff+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar ff3.",
+      "source": "TekkenDocs Guide v2.06 (Landon D)"
+    },
+    {
+      "id": "law-mini-2",
+      "name": "Mini-Combo · b+1+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "b+1+2",
+      "fullNotation": "b+1+2 > | > 1+2 > | > uf+3 > | > DSS > f+3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "DSS",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar b1+2.",
+      "source": "TekkenDocs Guide v2.06 (Landon D)"
+    },
+    {
+      "id": "law-mini-3",
+      "name": "Mini-Combo · DSS 3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "DSS 3",
+      "fullNotation": "DSS 3 > ff+3 | uf+3+4 > 1+2 (no idea if the stomp is actually guaranteed but nobody ever techs it) | 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "DSS 3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ff+3 | uf+3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+2 (no idea if the stomp is actually guaranteed but nobody ever techs it) | 1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar DSS 3.",
+      "source": "TekkenDocs Guide v2.06 (Landon D)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "law-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,1,2)",
+      "notation": "1,1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Marshall Law: 1,1,2 (i10, 5, 5, 12 dmg). Standard i10 punish that goes into stance · h, h, h · Hit +6.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 22
+    },
+    {
+      "id": "law-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, +1 en bloque, 5 dmg). Law's jab defines how you are supposed to play him. I cannot stress how important it is that you need to get in range to pressure with his jab.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Law's jab defines how you are supposed to play him. I cannot stress how important it is that you need to get in range to pressure with his jab. Against some mat",
+      "expectedDamage": 5
+    },
+    {
+      "id": "law-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (3,4)",
+      "notation": "3,4",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Marshall Law: 3,4 (i12, 12, 20 dmg). Knockdown good damage. Uf+1 is really situational · h, h · Hit +19a (+10).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 32
+    },
+    {
+      "id": "law-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (db+1)",
+      "notation": "db+1",
+      "targetReps": 3,
+      "explanation": "While Standing real: db+1 (i10, 5 dmg). Crouch jab · sl · Hit +6.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 5
+    },
+    {
+      "id": "law-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Dragon Storm (b+1,2,2)",
+      "notation": "b+1,2,2",
+      "targetReps": 3,
+      "explanation": "b+1,2,2 (m, m, m, i14, ,i18~19, -14 en bloque, 12, 12, 22 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "\"1+2\" becomes a safe normal hit launcher at -8 with pushback",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 46
+    },
+    {
+      "id": "law-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > 4,u+3 > 4,3~f DSS uf+2 > dash 1+2 > dash 4,3~f DSS f+4",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v2.06 (Landon D)): df+2 > 4,u+3 > 4,3~f DSS uf+2 > dash 1+2 > dash 4,3~f DSS f+4.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df+2 | uf+4 | ws+2 | CH f+1+2 (easy combo for literally anything that launches them).",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "law-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Tornado)",
+      "notation": "b+2,3,4~f > DSS uf+2_f3_3 > 1,2,2 delay 1+2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v2.06 (Landon D)): b+2,3,4~f > DSS uf+2_f3_3 > 1,2,2 delay 1+2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

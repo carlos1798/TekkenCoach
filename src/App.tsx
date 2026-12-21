@@ -1,0 +1,953 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Award, ChevronDown, Crosshair, Flame, Gamepad2, Grid3x3, Monitor, Search, ShieldCheck, Sparkles, ScanLine, Target, X } from 'lucide-react';
+import { buttonStyles, keyBindings, NotationContext, type ButtonStyle } from './components/MoveNotation';
+import mark from './mark.svg';
+import type {
+  ActivePracticeMode,
+  ActiveSessionState,
+  Button,
+  CharacterGuide,
+  CoachChatMessage,
+  CoachingSessionPlan,
+  CodexStatus,
+  ComboRoute,
+  Direction,
+  DrillMatchProgress,
+  KeyboardBindingMap,
+  LiveCoachConfig,
+  LiveComment,
+  PlayerSide,
+  SessionStats,
+  StructuredCoachFeedback,
+  TekkenRank,
+  TelemetrySnapshot,
+} from '../shared/types';
+import { CoachingSessionView } from './components/CoachingSessionView';
+import { ComboDojoView } from './components/ComboDojoView';
+import { ComboLabView } from './components/ComboLabView';
+import { InputHistoryStrip } from './components/InputHistoryStrip';
+import { LiveCommentaryBar } from './components/LiveCommentaryBar';
+import { LiveReviewView } from './components/LiveReviewView';
+import { TutorialView } from './components/TutorialView';
+
+type TabId = ActivePracticeMode | 'dojo';
+
+interface ComboState {
+  activeComboId: string | null;
+  combo: ComboRoute | null;
+  segmentIndex: number;
+  tokenIndex: number;
+  totalSegments: number;
+}
+
+export default function App() {
+  const [buttonStyle, setButtonStyle] = useState<ButtonStyle>(() => {
+    try {
+      const saved = localStorage.getItem('tekkencoach.buttonStyle.v2');
+      if (saved && Object.hasOwn(buttonStyles, saved)) return saved as ButtonStyle;
+    } catch { /* Storage can be disabled. */ }
+    return 'tekken';
+  });
+  const [activeTab, setActiveTab] = useState<TabId>('session');
+  const [characters, setCharacters] = useState<CharacterGuide[]>([]);
+  const [character, setCharacter] = useState<CharacterGuide | null>(null);
+  const [drill, setDrill] = useState<DrillMatchProgress | null>(null);
+  const [sessions, setSessions] = useState<CoachingSessionPlan[]>([]);
+  const [sessionState, setSessionState] = useState<ActiveSessionState | null>(null);
+  const [generatingSession, setGeneratingSession] = useState(false);
+  const [dojoComboId, setDojoComboId] = useState<string | null>(null);
+  const [preparingDojoCombo, setPreparingDojoCombo] = useState(false);
+  const [comboState, setComboState] = useState<ComboState>({
+    activeComboId: null,
+    combo: null,
+    segmentIndex: 0,
+    tokenIndex: 0,
+    totalSegments: 0,
+  });
+  const [stats, setStats] = useState<SessionStats | null>(null);
+  const [telemetry, setTelemetry] = useState<TelemetrySnapshot>({
+    bridgeConnected: false,
+    gameMode: 'practice',
+    window: { detected: false, title: '', focused: false, rect: null, hudCue: 'unknown' },
+    controller: {
+      connected: false,
+      controllerIndex: null,
+      deviceName: 'Connecting...',
+      side: 'p1',
+      direction: 'n',
+      buttons: [],
+    },
+    liveHud: {
+      synced: false,
+      updatedAt: null,
+      totalDamage: null,
+      maxComboDamage: null,
+      hitProperty: '',
+      lastHitDamage: null,
+      lastHitScaling: '',
+      startupFrames: '',
+      frameAdvantage: '',
+      status: '',
+      distance: null,
+      activeComboDamage: 0,
+      activeComboHits: 0,
+      inCombo: false,
+      lastComboDamage: 0,
+      lastComboHits: 0,
+      lastHitVerifiedAt: null,
+    },
+    recentInputs: [],
+    lastCapturePath: null,
+    lastCaptureAt: null,
+  });
+
+  const [codexStatus, setCodexStatus] = useState<CodexStatus | null>(null);
+  const [codexLoading, setCodexLoading] = useState(false);
+  const [latestFeedback, setLatestFeedback] = useState<StructuredCoachFeedback | null>(null);
+  const [latestScreenshotUrl, setLatestScreenshotUrl] = useState<string | null>(null);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
+
+  const [chatMessages, setChatMessages] = useState<CoachChatMessage[]>([]);
+  const [chatLoading, setChatLoading] = useState(false);
+
+  const [liveComments, setLiveComments] = useState<LiveComment[]>([]);
+  const [liveThinking, setLiveThinking] = useState(false);
+  const [liveConfig, setLiveConfig] = useState<LiveCoachConfig>({
+    autoCodexComments: true,
+    voiceEnabled: false,
+    autoAdvance: true,
+    language: 'es',
+    autoCaptureWithCodex: false,
+    liveModel: 'gpt-6-luna',
+    deepModel: 'gpt-6-luna',
+  });
+  const [keybinds, setKeybinds] = useState<KeyboardBindingMap>({
+    up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD',
+    b1: 'KeyU', b2: 'KeyI', b3: 'KeyJ', b4: 'KeyK',
+    b12: 'KeyO', b34: 'KeyL', b23: 'KeyH', b14: 'KeyP',
+  });
+  const [promotionRank, setPromotionRank] = useState<TekkenRank | null>(null);
+  const [unmappedKey, setUnmappedKey] = useState<string | null>(null);
+  const [rosterOpen, setRosterOpen] = useState(false);
+  const [rosterQuery, setRosterQuery] = useState('');
+  const [bannerFallback, setBannerFallback] = useState<Record<string, boolean>>({});
+  const voiceConfigRef = useRef(liveConfig);
+  voiceConfigRef.current = liveConfig;
+
+  const speakLiveComment = useCallback((comment: LiveComment) => {
+    const cfg = voiceConfigRef.current;
+    if (
+      !cfg.voiceEnabled ||
+      comment.speakable === false ||
+      typeof window === 'undefined' ||
+      !('speechSynthesis' in window)
+    ) {
+      return;
+    }
+    try {
+      // Never spam-cut an ongoing sentence unless a new Codex/Vision coach comment arrives
+      if (window.speechSynthesis.speaking && comment.source === 'instant') {
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(comment.text);
+      utter.lang = cfg.language === 'es' ? 'es-ES' : 'en-US';
+      utter.rate = 1.08;
+      window.speechSynthesis.speak(utter);
+    } catch {
+      // ignore TTS errors
+    }
+  }, []);
+
+  // Sync active tab mode with backend so Combo Lab and Tutorial never clash
+  useEffect(() => {
+    const backendMode: ActivePracticeMode = activeTab === 'dojo' ? 'session' : activeTab;
+    fetch('/api/mode', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: backendMode }),
+    }).catch(() => {});
+  }, [activeTab]);
+
+  const [keyboardMode, setKeyboardMode] = useState(false);
+  const heldKeysRef = useRef<Set<string>>(new Set());
+
+  // Fetch initial catalog & Codex status
+  useEffect(() => {
+    fetch('/api/characters')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.characters) setCharacters(data.characters);
+      })
+      .catch(() => {});
+
+    fetch('/api/codex/status')
+      .then((r) => r.json())
+      .then((data: CodexStatus) => setCodexStatus(data))
+      .catch(() => {});
+  }, []);
+
+  // Connect live WebSocket stream
+  useEffect(() => {
+    let disposed = false;
+    let ws: WebSocket | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const connect = () => {
+      const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
+      ws = new WebSocket(`${proto}://${window.location.host}/ws`);
+
+      ws.onmessage = (evt) => {
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg.type === 'full_state') {
+            setCharacter(msg.character);
+            setDrill(msg.drill);
+            setComboState(msg.comboState);
+            if (msg.sessionState) setSessionState(msg.sessionState);
+            if (Array.isArray(msg.sessions)) setSessions(msg.sessions);
+            if (msg.keybinds) setKeybinds(msg.keybinds);
+            setStats(msg.stats);
+            setTelemetry(msg.telemetry);
+            if (Array.isArray(msg.liveComments)) setLiveComments(msg.liveComments);
+            if (msg.liveConfig) setLiveConfig(msg.liveConfig);
+          } else if (msg.type === 'unmapped_key' && msg.code) {
+            setUnmappedKey(String(msg.code));
+          } else if (msg.type === 'promotion' && msg.rank) {
+            setPromotionRank(msg.rank);
+            if (Array.isArray(msg.liveComments)) setLiveComments(msg.liveComments);
+            if (msg.comment) speakLiveComment(msg.comment);
+            setTimeout(() => setPromotionRank(null), 6000);
+          } else if (msg.type === 'telemetry') {
+            setTelemetry((prev) => ({
+              ...prev,
+              ...msg.telemetry,
+              recentInputs: prev.recentInputs,
+            }));
+          } else if (msg.type === 'hud_update') {
+            if (msg.sessionState) setSessionState(msg.sessionState);
+            if (msg.drill) setDrill(msg.drill);
+            if (msg.stats) setStats(msg.stats);
+            if (msg.liveHud) {
+              setTelemetry((prev) => ({ ...prev, liveHud: msg.liveHud }));
+            }
+          } else if (msg.type === 'input_update') {
+            setDrill(msg.drill);
+            setComboState(msg.comboState);
+            if (msg.sessionState) setSessionState(msg.sessionState);
+            setStats(msg.stats);
+            setTelemetry((prev) => ({
+              ...prev,
+              recentInputs: msg.recentInputs ?? prev.recentInputs,
+            }));
+          } else if (msg.type === 'live_comment') {
+            if (Array.isArray(msg.liveComments)) {
+              setLiveComments(msg.liveComments);
+            } else if (msg.comment) {
+              setLiveComments((prev) => [msg.comment, ...prev].slice(0, 30));
+            }
+            if (msg.comment) speakLiveComment(msg.comment);
+          } else if (msg.type === 'live_comment_status') {
+            setLiveThinking(Boolean(msg.thinking));
+          } else if (msg.type === 'live_config' && msg.liveConfig) {
+            setLiveConfig(msg.liveConfig);
+          }
+        } catch {
+          // ignore
+        }
+      };
+
+      ws.onclose = () => {
+        if (!disposed) reconnectTimer = setTimeout(connect, 1500);
+      };
+    };
+
+    connect();
+    return () => {
+      disposed = true;
+      if (reconnectTimer) clearTimeout(reconnectTimer);
+      ws?.close();
+    };
+  }, []);
+
+  const simulateInput = useCallback((direction: Direction, buttons: Button[], source: 'keyboard' | 'pad-ui' = 'keyboard') => {
+    fetch('/api/input/simulate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ direction, buttons, source }),
+    }).catch(() => {});
+  }, []);
+
+  // Mirror the bridge's keyboard controls when the simulator is active.
+  useEffect(() => {
+    if (!keyboardMode) {
+      heldKeysRef.current.clear();
+      return;
+    }
+
+    const computeDir = (codes: Set<string>, side: PlayerSide): Direction => {
+      const up = codes.has(keybinds.up) || codes.has('ArrowUp');
+      const down = codes.has(keybinds.down) || codes.has('ArrowDown');
+      const left = codes.has(keybinds.left) || codes.has('ArrowLeft');
+      const right = codes.has(keybinds.right) || codes.has('ArrowRight');
+      const fwd = side === 'p1' ? right : left;
+      const back = side === 'p1' ? left : right;
+      if (up && fwd) return 'uf';
+      if (up && back) return 'ub';
+      if (down && fwd) return 'df';
+      if (down && back) return 'db';
+      if (up) return 'u';
+      if (down) return 'd';
+      if (fwd) return 'f';
+      if (back) return 'b';
+      return 'n';
+    };
+
+    const attackByCode: Record<string, Button[]> = {
+      [keybinds.b1]: ['1'],
+      [keybinds.b2]: ['2'],
+      [keybinds.b3]: ['3'],
+      [keybinds.b4]: ['4'],
+      [keybinds.b12]: ['1', '2'],
+      [keybinds.b34]: ['3', '4'],
+      [keybinds.b23]: ['2', '3'],
+      [keybinds.b14]: ['1', '4'],
+    };
+    const dirCodes = new Set([
+      keybinds.up, keybinds.down, keybinds.left, keybinds.right,
+      'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ]);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (e.repeat) return;
+
+      const c = e.code;
+      const k = e.key.toLowerCase();
+
+      if (dirCodes.has(c)) {
+        heldKeysRef.current.add(c);
+        simulateInput(computeDir(heldKeysRef.current, telemetry.controller.side), []);
+      } else if (attackByCode[c]) {
+        simulateInput(computeDir(heldKeysRef.current, telemetry.controller.side), attackByCode[c]);
+      } else if (keyBindings[k]) {
+        simulateInput(computeDir(heldKeysRef.current, telemetry.controller.side), keyBindings[k]);
+      }
+    };
+
+    const onKeyUp = (e: KeyboardEvent) => {
+      const c = e.code;
+      if (heldKeysRef.current.has(c)) {
+        heldKeysRef.current.delete(c);
+        simulateInput(computeDir(heldKeysRef.current, telemetry.controller.side), []);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    };
+  }, [keyboardMode, simulateInput, telemetry.controller.side, keybinds]);
+
+  const handleSelectCharacter = async (characterId: string) => {
+    setLatestFeedback(null);
+    setDojoComboId(null);
+    await fetch('/api/character/select', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ characterId }),
+    });
+  };
+
+  const handleSelectStep = async (stepId: string) => {
+    await fetch('/api/drill/select', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stepId }),
+    });
+  };
+
+  const handleResetDrill = async () => {
+    await fetch('/api/drill/reset', { method: 'POST' });
+  };
+
+  const handleSelectCombo = async (comboId: string) => {
+    await fetch('/api/combo/select', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ comboId }),
+    });
+  };
+
+  const handleResetCombo = async () => {
+    await fetch('/api/combo/reset', { method: 'POST' });
+  };
+
+  const handleClearInputs = async () => {
+    await fetch('/api/inputs/clear', { method: 'POST' });
+  };
+
+  const handleUpdateKeybinds = async (patch: Partial<KeyboardBindingMap>) => {
+    setKeybinds((prev) => ({ ...prev, ...patch }));
+    await fetch('/api/keybinds', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    }).catch(() => {});
+  };
+
+  const handleCreateClassFromCombo = async (comboId: string) => {
+    setErrorBanner(null);
+    setDojoComboId(comboId);
+    setPreparingDojoCombo(true);
+    try {
+      const res = await fetch('/api/sessions/from-combo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ comboId }),
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'No se pudo preparar el combo en el Dojo');
+      if (data.sessions) setSessions(data.sessions);
+      if (data.sessionState) setSessionState(data.sessionState);
+      setActiveTab('dojo');
+      fetch('/api/mode', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'session' }),
+      }).catch(() => {});
+    } catch (err) {
+      setErrorBanner((err as Error).message);
+    } finally {
+      setPreparingDojoCombo(false);
+    }
+  };
+
+  const handleDeleteSession = async (sessionId: string) => {
+    await fetch(`/api/sessions/${encodeURIComponent(sessionId)}`, { method: 'DELETE' });
+  };
+
+  const handleChangeSide = async (side: PlayerSide) => {
+    await fetch('/api/telemetry/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ side }),
+    });
+  };
+
+  const handleUpdateLiveConfig = async (patch: Partial<LiveCoachConfig>) => {
+    setLiveConfig((prev) => ({ ...prev, ...patch }));
+    await fetch('/api/coach/live-config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    }).catch(() => {});
+  };
+
+  const handleTriggerLiveComment = async (captureScreen: boolean) => {
+    setErrorBanner(null);
+    try {
+      const res = await fetch('/api/coach/live-comment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ captureScreen }),
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Live commentary failed');
+    } catch (err) {
+      setErrorBanner((err as Error).message);
+    }
+  };
+
+  const handleSelectSession = async (sessionId: string) => {
+    await fetch('/api/sessions/select', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId }),
+    });
+  };
+
+  const handleSelectScenario = async (scenarioIndex: number) => {
+    await fetch('/api/sessions/scenario', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scenarioIndex }),
+    });
+  };
+
+  const handleResetScenario = async () => {
+    await fetch('/api/sessions/reset', { method: 'POST' });
+  };
+
+  const handleSetRank = async (rankNumber: number) => {
+    await fetch('/api/sessions/set-rank', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rankNumber }),
+    });
+  };
+
+  const handleGenerateSession = async (goal: string) => {
+    setGeneratingSession(true);
+    setErrorBanner(null);
+    try {
+      const res = await fetch('/api/sessions/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ goal }),
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Could not generate session');
+    } catch (err) {
+      setErrorBanner((err as Error).message);
+    } finally {
+      setGeneratingSession(false);
+    }
+  };
+
+  const requestCodexReview = async (opts: {
+    mode?: 'session_review' | 'screenshot_review';
+    userQuestion?: string;
+    captureLive?: boolean;
+    uploadedImageBase64?: string;
+  }) => {
+    setCodexLoading(true);
+    setErrorBanner(null);
+    try {
+      const res = await fetch('/api/coach/review', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(opts),
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        throw new Error(data.error || 'Codex request failed');
+      }
+      setLatestFeedback(data.feedback);
+      if (data.screenshotUrl) {
+        setLatestScreenshotUrl(data.screenshotUrl);
+      }
+    } catch (err) {
+      setErrorBanner((err as Error).message);
+    } finally {
+      setCodexLoading(false);
+    }
+  };
+
+  const handleSendChat = async (message: string, attachLatestCapture: boolean) => {
+    const userMsg: CoachChatMessage = {
+      id: `u-${Date.now()}`,
+      role: 'user',
+      content: message,
+      timestamp: Date.now(),
+    };
+    setChatMessages((prev) => [...prev, userMsg]);
+    setChatLoading(true);
+    setErrorBanner(null);
+
+    try {
+      const res = await fetch('/api/coach/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, attachLatestCapture }),
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Codex chat failed');
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          id: `c-${Date.now()}`,
+          role: 'coach',
+          content: data.reply,
+          timestamp: Date.now(),
+        },
+      ]);
+    } catch (err) {
+      setErrorBanner((err as Error).message);
+    } finally {
+      setChatLoading(false);
+    }
+  };
+
+  return (
+    <NotationContext.Provider value={{ style: buttonStyle, side: telemetry.controller.side }}>
+    <div className="app-shell" style={{ '--accent': character?.accentColor } as React.CSSProperties}>
+      <header className="topbar">
+        <div className="wrap header-inner">
+          <div className="brand"><img src={mark} alt="" /><span>Tekken<b>Coach</b></span></div>
+          <nav aria-label="Training modes">
+            {([
+              ['session', Award, 'Coaching Session', 'Session'],
+              ['dojo', Target, 'Combo Dojo', 'Dojo'],
+              ['tutorial', Crosshair, 'Step-by-Step Tutor', 'Tutor'],
+              ['combos', Flame, 'Combos & Frame Data', 'Combo Lab'],
+              ['coach', ScanLine, 'Live Screen & Codex Coach', 'Live Coach'],
+            ] as const).map(([id, Icon, title, short]) => (
+              <button key={id} aria-label={title} aria-pressed={id === activeTab} onClick={() => setActiveTab(id)}>
+                <Icon size={18} /><span className="long">{title}</span><span className="short">{short}</span>
+              </button>
+            ))}
+          </nav>
+          <label className="style-switch">
+            <Gamepad2 size={20} />
+            <select aria-label="Button notation" value={buttonStyle} onChange={e => {
+              const style = e.target.value as ButtonStyle;
+              setButtonStyle(style);
+              try { localStorage.setItem('tekkencoach.buttonStyle.v2', style); } catch { /* Session only */ }
+            }}>
+              {Object.entries(buttonStyles).map(([id, name]) => <option value={id} key={id}>{name}</option>)}
+            </select>
+            <ChevronDown size={16} />
+          </label>
+        </div>
+      </header>
+
+      {character && <section className="banner">
+        <div className="wrap fighter">
+          {!bannerFallback[character.id] ? (
+            <img
+              key={character.id}
+              src={`/banners/${character.id}.webp`}
+              alt=""
+              aria-hidden
+              className="portrait portrait-img"
+              onError={() =>
+                setBannerFallback((prev) => ({ ...prev, [character.id]: true }))
+              }
+            />
+          ) : ['paul', 'jin', 'kazuya', 'reina', 'king'].includes(character.id) ? (
+            <div key={character.id} className={'portrait art ' + character.id} aria-hidden />
+          ) : (
+            <img
+              key={character.id}
+              src={character.portraitUrl ?? `/fighters/${character.id}.webp`}
+              alt=""
+              aria-hidden
+              className="portrait portrait-img portrait-square"
+            />
+          )}
+          <div className="bio">
+            <div className="eyebrow"><i className="slashes" /> Active fighter</div>
+            <h1>{character.name}</h1>
+            <div className="traits"><span>{character.archetype}</span><span>{character.difficulty}</span></div>
+          </div>
+          <div className="select-fighter">
+            <div className="eyebrow">
+              <span>Fighter select ({characters.length})</span>
+              <button
+                className="roster-open-btn"
+                onClick={() => setRosterOpen((v) => !v)}
+                aria-expanded={rosterOpen}
+              >
+                <Grid3x3 size={13} />
+                {rosterOpen ? 'Cerrar' : `Todos (${characters.length})`}
+              </button>
+            </div>
+            <div className="roster">
+              {(() => {
+                const featuredIds = ['paul', 'jin', 'kazuya', 'reina', 'king'];
+                const quickList = characters.filter((c) => featuredIds.includes(c.id));
+                if (!featuredIds.includes(character.id)) {
+                  quickList[quickList.length - 1] = character;
+                }
+                return quickList.map((c) => (
+                  <button
+                    key={c.id}
+                    aria-pressed={c.id === character.id}
+                    title={c.name + ' · ' + c.archetype}
+                    aria-label={c.name}
+                    onClick={() => c.id !== character.id && handleSelectCharacter(c.id)}
+                  >
+                    <span className="crop">
+                      {!bannerFallback[c.id] ? (
+                        <img
+                          src={`/banners/${c.id}.webp`}
+                          alt=""
+                          className="roster-thumb-img"
+                          onError={() =>
+                            setBannerFallback((prev) => ({ ...prev, [c.id]: true }))
+                          }
+                        />
+                      ) : ['paul', 'jin', 'kazuya', 'reina', 'king'].includes(c.id) ? (
+                        <span className={'art ' + c.id} />
+                      ) : (
+                        <img
+                          src={c.portraitUrl ?? `/fighters/${c.id}.webp`}
+                          alt=""
+                          className="roster-thumb-img"
+                        />
+                      )}
+                    </span>
+                    <span>{c.name.split(' ')[0]}</span>
+                  </button>
+                ));
+              })()}
+            </div>
+          </div>
+        </div>
+      </section>}
+
+      {rosterOpen && (
+        <section className="roster-drawer">
+          <div className="wrap">
+            <div className="roster-drawer-head">
+              <div className="eyebrow">
+                <i className="slashes" /> Tekken 8 Full Roster ({characters.length} Fighters · Live TekkenDocs Data)
+              </div>
+              <div className="controls">
+                <div className="movelist-search" style={{ minWidth: 240 }}>
+                  <Search size={14} />
+                  <input
+                    className="text-input"
+                    placeholder="Buscar luchador (Bryan, Dragunov, Clive…)"
+                    value={rosterQuery}
+                    onChange={(e) => setRosterQuery(e.target.value)}
+                    autoFocus
+                  />
+                </div>
+                <button className="btn quiet" onClick={() => setRosterOpen(false)}>
+                  <X size={16} /> Cerrar
+                </button>
+              </div>
+            </div>
+            <div className="full-roster-grid">
+              {characters
+                .filter((c) =>
+                  `${c.name} ${c.archetype} ${c.id}`
+                    .toLowerCase()
+                    .includes(rosterQuery.trim().toLowerCase())
+                )
+                .map((c) => (
+                  <button
+                    key={c.id}
+                    className="full-roster-card"
+                    aria-pressed={character?.id === c.id}
+                    style={{ '--card-accent': c.accentColor } as React.CSSProperties}
+                    onClick={() => {
+                      handleSelectCharacter(c.id);
+                      setRosterOpen(false);
+                      setRosterQuery('');
+                    }}
+                  >
+                    <img
+                      src={
+                        !bannerFallback[c.id]
+                          ? `/banners/${c.id}.webp`
+                          : (c.portraitUrl ?? `/fighters/${c.id}.webp`)
+                      }
+                      alt={c.name}
+                      loading="lazy"
+                      onError={() =>
+                        setBannerFallback((prev) => ({ ...prev, [c.id]: true }))
+                      }
+                    />
+                    <span className="full-roster-name">{c.name}</span>
+                  </button>
+                ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <main className="wrap main-content">
+        {promotionRank && (
+          <div
+            className="card promotion-banner"
+            style={{ '--rank-color': promotionRank.color, '--rank-glow': promotionRank.glow } as React.CSSProperties}
+          >
+            <img src={promotionRank.imageUrl} alt={promotionRank.name} className="rank-plate-img hero" />
+            <div>
+              <div className="eyebrow">RANK UP · PROMOTION</div>
+              <h2>¡Ascendiste a #{promotionRank.number} {promotionRank.name}!</h2>
+            </div>
+          </div>
+        )}
+
+        <InputHistoryStrip
+          recentInputs={telemetry.recentInputs}
+          side={telemetry.controller.side}
+          keyboardMode={keyboardMode}
+          keybinds={keybinds}
+          unmappedKey={unmappedKey}
+          onDismissUnmapped={() => setUnmappedKey(null)}
+          onToggleKeyboardMode={() => setKeyboardMode((v) => !v)}
+          onChangeSide={handleChangeSide}
+          onSimulateInput={simulateInput}
+          onClearInputs={handleClearInputs}
+          onUpdateKeybinds={handleUpdateKeybinds}
+        />
+
+        {/* Real-Time Tekken 8 Practice Mode HUD Sync Strip (Direct OCR from Tekken 8!) */}
+        <section className={`console live-hud-strip ${telemetry.liveHud?.synced ? 'synced' : ''}`}>
+          <div className="hud-sync-badge">
+            <span className={`live-dot ${telemetry.liveHud?.synced ? 'on green' : ''}`} />
+            <strong>{telemetry.liveHud?.synced ? 'TEKKEN 8 HUD LIVE' : 'TEKKEN 8 HUD STANDBY'}</strong>
+          </div>
+          {telemetry.liveHud?.synced ? (
+            <div className="hud-metrics">
+              <span className={telemetry.liveHud.inCombo ? 'metric hot' : 'metric'}>
+                <small>{telemetry.liveHud.inCombo ? 'COMBO EN CURSO' : 'ÚLTIMO COMBO'}</small>
+                <b>
+                  {telemetry.liveHud.inCombo
+                    ? `${telemetry.liveHud.activeComboHits} HITS · ${telemetry.liveHud.activeComboDamage} DMG`
+                    : telemetry.liveHud.lastComboDamage > 0
+                      ? `${telemetry.liveHud.lastComboHits} HITS · ${telemetry.liveHud.lastComboDamage} DMG`
+                      : '—'}
+                </b>
+              </span>
+              <span className="metric">
+                <small>TOTAL DMG</small>
+                <b>{telemetry.liveHud.totalDamage ?? '—'}</b>
+              </span>
+              <span className="metric">
+                <small>MAX COMBO</small>
+                <b>{telemetry.liveHud.maxComboDamage ?? '—'}</b>
+              </span>
+              <span className="metric">
+                <small>PROPIEDAD / ESTADO</small>
+                <b>
+                  {telemetry.liveHud.hitProperty || '—'} · {telemetry.liveHud.status || '—'}
+                </b>
+              </span>
+              <span className="metric">
+                <small>DISTANCIA</small>
+                <b>{telemetry.liveHud.distance != null ? telemetry.liveHud.distance.toFixed(2) : '—'}</b>
+              </span>
+            </div>
+          ) : (
+            <span className="hud-standby-note">
+              Entra a Tekken 8 Practice Mode con <em>Attack Info / Display Settings</em> visible para verificar impactos y combos reales automáticamente.
+            </span>
+          )}
+        </section>
+
+        <LiveCommentaryBar
+          comments={liveComments}
+          config={liveConfig}
+          thinking={liveThinking}
+          tekkenDetected={telemetry.window.detected}
+          codexLoggedIn={Boolean(codexStatus?.loggedIn)}
+          onUpdateConfig={handleUpdateLiveConfig}
+          onTriggerLiveComment={handleTriggerLiveComment}
+        />
+
+        {errorBanner && (
+          <div className="diagnostic-box missed" style={{ marginTop: 0 }}>
+            <span>Error: {errorBanner}</span>
+          </div>
+        )}
+
+        {character && drill && stats ? (
+          <>
+            {activeTab === 'session' && (
+              <CoachingSessionView
+                character={character}
+                sessions={sessions}
+                sessionState={sessionState}
+                codexStatus={codexStatus}
+                hudSynced={Boolean(telemetry.liveHud?.synced)}
+                generating={generatingSession}
+                onSelectSession={handleSelectSession}
+                onSelectScenario={handleSelectScenario}
+                onResetScenario={handleResetScenario}
+                onSetRank={handleSetRank}
+                onGenerateSession={handleGenerateSession}
+                onDeleteSession={handleDeleteSession}
+              />
+            )}
+
+            {activeTab === 'dojo' && (
+              <ComboDojoView
+                character={character}
+                selectedComboId={dojoComboId}
+                sessionState={sessionState}
+                liveHud={telemetry.liveHud}
+                codexLoading={codexLoading}
+                preparingCombo={preparingDojoCombo}
+                onSelectDojoCombo={handleCreateClassFromCombo}
+                onSelectScenario={handleSelectScenario}
+                onResetScenario={handleResetScenario}
+                onAskCodexCombo={(q) => {
+                  setActiveTab('coach');
+                  requestCodexReview({ mode: 'session_review', userQuestion: q });
+                }}
+              />
+            )}
+
+            {activeTab === 'tutorial' && (
+              <TutorialView
+                character={character}
+                drill={drill}
+                stats={stats}
+                codexLoading={codexLoading}
+                latestFeedback={latestFeedback}
+                onSelectStep={handleSelectStep}
+                onResetDrill={handleResetDrill}
+                onAskCodexReview={(q) =>
+                  requestCodexReview({ mode: 'session_review', userQuestion: q })
+                }
+              />
+            )}
+
+            {activeTab === 'combos' && (
+              <ComboLabView
+                character={character}
+                comboState={comboState}
+                stats={stats}
+                codexLoading={codexLoading}
+                onSelectCombo={handleSelectCombo}
+                onResetCombo={handleResetCombo}
+                onCreateClassFromCombo={handleCreateClassFromCombo}
+                onAskCodexCombos={(q) => {
+                  setActiveTab('coach');
+                  requestCodexReview({ mode: 'session_review', userQuestion: q });
+                }}
+              />
+            )}
+
+            {activeTab === 'coach' && (
+              <LiveReviewView
+                character={character}
+                telemetry={telemetry}
+                codexStatus={codexStatus}
+                codexLoading={codexLoading}
+                latestFeedback={latestFeedback}
+                latestScreenshotUrl={latestScreenshotUrl}
+                chatMessages={chatMessages}
+                chatLoading={chatLoading}
+                onCaptureAndReview={() =>
+                  requestCodexReview({ mode: 'screenshot_review', captureLive: true })
+                }
+                onUploadAndReview={(dataUrl) =>
+                  requestCodexReview({
+                    mode: 'screenshot_review',
+                    uploadedImageBase64: dataUrl,
+                  })
+                }
+                onSessionReview={() => requestCodexReview({ mode: 'session_review' })}
+                onSendChat={handleSendChat}
+              />
+            )}
+          </>
+        ) : (
+          <div className="card" style={{ textAlign: 'center', padding: 40, color: '#94a3b8' }}>
+            Connecting to TekkenCoach local server...
+          </div>
+        )}
+      </main>
+      <footer className="wrap">
+        <span className={telemetry.window.detected ? 'ok' : ''}><Monitor size={15} />
+          {telemetry.window.detected ? 'Tekken 8 detected' : 'Tekken 8 offline'}</span>
+        <span className={telemetry.controller.connected ? 'ok' : ''}><Gamepad2 size={16} />
+          {telemetry.controller.connected ? telemetry.controller.deviceName : 'Controller standby'}</span>
+        <span className={codexStatus?.loggedIn ? 'ok' : ''} title={codexStatus?.version ?? ''}><Sparkles size={15} />
+          {codexStatus?.loggedIn ? 'Codex ready' : 'Codex signed out'}</span>
+        <span><ShieldCheck size={15} /> Fair play · Hotkeys in Tekken: F8 Reset · F9 Mirar · F10 Siguiente</span>
+      </footer>
+    </div>
+    </NotationContext.Provider>
+  );
+}

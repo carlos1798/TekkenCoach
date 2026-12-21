@@ -1,0 +1,1222 @@
+{
+  "id": "paul",
+  "name": "Paul Phoenix",
+  "portraitUrl": "/fighters/paul.webp",
+  "archetype": "Explosive Punisher / 50-50 Wall Monster",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#dc2626",
+  "summary": "In this sea of aggression that is Tekken 8, Paul is a refreshing defensive character that relies on reads for BIG payoffs. His block punishments from 10 frames all the way to 18 frames are extremely punishing and designed specifically to make the opponent scared of doing anything else.",
+  "guideSource": "TekkenDocs Community Guide (v3.02.02)",
+  "guideAuthor": "Romanjelly",
+  "guideVersion": "3.02.02",
+  "guideUpdated": "2026-09-27",
+  "strengths": [
+    "Damage: Paul's potential damage is second to none. With execution, he is easily the most damaging character in the game. Even without his hard wall combo, he still packs a punch.",
+    "Wall Pressure: Very strong mids and knockdown low make this character a nightmare at the wall.",
+    "Full throw game: One of the few characters that has a perfect throw game. He has a throw for every break combination.",
+    "Defensive monster: Paul's counter-hit moves and his ever-present \"DF2\" keep out many opponents with little risk."
+  ],
+  "weaknesses": [
+    "Clunky: Many people have described Paul as \"clunky\" or \"slow\". Many of his moves have a slower start-up (14F \"Df1\", for example)",
+    "Nerfed panic buttons: with the recent \"D1+2\" shoulder being nerfed, it can no longer go under jabs. He only has \"F1+4\" and \"4\" as panic moves, which are easily baited.",
+    "Staple combos can sometimes miss (\"DPD.df+2,1\" being the culprit) and is weak to sidestep right."
+  ],
+  "heatTips": [
+    "Paul has guard-break attacks when he has heat (\"H.D1,2*\", \"H.B2,1*\"). His deathfist is also safer at -12. Oftentimes it is completely safe because of the spacing. He can do \"H.FF2,1+2\", a strong advancing mid, mid, heat only string that's +1 on block. It wall-splats on hit."
+  ],
+  "frameTraps": [
+    {
+      "starter": "qcf+3",
+      "trap": "2,3"
+    },
+    {
+      "starter": "f+1+2",
+      "trap": "df+1,1,2"
+    },
+    {
+      "starter": "b+4",
+      "trap": "f+2"
+    },
+    {
+      "starter": "f+2 | f+4",
+      "trap": "f+1+4"
+    }
+  ],
+  "gameplan": [
+    "In this sea of aggression that is Tekken 8, Paul is a refreshing defensive character that relies on reads for BIG payoffs. His block punishments from 10 frames all the way to 18 frames are extremely punishing and designed specifically to…",
+    "Heat System: Paul has guard-break attacks when he has heat (\"H.D1,2*\", \"H.B2,1*\"). His deathfist is also safer at -12. Oftentimes it is completely safe because of the spacing.",
+    "Damage: Paul's potential damage is second to none. With execution, he is easily the most damaging character in the game. Even without his hard wall combo, he still packs a punch."
+  ],
+  "keyMoves": [
+    {
+      "id": "paul-km-1",
+      "name": "df+1",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i14",
+      "onBlock": "-2",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 11,
+      "damageText": "11",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Df1 is Paul's main mid poke, and it has many extensions. \"Df1,1,2\" is a mid, high, mid ch string that gives a deathfist follow-up. Many people duck the 1 since it's a high.",
+      "tip": "Df1 is Paul's main mid poke, and it has many extensions. \"Df1,1,2\" is a mid, high, mid ch string that gives a deathfist follow-up. Many people duck the 1 since it's a high. You can do \"df1\", backsway cancel into \"df1\" to check.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-2",
+      "name": "Kurenai",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-8",
+      "onHit": "+33a (+23)",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Paul's best keep-out button. It does not launch crouchers, but it is completely safe at -8 on block. Good range, and has the potential for a devastating combo.",
+      "tip": "Paul's best keep-out button. It does not launch crouchers, but it is completely safe at -8 on block. Good range, and has the potential for a devastating combo. Its best property is that it goes under jabs.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-3",
+      "name": "Stone Lion",
+      "notation": "f+4",
+      "hitLevel": "m",
+      "startup": "i22",
+      "onBlock": "-5",
+      "onHit": "+6",
+      "counterHit": null,
+      "damage": 24,
+      "damageText": "24",
+      "properties": [
+        "Heat Engager",
+        "Homing",
+        "Low Crush",
+        "Safe"
+      ],
+      "purpose": "Arguably Paul's best move, in my opinion. This move does everything. It's a relatively quick, low-crushing, homing, heat-engaging safe mid.",
+      "tip": "Arguably Paul's best move, in my opinion. This move does everything. It's a relatively quick, low-crushing, homing, heat-engaging safe mid. In previous seasons, this used to fully launch in heat (crazy).",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-4",
+      "name": "Leg Sweep",
+      "notation": "b+4",
+      "hitLevel": "L",
+      "startup": "i20~21",
+      "onBlock": "-12c",
+      "onHit": "+4",
+      "counterHit": "+17g",
+      "damage": 14,
+      "damageText": "14",
+      "properties": [],
+      "purpose": "Imo, this is Paul's best low. This low has a 20F startup, but on hit, it's +4, which sets up perfectly for a quick mix of mid or another quick low.",
+      "tip": "Imo, this is Paul's best low. This low has a 20F startup, but on hit, it's +4, which sets up perfectly for a quick mix of mid or another quick low. Only -12 on block, so only a minimal punish for a majority of the cast.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-5",
+      "name": "Phoenix Hook, Tiger Claw",
+      "notation": "f+2",
+      "hitLevel": "h,t",
+      "startup": "i13",
+      "onBlock": "-5",
+      "onHit": "+9",
+      "counterHit": null,
+      "damage": 34,
+      "damageText": "12,22",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "This is Paul's \"electric.\" 13F high heat-engager. Only -5 on block, and can also transition to the new deep dive stance on hit.",
+      "tip": "This is Paul's \"electric.\" 13F high heat-engager. Only -5 on block, and can also transition to the new deep dive stance on hit. This move has some tracking to both sides, but because of its speed, it is a great button to use to interrupt or to whiff punish.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-6",
+      "name": "Gengetsu",
+      "notation": "qcf+3",
+      "hitLevel": "L",
+      "startup": "i18~19",
+      "onBlock": "-14c",
+      "onHit": "+0",
+      "counterHit": "+20a",
+      "damage": 18,
+      "damageText": "18",
+      "properties": [
+        "High Crush",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Another core Paul low. Neutral on hit, -14 on block. Decent damage, and the best part is that it is evasive.",
+      "tip": "Another core Paul low. Neutral on hit, -14 on block. Decent damage, and the best part is that it is evasive. The last part of the move is crouched, so he often goes under highs.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-7",
+      "name": "Hammer of the Gods",
+      "notation": "f+1+2",
+      "hitLevel": "m",
+      "startup": "i20~21",
+      "onBlock": "+3c",
+      "onHit": "+8c",
+      "counterHit": "+35d (+27)",
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Paul's main plus on block move. It has been buffed to give a guaranteed follow up on ch. It can also transition into deep dive while holding df.",
+      "tip": "Paul's main plus on block move. It has been buffed to give a guaranteed follow up on ch. It can also transition into deep dive while holding df. It is normally +3 on block, and when transitioning to deep dive, it will be 0 on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-8",
+      "name": "Kawaragoma",
+      "notation": "qcb+4",
+      "hitLevel": "h",
+      "startup": "i15~16",
+      "onBlock": "+1",
+      "onHit": "+23d (+14)",
+      "counterHit": "+59a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Homing",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Paul's quick homing CH launching high. This is a great keep-out move with decent range and +1 on block.",
+      "tip": "Paul's quick homing CH launching high. This is a great keep-out move with decent range and +1 on block. When used with different timing, this move is a devastating CH button that will make your opponent think twice about approaching.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-9",
+      "name": "Unseen Gust",
+      "notation": "qcb+1+2",
+      "hitLevel": "m",
+      "startup": "i16~17",
+      "onBlock": "-14",
+      "onHit": "+37a (+27)",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Tornado",
+        "Launcher"
+      ],
+      "purpose": "Paul's long-range launcher/punisher. This move evades many highs and only -14. It has egregious range, great to use against people who jab mindlessly or use a high move from…",
+      "tip": "Paul's long-range launcher/punisher. This move evades many highs and only -14. It has egregious range, great to use against people who jab mindlessly or use a high move from far ranges.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-10",
+      "name": "Phoenix Smasher",
+      "notation": "qcf+2",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-17",
+      "onHit": "+26a (-10) FDFA",
+      "counterHit": null,
+      "damage": 45,
+      "damageText": "45",
+      "properties": [
+        "Heat Engager",
+        "Launcher"
+      ],
+      "purpose": "Paul's signature deathfist. -17 on block, but does 45 damage. Never use the move in neutral, but if you land a hit, it deals huge mental damage and makes your opponent…",
+      "tip": "Paul's signature deathfist. -17 on block, but does 45 damage. Never use the move in neutral, but if you land a hit, it deals huge mental damage and makes your opponent second-guess everything.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-11",
+      "name": "Demolition Man",
+      "notation": "d+4,2,1+2",
+      "hitLevel": "L, m, m",
+      "startup": "i15, ,i26~27",
+      "onBlock": "-17",
+      "onHit": "+3d (-6)",
+      "counterHit": "+35a (-12)",
+      "damage": 58,
+      "damageText": "9, 23, 26",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Paul's Signature knockdown low. Does a lot of damage and wall-splats as a combo ender. At the wall, this move and \"QCB2\" or \"UB2\" make up for Paul's scary 50/50.",
+      "tip": "Paul's Signature knockdown low. Does a lot of damage and wall-splats as a combo ender. At the wall, this move and \"QCB2\" or \"UB2\" make up for Paul's scary 50/50. On block, it is -31, so it is a BIG bet to do.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-12",
+      "name": "Lights Out",
+      "notation": "b+3",
+      "hitLevel": "h",
+      "startup": "i14~15",
+      "onBlock": "-6",
+      "onHit": "+31a (+25)",
+      "counterHit": null,
+      "damage": 16,
+      "damageText": "16",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Paul's 14F standing launcher. It has short range, but can be used to punish low heat smash reliably. In neutral, you can throw this launcher out at any time.",
+      "tip": "Paul's 14F standing launcher. It has short range, but can be used to punish low heat smash reliably. In neutral, you can throw this launcher out at any time. It is safe on block (-6). Will also catch people sidestepping to the right.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-13",
+      "name": "Tiger Claw",
+      "notation": "df+4",
+      "hitLevel": "m",
+      "startup": "i17~18",
+      "onBlock": "-2",
+      "onHit": "+8",
+      "counterHit": "+14",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A 17F mid that gives a guaranteed \"F2\", \"B1,2\" or \"D1+2\" on counter hit. This is a strong advancing mid that gives +8 on hit and only -2 on block, meaning you can disrespect…",
+      "tip": "A 17F mid that gives a guaranteed \"F2\", \"B1,2\" or \"D1+2\" on counter hit. This is a strong advancing mid that gives +8 on hit and only -2 on block, meaning you can disrespect your opponent if they try to press with a slower move after.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "paul-km-14",
+      "name": "ws+1,2~b",
+      "notation": "ws+1,2~b",
+      "hitLevel": "m, m",
+      "startup": "i15~16, ,",
+      "onBlock": "+1",
+      "onHit": "+14g",
+      "counterHit": "+15",
+      "damage": 33,
+      "damageText": "16, 17",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "The fully delayable 15F mid-mid string from crouch. This is a great advancing tool that also gives a guaranteed \"backsway 2 (qcb+2)\" or \"backsway 4 (qcb+4)\" on counter hit on…",
+      "tip": "The fully delayable 15F mid-mid string from crouch. This is a great advancing tool that also gives a guaranteed \"backsway 2 (qcb+2)\" or \"backsway 4 (qcb+4)\" on counter hit on the 2. If the WS1 is a counter hit, the 2 will also be guaranteed.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,2",
+      "name": "Left Right Combo",
+      "damage": 17,
+      "damageText": "5, 12",
+      "notes": "10F punisher, minimal damage · h, h · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "2,3",
+      "name": "Goodnight",
+      "damage": 22,
+      "damageText": "8, 14",
+      "notes": "10F Punisher, outclasses 1,2 in damage. Gives +8 on hit. High, High · h, h · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "b+1,2",
+      "name": "Double Wing",
+      "damage": 31,
+      "damageText": "10, 21",
+      "notes": "High, mid wall splatting punisher, gives knockdown for oki in neutral and wall splat near wall · h, m · Hit +16d (-1) FDFA",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "d+1+2",
+      "name": "Shoulder Smash",
+      "damage": 28,
+      "damageText": "28",
+      "notes": "m · Hit +16d (+11)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "f+2",
+      "name": "Phoenix Hook, Tiger Claw",
+      "damage": 34,
+      "damageText": "12,22",
+      "notes": "High, heat engager punish · h,t · Hit +9",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "b+3",
+      "name": "Lights Out",
+      "damage": 16,
+      "damageText": "16",
+      "notes": "Paul's 14F launcher, short range but can punish things like low heat smash reliably · h · Hit +31a (+25)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Kurenai",
+      "damage": 13,
+      "damageText": "13",
+      "notes": "m · Hit +33a (+23)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "uf+3,4",
+      "name": "Shredder",
+      "damage": 25,
+      "damageText": "15, 10",
+      "notes": "Paul's shredder, better than normal hopkick because of the double kick property, people run into these. · m, m · Hit +32a (+22)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 18,
+      "stance": "standing",
+      "notation": "qcb+1+2",
+      "name": "Unseen Gust",
+      "damage": 22,
+      "damageText": "22",
+      "notes": "Paul's long range and highest damaging punisher. For punishing -18 moves and more. · m · Hit +37a (+27)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Toe Smash",
+      "damage": 18,
+      "damageText": "18",
+      "notes": "m · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+3,2",
+      "name": "Shioh",
+      "damage": 37,
+      "damageText": "16, 21",
+      "notes": "Fully hit confirmable, wall splats · M, h · Hit +17d (+8)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "[fc df+2,1](dpd. df+2,1) | fc df+2:1 | H. fc df+2,1+2",
+      "name": "[fc df+2,1](dpd. df+2,1) | fc df+2:1 | H. fc df+2,1+2",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Wall splats, long range",
+      "verifiedSource": null
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Thunder Palm",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "Gives full combo now unlike in T7 · m · Hit +27a (+17)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "paul-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > df+4 > df+1~b ws+1,2 > ~b~df 2,1 > DPD 1 > wr+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1~b ws+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "~b~df 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "DPD 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "wr+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde Df2 | Qcf1 | uf4 | CH f1+2*.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-beg-2",
+      "name": "Beginner Staple · b+3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "b+3",
+      "fullNotation": "b+3 > 3,2 > 3,2~b~df 2,1 > DPD 1 > wr+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "3,2~b~df 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "DPD 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "wr+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde B3.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-beg-3",
+      "name": "Beginner Staple · uf+3,4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "uf+3,4",
+      "fullNotation": "uf+3,4 > 3,2~b~df 2,1 > DPD 1 > wr+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+3,4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3,2~b~df 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "DPD 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "wr+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde uf3,4 | ff3,4.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-beg-4",
+      "name": "Beginner Staple · qcb+1+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "qcb+1+2",
+      "fullNotation": "qcb+1+2 > df+4 > 3,2~b~df 2,1 > DPD 1 > wr+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "qcb+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "3,2~b~df 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "DPD 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "wr+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde Qcb1+2.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > qcf+1 > df+4 > df+1~b df ws+1,2 > ~b~df 2,1 > DPD 1 > wr+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+1~b df ws+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "~b~df 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "DPD 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "wr+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Df2 | Qcf1 | uf4 | CH f1+2*.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-opt-2",
+      "name": "Community BnB · b+3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "b+3",
+      "fullNotation": "b+3 > 3 > df+4 > 3,2~b~df 2,1 > DPD 1 > wr+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "3,2~b~df 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "DPD 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "wr+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde B3.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-opt-3",
+      "name": "Community BnB · uf+3,4",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "uf+3,4",
+      "fullNotation": "uf+3,4 > df+4, 3,2~b~df 1+2 > DPD 1 > wr+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+3,4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+4, 3,2~b~df 1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "DPD 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "wr+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde uf3,4 | ff3,4.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-opt-4",
+      "name": "Community BnB · qcb+1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "qcb+1+2",
+      "fullNotation": "qcb+1+2 > qcf+1 > df+4 > df+1~b df ws+1,2 > ~b~df 2,1 > DPD 1 > wr+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "qcb+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+1~b df ws+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "~b~df 2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "DPD 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "wr+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Qcb1+2.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-opt-5",
+      "name": "Community BnB · Low parry",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "Low parry",
+      "fullNotation": "Low parry > qcf+1 > df+1~b df ws+1,2 > ~b~df 2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Low parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1~b df ws+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "~b~df 2,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Low parry | qcf1+2.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "3,2",
+      "fullNotation": "3,2 > ~b > 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "3,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "~b",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "3,2",
+      "fullNotation": "3,2 > d+1+2 > or > 3,2 > ~b > up > cancel > qcf > 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "3,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "d+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "or",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "3,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 5",
+          "notation": "~b",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 6",
+          "notation": "up",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 7",
+          "notation": "cancel",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 8",
+          "notation": "qcf",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 9",
+          "notation": "2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "qcb+3,2,1",
+      "fullNotation": "qcb+3,2,1 > low splat qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "qcb+3,2,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "low splat qcf+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-mini-1",
+      "name": "Mini-Combo · 4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "4",
+      "fullNotation": "4 > db+2 > or > dash > up > d+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "or",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "up",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "d+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar 4.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    },
+    {
+      "id": "paul-mini-3",
+      "name": "Mini-Combo · db+1+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "db+1+2",
+      "fullNotation": "db+1+2 > qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "db+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar db1+2 | ss1.",
+      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "paul-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,2)",
+      "notation": "1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Paul Phoenix: 1,2 (i10, 5, 12 dmg). 10F punisher, minimal damage · h, h · Hit +8.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 17
+    },
+    {
+      "id": "paul-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "df+1 (df+1)",
+      "notation": "df+1",
+      "targetReps": 3,
+      "explanation": "df+1 (m, i14, -2 en bloque, 11 dmg). Df1 is Paul's main mid poke, and it has many extensions. \"Df1,1,2\" is a mid, high, mid ch string that gives a deathfist follow-up. Many people duck the 1 since it's a high.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Df1 is Paul's main mid poke, and it has many extensions. \"Df1,1,2\" is a mid, high, mid ch string that gives a deathfist follow-up. Many people duck the 1 since ",
+      "expectedDamage": 11
+    },
+    {
+      "id": "paul-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (b+1,2)",
+      "notation": "b+1,2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Paul Phoenix: b+1,2 (i12, 10, 21 dmg). High, mid wall splatting punisher, gives knockdown for oki in neutral and wall splat near wall · h, m · Hit +16d (-1) FDFA.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 31
+    },
+    {
+      "id": "paul-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4)",
+      "notation": "ws+4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4 (i11, 18 dmg). m · Hit +5.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 18
+    },
+    {
+      "id": "paul-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Stone Lion (f+4)",
+      "notation": "f+4",
+      "targetReps": 3,
+      "explanation": "f+4 (m, i22, -5 en bloque, 24 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Paul has guard-break attacks when he has heat (\"H.D1,2*\", \"H.B2,1*\"). His deathfist is also safer at -12. Oftentimes it is completely safe because of the spacing. He can do \"H.FF2,",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 24
+    },
+    {
+      "id": "paul-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > df+4 > df+1~b ws+1,2 > ~b~df 2,1 > DPD 1 > wr+2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.02.02 (Romanjelly)): df+2 > df+4 > df+1~b ws+1,2 > ~b~df 2,1 > DPD 1 > wr+2.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde Df2 | Qcf1 | uf4 | CH f1+2*.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "paul-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "3,2 > ~b > 2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.02.02 (Romanjelly)): 3,2 > ~b > 2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

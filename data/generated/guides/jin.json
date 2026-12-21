@@ -1,0 +1,1122 @@
+{
+  "id": "jin",
+  "name": "Jin Kazama",
+  "portraitUrl": "/fighters/jin.webp",
+  "archetype": "Complete All-Rounder / Counter-Hit & Heat",
+  "difficulty": "Intermediate",
+  "accentColor": "#ef4444",
+  "summary": "Jin is an all-round character in TEKKEN 8 with many tools to work with. He excels in extreme pressuring and also in defensive playstyles, making him an ideal pick for both aggressive and defensive players. One of his greatest abilities is his comeback potential.",
+  "guideSource": "TekkenDocs Community Guide (v2.03.01)",
+  "guideAuthor": "BOK DIBI",
+  "guideVersion": "2.03.01",
+  "guideUpdated": "2025-07-08",
+  "strengths": [
+    "Strong mids (\"f,F+2\",\"ZEN+4\", \"f+4\" \"f,f,F+3\" , \"FF1+2 in Heat\")",
+    "Lots of mixups to abuse",
+    "ZEN Moves offer insane pressuring at the wall, deal high chip damage and give many mixup opportunities. There is a high amount of moves that allow ZEN Transitioning.",
+    "Can be played very offensive without necessarily risking a lot."
+  ],
+  "weaknesses": [
+    "Vulnerable to sidestepping, sidewalking and crouching in a lot of cases",
+    "ZEN Moves are slow"
+  ],
+  "heatTips": [
+    "One of the best heat smashes in the game. \"H.2+3\" gives mixup opportunites on block due to auto ZEN transitioning. \"H.2+3,4\" can wallsplat and balcony or wall break from a far distance, giving you combo opportunities.",
+    "During heat, \"FF1+2\", one of his new moves gives access to all of his OMEN moves. This move has improved Jins heat game and offers many possibilities.",
+    "Jin can get extended combos with his heat dashes which allow way more wall carrying. With the help of his tornado moves which he got in Season 2, the wall carry is now even more absurd (\"f,F+2\",\"f+3,1\",\"ZEN.1,2\")"
+  ],
+  "frameTraps": [
+    {
+      "starter": "1,2,3",
+      "trap": "\"uf+2\""
+    },
+    {
+      "starter": "CD.df:2",
+      "trap": "\"d+2\","
+    },
+    {
+      "starter": "d+2",
+      "trap": "\"ws+4,4\""
+    }
+  ],
+  "gameplan": [
+    "Jin is an all-round character in TEKKEN 8 with many tools to work with. He excels in extreme pressuring and also in defensive playstyles, making him an ideal pick for both aggressive and defensive players.",
+    "Heat System: One of the best heat smashes in the game. \"H.2+3\" gives mixup opportunites on block due to auto ZEN transitioning. \"H.2+3,4\" can wallsplat and balcony or wall break from a far distance, giving you combo opportunities.",
+    "Strong mids (\"f,F+2\",\"ZEN+4\", \"f+4\" \"f,f,F+3\" , \"FF1+2 in Heat\")"
+  ],
+  "keyMoves": [
+    {
+      "id": "jin-km-1",
+      "name": "Demon's Paw",
+      "notation": "f,f+2",
+      "hitLevel": "m",
+      "startup": "i14~15",
+      "onBlock": "-8",
+      "onHit": "+15a (+6)",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Safe mid heat engager with decent range. Wallsplats and wallbreaks. Jins best heat engaging move.",
+      "tip": "Safe mid heat engager with decent range. Wallsplats and wallbreaks. Jins best heat engaging move.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-2",
+      "name": "Right Low Roundhouse",
+      "notation": "db+4",
+      "hitLevel": "l",
+      "startup": "i20~21",
+      "onBlock": "-13",
+      "onHit": "+3",
+      "counterHit": "+13g",
+      "damage": 18,
+      "damageText": "18",
+      "properties": [],
+      "purpose": "Good damage dealing low which is +3 on hit.",
+      "tip": "Good damage dealing low which is +3 on hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-3",
+      "name": "Double Thrust > Roundhouse",
+      "notation": "2,1,4",
+      "hitLevel": "h, m, m",
+      "startup": "i10, ,i18~20",
+      "onBlock": "-10",
+      "onHit": "+3",
+      "counterHit": "+16a (+7)",
+      "damage": 36,
+      "damageText": "9, 9, 18",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "High mid mid string. The 3rd hit on CH will knock your opponent far away from you, without any follow-up chances. It also wallsplats if you are close to a wall.",
+      "tip": "High mid mid string. The 3rd hit on CH will knock your opponent far away from you, without any follow-up chances. It also wallsplats if you are close to a wall. You can also go for \"2,1,4~4\" which becomes a high mid low.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-4",
+      "name": "Leaping Side Kick",
+      "notation": "f,f,f+3",
+      "hitLevel": "m",
+      "startup": "i22~23",
+      "onBlock": "+6",
+      "onHit": "+13a~+14a (+3~+4)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "30",
+      "properties": [
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "While running 3 now allows ZEN transitioning in Season 2. On block, you get left with the frame advantage and can start pressuring your opponent.",
+      "tip": "While running 3 now allows ZEN transitioning in Season 2. On block, you get left with the frame advantage and can start pressuring your opponent. Note that this move wall splats and breaks, giving combo opportunities at the wall.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-6",
+      "name": "Front Thrust Kick",
+      "notation": "f+4",
+      "hitLevel": "m",
+      "startup": "i16-17",
+      "onBlock": "-8",
+      "onHit": "+4",
+      "counterHit": "+42a",
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Safe mid counter-hit launcher. Can transition into ZEN by inputting f. You can easily pick up a \"f+4\" counter-hit combo by running in and pick up with \"b3,f1\" or if you…",
+      "tip": "Safe mid counter-hit launcher. Can transition into ZEN by inputting f. You can easily pick up a \"f+4\" counter-hit combo by running in and pick up with \"b3,f1\" or if you transition into ZEN with \"ZEN.df+1\" and so on.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-7",
+      "name": "Right Sweep",
+      "notation": "d+4",
+      "hitLevel": "L",
+      "startup": "i16~17",
+      "onBlock": "-12",
+      "onHit": "-1",
+      "counterHit": null,
+      "damage": 11,
+      "damageText": "11",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "Fast low which also high crushes. Great low to poke and finish opponents at very low health.",
+      "tip": "Fast low which also high crushes. Great low to poke and finish opponents at very low health.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-8",
+      "name": "Switchblade",
+      "notation": "2,4",
+      "hitLevel": "h, h",
+      "startup": "i10, i24~27",
+      "onBlock": "-13",
+      "onHit": "+7",
+      "counterHit": null,
+      "damage": 29,
+      "damageText": "9, 20",
+      "properties": [],
+      "purpose": "Best standing punish. Can transition into ZEN. The second hit also now acts as a tornado and can be used in combos.",
+      "tip": "Best standing punish. Can transition into ZEN. The second hit also now acts as a tornado and can be used in combos.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-9",
+      "name": "Evading Middle Strike",
+      "notation": "uf+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-10~-9",
+      "onHit": "+6~+7",
+      "counterHit": "+19a (+10)",
+      "damage": 18,
+      "damageText": "18",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Very good move with evasion. Knockdown on counter-hit and also wallsplats and balcony breaks on counter-hit. Helpful move to get out of pressure coming from the opponent.",
+      "tip": "Very good move with evasion. Knockdown on counter-hit and also wallsplats and balcony breaks on counter-hit. Helpful move to get out of pressure coming from the opponent. Unsafe move at -10 but still good enough to use.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-10",
+      "name": "Black Wing Bolt",
+      "notation": "ZEN.3+4",
+      "hitLevel": "h",
+      "startup": "i21~27",
+      "onBlock": "+9g~+15g",
+      "onHit": "+19a (+9)",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Strong pressure move. You can transition into ZEN by inputting df. Wallsplats and balcony / wall breaks. Great for mixups at the wall.",
+      "tip": "Strong pressure move. You can transition into ZEN by inputting df. Wallsplats and balcony / wall breaks. Great for mixups at the wall. Dont overuse it --> Can be ducked, sidestepped and sidewalked",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-11",
+      "name": "Left Spinning Jump Kick",
+      "notation": "uf+3",
+      "hitLevel": "m",
+      "startup": "i22~23",
+      "onBlock": "-9",
+      "onHit": "+6",
+      "counterHit": "+59a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Safe mid counter-hit launcher. Should only be used at round start to get a combo. Can catch opponents who like to mash at round start.",
+      "tip": "Safe mid counter-hit launcher. Should only be used at round start to get a combo. Can catch opponents who like to mash at round start. This counter-hit launcher also evades lows.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-12",
+      "name": "Low Chop > Karmic Epicenter",
+      "notation": "ZEN.1+2",
+      "hitLevel": "L,t",
+      "startup": "i21, i61",
+      "onBlock": "-14",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "10,20",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "Low chop. It has gotten faster in Season 2 and now allows to transition into ZEN on hit. Wall crushes at the wall.",
+      "tip": "Low chop. It has gotten faster in Season 2 and now allows to transition into ZEN on hit. Wall crushes at the wall.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-13",
+      "name": "Corpse Crusher",
+      "notation": "ZEN.4",
+      "hitLevel": "M",
+      "startup": "i27~33",
+      "onBlock": "+2~+8",
+      "onHit": "+17d~+23d",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Spike",
+        "Chip Damage",
+        "Low Crush",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Good pressure move. This move knocksdown and guarantees a follow up and during combos, it can floor break.",
+      "tip": "Good pressure move. This move knocksdown and guarantees a follow up and during combos, it can floor break.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-14",
+      "name": "Mid Left Punch > High Roundhouse Kick",
+      "notation": "df+1,4",
+      "hitLevel": "m, h",
+      "startup": "i13~14, i18~21",
+      "onBlock": "-9",
+      "onHit": "+10g",
+      "counterHit": "+17a (+8)",
+      "damage": 28,
+      "damageText": "10, 18",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A mid high string, 2nd hit can be delayed, which can be useful to catch impatient opponents. Balcony / wall breaks and wallsplats on counter-hit.",
+      "tip": "A mid high string, 2nd hit can be delayed, which can be useful to catch impatient opponents. Balcony / wall breaks and wallsplats on counter-hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "jin-km-16",
+      "name": "Right Sweep (2)",
+      "notation": "FC.df+4",
+      "hitLevel": "L",
+      "startup": "i21~22",
+      "onBlock": "-26",
+      "onHit": "+2c",
+      "counterHit": "+69a (+53)",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "High Crush",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Low full crouch counter hit launcher. Can also transition into ZEN. After heat engaging, you can do this move instantly without having to manually go into full crouch state.",
+      "tip": "Low full crouch counter hit launcher. Can also transition into ZEN. After heat engaging, you can do this move instantly without having to manually go into full crouch state. High crushes and leads to high damaging combos on counter hit.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,2",
+      "name": "Left Right Combo",
+      "damage": 17,
+      "damageText": "5, 12",
+      "notes": "Has 3 different enders: 1,2,1 | 1,2,3 | 1,2,4 · h, h · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "2,4",
+      "name": "Switchblade",
+      "damage": 29,
+      "damageText": "9, 20",
+      "notes": "Can transition into ZEN + wallsplats and wall / balcony breaks. It is also a tornado, which can be used during combos. · h, h · Hit +7",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "1+2",
+      "name": "Median Line Destruction",
+      "damage": 24,
+      "damageText": "4,4,16",
+      "notes": "Heat engager · m,m,m · Hit +12a (+3)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "f+1+2",
+      "name": "Double Chamber Punch",
+      "damage": 38,
+      "damageText": "14,24",
+      "notes": "Wallsplats, wall & balcony breaks · h,h · Hit +21a (+11)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "d+3+4",
+      "name": "Double Lift Kick",
+      "damage": 20,
+      "damageText": "5,15",
+      "notes": "Launcher · m,m · Hit +32a (+22)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4,4",
+      "name": "Double Cross Kicks",
+      "damage": 28,
+      "damageText": "13, 15",
+      "notes": "m, h · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "Twin Lancer",
+      "damage": 26,
+      "damageText": "7, 19",
+      "notes": "Can transition into ZEN. Alternatively, \"ws1,3,2,1,4,2\" can be used or \"ws1,3b\" which distances you from your opponent. · m, m · Hit +3c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Crouching Uppercut",
+      "damage": 14,
+      "damageText": "14",
+      "notes": "Launcher · m · Hit +39a (+29)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 25,
+      "stance": "crouching",
+      "notation": "FC.df+4",
+      "name": "Right Sweep (2)",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "High crushing low counter hit launcher which can also go into ZEN. · L · Hit +2c",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "jin-beg-1",
+      "name": "Beginner Staple · uf+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > bf2,3f,u+1 > b+3,f+1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "bf2,3f,u+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3,f+1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde uf+4 | CH uf+3 | d3+4 | ws2.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-beg-2",
+      "name": "Beginner Staple · low parry",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "low parry",
+      "fullNotation": "low parry > 3,1 > bf2,3f,1,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "low parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "bf2,3f,1,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde low parry.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-beg-3",
+      "name": "Beginner Staple · ws+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > b+3,f+1 > b+3f,u+1 > b+3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+3,f+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+3f,u+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde ws2.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-beg-4",
+      "name": "Beginner Staple · FC.df+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "FC.df+4",
+      "fullNotation": "FC.df+4 > 3,1 > bf2,3f,1,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "FC.df+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "bf2,3f,1,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH FC.df+4.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-opt-1",
+      "name": "Community BnB · ws+2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > df+2,4 > 3,1f,(ZEN)2 > b+3,f(ZEN)u+1 > f+3+4(ZEN)1,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+2,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "3,1f,(ZEN)2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+3,f(ZEN)u+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+3+4(ZEN)1,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde ws2 | CD.df:1 | uf4 | ff3 | CH uf+3 | d3+4.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-opt-2",
+      "name": "Community BnB · F+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "F+4",
+      "fullNotation": "F+4 > (dash) b+3,f+1 > (dash) b+3,f+1 > (dash) b+3f,u+1 > (2),4f,(ZEN)2 > (dash) b+3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "F+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "(dash) b+3,f+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "(dash) b+3,f+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "(dash) b+3f,u+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "(2),4f,(ZEN)2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "(dash) b+3,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH F+4.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-opt-3",
+      "name": "Community BnB · ws+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > CD.df:2 > df+2,4 > bf2,3f,(ZEN)u+1 > (dash, SSL) df+2,4 > (dash) b+3f,(ZEN)u+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "CD.df:2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+2,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "bf2,3f,(ZEN)u+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "(dash, SSL) df+2,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "(dash) b+3f,(ZEN)u+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde ws2 | CD.df:1 | uf4 | d3+4.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-opt-4",
+      "name": "Community BnB · ws+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > CD.df:2 > b+3,f(ZEN)1 > bf2,3f,(ZEN)u+1 > (dash) (2),4f,ZEN2 > (dash) b+3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "CD.df:2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+3,f(ZEN)1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "bf2,3f,(ZEN)u+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "(dash) (2),4f,ZEN2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "(dash) b+3,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde ws2 | CD.df:1 | uf4 | d3+4.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-opt-5",
+      "name": "Community BnB · FC.df+4,f",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "FC.df+4,f",
+      "fullNotation": "FC.df+4,f > df+2 > b+3,f+1 > b+3,f+1,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "FC.df+4,f",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+3,f+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+3,f+1,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH FC.df+4,f(ZEN).",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "1",
+      "fullNotation": "1 > db+2,2,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "db+2,2,3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "CD.df:1",
+      "fullNotation": "CD.df:1 > CD.df:2 > 1 > db+2,2,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "CD.df:1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "CD.df:2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "db+2,2,3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-mini-1",
+      "name": "Mini-Combo · 4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "4",
+      "fullNotation": "4 > \"df+1,4\" > OR > \"1+2\" > if > you > want > to > activate > heat!",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "\"df+1,4\"",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "OR",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "\"1+2\"",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "if",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "you",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "want",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "to",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "activate",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "heat!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH 4.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-mini-2",
+      "name": "Mini-Combo · b+1+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "b+1+2",
+      "fullNotation": "b+1+2 > \"f,f+4\" > OR > \"f,f+2\"",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "\"f,f+4\"",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "OR",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "\"f,f+2\"",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar b+1+2 (Jins PUNCH parry, has to be timed with opponents hit!).",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    },
+    {
+      "id": "jin-mini-3",
+      "name": "Mini-Combo · db+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "db+3",
+      "fullNotation": "db+3 > \"d+2\"",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "db+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "\"d+2\"",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar db+3.",
+      "source": "TekkenDocs Guide v2.03.01 (BOK DIBI)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "jin-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,2)",
+      "notation": "1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Jin Kazama: 1,2 (i10, 5, 12 dmg). Has 3 different enders: 1,2,1 | 1,2,3 | 1,2,4 · h, h · Hit +6.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 17
+    },
+    {
+      "id": "jin-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Demon's Paw (f,f+2)",
+      "notation": "f,f+2",
+      "targetReps": 3,
+      "explanation": "f,f+2 (m, i14~15, -8 en bloque, 22 dmg). Safe mid heat engager with decent range. Wallsplats and wallbreaks. Jins best heat engaging move.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Safe mid heat engager with decent range. Wallsplats and wallbreaks. Jins best heat engaging move.",
+      "expectedDamage": 22
+    },
+    {
+      "id": "jin-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i13 (1+2)",
+      "notation": "1+2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Jin Kazama: 1+2 (i13, 4,4,16 dmg). Heat engager · m,m,m · Hit +12a (+3).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 24
+    },
+    {
+      "id": "jin-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4,4)",
+      "notation": "ws+4,4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4,4 (i11, 13, 15 dmg). m, h · Hit +4.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 28
+    },
+    {
+      "id": "jin-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · uf+4",
+      "notation": "uf+4 > bf2,3f,u+1 > b+3,f+1,2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v2.03.01 (BOK DIBI)): uf+4 > bf2,3f,u+1 > b+3,f+1,2.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde uf+4 | CH uf+3 | d3+4 | ws2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "jin-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "1 > db+2,2,3",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v2.03.01 (BOK DIBI)): 1 > db+2,2,3.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

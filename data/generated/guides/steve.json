@@ -1,0 +1,1174 @@
+{
+  "id": "steve",
+  "name": "Steve Fox",
+  "portraitUrl": "/fighters/steve.webp",
+  "archetype": "Counter-Hit Boxing / Peakaboo & Flicker Stances",
+  "difficulty": "Execution Heavy",
+  "accentColor": "#2563eb",
+  "summary": "Steve Fox the \"Counter Hitting Paragon\", is in my opinion one of the most rewarding characters in the game to learn. He is a counter hit specialist with the best safety in the game, amazing defensive tools, and evasion with (\"4\") (\"3\") and (\"UB+3\"), and with the introduction of lionheart stance now has access to…",
+  "guideSource": "TekkenDocs Community Guide (v2.09)",
+  "guideAuthor": "SEAGERR",
+  "guideVersion": "2.09",
+  "guideUpdated": "2026-02-21",
+  "strengths": [
+    "Counter Hit buttons: Devastaring CH buttons such as \"B+1\" and \"DF+2\"",
+    "Defense: Outfox (\"UB+3\"), Weave (\"4\" or \"3\"), and Ducking stances (\"F+3\" or \"F+4\") are strong tools",
+    "Safety: He is by far the safest character in the game with moves like \"1,2,1\" and \"DF+2~DCK\"",
+    "Good Mids: Great mid buttons to control neutral / enforce wall pressure, such as \"QCF+1\" and \"LNH+1\"",
+    "Great Highs: Access to some of the best high attacks such as \"B+1\" and \"UB+2.\""
+  ],
+  "weaknesses": [
+    "Poor Lows: His lows are lacklustre and pose minimal to low threat, making opening up opponents tough at times.",
+    "Tracking: Steve's tracking isn't the best, especially with his mids from neutral being weak to SSL",
+    "Puncher: His moves are only punches, except for a few, making parry characters very good vs him.",
+    "Difficulty: Steve is one of the most complex characters in the game with a steep learning curve."
+  ],
+  "heatTips": [
+    "Steve's heat gives him access to very strong pressure tools, new ways to close the gap and a variety of new ways to impose your will onto your opponent. Five fox fury (\"H B1+2, 1+2\") is a very strong five-hit mid string that also wall splats and is safe in heat at -4 without…",
+    "Steve's heat also allows him to perform a heat duck (\"DF3+4\"), which is a sped-up version of his extended duck (\"EXD\"). Extended duck poses a risk as it has a longer animation compared to normal duck (\"DCK\"), but the reward on the moves is greater, such as \"EXD F2\" becoming a…",
+    "Lastly, \"LNH\" stance in heat has a built-in auto parry against all standing kicks and punches, which, if triggered, puts the opponent into the Two-Face grab. The same grab that is activated when you're in heat and you input (\"DF3+4, 1+3\")."
+  ],
+  "frameTraps": [
+    {
+      "starter": "f,f,f+2",
+      "trap": "qcf+1"
+    },
+    {
+      "starter": "ub+2",
+      "trap": "LNH+1"
+    },
+    {
+      "starter": "2,1-b",
+      "trap": "FLK+1, ALB.2"
+    },
+    {
+      "starter": "3,1,f,1,1-b",
+      "trap": "FLK+1,D,1"
+    }
+  ],
+  "gameplan": [
+    "Steve Fox the \"Counter Hitting Paragon\", is in my opinion one of the most rewarding characters in the game to learn. He is a counter hit specialist with the best safety in the game, amazing defensive tools, and evasion with (\"4\") (\"3\") and…",
+    "Heat System: Steve's heat gives him access to very strong pressure tools, new ways to close the gap and a variety of new ways to impose your will onto your opponent.",
+    "Counter Hit buttons: Devastaring CH buttons such as \"B+1\" and \"DF+2\""
+  ],
+  "keyMoves": [
+    {
+      "id": "steve-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Steve's jab isn't the best by any means, but what makes it threatening is the plethora of extensions that Steve has access to after the 1 jab, (\"1,2\") is a 2 hitting jailing…",
+      "tip": "Steve's jab isn't the best by any means, but what makes it threatening is the plethora of extensions that Steve has access to after the 1 jab, (\"1,2\") is a 2 hitting jailing high string that is +8 on hit and -3 on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-2",
+      "name": "2,1",
+      "notation": "2,1",
+      "hitLevel": "h, h",
+      "startup": "i12, i19",
+      "onBlock": "-5",
+      "onHit": "+6",
+      "counterHit": null,
+      "damage": 26,
+      "damageText": "12, 14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "(\"2,1\") is another key piece to unlocking Steve's offence. A 2-hit jailing high high string, which if cancelled into (\"FLK\") will leave Steve at +3, and if cancelled into…",
+      "tip": "(\"2,1\") is another key piece to unlocking Steve's offence. A 2-hit jailing high high string, which if cancelled into (\"FLK\") will leave Steve at +3, and if cancelled into (\"PAB\") will leave Steve at +2.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-3",
+      "name": "Left Uppercut",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-2",
+      "onHit": "+5",
+      "counterHit": null,
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "The cornerstone of Steve's offence is his (\"DF+1\"). It has a decent hitbox and good tracking, and is extremely useful to mid check your opponent, as well as to start layering…",
+      "tip": "The cornerstone of Steve's offence is his (\"DF+1\"). It has a decent hitbox and good tracking, and is extremely useful to mid check your opponent, as well as to start layering mind games.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-4",
+      "name": "Rocket Launcher",
+      "notation": "qcf+1",
+      "hitLevel": "m",
+      "startup": "i16",
+      "onBlock": "-10",
+      "onHit": "+16a (+7)",
+      "counterHit": null,
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Heat Engager",
+        "Launcher"
+      ],
+      "purpose": "QCF+1 is Steve's main long-range mid poke and keep-out tool. One of the best moves in his kit and one you're going to have to familiarise yourself with if you want to have…",
+      "tip": "QCF+1 is Steve's main long-range mid poke and keep-out tool. One of the best moves in his kit and one you're going to have to familiarise yourself with if you want to have any success with this character.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-5",
+      "name": "Crescent Hook",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i16~17",
+      "onBlock": "-11",
+      "onHit": "+6",
+      "counterHit": "+10c",
+      "damage": 10,
+      "damageText": "10",
+      "properties": [],
+      "purpose": "One of Steve's key and iconic moves. A 16-frame advancing mid, which is primarily used to fish for counterhits in order to gain big rewards.",
+      "tip": "One of Steve's key and iconic moves. A 16-frame advancing mid, which is primarily used to fish for counterhits in order to gain big rewards. On counterhit, this move leaves the opponent crouched, and grants Steve a short window in which he is +14 and can take…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-6",
+      "name": "Sonic Fang",
+      "notation": "1+2",
+      "hitLevel": "m,m",
+      "startup": "i14, i9~10",
+      "onBlock": "-12",
+      "onHit": "+18a (+11)",
+      "counterHit": null,
+      "damage": 28,
+      "damageText": "7,21",
+      "properties": [
+        "Heat Engager",
+        "Launcher"
+      ],
+      "purpose": "Sonic Fang is Steve's main whiff punishment tool and 14-frame punish. Another iconic move for the British boxer, and boasts insane range in neutral, making whiff punishing…",
+      "tip": "Sonic Fang is Steve's main whiff punishment tool and 14-frame punish. Another iconic move for the British boxer, and boasts insane range in neutral, making whiff punishing with Steve very easy.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-7",
+      "name": "Quick Hook",
+      "notation": "b+1",
+      "hitLevel": "h",
+      "startup": "i13~14",
+      "onBlock": "-14",
+      "onHit": "+2",
+      "counterHit": "+61a",
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Easily Steve's most iconic move and one that literally shapes his counterhit archetype and makes him such a nightmare to play against.",
+      "tip": "Easily Steve's most iconic move and one that literally shapes his counterhit archetype and makes him such a nightmare to play against. Chances are if you ask someone why they hate fighting Steve, this move will be mentioned.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-8",
+      "name": "d+2,1",
+      "notation": "d+2,1",
+      "hitLevel": "l, m",
+      "startup": "i17, i14~15",
+      "onBlock": "-11",
+      "onHit": "-5",
+      "counterHit": "+0",
+      "damage": 19,
+      "damageText": "11, 8",
+      "properties": [],
+      "purpose": "Steve's main low poke and is in a league of its own in Tekken because it's one of the few safe lows in the game.",
+      "tip": "Steve's main low poke and is in a league of its own in Tekken because it's one of the few safe lows in the game. This safety comes with a caveat, which is that you must perform a duck (\"F3\") into duck cancel (db) into (b) in order to fully utilise the string…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-10",
+      "name": "Knee Blaster",
+      "notation": "d+1",
+      "hitLevel": "l",
+      "startup": "i16",
+      "onBlock": "-13",
+      "onHit": "-2",
+      "counterHit": null,
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "Similar to \"PAB D+1\", this low is mainly used to pester your opponents and gain information/set traps on offense.",
+      "tip": "Similar to \"PAB D+1\", this low is mainly used to pester your opponents and gain information/set traps on offense. This low is -1 on hit, meaning you should be careful attacking after using it, as you lose your turn after landing it.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-11",
+      "name": "Foot Stomp Right Hook",
+      "notation": "db+3,2",
+      "hitLevel": "l, h",
+      "startup": "i16, i15~16",
+      "onBlock": "-6",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "10, 10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Steve's iconic stomp low into high punch, one of the few moves in his kit that isn't a punch. This low has changed, coming from previous Tekkens as it used to knock down in…",
+      "tip": "Steve's iconic stomp low into high punch, one of the few moves in his kit that isn't a punch. This low has changed, coming from previous Tekkens as it used to knock down in previous iterations.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-12",
+      "name": "ws+1",
+      "notation": "ws+1",
+      "hitLevel": "m",
+      "startup": "i11~12",
+      "onBlock": "-3",
+      "onHit": "+3",
+      "counterHit": "+8",
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "A key mid poke for Steve that's accessed from while standing. I cannot stress how important this button is, as it serves many functions in Steve's kit.",
+      "tip": "A key mid poke for Steve that's accessed from while standing. I cannot stress how important this button is, as it serves many functions in Steve's kit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-13",
+      "name": "ws+2",
+      "notation": "ws+2",
+      "hitLevel": "m",
+      "startup": "i13~15",
+      "onBlock": "-7",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Steve's i13 while standing punish. Does a good chunk of damage and leaves Steve in \"LNH\" stance at +11, meaning most parries, sabakis, and armour moves that would usually…",
+      "tip": "Steve's i13 while standing punish. Does a good chunk of damage and leaves Steve in \"LNH\" stance at +11, meaning most parries, sabakis, and armour moves that would usually beat \"LNH+1\" will now lose to it.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-14",
+      "name": "Bounty Hunter",
+      "notation": "ub+2",
+      "hitLevel": "h",
+      "startup": "i17~18",
+      "onBlock": "+5",
+      "onHit": "+14c",
+      "counterHit": null,
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Homing",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "High homing move which leaves Steve at a massive +5 on block and auto transitions him into \"LNH\" stance.",
+      "tip": "High homing move which leaves Steve at a massive +5 on block and auto transitions him into \"LNH\" stance. New addition with Tekken 8, and it is already one of the most powerful and important moves in Steve's kit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "steve-km-15",
+      "name": "Ducking Right",
+      "notation": "4",
+      "hitLevel": "sp",
+      "startup": "-",
+      "onBlock": "-",
+      "onHit": "-",
+      "counterHit": null,
+      "damage": 0,
+      "damageText": "-",
+      "properties": [],
+      "purpose": "Steve's main form of evasion comes from this move, weave. This is performed by pressing \"3\" or \"4\". 3 is left weave, and 4 is right weave.",
+      "tip": "Steve's main form of evasion comes from this move, weave. This is performed by pressing \"3\" or \"4\". 3 is left weave, and 4 is right weave. Extremely powerful this year, as this move can evade many of the generic high moves and mid checks your opponents would…",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,1,2",
+      "name": "Lightning Combo",
+      "damage": 25,
+      "damageText": "5, 7, 13",
+      "notes": "Does good damage on block and can also be cancelled into duck weave and sway stances. · h, h, h · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "2,2",
+      "name": "Cromwell Combination",
+      "damage": 29,
+      "damageText": "12, 17",
+      "notes": "His most damaging 12f punish and leaves him at +6 on block after, good situation to continue pressure. · h, m · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "2,1",
+      "name": "2,1",
+      "damage": 26,
+      "damageText": "12, 14",
+      "notes": "Sacrifice some damage for stance mix. 2,1~f gives steve access to PAB stance at +13 guarded. (Guarded means you have no follow-ups guaranteed, even with the massive plus frames.) 2,1~b leaves Steve in Flicker stance at +14 · h, h · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "b+1,2",
+      "name": "Quick Draw",
+      "damage": 27,
+      "damageText": "10, 17",
+      "notes": "Transitions Steve into Lionheart stance and gives a free mix-up on hit. · h, h · Hit +8",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "1+2",
+      "name": "Sonic Fang",
+      "damage": 28,
+      "damageText": "7,21",
+      "notes": "Heat engager punish. Can also be used to punish moves with a lot of pushback, which are -14 or riskier · m,m · Hit +18a (+11)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "f+1+2,2",
+      "name": "Shotgun Combination",
+      "damage": 42,
+      "damageText": "10,12, 20",
+      "notes": "Hard knock down and leaves no grey health. Chunk of damage · m,h, m · Hit +3d",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 16,
+      "stance": "standing",
+      "notation": "qcf+1",
+      "name": "Rocket Launcher",
+      "damage": 21,
+      "damageText": "21",
+      "notes": "Launcher in heat if you hold f to heat dash · m · Hit +16a (+7)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 17,
+      "stance": "standing",
+      "notation": "u+2",
+      "name": "Dreadnought Uppercut",
+      "damage": 14,
+      "damageText": "14",
+      "notes": "Steve's fastest standing launcher · m · Hit +34a (+24)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "Wildman",
+      "damage": 29,
+      "damageText": "12, 17",
+      "notes": "Forces opponent into crouch, leaving steve +3. His main while standing punisher · m, m · Hit +3c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+2,2",
+      "name": "Nighthawk Combination",
+      "damage": 32,
+      "damageText": "17, 15",
+      "notes": "Enters Lionheart stance for a free mix-up opportunity. Good chunk of damage. · m, m · Hit +11",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "ws+1+2",
+      "name": "ws+1+2",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Heat engager",
+      "verifiedSource": null
+    },
+    {
+      "frames": 16,
+      "stance": "crouching",
+      "notation": "FC df+2",
+      "name": "FC df+2",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Crouching launcher",
+      "verifiedSource": null
+    }
+  ],
+  "combos": [
+    {
+      "id": "steve-beg-1",
+      "name": "Beginner Staple · B+1",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "B+1",
+      "fullNotation": "B+1 > dck.1 > df,1,2,~1-b > dck cancel > ws,1 > f,2,2,2 T! > 3,1,2,LNH 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "B+1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "dck.1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df,1,2,~1-b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dck cancel",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "ws,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "f,2,2,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,1,2,LNH 2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH B+1 | CH FLK2.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-beg-2",
+      "name": "Beginner Staple · pab df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "pab df+2",
+      "fullNotation": "pab df+2 > PAB f+1+2 > b,1,2-b > f+2,2, LNH,2 T! > 3,1,2, dck.1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "pab df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "PAB f+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b,1,2-b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "f+2,2, LNH,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,1,2, dck.1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde pab df+2.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-beg-3",
+      "name": "Beginner Staple · fc df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "fc df+2",
+      "fullNotation": "fc df+2 > ub+2 > dck.1 > df,1,2,1,-b > dck.f+2 > LNH2 T! > 2,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "fc df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ub+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "dck.1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df,1,2,1,-b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dck.f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "LNH2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "2,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde fc df2 | U2.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-beg-4",
+      "name": "Beginner Staple · LNH 2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "LNH 2",
+      "fullNotation": "LNH 2 > exd.1 > df,1,2,1 > f+2,1-b > FLK 1 > ALB, 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "LNH 2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "exd.1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df,1,2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2,1-b",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "FLK 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "ALB, 2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde LNH 2.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-opt-1",
+      "name": "Community BnB · B+1",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "B+1",
+      "fullNotation": "B+1 > dck.1 > df,1,2~1 > f+2,2,LNH,2 T! > dash 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "B+1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "dck.1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df,1,2~1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "f+2,2,LNH,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash 1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH B+1 | CH FLK 2.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-opt-2",
+      "name": "Community BnB · pab df+2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "pab df+2",
+      "fullNotation": "pab df+2 > pab f+1+2 > f,2,2,2 T! > dash 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "pab df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "pab f+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "f,2,2,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash 1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde pab df+2.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-opt-3",
+      "name": "Community BnB · fc df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "fc df+2",
+      "fullNotation": "fc df+2 > ub+2 > dck.1 > df,1,2~1 > f,2,2,2 T! > dash b,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "fc df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ub+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "dck.1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df,1,2~1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "f,2,2,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash b,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde fc df2 | U2.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-opt-4",
+      "name": "Community BnB · LNH 2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "LNH 2",
+      "fullNotation": "LNH 2 > exd+1 > df,1,2~1 > f+2,2, LNH,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "LNH 2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "exd+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df,1,2~1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2,2, LNH,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde LNH 2 .",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-opt-5",
+      "name": "Community BnB · 4,1,2~1",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "4,1,2~1",
+      "fullNotation": "4,1,2~1 > 3,1,1 > f+2,2, LNH2 T! > 3,1,2, LNH,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "4,1,2~1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3,1,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "f+2,2, LNH2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,1,2, LNH,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde 4,1,2~1 | all swindler moves.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "F,2,1-b",
+      "fullNotation": "F,2,1-b > dck.1+2, 1+2,1+2,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "F,2,1-b",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "dck.1+2, 1+2,1+2,1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "2,1-b",
+      "fullNotation": "2,1-b > db > ws,1,delay 2.",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "2,1-b",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "db",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "ws,1,delay 2.",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "FLK B+2",
+      "fullNotation": "FLK B+2 > 3,1,1 > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "FLK B+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "3,1,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-mini-1",
+      "name": "Mini-Combo · B+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "B+2",
+      "fullNotation": "B+2 > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "B+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar B+2.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-mini-2",
+      "name": "Mini-Combo · DCK.1",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "DCK.1",
+      "fullNotation": "DCK.1 > ff+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "DCK.1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "ff+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar DCK.1 .",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    },
+    {
+      "id": "steve-mini-3",
+      "name": "Mini-Combo · ub+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ub+2",
+      "fullNotation": "ub+2 > LNH,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ub+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "LNH,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar UB+2.",
+      "source": "TekkenDocs Guide v2.09 (SEAGERR)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "steve-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,1,2)",
+      "notation": "1,1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Steve Fox: 1,1,2 (i10, 5, 7, 13 dmg). Does good damage on block and can also be cancelled into duck weave and sway stances. · h, h, h · Hit +4.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 25
+    },
+    {
+      "id": "steve-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, +1 en bloque, 5 dmg). Steve's jab isn't the best by any means, but what makes it threatening is the plethora of extensions that Steve has access to after the 1 jab, (\"1,2\") is a 2 hitting jailing…",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Steve's jab isn't the best by any means, but what makes it threatening is the plethora of extensions that Steve has access to after the 1 jab, (\"1,2\") is a 2 hi",
+      "expectedDamage": 5
+    },
+    {
+      "id": "steve-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (2,2)",
+      "notation": "2,2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Steve Fox: 2,2 (i12, 12, 17 dmg). His most damaging 12f punish and leaves him at +6 on block after, good situation to continue pressure. · h, m · Hit +6.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 29
+    },
+    {
+      "id": "steve-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+1,2)",
+      "notation": "ws+1,2",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+1,2 (i11, 12, 17 dmg). Forces opponent into crouch, leaving steve +3. His main while standing punisher · m, m · Hit +3c.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 29
+    },
+    {
+      "id": "steve-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Rocket Launcher (qcf+1)",
+      "notation": "qcf+1",
+      "targetReps": 3,
+      "explanation": "qcf+1 (m, i16, -10 en bloque, 21 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Steve's heat gives him access to very strong pressure tools, new ways to close the gap and a variety of new ways to impose your will onto your opponent. Five fox fury (\"H B1+2, 1+2",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 21
+    },
+    {
+      "id": "steve-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · B+1",
+      "notation": "B+1 > dck.1 > df,1,2,~1-b > dck cancel > ws,1 > f,2,2,2 T! > 3,1,2,LNH 2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v2.09 (SEAGERR)): B+1 > dck.1 > df,1,2,~1-b > dck cancel > ws,1 > f,2,2,2 T! > 3,1,2,LNH 2.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde CH B+1 | CH FLK2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "steve-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "F,2,1-b > dck.1+2, 1+2,1+2,1+2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v2.09 (SEAGERR)): F,2,1-b > dck.1+2, 1+2,1+2,1+2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

@@ -1,0 +1,1023 @@
+{
+  "id": "bryan",
+  "name": "Bryan Fury",
+  "portraitUrl": "/fighters/bryan.webp",
+  "archetype": "Counter-Hit Keepout / Wall Taunt Monster",
+  "difficulty": "Execution Heavy",
+  "accentColor": "#0ea5e9",
+  "summary": "Bryan is a unique and rewarding character, boasting a large amount of CH launchers, extremely high combo damage, space control and keepout, and an unorthodox, but strong poking game",
+  "guideSource": "TekkenDocs Community Guide (v2.04)",
+  "guideAuthor": "Ty",
+  "guideVersion": "2.04",
+  "guideUpdated": "2025-08-13",
+  "strengths": [
+    "Some of the best combo damage and wall carry in the game",
+    "Strongest arsenal of counterhit tools in the game",
+    "Incredible assortment of low pokes for any situation",
+    "Taunt makes his wall game one of the most threatening when mastered"
+  ],
+  "weaknesses": [
+    "Unorthodox poking game can lead to difficulty keeping up with some characters up close",
+    "Susceptible to pressure due to lack of good powercrush",
+    "Movement is slightly below average"
+  ],
+  "heatTips": [
+    "In heat, you permanently have your snake eyes install, and can do snake eyes moves several times in a row. However, each snake eyes move will drain your heat bar slightly"
+  ],
+  "frameTraps": [
+    {
+      "starter": "b+1",
+      "trap": "df+2"
+    },
+    {
+      "starter": "qcb+1",
+      "trap": "d+2"
+    },
+    {
+      "starter": "qcb+3",
+      "trap": "1,2,1"
+    }
+  ],
+  "gameplan": [
+    "Bryan is a unique and rewarding character, boasting a large amount of CH launchers, extremely high combo damage, space control and keepout, and an unorthodox, but strong poking game",
+    "Heat System: In heat, you permanently have your snake eyes install, and can do snake eyes moves several times in a row. However, each snake eyes move will drain your heat bar slightly",
+    "Some of the best combo damage and wall carry in the game"
+  ],
+  "keyMoves": [
+    {
+      "id": "bryan-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Bryan's jab has excellent range, but a poor hitbox. His jab is a key part of his keepout and offensive game due to the extensions.",
+      "tip": "Bryan's jab has excellent range, but a poor hitbox. His jab is a key part of his keepout and offensive game due to the extensions. \"1,2,1\" is natural on counterhit, as is \"1,2,4,\" which is also a heat engager.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-2",
+      "name": "df+2 | d+2",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i13",
+      "onBlock": "-6",
+      "onHit": "+5",
+      "counterHit": null,
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Bryan's two main mid pokes, both of which boast counterhit launching extensions in \"df+2,3\" and \"d+2,3\".",
+      "tip": "Bryan's two main mid pokes, both of which boast counterhit launching extensions in \"df+2,3\" and \"d+2,3\". You can use these to keep your opponent in check up close, as well as try to set up the CH launching second hits.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-3",
+      "name": "Low Kick",
+      "notation": "d+4",
+      "hitLevel": "L",
+      "startup": "i15",
+      "onBlock": "-11",
+      "onHit": "+0",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [],
+      "purpose": "An excellent low poke. It is very safe on block at only -11, has very long range and excellent tracking, and is 0 on hit, essentially returning to neutral.",
+      "tip": "An excellent low poke. It is very safe on block at only -11, has very long range and excellent tracking, and is 0 on hit, essentially returning to neutral. However, the low spaces out on hit, putting distance between you and the opponent.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-4",
+      "name": "Sweeper kick",
+      "notation": "db+3",
+      "hitLevel": "L",
+      "startup": "i16~17",
+      "onBlock": "-12",
+      "onHit": "-1",
+      "counterHit": "+4",
+      "damage": 11,
+      "damageText": "11",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "Bryan's high-crushing low. Very fast, great tracking, and only -12 on block. It is -1 on hit, but it is difficult for the opponent to check you due to \"WS 3\" and \"FC df+4\".",
+      "tip": "Bryan's high-crushing low. Very fast, great tracking, and only -12 on block. It is -1 on hit, but it is difficult for the opponent to check you due to \"WS 3\" and \"FC df+4\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-5",
+      "name": "Hatchet Kick",
+      "notation": "qcb+3",
+      "hitLevel": "l",
+      "startup": "i19~20",
+      "onBlock": "-13",
+      "onHit": "+5",
+      "counterHit": "+25a",
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "One of the strongest lows in the game. Huge range, tracking, damage and +5oH. Use this low to start your offense, or just get some damage.",
+      "tip": "One of the strongest lows in the game. Huge range, tracking, damage and +5oH. Use this low to start your offense, or just get some damage.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-7",
+      "name": "Cannonball Straight",
+      "notation": "qcb+1",
+      "hitLevel": "h",
+      "startup": "i13~14",
+      "onBlock": "+1",
+      "onHit": "+19cg",
+      "counterHit": "+72a (+56)",
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Tornado",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Extremely fast, high CH button. Use this at range, up close, really whenever you want. It is +5 on block and has very good whiff recovery.",
+      "tip": "Extremely fast, high CH button. Use this at range, up close, really whenever you want. It is +5 on block and has very good whiff recovery. One of Bryan's strongest buttons for controlling the opponent. You should use this all the time.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-8",
+      "name": "Requiem",
+      "notation": "SLS.1+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-9",
+      "onHit": "+23a (+13)",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Heat Engager",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Extremely long range, evasive, while being safe on block, this is Bryans' go-to heat engager. You can throw it out very similarly Jin or Kazuya's ff2.",
+      "tip": "Extremely long range, evasive, while being safe on block, this is Bryans' go-to heat engager. You can throw it out very similarly Jin or Kazuya's ff2. It's a very easy way to get into heat. Use it in combination with \"qcb+1\" at the midrange.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-9",
+      "name": "Knee Strike",
+      "notation": "f+3",
+      "hitLevel": "m",
+      "startup": "i16~18",
+      "onBlock": "+0~+2",
+      "onHit": "+4~+6",
+      "counterHit": "+50a",
+      "damage": 18,
+      "damageText": "18",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Relatively fast, mid CH launcher that is 0 on block. It's a great move to use up close to fish for a CH, while still staying 0 on block, giving you a plethora of options.",
+      "tip": "Relatively fast, mid CH launcher that is 0 on block. It's a great move to use up close to fish for a CH, while still staying 0 on block, giving you a plethora of options. It has wonky tracking and very poor range, so be careful not to overuse it.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-10",
+      "name": "Chopping Elbow",
+      "notation": "b+1",
+      "hitLevel": "m",
+      "startup": "i20~21",
+      "onBlock": "+4",
+      "onHit": "+7c",
+      "counterHit": "+78a (+58)",
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Spike",
+        "Plus on Block",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Mid CH launcher, +4oB with great range. It's an excellent way to start your offense, as well as fish for a CH at the same time.",
+      "tip": "Mid CH launcher, +4oB with great range. It's an excellent way to start your offense, as well as fish for a CH at the same time. Be careful using it too often, as the tracking on the move is almost nonexistent.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-11",
+      "name": "Middle Side Kick",
+      "notation": "3+4",
+      "hitLevel": "m",
+      "startup": "i18",
+      "onBlock": "-13",
+      "onHit": "+8",
+      "counterHit": "+59a",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Counter Hit Launcher"
+      ],
+      "purpose": "This move is what makes Bryan's mid-range game so scary. A long range mid CH launcher, -13 on block, but it has extreme pushback, which makes it safe.",
+      "tip": "This move is what makes Bryan's mid-range game so scary. A long range mid CH launcher, -13 on block, but it has extreme pushback, which makes it safe.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-13",
+      "name": "Jet Uppercut",
+      "notation": "f,n,b+2",
+      "hitLevel": "h",
+      "startup": "i14~15",
+      "onBlock": "-7",
+      "onHit": "+43a (+33)",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Tornado",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Bryan's i14 launcher. Great whiff punish after a successful sidestep or backdash, and is one of the few i14 launchers in the game.",
+      "tip": "Bryan's i14 launcher. Great whiff punish after a successful sidestep or backdash, and is one of the few i14 launchers in the game.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "bryan-km-14",
+      "name": "Anaconda Assassin",
+      "notation": "uf+1+2",
+      "hitLevel": "t",
+      "startup": "i12",
+      "onBlock": "-6",
+      "onHit": "-5d",
+      "counterHit": null,
+      "damage": 40,
+      "damageText": "40",
+      "properties": [
+        "Floor Break",
+        "Safe"
+      ],
+      "purpose": "Bryan's main command throw. Can be used to break the floor, or trigger floor blast on certain stages.",
+      "tip": "Bryan's main command throw. Can be used to break the floor, or trigger floor blast on certain stages.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,4",
+      "name": "1,4",
+      "damage": 19,
+      "damageText": "5, 14",
+      "notes": "your go-to 10f punisher · h, h · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "2,3",
+      "name": "PK Combination",
+      "damage": 24,
+      "damageText": "10, 14",
+      "notes": "more + and does more damage, but has poor range and pushes them back very far. · h, m · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "4,1",
+      "name": "Viper Bite",
+      "damage": 30,
+      "damageText": "15, 15",
+      "notes": "Transition to backsway with B · h, h · Hit +7",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "uf+2,2,2,3",
+      "name": "Bloody War",
+      "damage": 34,
+      "damageText": "6, 4, 4, 20",
+      "notes": "Use snake eyes version if you have it · m, m, m, m · Hit +30a (+12)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+2,1",
+      "name": "Blackout Combo",
+      "damage": 23,
+      "damageText": "12, 11",
+      "notes": "m, h · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "f,b+2",
+      "name": "f,b+2",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Launch",
+      "verifiedSource": null
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "f+2,1,4",
+      "name": "Right Left > Spin Kick > Snake Eyes",
+      "damage": 42,
+      "damageText": "10, 12, 20",
+      "notes": "m, m, m · Hit +3a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "FC d+1",
+      "name": "FC d+1",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Castigo crouching i10",
+      "verifiedSource": null
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Toe Smash",
+      "damage": 16,
+      "damageText": "16",
+      "notes": "m · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "crouching",
+      "notation": "ws+3",
+      "name": "High Knee Kick",
+      "damage": 17,
+      "damageText": "17",
+      "notes": "m · Hit +4",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "FC df+2,1",
+      "name": "FC df+2,1",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Castigo crouching i13",
+      "verifiedSource": null
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "ws+1",
+      "name": "Left Upper",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "m · Hit +35a (+25)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 19,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Fisherman's Slam",
+      "damage": 30,
+      "damageText": "10,20",
+      "notes": "Time F+2 during hit to gain blue spark · m,t · Hit +50a",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "bryan-beg-1",
+      "name": "Beginner Staple · f,b+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "f,b+2",
+      "fullNotation": "F,B+2 > f+1+2, > d+3+4,2 > dash b+3~f+21",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "F,B+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "f+1+2,",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+3+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash b+3~f+21",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde f,b+2.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-beg-2",
+      "name": "Beginner Staple · ws+1",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ws+1",
+      "fullNotation": "ws+1, > d+3+4,2 > dash b+3~f+21",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+1,",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "d+3+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash b+3~f+21",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde WS 1.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-beg-3",
+      "name": "Beginner Staple · f+3",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "f+3",
+      "fullNotation": "f+3 > db+2, > d+3+4,2 > dash b+3~f+21",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "db+2,",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+3+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash b+3~f+21",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH f3.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-beg-4",
+      "name": "Beginner Staple · 3+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "3+4",
+      "fullNotation": "3+4 > dash db+2 > 1 > b+3~f+24 > dash b+3~f+21",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "dash db+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+3~f+24",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash b+3~f+21",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH 3+4.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-opt-1",
+      "name": "Community BnB · f,b+2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "f,b+2",
+      "fullNotation": "F,B+2 > Dash iWS3,4 > b+21~f+24, > dash b+3~f+21",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "F,B+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "Dash iWS3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+21~f+24,",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash b+3~f+21",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde f,b+2.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-opt-2",
+      "name": "Community BnB · ws+1",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "ws+1",
+      "fullNotation": "ws+1, > iWS3,4 > b+21~f+24, > dash b+3~f+21",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+1,",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "iWS3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+21~f+24,",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash b+3~f+21",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde WS 1.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-opt-3",
+      "name": "Community BnB · qcb+1",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "qcb+1",
+      "fullNotation": "qcb+1, > Dash b+2,4 > Dash 1, > b+21,f+24",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "qcb+1,",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "Dash b+2,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "Dash 1,",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+21,f+24",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH qcb+1.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-opt-4",
+      "name": "Community BnB · f+3",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "f+3",
+      "fullNotation": "f+3 > SSR iWS3,4 > Dash 1 > b+3~f+24, > Dash b+3~f+21",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "SSR iWS3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "Dash 1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "b+3~f+24,",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "Dash b+3~f+21",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH f+3.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-opt-5",
+      "name": "Community BnB · b+1",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "b+1",
+      "fullNotation": "b+1 > b+2~f+4, > b+21,f+24 > dash b+3~f+21",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "b+2~f+4,",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "b+21,f+24",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash b+3~f+21",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH b+1.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "1+2,1",
+      "fullNotation": "1+2,1 > uf+2,2,2,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "1+2,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "uf+2,2,2,3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "uf+3+4, 1+2,1",
+      "fullNotation": "uf+3+4, 1+2,1 > uf+2,2,2,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "uf+3+4, 1+2,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "uf+2,2,2,3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-mini-1",
+      "name": "Mini-Combo · qcb+2,4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "qcb+2,4",
+      "fullNotation": "qcb+2,4 > qcb+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "qcb+2,4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcb+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar qcb+2,4 | CH qcb+3 | f,f+4.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    },
+    {
+      "id": "bryan-mini-2",
+      "name": "Mini-Combo · qcb+1",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "qcb+1",
+      "fullNotation": "qcb+1 > qcb+4 > or > qcf+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "qcb+1",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcb+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "or",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar qcb+1.",
+      "source": "TekkenDocs Guide v2.04 (Ty)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "bryan-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,4)",
+      "notation": "1,4",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Bryan Fury: 1,4 (i10, 5, 14 dmg). your go-to 10f punisher · h, h · Hit +4.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 19
+    },
+    {
+      "id": "bryan-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, +1 en bloque, 5 dmg). Bryan's jab has excellent range, but a poor hitbox. His jab is a key part of his keepout and offensive game due to the extensions.",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Bryan's jab has excellent range, but a poor hitbox. His jab is a key part of his keepout and offensive game due to the extensions. \"1,2,1\" is natural on counter",
+      "expectedDamage": 5
+    },
+    {
+      "id": "bryan-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (4,1)",
+      "notation": "4,1",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Bryan Fury: 4,1 (i12, 15, 15 dmg). Transition to backsway with B · h, h · Hit +7.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 30
+    },
+    {
+      "id": "bryan-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (FC d+1)",
+      "notation": "FC d+1",
+      "targetReps": 3,
+      "explanation": "While Standing real: FC d+1 (i10, - dmg). Castigo crouching i10.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+    },
+    {
+      "id": "bryan-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Requiem (SLS.1+2)",
+      "notation": "SLS.1+2",
+      "targetReps": 3,
+      "explanation": "SLS.1+2 (m, i15~16, -9 en bloque, 23 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "In heat, you permanently have your snake eyes install, and can do snake eyes moves several times in a row. However, each snake eyes move will drain your heat bar slightly",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 23
+    },
+    {
+      "id": "bryan-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · f,b+2",
+      "notation": "F,B+2 > f+1+2, > d+3+4,2 > dash b+3~f+21",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v2.04 (Ty)): F,B+2 > f+1+2, > d+3+4,2 > dash b+3~f+21.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde f,b+2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "bryan-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "1+2,1 > uf+2,2,2,3",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v2.04 (Ty)): 1+2,1 > uf+2,2,2,3.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

@@ -1,0 +1,1112 @@
+{
+  "id": "reina",
+  "name": "Reina",
+  "portraitUrl": "/fighters/reina.webp",
+  "archetype": "High-Speed Mishima Rushdown / Sentai Stance",
+  "difficulty": "Execution Heavy",
+  "accentColor": "#a855f7",
+  "summary": "Reina is a character who offers you access to all aspects of what a Tekken Character can have. With one of the larger movesets in the roster, she offers something for all skill levels and playstyle preferences.",
+  "guideSource": "TekkenDocs Community Guide (v3.01.01)",
+  "guideAuthor": "Heavenly",
+  "guideVersion": "3.01.01",
+  "guideUpdated": "",
+  "strengths": [
+    "Excellent space control, with fast-paced long-range tools",
+    "Well-rounded kit, giving Reina a lot of answers for many situations",
+    "Strong mixup/stance game, giving her high momentum capabilities and rushdown potential.",
+    "High damage output, and great combo versatility."
+  ],
+  "weaknesses": [
+    "Very linear, notoriously having most of her moveset be stepped/walked to the left",
+    "Very high risk, forcing her to potentially die for a lot of mistakes for minimal reward",
+    "Considerably weaker Mishima tools that don't knockdown on normal hit or give the same frame advantage (examples: \"1,1,2\" and hellsweep doesn't knock down, also \"f4\" is +2 on block rather than the normal +4)"
+  ],
+  "heatTips": [
+    "Like other Mishimas, she has auto just-frames for Electrics, but spends heat if done incorrectly",
+    "She gets mid extensions from unsafe strings to make them safe, such as \"H 3,4,4\" and \"H 3+4,4,4\"",
+    "She gets access to a parry in WRA stance in heat, parries all non-weapon mids and highs, but she is unable to auto-parry weapons and aerial moves"
+  ],
+  "frameTraps": [
+    {
+      "starter": "f+4",
+      "trap": "1+2"
+    },
+    {
+      "starter": "wr+4 into WRA Stance",
+      "trap": "WRA 2"
+    },
+    {
+      "starter": "Sen3",
+      "trap": "1,1,2"
+    }
+  ],
+  "gameplan": [
+    "Reina is a character who offers you access to all aspects of what a Tekken Character can have. With one of the larger movesets in the roster, she offers something for all skill levels and playstyle preferences.",
+    "Heat System: Like other Mishimas, she has auto just-frames for Electrics, but spends heat if done incorrectly",
+    "Excellent space control, with fast-paced long-range tools"
+  ],
+  "keyMoves": [
+    {
+      "id": "reina-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Reina has the standard Mishima 'flash punch combo' with \"1,1,2\". Natural 3-hit i10 jab string that is also hit-confirmable and goes into her sentai mix for more momentum",
+      "tip": "Reina has the standard Mishima 'flash punch combo' with \"1,1,2\". Natural 3-hit i10 jab string that is also hit-confirmable and goes into her sentai mix for more momentum",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-2",
+      "name": "Sentotsu",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-3",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 8,
+      "damageText": "8",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Reina's df+1 is her standard mid check. Unlike other Mishima characters, Reina is privileged to have a \"standard\" df+1.",
+      "tip": "Reina's df+1 is her standard mid check. Unlike other Mishima characters, Reina is privileged to have a \"standard\" df+1. -3 on block, with extensions to cover people who press into it. She has \"Df+1,1\", which is a high extension from df1 (-4 on block).",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-3",
+      "name": "Electric Wind God Fist",
+      "notation": "f,n,d,df:2",
+      "hitLevel": "h",
+      "startup": "i11~12 (~i13)",
+      "onBlock": "+5",
+      "onHit": "+35a (+25)",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "The god launcher of the game. +5 on block, launcher, hard to whiff punish, and launches on normal hit. Leads to some of the most insane damage output in the game.",
+      "tip": "The god launcher of the game. +5 on block, launcher, hard to whiff punish, and launches on normal hit. Leads to some of the most insane damage output in the game. Amazing for whiff punishing, good tracking, delayable, literally the best move in Tekken.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-4",
+      "name": "Electric War God Kick",
+      "notation": "f,n,d,df:3",
+      "hitLevel": "M",
+      "startup": "i15~17",
+      "onBlock": "-9",
+      "onHit": "+13a (-4)",
+      "counterHit": "+23a (+17)",
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Chip Damage",
+        "Safe",
+        "Launcher",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Reina has a unique mid from crouch dash. It's -9 on block, CH launches, pancake flips on normal hit, wallsplats, and delayable.",
+      "tip": "Reina has a unique mid from crouch dash. It's -9 on block, CH launches, pancake flips on normal hit, wallsplats, and delayable.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-5",
+      "name": "WGS.df+4",
+      "notation": "WGS.df+4",
+      "hitLevel": "L",
+      "startup": "i16",
+      "onBlock": "-23",
+      "onHit": "+2c",
+      "counterHit": null,
+      "damage": 6,
+      "damageText": "6/8",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "Like the rest of her Mishima family, Reina's hellsweep is THE low to use if you want someone to consider ducking against her.",
+      "tip": "Like the rest of her Mishima family, Reina's hellsweep is THE low to use if you want someone to consider ducking against her. Unlike the rest of the Mishimas, her hellsweep does not knockdown, but her hellsweep gives WRA mix if you hold down after.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-6",
+      "name": "Raiden",
+      "notation": "f,f+2",
+      "hitLevel": "m",
+      "startup": "i12",
+      "onBlock": "-9",
+      "onHit": "+2",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Plus on block, i12 (i13 is the fastest it can come out in neutral) range 4 poke that gives SEN mix on block and confirms into \"SEN 3\" or \"SEN 2\" on hit.",
+      "tip": "Plus on block, i12 (i13 is the fastest it can come out in neutral) range 4 poke that gives SEN mix on block and confirms into \"SEN 3\" or \"SEN 2\" on hit. Delayable and almost impossible to step unless the opponent steps at the same time as the move comes out.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-8",
+      "name": "db+4 | db+4,1+2",
+      "notation": "db+4",
+      "hitLevel": "L",
+      "startup": "i16",
+      "onBlock": "-13",
+      "onHit": "-2",
+      "counterHit": "+2",
+      "damage": 7,
+      "damageText": "7",
+      "properties": [],
+      "purpose": "This low is a -13 on block and -2 on hit with a mid extension that is natural on CH. The purpose of this low is to use this fast i16 poke to annoy the opponent into taking…",
+      "tip": "This low is a -13 on block and -2 on hit with a mid extension that is natural on CH. The purpose of this low is to use this fast i16 poke to annoy the opponent into taking their +2, which Reina can move around with her only being -2, and she also has the mid…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-10",
+      "name": "Kamadhatu Splits Kick",
+      "notation": "f+4",
+      "hitLevel": "m",
+      "startup": "i19~20",
+      "onBlock": "+2c",
+      "onHit": "+5c",
+      "counterHit": "+29d",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Spike",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "This move is amazing for lockdown, pressuring, and has pretty good range. Reina's F+4 is +2, while Kaz/Heihachi version of the same move is +4.",
+      "tip": "This move is amazing for lockdown, pressuring, and has pretty good range. Reina's F+4 is +2, while Kaz/Heihachi version of the same move is +4. But Reina's F+4 forces crouch like the others, and hers has 2 different confirms on crouching opponents and a CH…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-11",
+      "name": "Tecchuu-ate",
+      "notation": "d+2",
+      "hitLevel": "m",
+      "startup": "i15",
+      "onBlock": "+0c",
+      "onHit": "+3c",
+      "counterHit": "+33d",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Spike",
+        "Safe"
+      ],
+      "purpose": "i15, neutral on block mid that forces the opponent into crouch. CH confirms into EWGK or \"D4,1\" while the opponent is grounded.",
+      "tip": "i15, neutral on block mid that forces the opponent into crouch. CH confirms into EWGK or \"D4,1\" while the opponent is grounded. This move got its CH animation changed in S3, so it also triggers floorblast/floorbreak now.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-12",
+      "name": "Queen Bee Stinger",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-12",
+      "onHit": "+30a (+20)",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "Launcher"
+      ],
+      "purpose": "Reina also has the luxury of being the only Mishima with a normal hit launching DF+2. She does have some drawbacks to having this though, she cannot launch crouching…",
+      "tip": "Reina also has the luxury of being the only Mishima with a normal hit launching DF+2. She does have some drawbacks to having this though, she cannot launch crouching opponents even though the move is unsafe (-12), and it scales relatively hard.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-13",
+      "name": "Sin Smiter",
+      "notation": "b+2",
+      "hitLevel": "m",
+      "startup": "i16~17",
+      "onBlock": "-9",
+      "onHit": "+3",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Homing",
+        "Safe"
+      ],
+      "purpose": "B+2 is Reina's go-to homing move. It's -9 on block and +3 on hit, but doesn't have any other properties besides being a homing move.",
+      "tip": "B+2 is Reina's go-to homing move. It's -9 on block and +3 on hit, but doesn't have any other properties besides being a homing move. Still, it is a very good move and very essential to her gameplay due to a lot of her moves being linear or not covering SSL in…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-14",
+      "name": "Senjo-zuki",
+      "notation": "3,2",
+      "hitLevel": "h, h",
+      "startup": "i18~19, i20",
+      "onBlock": "-9",
+      "onHit": "+8",
+      "counterHit": "+66a (+50)",
+      "damage": 28,
+      "damageText": "12, 16",
+      "properties": [
+        "Tornado",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Reina has another homing move, good to stop mash and, in certain situations, evade highs and CH launch.",
+      "tip": "Reina has another homing move, good to stop mash and, in certain situations, evade highs and CH launch. 3,2 is her safe high-high string that is -9 on block and gives her +8 on hit. It also high-crushes and launches if you CH on the first hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-15",
+      "name": "df+4 | df+4,2 | df+4,2,3",
+      "notation": "df+4",
+      "hitLevel": "m",
+      "startup": "i15",
+      "onBlock": "-4",
+      "onHit": "+7",
+      "counterHit": null,
+      "damage": 14,
+      "damageText": "14",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Reina's DF4 has decent range, -4 on block as well, giving her a mindgame attached to it. DF4,2 is natural on hit, giving Reina +6 in neutral.",
+      "tip": "Reina's DF4 has decent range, -4 on block as well, giving her a mindgame attached to it. DF4,2 is natural on hit, giving Reina +6 in neutral. She can also go into WRA by holding down, giving her +8.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "reina-km-16",
+      "name": "f+2 | f+2,3",
+      "notation": "f+2",
+      "hitLevel": "h",
+      "startup": "i13",
+      "onBlock": "-9",
+      "onHit": "-3",
+      "counterHit": null,
+      "damage": 8,
+      "damageText": "8",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Similarly to \"df4\", Reina's F2 has multiple mindgames attached to it and its extensions. While additionally being her long-range i13 punish for moves with pushback that her…",
+      "tip": "Similarly to \"df4\", Reina's F2 has multiple mindgames attached to it and its extensions. While additionally being her long-range i13 punish for moves with pushback that her df1 wouldn't be able to reach, her F2 can also go into Unsoku (UNS) by holding down…",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,1,2",
+      "name": "Flash Punch Combo",
+      "damage": 23,
+      "damageText": "5, 6, 12",
+      "notes": "1,1,2 can enter SEN stance, and if cancelled near the wall, it gives a free +14 stagger. 1,2,2 is mainly used for max damage from standing i10 · h, h, m · Hit +11",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "2,2,1",
+      "name": "Ganzan Basara",
+      "damage": 30,
+      "damageText": "5, 5, 20",
+      "notes": "Can be hit confirmed and leads to a wall splat. Can also go into different extensions from 2,2, which can lead to various mind games · h, h, m · Hit +12a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+1,2",
+      "name": "Muso Basara",
+      "damage": 28,
+      "damageText": "8, 20",
+      "notes": "DF1,2 for heat, F2,3 for long reach, and SEN mix · m, m · Hit +12a",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "EWGF | 2~1",
+      "name": "EWGF | 2~1",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "2~1 also confirms into EWGK on hit if you do this punish properly",
+      "verifiedSource": null
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "EWGF | df+2",
+      "name": "EWGF | df+2",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Castigo standing i15",
+      "verifiedSource": null
+    },
+    {
+      "frames": 17,
+      "stance": "standing",
+      "notation": "uf+4",
+      "name": "Silver Gleam",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "m · Hit +70a (+54)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4,4",
+      "name": "Seven Seas Splits Kick",
+      "damage": 25,
+      "damageText": "10, 15",
+      "notes": "Hold down to enter HW stance · m, m · Hit -1c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1",
+      "name": "Jewel Snatcher",
+      "damage": 12,
+      "damageText": "12",
+      "notes": "Automatically goes into SEN on hit, and you can choose to use \"SEN 3\" to heat engage or \"SEN 2\" for WRA mix if you hold down · m · Hit +13 SEN",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "ws+3+4",
+      "name": "Hen Gyakujo-geri",
+      "damage": 14,
+      "damageText": "14",
+      "notes": "Very short reach, gives free +14 move · m · Hit +14",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "FC df+4",
+      "name": "FC df+4",
+      "damage": 0,
+      "damageText": "-",
+      "notes": "Launch punish for lows",
+      "verifiedSource": null
+    }
+  ],
+  "combos": [
+    {
+      "id": "reina-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > ff+2f > - > Sen3 > - > df+2 > - > df+1 > - > f+2,3f > - > Sen1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ff+2f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "Sen3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "f+2,3f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 11",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "Sen1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde df+2 | CH b+4.",
+      "source": "TekkenDocs Guide v3.01.01 (Heavenly)"
+    },
+    {
+      "id": "reina-beg-2",
+      "name": "Beginner Staple · Low Parry",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "Low Parry",
+      "fullNotation": "Low Parry > ff+2f > - > SEN3 > - > df+2 > - > df+1 > - > f+2,3f > - > SEN1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Low Parry",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ff+2f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "SEN3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "f+2,3f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 11",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "SEN1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde Low Parry .",
+      "source": "TekkenDocs Guide v3.01.01 (Heavenly)"
+    },
+    {
+      "id": "reina-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > F+2,3f > - > Sen1+2 > - > T! > - > WRA3,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "F+2,3f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "Sen1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 7",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "WRA3,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde DF2.",
+      "source": "TekkenDocs Guide v3.01.01 (Heavenly)"
+    },
+    {
+      "id": "reina-opt-2",
+      "name": "Community BnB · b+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "b+4",
+      "fullNotation": "b+4 > wr+4 > - > f+2,3f > - > Sen1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "wr+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2,3f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "Sen1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH b+4.",
+      "source": "TekkenDocs Guide v3.01.01 (Heavenly)"
+    },
+    {
+      "id": "reina-opt-3",
+      "name": "Community BnB · Fn3",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "Fn3",
+      "fullNotation": "Fn3 > ff+2f > - > Sen3 > - > df+2 > - > df+1,f > - > Sen1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Fn3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ff+2f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "Sen3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "df+1,f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "-",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "Sen1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde Fn3.",
+      "source": "TekkenDocs Guide v3.01.01 (Heavenly)"
+    },
+    {
+      "id": "reina-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "1",
+      "fullNotation": "1 > d+4,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "d+4,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (Heavenly)"
+    },
+    {
+      "id": "reina-wall-3",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "WRA",
+      "fullNotation": "WRA > 4,2,2,qcf+1+2 > (Whenever > in > WRA > stance)",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "WRA",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "4,2,2,qcf+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "(Whenever",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 4",
+          "notation": "in",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 5",
+          "notation": "WRA",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 6",
+          "notation": "stance)",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.01.01 (Heavenly)"
+    },
+    {
+      "id": "reina-mini-1",
+      "name": "Mini-Combo · F+4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "F+4",
+      "fullNotation": "F+4 > df+1+2 > | > ff+2,SEN3 > | > 1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "F+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "ff+2,SEN3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar F+4 (On Crouching Opp) | WS+2 CH.",
+      "source": "TekkenDocs Guide v3.01.01 (Heavenly)"
+    },
+    {
+      "id": "reina-mini-2",
+      "name": "Mini-Combo · d+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "d+2",
+      "fullNotation": "d+2 > Micro > dash > d+4,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "d+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "Micro",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "d+4,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar D2 (counter hit).",
+      "source": "TekkenDocs Guide v3.01.01 (Heavenly)"
+    },
+    {
+      "id": "reina-mini-3",
+      "name": "Mini-Combo · UNS 2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "UNS 2",
+      "fullNotation": "UNS 2 > ff+2 - > SEN3 | 2~1 - > d+4,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "UNS 2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ff+2 -",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "SEN3 | 2~1 -",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "d+4,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar UNS 2 (counter hit).",
+      "source": "TekkenDocs Guide v3.01.01 (Heavenly)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "reina-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,1,2)",
+      "notation": "1,1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Reina: 1,1,2 (i10, 5, 6, 12 dmg). 1,1,2 can enter SEN stance, and if cancelled near the wall, it gives a free +14 stagger. 1,2,2 is mainly used for max damage from standing i10 · h, h, m · Hit +11.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 23
+    },
+    {
+      "id": "reina-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, +1 en bloque, 5 dmg). Reina has the standard Mishima 'flash punch combo' with \"1,1,2\". Natural 3-hit i10 jab string that is also hit-confirmable and goes into her sentai mix for more momentum",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Reina has the standard Mishima 'flash punch combo' with \"1,1,2\". Natural 3-hit i10 jab string that is also hit-confirmable and goes into her sentai mix for more",
+      "expectedDamage": 5
+    },
+    {
+      "id": "reina-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (2,2,1)",
+      "notation": "2,2,1",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Reina: 2,2,1 (i12, 5, 5, 20 dmg). Can be hit confirmed and leads to a wall splat. Can also go into different extensions from 2,2, which can lead to various mind games · h, h, m · Hit +12a.",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 30
+    },
+    {
+      "id": "reina-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4,4)",
+      "notation": "ws+4,4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4,4 (i11, 10, 15 dmg). Hold down to enter HW stance · m, m · Hit -1c.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 25
+    },
+    {
+      "id": "reina-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Muso Basara (df+1,2)",
+      "notation": "df+1,2",
+      "targetReps": 3,
+      "explanation": "df+1,2 (m, m, i13~14, i22~23, -14 en bloque, 8, 20 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Like other Mishimas, she has auto just-frames for Electrics, but spends heat if done incorrectly",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 28
+    },
+    {
+      "id": "reina-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > ff+2f > - > Sen3 > - > df+2 > - > df+1 > - > f+2,3f > - > Sen1,2",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.01.01 (Heavenly)): df+2 > ff+2f > - > Sen3 > - > df+2 > - > df+1 > - > f+2,3f > - > Sen1,2.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde df+2 | CH b+4.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "reina-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "1 > d+4,1",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.01.01 (Heavenly)): 1 > d+4,1.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

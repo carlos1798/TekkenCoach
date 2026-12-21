@@ -1,0 +1,1108 @@
+{
+  "id": "devil-jin",
+  "name": "Devil Jin",
+  "portraitUrl": "/fighters/devil-jin.webp",
+  "archetype": "Mishima Vortex / Evasive Panic & Heat",
+  "difficulty": "Execution Heavy",
+  "accentColor": "#991b1b",
+  "summary": "Devil Jin is a high-risk, high-reward character that shines with calculated aggression, and he’s the kind of character whose strength grows with the player's fundamentals. He still carries over the classic Mishima-style tools like the Electric Wind God Fist (EWGF) \"f,n,d,df:2\", wavedashing, and hellsweep…",
+  "guideSource": "TekkenDocs Community Guide (v2.03.00)",
+  "guideAuthor": "Vermilion",
+  "guideVersion": "2.03.00",
+  "guideUpdated": "2025-07-23",
+  "strengths": [
+    "High-reward fundamentals-based gameplay that feels extremely satisfying once mastered",
+    "Versatile Mishima toolkit that enables zoning, rushdown, and strong 50/50 mix-ups",
+    "Has some of the best whiff punishing tools in the game with \"u/f+1\", EWGF (\"f,n,d,df:2\"), and even \"WS+2\"",
+    "Extremely strong block punishment that can lead to knockdowns, combos, wall splats or heavy frame advantage (\"1,1,2\", \"b+1,2\", \"b+2,3\", \"ws+2\", \"ws+4,4\")",
+    "Has a complete throw game requiring 1, 2, and 1+2 breaks from the opponent using his special grabs"
+  ],
+  "weaknesses": [
+    "Weak tracking",
+    "Easily overwhelmed by continuous rushdown and oppressive offense",
+    "Can struggle to open up the opponent's defense without overextending or resorting to unsafe options",
+    "High fundamental and execution requirement. Especially in tournaments where heightened composure is crucial"
+  ],
+  "heatTips": [
+    "Devil Jin gains access to enhanced versions of some of his moves, and all his wind godfist inputs automatically become the EWGF version.",
+    "\"H.uf+3+4,1+2\" is good for whiff punishing and catching people ducking.",
+    "\"H.b,f+2,1,4,1+2\" and \"H.4~3,1+2\" are primarily used as enders in combos for additional damage."
+  ],
+  "frameTraps": [
+    {
+      "starter": "1",
+      "trap": "1,1,2"
+    },
+    {
+      "starter": "df+1 on hit",
+      "trap": "df+2"
+    },
+    {
+      "starter": "b+1+2",
+      "trap": "df+1"
+    },
+    {
+      "starter": "db+2 on hit",
+      "trap": "ws+4 | ws+1"
+    }
+  ],
+  "gameplan": [
+    "Devil Jin is a high-risk, high-reward character that shines with calculated aggression, and he’s the kind of character whose strength grows with the player's fundamentals.",
+    "Heat System: Devil Jin gains access to enhanced versions of some of his moves, and all his wind godfist inputs automatically become the EWGF version.",
+    "High-reward fundamentals-based gameplay that feels extremely satisfying once mastered"
+  ],
+  "keyMoves": [
+    {
+      "id": "devil-jin-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "The standard generic jab is often overlooked by Mishima players in favor of \"1,1,2\", but it remains a low-risk utility tool that's excellent for starting offense or relieving…",
+      "tip": "The standard generic jab is often overlooked by Mishima players in favor of \"1,1,2\", but it remains a low-risk utility tool that's excellent for starting offense or relieving pressure.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-2",
+      "name": "Flash Claw Combo",
+      "notation": "1,1,2",
+      "hitLevel": "h, h, m",
+      "startup": "i10, ,i13~14",
+      "onBlock": "-17",
+      "onHit": "+18a (+13)",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "5, 6, 14",
+      "properties": [
+        "Launcher"
+      ],
+      "purpose": "Primarily used as a punisher, Devil Jin's \"1,1,2\" can also serve as a way to set up offense. It can function similarly to the standard \"1\" jab but comes with a bit more risk…",
+      "tip": "Primarily used as a punisher, Devil Jin's \"1,1,2\" can also serve as a way to set up offense. It can function similarly to the standard \"1\" jab but comes with a bit more risk, as both the first and second punches are high attacks and lack strong tracking.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-3",
+      "name": "Aratama Strike",
+      "notation": "b+1+2",
+      "hitLevel": "m",
+      "startup": "i20~21",
+      "onBlock": "+3c",
+      "onHit": "+7c",
+      "counterHit": "+24d",
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Spike",
+        "Chip Damage",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Buffed in patch v2.00.01 to be +3 on block (previously -1), \"b+1+2\" is now one of Devil Jin’s few reliable tools for maintaining safe pressure up close, though it does have a…",
+      "tip": "Buffed in patch v2.00.01 to be +3 on block (previously -1), \"b+1+2\" is now one of Devil Jin’s few reliable tools for maintaining safe pressure up close, though it does have a slow startup.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-4",
+      "name": "Electric Wind God Fist",
+      "notation": "f,n,d,df:2",
+      "hitLevel": "h",
+      "startup": "i11~12 (i14+)",
+      "onBlock": "+5",
+      "onHit": "+39a (+29)",
+      "counterHit": null,
+      "damage": 23,
+      "damageText": "23",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "One of the best keepout and whiff-punish tools in the game, the Electric Wind God Fist (EWGF). Designed to hit at range 2, but can clip opponents from even further away if…",
+      "tip": "One of the best keepout and whiff-punish tools in the game, the Electric Wind God Fist (EWGF). Designed to hit at range 2, but can clip opponents from even further away if they whiff and extend their hurtbox.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-5",
+      "name": "Demon's Paw",
+      "notation": "f,f+2",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-8",
+      "onHit": "+15a (+6)",
+      "counterHit": null,
+      "damage": 24,
+      "damageText": "24",
+      "properties": [
+        "Heat Engager",
+        "Chip Damage",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "A quick, safe and accessible mid approach tool that knocks down, wall splats/blasts, balcony breaks, and can catch careless movement.",
+      "tip": "A quick, safe and accessible mid approach tool that knocks down, wall splats/blasts, balcony breaks, and can catch careless movement. On block at tip range, it sets up a space trap that can bait whiffs for an EWGF punish.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-6",
+      "name": "b,f+2",
+      "notation": "b,f+2",
+      "hitLevel": "m",
+      "startup": "i15~17",
+      "onBlock": "-9",
+      "onHit": "-1",
+      "counterHit": null,
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "The \"b,f+2\" string has decent tracking to both sides and good range relative to its animation and input.",
+      "tip": "The \"b,f+2\" string has decent tracking to both sides and good range relative to its animation and input. It's useful as a safe mid-check or control move to buy some breathing room, mainly due to the threat of the second hit.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-7",
+      "name": "Wraith Kick",
+      "notation": "uf+4",
+      "hitLevel": "m",
+      "startup": "i18",
+      "onBlock": "-8",
+      "onHit": "+11",
+      "counterHit": null,
+      "damage": 21,
+      "damageText": "21",
+      "properties": [
+        "Heat Engager",
+        "Low Crush",
+        "Safe"
+      ],
+      "purpose": "This move is mainly used as a quick, safe mid that low crushes, wall splats/blasts, and balcony breaks, while also serving as an alternative way to enter Heat.",
+      "tip": "This move is mainly used as a quick, safe mid that low crushes, wall splats/blasts, and balcony breaks, while also serving as an alternative way to enter Heat.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-8",
+      "name": "Spinning Demon Hellfire Beam",
+      "notation": "f,n,d,df+4,1+2",
+      "hitLevel": "L, SM",
+      "startup": "i16, i29~40",
+      "onBlock": "-",
+      "onHit": "+58a (+42)",
+      "counterHit": null,
+      "damage": 30,
+      "damageText": "7, 14 (9)",
+      "properties": [
+        "Tornado",
+        "Launcher"
+      ],
+      "purpose": "The Hellsweep is the main reason opponents feel pressured to crouch, it's basically unseeable and represents a constant launch threat, even when it's not used.",
+      "tip": "The Hellsweep is the main reason opponents feel pressured to crouch, it's basically unseeable and represents a constant launch threat, even when it's not used. The fear of it alone is often enough to force crouch behavior, making it a powerful mental tool.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-9",
+      "name": "Demon Steel Pedal",
+      "notation": "b+4",
+      "hitLevel": "M",
+      "startup": "i17~18",
+      "onBlock": "-8",
+      "onHit": "+6",
+      "counterHit": "+30a (+24)",
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Devil Jin’s best counter-hit tool that leads to a full combo is a safe mid that also hits grounded, making it a strong option for oki setups that flow directly into wavedash…",
+      "tip": "Devil Jin’s best counter-hit tool that leads to a full combo is a safe mid that also hits grounded, making it a strong option for oki setups that flow directly into wavedash pressure due to the oki flip it provides.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-10",
+      "name": "Bloody Glaive",
+      "notation": "df+2",
+      "hitLevel": "m",
+      "startup": "i15",
+      "onBlock": "-9",
+      "onHit": "+6",
+      "counterHit": "+9",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Devil Jin’s next best counter-hit tool after \"b+4\" is \"d/f+2\". It’s a safe-on-block mid that guarantees a follow-up \"MCR.2,2\" into a free \"b+4\" on counter-hit, making it a…",
+      "tip": "Devil Jin’s next best counter-hit tool after \"b+4\" is \"d/f+2\". It’s a safe-on-block mid that guarantees a follow-up \"MCR.2,2\" into a free \"b+4\" on counter-hit, making it a strong option in scrambles thanks to its relatively quick startup.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-11",
+      "name": "df+1",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i13",
+      "onBlock": "-6",
+      "onHit": "+5",
+      "counterHit": "+9",
+      "damage": 11,
+      "damageText": "11",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Be mindful when using \"d/f+1\", as it has poor range and no tracking to either side. While the full string \"d/f+1,2\" can be used as a quick whiff punish after a sidestep…",
+      "tip": "Be mindful when using \"d/f+1\", as it has poor range and no tracking to either side. While the full string \"d/f+1,2\" can be used as a quick whiff punish after a sidestep, neither of \"d/f+1\"’s follow-ups are reliable for standard offense, one is a duckable…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-12",
+      "name": "Malicious Mace",
+      "notation": "db+2",
+      "hitLevel": "L",
+      "startup": "i21~22",
+      "onBlock": "-13",
+      "onHit": "+3c",
+      "counterHit": "+26a",
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "Chip Damage",
+        "High Crush",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Primarily used as a high crush tool, this move offers good frame advantage on hit, leaving you and the opponent recovering crouch and has decent tracking.",
+      "tip": "Primarily used as a high crush tool, this move offers good frame advantage on hit, leaving you and the opponent recovering crouch and has decent tracking. On counterhit, it knocks down the opponent, allowing for a guaranteed \"b+4\" into wavedash pressure.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-13",
+      "name": "Infernal Shackle",
+      "notation": "uf+1",
+      "hitLevel": "h",
+      "startup": "i21~23",
+      "onBlock": "+11~+13 MCR",
+      "onHit": "+16~+18 MCR",
+      "counterHit": null,
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Chip Damage",
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Notoriously known as Devil Jin’s neutral skip tool, this move has excellent range and is most effective when used like an EWGF \"f,n,d,df:2\", either to catch careless movement…",
+      "tip": "Notoriously known as Devil Jin’s neutral skip tool, this move has excellent range and is most effective when used like an EWGF \"f,n,d,df:2\", either to catch careless movement or when the opponent overextends and forgets it's a threat.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "devil-jin-km-14",
+      "name": "Demon's Shaft",
+      "notation": "f,f+4",
+      "hitLevel": "m",
+      "startup": "i20~21",
+      "onBlock": "-6",
+      "onHit": "+16cg",
+      "counterHit": "+55a",
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Low Crush",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "A long-range, advancing, safe, counter-hit launching mid that knocks the opponent back on normal hit, giving heavy frame advantage.",
+      "tip": "A long-range, advancing, safe, counter-hit launching mid that knocks the opponent back on normal hit, giving heavy frame advantage. Its tracking is extremely poor, only connecting against sidesteps if the opponent extends their hurtbox by pressing a button.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,1,2",
+      "name": "Flash Claw Combo",
+      "damage": 25,
+      "damageText": "5, 6, 14",
+      "notes": "h, h, m · Hit +18a (+13)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "b+1,2",
+      "name": "Brimstone Strike",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "wall splats · h, m · Hit +23a (+13)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "df+1,2",
+      "name": "Dark Twin Lancer",
+      "damage": 31,
+      "damageText": "11, 20",
+      "notes": "wall splats · m, h · Hit +26a (+16)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "b+2,3",
+      "name": "Rakshasa's Fury",
+      "damage": 34,
+      "damageText": "11, 23",
+      "notes": "heat engager · h, m · Hit +8a (-1)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "d+3+4",
+      "name": "Double Lift Kicks",
+      "damage": 25,
+      "damageText": "5,20",
+      "notes": "launcher · m,m · Hit +30a (+20)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 10,
+      "stance": "crouching",
+      "notation": "db+1",
+      "name": "Crouch Jab",
+      "damage": 5,
+      "damageText": "5",
+      "notes": "sl · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4,4",
+      "name": "Wretched Heel",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "m, M · Hit +7c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "Solo Piston > Bloody Glaive",
+      "damage": 27,
+      "damageText": "12, 15",
+      "notes": "Can hold forward to transition into MCR but ws+4,4 is still preferred due to superior damage and frame advantage · m, m · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Alaya",
+      "damage": 20,
+      "damageText": "20",
+      "notes": "instant tornado launcher · m · Hit +72a (+56)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "devil-jin-beg-1",
+      "name": "Beginner Staple · EWGF",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "EWGF",
+      "fullNotation": "EWGF > u+1+2 > uf+1 > MCR.3 T! > uf+1 > MCR.4,2,1~uf",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "EWGF",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "MCR.3 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "uf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "MCR.4,2,1~uf",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde EWGF | SS+2.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-beg-2",
+      "name": "Beginner Staple · ws+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > deep dash > u+1+2 > 3,1 > b,f+2,1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "deep dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "3,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b,f+2,1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde ws+2 | MCR.3.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-beg-3",
+      "name": "Beginner Staple · Hellsweep",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "Hellsweep",
+      "fullNotation": "Hellsweep > dash > d+2 > ws+3~f > MCR.4,2,1~uf",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "Hellsweep",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "d+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "ws+3~f",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "MCR.4,2,1~uf",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde Hellsweep.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-beg-4",
+      "name": "Beginner Staple · b+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "b+4",
+      "fullNotation": "b+4 > df+1 > 2 > b+2,1 T! > dash > b,f+2,1,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "b+2,1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b,f+2,1,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde CH b+4 | f,f+4.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-opt-1",
+      "name": "Community BnB · EWGF",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "EWGF",
+      "fullNotation": "EWGF > u+1+2 > iWS+3~F > MCR.4,1 > dash > df+3,2,4~U > FLY2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "EWGF",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "iWS+3~F",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "MCR.4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "df+3,2,4~U",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "FLY2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde EWGF | SS+2.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-opt-2",
+      "name": "Community BnB · ws+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > deep dash > u+1+2 > iWS+3 > iWS+3 > iWS+3~F > MCR.4,2,1~uf",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "deep dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "u+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "iWS+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "iWS+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "iWS+3~F",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "MCR.4,2,1~uf",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde ws+2 | MCR.3.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-opt-4",
+      "name": "Community BnB · b+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "b+4",
+      "fullNotation": "b+4 > df+1 > 2 > iWS+3~F > MCR.4,1 > iWS+3~F > MCR.3 T! > dash > b+2,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "iWS+3~F",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "MCR.4,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "iWS+3~F",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "MCR.3 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 8",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+2,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde CH b+4 | f,f+4.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-opt-5",
+      "name": "Community BnB · d+3+4",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "d+3+4",
+      "fullNotation": "d+3+4 > 3,1,2 T! > uf+1 > MCR.4,2,1~U",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "d+3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "3,1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "MCR.4,2,1~U",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde d+3+4.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-wall-2",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "1,1",
+      "fullNotation": "1,1 > b+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "1,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "b+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "b,f+2,1,d+2 T!",
+      "fullNotation": "b,f+2,1,d+2 T! > b,f+1+2, 2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Tornado (T!)",
+          "notation": "b,f+2,1,d+2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "b,f+1+2, 2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-mini-1",
+      "name": "Mini-Combo · d",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "d",
+      "fullNotation": "d > b+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "d",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH d/b+2.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-mini-2",
+      "name": "Mini-Combo · ws+3",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "ws+3",
+      "fullNotation": "ws+3 > b+2,3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+2,3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH ws+3.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    },
+    {
+      "id": "devil-jin-mini-3",
+      "name": "Mini-Combo · b+1+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "b+1+2",
+      "fullNotation": "b+1+2 > b+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH b+1+2.",
+      "source": "TekkenDocs Guide v2.03.00 (Vermilion)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "devil-jin-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,1,2)",
+      "notation": "1,1,2",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Devil Jin: 1,1,2 (i10, 5, 6, 14 dmg). h, h, m · Hit +18a (+13).",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 25
+    },
+    {
+      "id": "devil-jin-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, +1 en bloque, 5 dmg). The standard generic jab is often overlooked by Mishima players in favor of \"1,1,2\", but it remains a low-risk utility tool that's excellent for starting offense or relieving…",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "The standard generic jab is often overlooked by Mishima players in favor of \"1,1,2\", but it remains a low-risk utility tool that's excellent for starting offens",
+      "expectedDamage": 5
+    },
+    {
+      "id": "devil-jin-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (b+1,2)",
+      "notation": "b+1,2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Devil Jin: b+1,2 (i12, 10, 20 dmg). wall splats · h, m · Hit +23a (+13).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 30
+    },
+    {
+      "id": "devil-jin-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i10 (db+1)",
+      "notation": "db+1",
+      "targetReps": 3,
+      "explanation": "While Standing real: db+1 (i10, 5 dmg). sl · Hit +6.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 5
+    },
+    {
+      "id": "devil-jin-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Demon's Paw (f,f+2)",
+      "notation": "f,f+2",
+      "targetReps": 3,
+      "explanation": "f,f+2 (m, i15~16, -8 en bloque, 24 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Devil Jin gains access to enhanced versions of some of his moves, and all his wind godfist inputs automatically become the EWGF version.",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 24
+    },
+    {
+      "id": "devil-jin-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · EWGF",
+      "notation": "EWGF > u+1+2 > uf+1 > MCR.3 T! > uf+1 > MCR.4,2,1~uf",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v2.03.00 (Vermilion)): EWGF > u+1+2 > uf+1 > MCR.3 T! > uf+1 > MCR.4,2,1~uf.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde EWGF | SS+2.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "devil-jin-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "1,1 > b+4",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v2.03.00 (Vermilion)): 1,1 > b+4.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}

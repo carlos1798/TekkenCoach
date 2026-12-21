@@ -1,0 +1,1099 @@
+{
+  "id": "alisa",
+  "name": "Alisa Bosconovitch",
+  "portraitUrl": "/fighters/alisa.webp",
+  "archetype": "Movement / Chainsaw Chip Pressure",
+  "difficulty": "Beginner Friendly",
+  "accentColor": "#ec4899",
+  "summary": "Alisa Bosconovitch is an extremely well-rounded and simple character who's all about frustrating the opponent into making mistakes and killing them.",
+  "guideSource": "TekkenDocs Community Guide (v3.00)",
+  "guideAuthor": "Nick RM",
+  "guideVersion": "3.00",
+  "guideUpdated": "2026-03-21",
+  "strengths": [
+    "Great Movement: With a top-class backdash and sidestep, hitting Alisa is extremely difficult.",
+    "Smothering Offense: Alisa has very versatile mixup stances with options on options, with solid lockdown. Moves like \"DES B2,1\" and \"DBT F1+2\" emphasize this.",
+    "Strong Keepout: Alisa can disrupt the opponent's pressure very easily with moves like \"B1+2\", \"2,3,3\", and Standing \"4\".",
+    "Low Risk: Alisa remains relatively safe on a lot of her best buttons, like \"FC 1+2\", \"DF2\", and \"UF2\"."
+  ],
+  "weaknesses": [
+    "Low Damage: She has to win more interactions in a round compared to most of the cast. You can really feel the lack of output vs high damage characters such as King or Jun.",
+    "No Oki: Almost nonexistent oki unless she's at the wall, in which she gets DES oki, which is just okay. She's just not a knockdown character.",
+    "Life Deficits: Hard to come back from large life deficits due to slow and predictable options, on top of the low damage/bad oki as mentioned earlier."
+  ],
+  "heatTips": [
+    "Alisa's heat system is all about her launching engagers and new ways to enter chainsaws. Those powerful engagers are \"F2,1\", \"UF+2\", and \"DES F2,1,2\", the latter of which is fully CH confirmable and can cancel into DBT after the first two hits (press 3 or 4), albeit at minus…"
+  ],
+  "frameTraps": [
+    {
+      "starter": "DES D+1",
+      "trap": "DES 1"
+    },
+    {
+      "starter": "DES f+1+2",
+      "trap": "DBT 1+2"
+    },
+    {
+      "starter": "wr+2",
+      "trap": "DES 1"
+    }
+  ],
+  "gameplan": [
+    "Alisa Bosconovitch is an extremely well-rounded and simple character who's all about frustrating the opponent into making mistakes and killing them.",
+    "Heat System: Alisa's heat system is all about her launching engagers and new ways to enter chainsaws. Those powerful engagers are \"F2,1\", \"UF+2\", and \"DES F2,1,2\", the latter of which is fully CH confirmable and can cancel into DBT after the first two…",
+    "Great Movement: With a top-class backdash and sidestep, hitting Alisa is extremely difficult."
+  ],
+  "keyMoves": [
+    {
+      "id": "alisa-km-1",
+      "name": "Jab",
+      "notation": "1",
+      "hitLevel": "h",
+      "startup": "i10",
+      "onBlock": "+1",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 5,
+      "damageText": "5",
+      "properties": [
+        "Plus on Block",
+        "Safe"
+      ],
+      "purpose": "Normal 1 jab with phenomenal range. Has decent extensions, especially with the safe fully charged \"1,2,D+2\".",
+      "tip": "Normal 1 jab with phenomenal range. Has decent extensions, especially with the safe fully charged \"1,2,D+2\".",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-2",
+      "name": "F+2",
+      "notation": "f+2",
+      "hitLevel": "m",
+      "startup": "i17~18",
+      "onBlock": "-4",
+      "onHit": "+7",
+      "counterHit": null,
+      "damage": 12,
+      "damageText": "12",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Godlike i17 mid poke that puts your opponent in a very sticky situation. It's -4 on block/+7 on hit, can enter DES by tapping 1+2, or you can finish the extension by pressing…",
+      "tip": "Godlike i17 mid poke that puts your opponent in a very sticky situation. It's -4 on block/+7 on hit, can enter DES by tapping 1+2, or you can finish the extension by pressing 1 after, which does NOT jail on block, giving Alisa an extremely devastating mind…",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-3",
+      "name": "B+1",
+      "notation": "b+1",
+      "hitLevel": "m",
+      "startup": "i15~16",
+      "onBlock": "-5",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 15,
+      "damageText": "15",
+      "properties": [
+        "High Crush",
+        "Safe"
+      ],
+      "purpose": "Longer ranged fast mid poke that puts Alisa in FC at +8 on hit. Its effective range sets her up for huge whiff punishment opportunities on block, and can also be used to go…",
+      "tip": "Longer ranged fast mid poke that puts Alisa in FC at +8 on hit. Its effective range sets her up for huge whiff punishment opportunities on block, and can also be used to go under fast highs in neutral due to it's built in high crush.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-4",
+      "name": "Image Cutter",
+      "notation": "uf+2",
+      "hitLevel": "h",
+      "startup": "i16~17",
+      "onBlock": "-2",
+      "onHit": "+20a (+11)",
+      "counterHit": null,
+      "damage": 22,
+      "damageText": "22",
+      "properties": [
+        "Heat Engager",
+        "Homing",
+        "Chip Damage",
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Super long range i16 homing high heat engager that enters DES (forced) at -2 on block. DES mindgame is decent on block, can be used as a fringe whiff punisher, and gives a…",
+      "tip": "Super long range i16 homing high heat engager that enters DES (forced) at -2 on block. DES mindgame is decent on block, can be used as a fringe whiff punisher, and gives a full heat dash launch.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-5",
+      "name": "Accelerator",
+      "notation": "4",
+      "hitLevel": "h",
+      "startup": "i13~14",
+      "onBlock": "-5",
+      "onHit": "+14g",
+      "counterHit": "+38a",
+      "damage": 24,
+      "damageText": "24",
+      "properties": [
+        "Homing",
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "i13 homing high that gives a +14 ballerina spin/wallsplat on normal hit, and a +38 CH knockdown/high wallsplat on counterhit, and is only -5 on block.",
+      "tip": "i13 homing high that gives a +14 ballerina spin/wallsplat on normal hit, and a +38 CH knockdown/high wallsplat on counterhit, and is only -5 on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-7",
+      "name": "Optimizer",
+      "notation": "d+4,1+2",
+      "hitLevel": "L, h",
+      "startup": "i17~18, i20~21",
+      "onBlock": "+0",
+      "onHit": "+11a (+2)",
+      "counterHit": null,
+      "damage": 32,
+      "damageText": "12, 20",
+      "properties": [
+        "Safe",
+        "Launcher"
+      ],
+      "purpose": "Phenomenal i17 lightly tracking low poke that jails for 0 on block. Has decent pushback, both hits are fully guaranteed on CH for a knockdown/wallsplat, and it doesn't have…",
+      "tip": "Phenomenal i17 lightly tracking low poke that jails for 0 on block. Has decent pushback, both hits are fully guaranteed on CH for a knockdown/wallsplat, and it doesn't have to be finished, with solo D4 leaving Alisa at -1 on hit and -12 on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-8",
+      "name": "Transmission",
+      "notation": "b+1+2",
+      "hitLevel": "m",
+      "startup": "i19~20",
+      "onBlock": "-13",
+      "onHit": "+8",
+      "counterHit": null,
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Chip Damage",
+        "Power Crush"
+      ],
+      "purpose": "Alisa's mid power crush. Has amazing tracking, is +8 into DES (forced), leaves the opponent standing on hit, and -13 on block.",
+      "tip": "Alisa's mid power crush. Has amazing tracking, is +8 into DES (forced), leaves the opponent standing on hit, and -13 on block. Unorthodox power crush that can be used to restrict movement and can also be used from DES by pressing DES B1+2.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-9",
+      "name": "df+4",
+      "notation": "df+4",
+      "hitLevel": "m",
+      "startup": "i12",
+      "onBlock": "-7",
+      "onHit": "+4",
+      "counterHit": null,
+      "damage": 13,
+      "damageText": "13",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Solid generic i12 mid poke linear mid poke that is -7 on block/+4 on hit. This move stands out because of the pushback, allowing Alisa to whiff-punish or space the opponent…",
+      "tip": "Solid generic i12 mid poke linear mid poke that is -7 on block/+4 on hit. This move stands out because of the pushback, allowing Alisa to whiff-punish or space the opponent out at tip range.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-12",
+      "name": "Clockwork Spring Middle",
+      "notation": "CLK.3",
+      "hitLevel": "m",
+      "startup": "i13~14",
+      "onBlock": "-9",
+      "onHit": "+12g",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "i19 WS mid that's -9 on block, use this to mix with \"FC 1+2\" at the wall.",
+      "tip": "i19 WS mid that's -9 on block, use this to mix with \"FC 1+2\" at the wall.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-13",
+      "name": "Quick Slider",
+      "notation": "d+3",
+      "hitLevel": "L",
+      "startup": "i23~32",
+      "onBlock": "-10~-1",
+      "onHit": "+8c~+17c",
+      "counterHit": "+32a",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "Low Crush",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Low crushing, CH launching low with massive range and transitions to BKP. Is somewhat reactable, and very launch punishable pretty much everywhere but tip range.",
+      "tip": "Low crushing, CH launching low with massive range and transitions to BKP. Is somewhat reactable, and very launch punishable pretty much everywhere but tip range. On hit at tip range Alisa gets a guaranteed BKP 1.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-14",
+      "name": "Deep Web",
+      "notation": "db+4",
+      "hitLevel": "L",
+      "startup": "i20~21",
+      "onBlock": "-14",
+      "onHit": "+2c",
+      "counterHit": "+12g",
+      "damage": 17,
+      "damageText": "17",
+      "properties": [
+        "High Crush"
+      ],
+      "purpose": "Slow high crushing low that has been buffed in S2 to be faster and only -14, but had it's knockdown property removed for it to be +2 on hit. Transitions to FC.",
+      "tip": "Slow high crushing low that has been buffed in S2 to be faster and only -14, but had it's knockdown property removed for it to be +2 on hit. Transitions to FC.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-15",
+      "name": "Cute But Deadly",
+      "notation": "ws+1+2",
+      "hitLevel": "m",
+      "startup": "i20~21",
+      "onBlock": "-8",
+      "onHit": "+21",
+      "counterHit": null,
+      "damage": 20,
+      "damageText": "20",
+      "properties": [
+        "Homing",
+        "Safe"
+      ],
+      "purpose": "Homing, chargeable WS mid that you can also use to mix with \"FC 1+2\". Gives a guaranteed \"D+3\" on hit and becomes really scary in rage because RA is guaranteed even with no…",
+      "tip": "Homing, chargeable WS mid that you can also use to mix with \"FC 1+2\". Gives a guaranteed \"D+3\" on hit and becomes really scary in rage because RA is guaranteed even with no charge. When charged, this move becomes -4 on block instead of -8.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-17",
+      "name": "df+1",
+      "notation": "df+1",
+      "hitLevel": "m",
+      "startup": "i13",
+      "onBlock": "-6",
+      "onHit": "+5",
+      "counterHit": "+8",
+      "damage": 10,
+      "damageText": "10",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "An okay DF1 with a hit-confirmable mid high high CH string in \"DF1,1,2\" and a mid mid option in \"DF1,4\".",
+      "tip": "An okay DF1 with a hit-confirmable mid high high CH string in \"DF1,1,2\" and a mid mid option in \"DF1,4\". DF14 gives a guaranteed followup on CH in either \"2,2\", \"3,2\", or \"3,F+2\". \"DF1,4\" is -11 on block.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "id": "alisa-km-18",
+      "name": "Trance Accelerator Kick",
+      "notation": "b+2,4",
+      "hitLevel": "m, h",
+      "startup": "i18, i16~17",
+      "onBlock": "-7",
+      "onHit": "+12g",
+      "counterHit": "+36a",
+      "damage": 32,
+      "damageText": "12, 20",
+      "properties": [
+        "Safe",
+        "Counter Hit Launcher"
+      ],
+      "purpose": "Mid-high string with mid extensions in \"B2,3\" and \"B2,1\". Mainly used at the wall, in which it can be used to hit confirm and wall splat duckers.",
+      "tip": "Mid-high string with mid extensions in \"B2,3\" and \"B2,1\". Mainly used at the wall, in which it can be used to hit confirm and wall splat duckers.",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "punishers": [
+    {
+      "frames": 10,
+      "stance": "standing",
+      "notation": "1,1",
+      "name": "Stop Bit",
+      "damage": 23,
+      "damageText": "5, 18",
+      "notes": "Great i10 punish. Can shift to DES. · h, h · Hit +5",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 12,
+      "stance": "standing",
+      "notation": "2,2",
+      "name": "Troubleshooting",
+      "damage": 32,
+      "damageText": "10, 22",
+      "notes": "Big damage punish that knocks down. Can be pretty stubby, especially when trying to punish moves that her i10 punish can hit like Leo's LTG B3,1,2. · h, h · Hit +15a (+5)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "standing",
+      "notation": "3,2",
+      "name": "Quick Trim",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "Amazing mid high i13 heat engager punish. · m, h · Hit +20a (+11)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 14,
+      "stance": "standing",
+      "notation": "f+3,2",
+      "name": "Lost Access",
+      "damage": 30,
+      "damageText": "10, 20",
+      "notes": "Coveted i14 punisher. Can use DES B1+2 or DES F212 as a followup after, the latter of which can heat dash launch for a combo. · h, h · Hit +39d (+31)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "uf+4,4",
+      "name": "Inbound Kick",
+      "damage": 16,
+      "damageText": "8, 8",
+      "notes": "Alisa's go to i15 punish, which is her hopkick. · m, M · Hit +45a (+37)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "standing",
+      "notation": "b+4,4",
+      "name": "Double Override",
+      "damage": 34,
+      "damageText": "17, 17",
+      "notes": "Gives a guaranteed SBT 1,2,1,3+4 or DBT 2,1 on normal hit. · m, M · Hit +9a (-1)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 16,
+      "stance": "standing",
+      "notation": "df+2",
+      "name": "Pickup",
+      "damage": 16,
+      "damageText": "16",
+      "notes": "m · Hit +32a (+22)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 17,
+      "stance": "standing",
+      "notation": "uf+3,2",
+      "name": "Cradle Star",
+      "damage": 45,
+      "damageText": "15, 30",
+      "notes": "Use this for moves like Asuka/Jun B3 on block. · m, m · Hit +6c",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 11,
+      "stance": "crouching",
+      "notation": "ws+4",
+      "name": "Key Smash",
+      "damage": 15,
+      "damageText": "15",
+      "notes": "Generic WS4, albeit on the stubbier side. · m · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 13,
+      "stance": "crouching",
+      "notation": "ws+1,2",
+      "name": "ws+1,2",
+      "damage": 24,
+      "damageText": "12, 12",
+      "notes": "Just an okay WS punisher. Can shift to DES at +6 on hit. · M, h · Hit +6",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 15,
+      "stance": "crouching",
+      "notation": "uf+4,4",
+      "name": "Inbound Kick",
+      "damage": 16,
+      "damageText": "8, 8",
+      "notes": "m, M · Hit +45a (+37)",
+      "verifiedSource": "tekkendocs"
+    },
+    {
+      "frames": 17,
+      "stance": "crouching",
+      "notation": "ws+2",
+      "name": "Digital Lift",
+      "damage": 24,
+      "damageText": "24",
+      "notes": "Big damage WS launcher. · m · Hit +33a (+23)",
+      "verifiedSource": "tekkendocs"
+    }
+  ],
+  "combos": [
+    {
+      "id": "alisa-beg-1",
+      "name": "Beginner Staple · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "df+2",
+      "fullNotation": "df+2 > uf+1 > dash uf+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "dash uf+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde DF+2 | UF4,4 | CH B+4 | CH (2,3), 3 | BKP 4 | U1+2 | UB3+4,1+2 | (B1), 1+2 | WS(1,2),3 | B3+4 | DES U1+2, 1+2 | CH (1,2), D+2 | CH (B2),1 | CH SBT 3 | CH DBT 3.",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-beg-2",
+      "name": "Beginner Staple · ws+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > 3 > SBT 1,2,1,3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "SBT 1,2,1,3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde WS+2 .",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-beg-3",
+      "name": "Beginner Staple · DES 2,1",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "DES 2,1",
+      "fullNotation": "DES 2,1 T! > 2,3,3 > 2,3,3 > d+4,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "DES 2,1 T!",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "2,3,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "2,3,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "d+4,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde DES 2,1 .",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-beg-4",
+      "name": "Beginner Staple · d+3+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "d+3+4",
+      "fullNotation": "d+3+4 > uf+1 > F+3 > DBT F+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "d+3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "uf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "F+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "DBT F+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Combo oficial recomendado para empezar desde D3+4 | Low Parry.",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-opt-1",
+      "name": "Community BnB · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > df+1,1 > F+2 > uf+1 T! > F+3 > DBT F+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+1,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "F+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "uf+1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "F+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "DBT F+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde DF+2 | UF4,4 | CH B+4 | CH (2,3), 3 | BKP 4 | U1+2 | UB3+4,1+2 | DES UF+1+2, 1+2 | CH (1,2), D+2 | CH (B2),1.",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-opt-2",
+      "name": "Community BnB · ws+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > 3 > SBT 3 > ws+1,2 > uf+1 T! > F+3 > DBT F+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "SBT 3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "ws+1,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "uf+1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "F+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "DBT F+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde WS+2 .",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-opt-3",
+      "name": "Community BnB · b+3+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "b+3+4",
+      "fullNotation": "b+3+4 > F+2 > df+1 > 1 > uf+1 > F+3 > DBT F+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+3+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "F+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "uf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "F+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "DBT F+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde B3+4.",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-opt-5",
+      "name": "Community BnB · DES 2,1",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "DES 2,1",
+      "fullNotation": "DES 2,1 T! > 2,3,3 > df+1,1 > uf+3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "DES 2,1 T!",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "2,3,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "uf+3,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Ruta competitiva de comunidad desde DES 2,1 .",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-wall-1",
+      "name": "Wall Combo (Normal)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "1,2",
+      "fullNotation": "1,2 > f+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "1,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "f+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-wall-3",
+      "name": "Wall Combo (Tornado)",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "b+2,3",
+      "fullNotation": "b+2,3 > uf+3+4 > d+2,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "b+2,3",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "uf+3+4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "d+2,4",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-mini-1",
+      "name": "Mini-Combo · wr+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "wr+2",
+      "fullNotation": "wr+2 > f+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "wr+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar WR2 .",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-mini-2",
+      "name": "Mini-Combo · b+4,4",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "b+4,4",
+      "fullNotation": "b+4,4 > SBT > 1,2,1,3+4 > | > DBT > 2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "b+4,4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "SBT",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "1,2,1,3+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "DBT",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "2,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar B4,4.",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    },
+    {
+      "id": "alisa-mini-3",
+      "name": "Mini-Combo · f,f+1+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f,f+1+2",
+      "fullNotation": "f,f+1+2 > 2,2 > | > 3,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,f+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "2,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "|",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "3,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
+        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+      ],
+      "whyUseIt": "Seguimiento garantizado real tras conectar CH F,F1+2 | CH (DF1),2.",
+      "source": "TekkenDocs Guide v3.00 (Nick RM)"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "alisa-tut-i10",
+      "module": "Fundamentals",
+      "title": "Castigo Rápido i10 (1,1)",
+      "notation": "1,1",
+      "targetReps": 3,
+      "explanation": "Castigo oficial de Alisa Bosconovitch: 1,1 (i10, 5, 18 dmg). Great i10 punish. Can shift to DES. · h, h · Hit +5.",
+      "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
+      "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
+      "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
+      "expectedDamage": 23
+    },
+    {
+      "id": "alisa-tut-poke",
+      "module": "Neutral & Pokes",
+      "title": "Jab (1)",
+      "notation": "1",
+      "targetReps": 3,
+      "explanation": "1 (h, i10, +1 en bloque, 5 dmg). Normal 1 jab with phenomenal range. Has decent extensions, especially with the safe fully charged \"1,2,D+2\".",
+      "whyItMatters": "Herramienta real de neutral verificada en la guía competitiva de la comunidad.",
+      "practiceSetup": "Dummy en Stand / Guard All para sentir el rango real.",
+      "commonMistake": "Normal 1 jab with phenomenal range. Has decent extensions, especially with the safe fully charged \"1,2,D+2\".",
+      "expectedDamage": 5
+    },
+    {
+      "id": "alisa-tut-punish",
+      "module": "Punishment",
+      "title": "Castigo i12 (2,2)",
+      "notation": "2,2",
+      "targetReps": 3,
+      "explanation": "Castigo clave de Alisa Bosconovitch: 2,2 (i12, 10, 22 dmg). Big damage punish that knocks down. Can be pretty stubby, especially when trying to punish moves that her i10 punish can hit like Leo's LTG B3,1,2. · h, h · Hit +15a (+5).",
+      "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
+      "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
+      "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
+      "expectedDamage": 32
+    },
+    {
+      "id": "alisa-tut-ws",
+      "module": "Punishment",
+      "title": "Castigo Agachado i11 (ws+4)",
+      "notation": "ws+4",
+      "targetReps": 3,
+      "explanation": "While Standing real: ws+4 (i11, 15 dmg). Generic WS4, albeit on the stubbier side. · m · Hit +6.",
+      "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
+      "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 15
+    },
+    {
+      "id": "alisa-tut-heat",
+      "module": "Heat System",
+      "title": "Heat Engager: Image Cutter (uf+2)",
+      "notation": "uf+2",
+      "targetReps": 3,
+      "explanation": "uf+2 (h, i16~17, -2 en bloque, 22 dmg). Activa Heat gratis al conectar.",
+      "whyItMatters": "Alisa's heat system is all about her launching engagers and new ways to enter chainsaws. Those powerful engagers are \"F2,1\", \"UF+2\", and \"DES F2,1,2\", the latter of which is fully ",
+      "practiceSetup": "Dummy en Stand. Confirma el golpe y entra en Heat Dash.",
+      "commonMistake": "No lo tires al aire sin rango; úsalo en whiff punish o tras lectura.",
+      "expectedDamage": 22
+    },
+    {
+      "id": "alisa-tut-combo",
+      "module": "Staple Combos",
+      "title": "Beginner Staple · df+2",
+      "notation": "df+2 > uf+1 > dash uf+1",
+      "targetReps": 2,
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.00 (Nick RM)): df+2 > uf+1 > dash uf+1.",
+      "whyItMatters": "Combo oficial recomendado para empezar desde DF+2 | UF4,4 | CH B+4 | CH (2,3), 3 | BKP 4 | U1+2 | UB3+4,1+2 | (B1), 1+2 | WS(1,2),3 | B3+4 | DES U1+2, 1+2 | CH (1,2), D+2 | CH (B2),1 | CH SBT 3 | CH DBT 3.",
+      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
+      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+    },
+    {
+      "id": "alisa-tut-wall",
+      "module": "Wall & Oki",
+      "title": "Wall Combo (Normal)",
+      "notation": "1,2 > f+1+2",
+      "targetReps": 2,
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.00 (Nick RM)): 1,2 > f+1+2.",
+      "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
+      "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
+      "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."
+    }
+  ],
+  "isAutoHydrated": false
+}
