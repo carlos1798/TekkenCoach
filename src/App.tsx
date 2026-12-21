@@ -25,7 +25,7 @@ import type {
   TokenUsageRecord,
   TokenUsageSummary,
 } from '../shared/types';
-import { CoachChatSidebar } from './components/CoachChatSidebar';
+import { CoachChatSidebar, fmtTokens } from './components/CoachChatSidebar';
 import { CoachingSessionView } from './components/CoachingSessionView';
 import { ComboDojoView } from './components/ComboDojoView';
 import { ComboLabView } from './components/ComboLabView';
@@ -145,8 +145,25 @@ export default function App() {
       const saved = localStorage.getItem('tekkencoach.chatDockOpen.v1');
       if (saved != null) return saved === 'true';
     } catch { /* ignore */ }
-    return true;
+    return false;
   });
+  const chatToggle = useRef<HTMLButtonElement>(null);
+  const [unreadChats, setUnreadChats] = useState<string[]>([]);
+  const [chatError, setChatError] = useState<{ id: string; message: string } | null>(null);
+  const toggleChat = useCallback(() => {
+    setChatOpen(open => !open);
+    chatToggle.current?.focus({ preventScroll: true });
+  }, []);
+
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if (!event.ctrlKey || (event.key !== '/' && event.code !== 'Slash')) return;
+      event.preventDefault();
+      if (!event.repeat) toggleChat();
+    };
+    window.addEventListener('keydown', shortcut);
+    return () => window.removeEventListener('keydown', shortcut);
+  }, [toggleChat]);
   const [tokenStats, setTokenStats] = useState<TokenUsageSummary>({
     totalInputTokens: 0,
     totalCachedTokens: 0,
@@ -159,6 +176,14 @@ export default function App() {
 
   const activeConversation =
     conversations.find((c) => c.id === activeConvId) ?? conversations[0];
+
+  useEffect(() => {
+    if (!unreadChats.length) return;
+    const remaining = unreadChats.filter(id =>
+      (!chatOpen || id !== activeConversation.id) && conversations.some(c => c.id === id)
+    );
+    if (remaining.length !== unreadChats.length) setUnreadChats(remaining);
+  }, [chatOpen, activeConversation.id, conversations, unreadChats]);
 
   useEffect(() => {
     try {
@@ -390,6 +415,7 @@ export default function App() {
     ]);
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement | null)?.closest?.('.coach-dock, [contenteditable=true]')) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.altKey || e.metaKey) return;
       if (e.repeat) return;
@@ -669,6 +695,7 @@ export default function App() {
       )
     );
     setChatLoading(true);
+    setChatError(null);
     setErrorBanner(null);
 
     try {
@@ -692,6 +719,7 @@ export default function App() {
         timestamp: Date.now(),
         usage,
       };
+      setUnreadChats(ids => ids.includes(targetConvId) ? ids : [...ids, targetConvId]);
       setConversations((prev) =>
         prev.map((c) =>
           c.id === targetConvId
@@ -707,6 +735,7 @@ export default function App() {
         )
       );
     } catch (err) {
+      setChatError({ id: targetConvId, message: (err as Error).message });
       setErrorBanner((err as Error).message);
     } finally {
       setChatLoading(false);
@@ -733,17 +762,29 @@ export default function App() {
               </button>
             ))}
           </nav>
-          <label className="style-switch">
-            <Gamepad2 size={20} />
-            <select aria-label="Button notation" value={buttonStyle} onChange={e => {
-              const style = e.target.value as ButtonStyle;
-              setButtonStyle(style);
-              try { localStorage.setItem('tekkencoach.buttonStyle.v2', style); } catch { /* Session only */ }
-            }}>
-              {Object.entries(buttonStyles).map(([id, name]) => <option value={id} key={id}>{name}</option>)}
-            </select>
-            <ChevronDown size={16} />
-          </label>
+          <div className="topbar-tools">
+            <label className="style-switch">
+              <Gamepad2 size={20} />
+              <select aria-label="Button notation" value={buttonStyle} onChange={e => {
+                const style = e.target.value as ButtonStyle;
+                setButtonStyle(style);
+                try { localStorage.setItem('tekkencoach.buttonStyle.v2', style); } catch { /* Session only */ }
+              }}>
+                {Object.entries(buttonStyles).map(([id, name]) => <option value={id} key={id}>{name}</option>)}
+              </select>
+              <ChevronDown size={16} />
+            </label>
+            <button type="button" ref={chatToggle} className="coach-toggle"
+              aria-controls="luna-chat" aria-expanded={chatOpen} aria-keyshortcuts="Control+/"
+              aria-label={`${chatOpen ? 'Cerrar' : 'Abrir'} Luna AI${chatLoading ? ', analizando' : unreadChats.length ? ', respuesta nueva' : ''}`}
+              title={`Luna AI (Ctrl+/) · ${tokenStats.totalTokens} tokens de sesión`}
+              data-busy={chatLoading} data-unread={unreadChats.length > 0}
+              onClick={toggleChat}
+              onKeyDown={e => { if (chatOpen && e.key === 'Escape') toggleChat(); }}>
+              <i className="coach-light" data-online={!!codexStatus?.loggedIn} />
+              Luna AI <b>{fmtTokens(tokenStats.totalTokens)}</b>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -1142,7 +1183,10 @@ export default function App() {
         tokenStats={tokenStats}
         loading={chatLoading}
         open={chatOpen}
-        onToggleOpen={() => setChatOpen((v) => !v)}
+        onToggleOpen={toggleChat}
+        unreadChats={unreadChats}
+        error={chatError?.id === activeConversation.id ? chatError.message : null}
+        opponentName={characters.find(c => c.id === opponentId)?.name}
         onNewConversation={handleNewConversation}
         onSelectConversation={(id) => setActiveConvId(id)}
         onDeleteConversation={handleDeleteConversation}

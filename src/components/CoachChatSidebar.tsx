@@ -1,31 +1,12 @@
-import React, { useMemo, useState } from 'react';
-import '@chatscope/chat-ui-kit-styles/dist/default/styles.min.css';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
-  ChatContainer,
-  ConversationHeader,
-  MainContainer,
-  Message,
-  MessageInput,
-  MessageList,
-  TypingIndicator,
+  ChatContainer, ConversationHeader, MainContainer, Message, MessageInput, MessageList, TypingIndicator,
 } from '@chatscope/chat-ui-kit-react';
 import {
-  Bot,
-  Camera,
-  ChevronRight,
-  Coins,
-  History,
-  MessageSquare,
-  Plus,
-  RotateCcw,
-  Sparkles,
-  Trash2,
+  ArrowUpRight, Camera, Check, Copy, Crosshair, History, Plus, RotateCcw, Shield, Swords, Trash2, X, Zap,
 } from 'lucide-react';
 import type {
-  CharacterGuide,
-  ChatConversation,
-  CodexStatus,
-  TokenUsageSummary,
+  CharacterGuide, ChatConversation, CodexStatus, TokenUsageRecord, TokenUsageSummary,
 } from '../../shared/types';
 import { CoachMarkdown } from './CoachMarkdown';
 import './coach-chat-sidebar.css';
@@ -38,6 +19,9 @@ interface CoachChatSidebarProps {
   tokenStats: TokenUsageSummary;
   loading: boolean;
   open: boolean;
+  unreadChats?: string[];
+  opponentName?: string;
+  error?: string | null;
   onToggleOpen: () => void;
   onNewConversation: () => void;
   onSelectConversation: (conversationId: string) => void;
@@ -46,308 +30,299 @@ interface CoachChatSidebarProps {
   onSendMessage: (message: string, attachLatestCapture: boolean) => void;
 }
 
-function fmtTokens(n: number): string {
+export function fmtTokens(n: number): string {
   if (!Number.isFinite(n) || n <= 0) return '0';
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
   return String(Math.round(n));
 }
 
-export const CoachChatSidebar: React.FC<CoachChatSidebarProps> = ({
-  character,
-  codexStatus,
-  conversations,
-  activeConversation,
-  tokenStats,
-  loading,
-  open,
-  onToggleOpen,
-  onNewConversation,
-  onSelectConversation,
-  onDeleteConversation,
-  onResetTokenStats,
-  onSendMessage,
-}) => {
-  const [attachCapture, setAttachCapture] = useState(false);
-  const [showThreads, setShowThreads] = useState(false);
+const widthKey = 'tekkencoach.chatDockWidth.v1';
+const clampWidth = (width: number) => Math.min(640, Math.max(360, Math.round(width)));
 
-  const messages = activeConversation.messages;
+function ResizeHandle() {
+  const grip = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(() => {
+    try {
+      const saved = Number(localStorage.getItem(widthKey));
+      if (Number.isFinite(saved) && saved > 0) return clampWidth(saved);
+    } catch { /* Storage can be disabled. */ }
+    return 440;
+  });
 
-  const quickPrompts = useMemo(() => {
-    const name = character?.name ?? 'mi personaje';
-    return [
-      `¿Cuáles son los 3 mejores castigos de ${name} y cuándo usarlos?`,
-      `Dame un plan de neutral sencillo con ${name} para subir de rango.`,
-      `¿Qué errores típicos debo evitar con los combos de ${name}?`,
-    ];
-  }, [character?.name]);
-
-  const handleSend = (_innerHtml: string, textContent: string) => {
-    const cleaned = textContent.trim();
-    if (!cleaned || loading) return;
-    onSendMessage(cleaned, attachCapture);
-  };
-
-  if (!open) {
-    return (
-      <button
-        type="button"
-        className="coach-dock-fab"
-        onClick={onToggleOpen}
-        aria-label="Abrir chat de Luna AI Coach"
-      >
-        <MessageSquare size={18} />
-        <span>Luna AI Chat</span>
-        {tokenStats.totalTokens > 0 && (
-          <b className="coach-dock-badge">{fmtTokens(tokenStats.totalTokens)} tok</b>
-        )}
-      </button>
-    );
-  }
+  // One shared width controls both the fixed drawer and the space reserved for it.
+  useLayoutEffect(() => {
+    const workspace = grip.current?.closest<HTMLElement>('.workspace-with-chat');
+    workspace?.style.setProperty('--chat-width', width + 'px');
+    try { localStorage.setItem(widthKey, String(width)); } catch { /* Session only. */ }
+  }, [width]);
 
   return (
-    <aside className="coach-dock" aria-label="Chat de TekkenCoach AI">
-      {/* Multi-conversation + Token Usage HUD bar */}
-      <div className="coach-dock-topbar">
-        <div className="coach-dock-top-actions">
-          <button
-            type="button"
-            className="coach-mini-btn primary"
-            onClick={() => {
-              onNewConversation();
-              setShowThreads(false);
-            }}
-            title="Empezar una nueva conversación limpia"
-          >
-            <Plus size={13} /> Nueva
-          </button>
-          <button
-            type="button"
-            className={`coach-mini-btn ${showThreads ? 'active' : ''}`}
-            onClick={() => setShowThreads((v) => !v)}
-            title="Ver y cambiar de conversación"
-            aria-expanded={showThreads}
-          >
-            <History size={13} /> Chats ({conversations.length})
-          </button>
-        </div>
+    <div ref={grip} className="coach-grip" role="separator" aria-orientation="vertical"
+      aria-label="Ancho del chat" aria-valuemin={360} aria-valuemax={640} aria-valuenow={width}
+      tabIndex={0} title="Arrastra para ajustar · Doble clic para restablecer"
+      onDoubleClick={() => setWidth(440)}
+      onKeyDown={e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        setWidth(clampWidth(width + (e.key === 'ArrowLeft' ? 20 : -20)));
+      }}
+      onPointerDown={e => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }}
+      onPointerMove={e => {
+        if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+        const workspace = e.currentTarget.closest<HTMLElement>('.workspace-with-chat');
+        const next = clampWidth(document.documentElement.clientWidth - e.clientX);
+        workspace?.style.setProperty('--chat-width', next + 'px');
+      }}
+      onLostPointerCapture={e => {
+        const panel = e.currentTarget.parentElement!;
+        setWidth(clampWidth(panel.offsetWidth));
+      }}
+    />
+  );
+}
 
-        <div className="coach-token-strip" title="Tokens reales reportados por Codex CLI">
-          <span className="coach-token-pill">
-            <Coins size={12} />
-            Chat: <b>{fmtTokens(activeConversation.totalTokens)}</b>
-          </span>
-          <span className="coach-token-pill total">
-            Total: <b>{fmtTokens(tokenStats.totalTokens)}</b>
-            <small>({tokenStats.totalCalls})</small>
-          </span>
-          {tokenStats.totalTokens > 0 && (
-            <button
-              type="button"
-              className="coach-token-reset"
-              onClick={onResetTokenStats}
-              title="Reiniciar contador total de tokens"
-              aria-label="Reiniciar contador total de tokens"
-            >
-              <RotateCcw size={11} />
-            </button>
-          )}
+function UsageStrip({ chat, stats, reset }: {
+  chat: ChatConversation;
+  stats: TokenUsageSummary;
+  reset: () => void;
+}) {
+  const last = stats.lastCall;
+  const inputShare = chat.totalTokens ? 100 * chat.inputTokens / chat.totalTokens : 0;
+  return (
+    <div className="coach-usage">
+      <div title={`${chat.totalTokens} tokens · Entrada ${chat.inputTokens} · Salida ${chat.outputTokens}`}>
+        <span>Chat actual <b>{fmtTokens(chat.totalTokens)}</b></span>
+        <small>in {fmtTokens(chat.inputTokens)} · out {fmtTokens(chat.outputTokens)}</small>
+        <div className="coach-meter" aria-hidden="true">
+          {chat.totalTokens > 0 && <i style={{ width: inputShare + '%' }} />}
         </div>
       </div>
+      <div title={`${stats.totalTokens} tokens · Entrada ${stats.totalInputTokens} · Salida ${stats.totalOutputTokens} · Caché ${stats.totalCachedTokens}`}>
+        <span>Total sesión <b>{fmtTokens(stats.totalTokens)}</b>
+          <button type="button" onClick={reset} disabled={!stats.totalCalls}
+            title="Reiniciar contador de sesión" aria-label="Reiniciar contador de sesión">
+            <RotateCcw size={13} />
+          </button>
+        </span>
+        <small>{stats.totalCalls} {stats.totalCalls === 1 ? 'llamada' : 'llamadas'} · caché {fmtTokens(stats.totalCachedTokens)}</small>
+      </div>
+      {last && <div className="coach-last">
+        Último turno <b>{last.model}</b>
+        {last.latencyMs != null && <span>{(last.latencyMs / 1000).toFixed(1)}s</span>}
+      </div>}
+    </div>
+  );
+}
 
-      {/* Collapsible Conversation Switcher Drawer */}
-      {showThreads && (
-        <div className="coach-threads-drawer">
-          <div className="coach-threads-head">
-            <span>Conversaciones guardadas ({conversations.length})</span>
-            <small>
-              In: {fmtTokens(tokenStats.totalInputTokens)} · Out: {fmtTokens(tokenStats.totalOutputTokens)}
-              {tokenStats.totalCachedTokens > 0 ? ` · Cache: ${fmtTokens(tokenStats.totalCachedTokens)}` : ''}
-            </small>
-          </div>
-          <div className="coach-threads-list">
-            {conversations.map((conv) => {
-              const isActive = conv.id === activeConversation.id;
-              return (
-                <div key={conv.id} className={`coach-thread-row ${isActive ? 'active' : ''}`}>
-                  <button
-                    type="button"
-                    className="coach-thread-select"
-                    onClick={() => {
-                      onSelectConversation(conv.id);
-                      setShowThreads(false);
-                    }}
-                  >
-                    <strong>{conv.title}</strong>
-                    <small>
-                      {conv.characterId.toUpperCase()} · {conv.messages.length} msgs · {fmtTokens(conv.totalTokens)} tok
-                    </small>
-                  </button>
-                  {conversations.length > 1 && (
-                    <button
-                      type="button"
-                      className="coach-thread-del"
-                      onClick={() => onDeleteConversation(conv.id)}
-                      title="Eliminar conversación"
-                      aria-label={`Eliminar ${conv.title}`}
-                    >
-                      <Trash2 size={13} />
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+function MessageUsage({ usage }: { usage: TokenUsageRecord }) {
+  return (
+    <div className="coach-msg-usage">
+      <b>{fmtTokens(usage.totalTokens)} tok</b>
+      <span>in {fmtTokens(usage.inputTokens)}</span>
+      <span>out {fmtTokens(usage.outputTokens)}</span>
+      {usage.cachedInputTokens > 0 && <span>caché {fmtTokens(usage.cachedInputTokens)}</span>}
+      {usage.latencyMs != null && <span>{(usage.latencyMs / 1000).toFixed(1)}s</span>}
+      <span>{usage.model}</span>
+    </div>
+  );
+}
+
+function CopyReply({ text }: { text: string }) {
+  const [status, setStatus] = useState('');
+  useEffect(() => {
+    if (!status) return;
+    const timeout = window.setTimeout(() => setStatus(''), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [status]);
+  return (
+    <button type="button" className="coach-copy" aria-live="polite" onClick={async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus('Copiado');
+      } catch {
+        setStatus('No se pudo copiar');
+      }
+    }}>
+      {status === 'Copiado' ? <Check size={13} /> : <Copy size={13} />}
+      {status || 'Copiar'}
+    </button>
+  );
+}
+
+const relativeTime = new Intl.RelativeTimeFormat('es', { numeric: 'auto', style: 'short' });
+function updatedAt(timestamp: number) {
+  const minutes = Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
+  if (!minutes) return 'ahora';
+  if (minutes < 60) return relativeTime.format(-minutes, 'minute');
+  if (minutes < 1440) return relativeTime.format(-Math.floor(minutes / 60), 'hour');
+  return relativeTime.format(-Math.floor(minutes / 1440), 'day');
+}
+
+export function CoachChatSidebar({
+  character, codexStatus, conversations, activeConversation, tokenStats, loading, open,
+  onToggleOpen, onNewConversation, onSelectConversation, onDeleteConversation,
+  onResetTokenStats, onSendMessage, unreadChats = [], opponentName, error,
+}: CoachChatSidebarProps) {
+  const [attachCapture, setAttachCapture] = useState(false);
+  const [showThreads, setShowThreads] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+  const threadsButton = useRef<HTMLButtonElement>(null);
+  const online = !!codexStatus?.loggedIn;
+  const messages = activeConversation.messages;
+  const fighter = character?.name ?? 'tu luchador';
+  const opponent = opponentName ?? 'mi rival';
+  const prompts = [
+    [Shield, 'Castigos', 'Respuestas a −10, −12 y −15', `¿Cómo castigo a −10, −12 y −15 con ${fighter}?`],
+    [Crosshair, 'Neutral', 'Distancia y control del espacio', `Dame un plan de neutral con ${fighter}. ¿Qué botones uso a cada distancia?`],
+    [Zap, 'Combos', 'Un combo fiable hasta la pared', `Dame un combo estable de ${fighter} con transporte a pared y un remate sencillo.`],
+    [Swords, 'Matchup', `Cómo frenar a ${opponent}`, `¿Cómo juego con ${fighter} contra ${opponent}? Dame tres amenazas y sus respuestas.`],
+  ] as const;
+
+  useEffect(() => {
+    if (!open) {
+      setShowThreads(false);
+      return;
+    }
+    const editor = panel.current?.querySelector<HTMLElement>('.cs-message-input__content-editor');
+    editor?.setAttribute('aria-label', 'Mensaje para Luna AI');
+    panel.current?.querySelector('.cs-button--send')?.setAttribute('aria-label', 'Enviar mensaje');
+    const target = editor?.isContentEditable ? editor : panel.current;
+    target?.focus({ preventScroll: true });
+  }, [open, activeConversation.id]);
+
+  return (
+    <>
+      <div className="coach-shade" aria-hidden="true" onClick={onToggleOpen} />
+      <aside ref={panel} id="luna-chat" className="coach-dock" tabIndex={-1}
+        aria-label="Luna AI Coach" inert={!open}
+        style={{ '--fighter-art': character ? `url("/banners/${character.id}.webp")` : 'none' } as React.CSSProperties}
+        onKeyDown={e => {
+          if (e.key !== 'Escape' || e.repeat) return;
+          e.preventDefault();
+          if (showThreads) {
+            setShowThreads(false);
+            threadsButton.current?.focus();
+          } else onToggleOpen();
+        }}>
+        <ResizeHandle />
+        <ConversationHeader>
+          <ConversationHeader.Content
+            userName={<span className="coach-title">Luna <b>AI</b> Coach</span>}
+            info={<span className="coach-status" data-busy={loading}>
+              <i className="coach-light" data-online={online} />
+              {loading ? 'Analizando…' : online ? 'En línea' : 'Codex sin sesión'}
+              {character && <strong>{character.name}</strong>}
+            </span>}
+          />
+          <ConversationHeader.Actions>
+            <button type="button" className="coach-close" onClick={onToggleOpen}
+              aria-label="Cerrar chat" title="Cerrar chat (Esc)"><X size={20} /></button>
+          </ConversationHeader.Actions>
+        </ConversationHeader>
+
+        <div className="coach-actions">
+          <button type="button" onClick={() => { onNewConversation(); setShowThreads(false); }}>
+            <Plus size={16} /> Nueva
+          </button>
+          <button type="button" ref={threadsButton} aria-expanded={showThreads}
+            data-unread={unreadChats.length > 0} onClick={() => setShowThreads(v => !v)}>
+            <History size={15} /> Chats ({conversations.length})
+          </button>
+          <button type="button" aria-pressed={attachCapture} title="Adjuntar última captura de Tekken 8"
+            onClick={() => setAttachCapture(v => !v)}>
+            <Camera size={16} /> {attachCapture ? 'Adjunta' : 'Adjuntar'} captura
+          </button>
         </div>
-      )}
 
-      <div className="coach-dock-chrome">
-        <MainContainer>
-          <ChatContainer>
-            <ConversationHeader>
-              <ConversationHeader.Content
-                userName={
-                  <span className="coach-dock-title">
-                    <Bot size={16} />
-                    <span>LUNA AI COACH</span>
-                    {character && <small>· {character.name}</small>}
-                  </span>
-                }
-                info={
-                  <span className={codexStatus?.loggedIn ? 'coach-dock-status ok' : 'coach-dock-status'}>
-                    {loading
-                      ? 'Analizando con Codex…'
-                      : tokenStats.lastCall
-                        ? `Último: ${fmtTokens(tokenStats.lastCall.totalTokens)} tok (${tokenStats.lastCall.model})`
-                        : codexStatus?.loggedIn
-                          ? 'En línea · Datos TekkenDocs reales'
-                          : 'Codex sin sesión'}
-                  </span>
-                }
-              />
-              <ConversationHeader.Actions>
-                <button
-                  type="button"
-                  className={`coach-dock-icon-btn ${attachCapture ? 'active' : ''}`}
-                  onClick={() => setAttachCapture((v) => !v)}
-                  title="Adjuntar última captura de Tekken 8 al enviar"
-                  aria-pressed={attachCapture}
-                >
-                  <Camera size={15} />
-                </button>
-                <button
-                  type="button"
-                  className="coach-dock-icon-btn"
-                  onClick={onToggleOpen}
-                  title="Ocultar chat lateral"
-                  aria-label="Ocultar chat lateral"
-                >
-                  <ChevronRight size={17} />
-                </button>
-              </ConversationHeader.Actions>
-            </ConversationHeader>
+        <div className="coach-body">
+          {showThreads && (
+            <div className="coach-threads" aria-label="Conversaciones guardadas">
+              {conversations.map(c => (
+                <div key={c.id} className="coach-thread" data-active={c.id === activeConversation.id}>
+                  <button type="button" className="coach-thread-select" aria-current={c.id === activeConversation.id}
+                    onClick={() => { onSelectConversation(c.id); setShowThreads(false); threadsButton.current?.focus(); }}>
+                    <img alt={c.characterId} src={`/banners/${c.characterId}.webp`} />
+                    <span>
+                      <strong>{unreadChats.includes(c.id) && <i className="coach-light" data-online="true" />}{c.title}</strong>
+                      <small>{updatedAt(c.updatedAt)} · {c.messages.length} mens. <b>{fmtTokens(c.totalTokens)} tok</b></small>
+                    </span>
+                  </button>
+                  {conversations.length > 1 && <button type="button" className="coach-delete"
+                    onClick={() => onDeleteConversation(c.id)} aria-label={`Eliminar ${c.title}`} title="Eliminar conversación">
+                    <Trash2 size={15} />
+                  </button>}
+                </div>
+              ))}
+            </div>
+          )}
 
-            <MessageList
-              scrollBehavior="smooth"
-              typingIndicator={
-                loading ? <TypingIndicator content="Luna AI está preparando tu respuesta…" /> : null
-              }
-            >
-              {messages.length === 0 ? (
-                <MessageList.Content>
-                  <div className="coach-dock-empty">
-                    <div className="coach-dock-empty-icon">
-                      <Sparkles size={20} />
-                    </div>
-                    <h4>Tu Coach siempre a mano</h4>
-                    <p>
-                      Pregunta por castigos, matchups, combos o frame data de{' '}
-                      <strong>{character?.name ?? 'tu luchador'}</strong> sin salir de tu entrenamiento.
-                    </p>
-                    <div className="coach-dock-prompts">
-                      {quickPrompts.map((prompt) => (
-                        <button
-                          key={prompt}
-                          type="button"
-                          className="coach-dock-prompt-btn"
-                          disabled={loading || !codexStatus?.loggedIn}
-                          onClick={() => onSendMessage(prompt, attachCapture)}
-                        >
-                          {prompt}
+          <UsageStrip chat={activeConversation} stats={tokenStats} reset={onResetTokenStats} />
+          <MainContainer>
+            <ChatContainer>
+              <MessageList key={activeConversation.id} autoScrollToBottomOnMount={messages.length > 0}
+                scrollBehavior="auto" typingIndicator={loading ? <TypingIndicator content="Luna está analizando tu pregunta…" /> : null}>
+                {messages.length === 0 ? (
+                  <MessageList.Content>
+                    <div className="coach-empty">
+                      <div className="coach-hero">
+                        <span>Entrena con</span>
+                        <strong>{character?.name ?? 'Luna AI'}</strong>
+                      </div>
+                      <h3>¿Qué quieres practicar?</h3>
+                      {prompts.map(([Icon, title, detail, prompt]) => (
+                        <button key={title} type="button" disabled={loading || !online}
+                          onClick={() => onSendMessage(prompt, attachCapture)} title={prompt}>
+                          <Icon size={20} />
+                          <span><strong>{title}</strong>{detail}</span>
+                          <ArrowUpRight size={17} />
                         </button>
                       ))}
                     </div>
-                  </div>
-                </MessageList.Content>
-              ) : (
-                messages.map((msg) => {
-                  const isUser = msg.role === 'user';
-                  const timeStr = new Date(msg.timestamp).toLocaleTimeString([], {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                  });
+                  </MessageList.Content>
+                ) : messages.map(msg => {
+                  const user = msg.role === 'user';
+                  const time = new Date(msg.timestamp).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
                   return (
-                    <Message
-                      key={msg.id}
-                      model={{
-                        direction: isUser ? 'outgoing' : 'incoming',
-                        position: 'single',
-                        sender: isUser ? 'Tú' : 'Luna AI',
-                        sentTime: timeStr,
-                      }}
-                    >
-                      <Message.Header
-                        sender={isUser ? 'Tú' : 'Luna AI'}
-                        sentTime={timeStr}
-                      />
+                    <Message key={msg.id} model={{ direction: user ? 'outgoing' : 'incoming', position: 'single' }}>
+                      <Message.Header>
+                        <b>{user ? 'Tú' : 'Luna AI'}</b>
+                        <time>{time}</time>
+                        {!user && <CopyReply text={msg.content} />}
+                      </Message.Header>
                       <Message.CustomContent>
-                        {isUser ? (
-                          <div className="coach-user-text">{msg.content}</div>
-                        ) : (
+                        {user ? <div className="coach-user-text">{msg.content}</div> : (
                           <>
                             <CoachMarkdown content={msg.content} />
-                            {msg.usage && (
-                              <div className="coach-msg-usage">
-                                <span>{fmtTokens(msg.usage.totalTokens)} tok</span>
-                                <span>in {fmtTokens(msg.usage.inputTokens)}</span>
-                                <span>out {fmtTokens(msg.usage.outputTokens)}</span>
-                                {msg.usage.cachedInputTokens > 0 && (
-                                  <span>cache {fmtTokens(msg.usage.cachedInputTokens)}</span>
-                                )}
-                                {msg.usage.latencyMs != null && (
-                                  <span>{(msg.usage.latencyMs / 1000).toFixed(1)}s</span>
-                                )}
-                                <span>{msg.usage.model}</span>
-                              </div>
-                            )}
+                            {msg.usage && <MessageUsage usage={msg.usage} />}
                           </>
                         )}
                       </Message.CustomContent>
                     </Message>
                   );
-                })
-              )}
-            </MessageList>
-
-            <MessageInput
-              placeholder={
-                codexStatus?.loggedIn
-                  ? `Pregunta sobre ${character?.name ?? 'Tekken 8'}…`
-                  : 'Inicia sesión en Codex CLI para chatear'
-              }
-              attachButton={false}
-              disabled={loading || !codexStatus?.loggedIn}
-              sendDisabled={loading || !codexStatus?.loggedIn}
-              onSend={handleSend}
+                })}
+              </MessageList>
+            </ChatContainer>
+          </MainContainer>
+          <div className="coach-composer">
+            {error && <div role="alert">{error}</div>}
+            {attachCapture && <button type="button" className="coach-attachment" onClick={() => setAttachCapture(false)}
+              aria-label="Quitar captura adjunta"><Camera size={14} /> Última captura de Tekken 8 <X size={14} /></button>}
+            <MessageInput key={activeConversation.id} activateAfterChange={false}
+              placeholder={online ? `Pregunta sobre ${character?.name ?? 'Tekken 8'}…` : 'Inicia sesión en Codex CLI para chatear'}
+              attachButton={false} disabled={loading || !online} fancyScroll={false}
+              onSend={(_, text, innerText) => {
+                const message = (innerText || text).trim();
+                if (message && online && !loading) onSendMessage(message, attachCapture);
+              }}
             />
-          </ChatContainer>
-        </MainContainer>
-      </div>
-      {attachCapture && (
-        <div className="coach-dock-attach-note">
-          <Camera size={12} /> Se adjuntará la última captura de pantalla al enviar.
+          </div>
         </div>
-      )}
-    </aside>
+      </aside>
+    </>
   );
-};
+}
