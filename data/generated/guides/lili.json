@@ -48,6 +48,72 @@
       "trap": "df+4,4"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Block mid mostly",
+      "description": "Lili's lows are annoying but not too dangerous compared to her stand-alone mids, which have more range and hit harder."
+    },
+    {
+      "title": "Pressure her with fast tracking moves",
+      "description": "Most of her key moves revolve around the 20 frame mark, so fast counter-hit launchers really give her trouble, especially if they have tracking since Lili players love to step"
+    },
+    {
+      "title": "Sidestep and outspace her",
+      "description": "Even though she excels at the mid-range, you can outspace a lot of her moves by stepping or backdashing consistently, making sure that she whiffs her approach"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "bt d+2 into ws+1,2,4",
+      "description": "This is a bit of a flowchart at the lower levels since the opponents cannot press in between"
+    },
+    {
+      "command": "d+223 | ss1+2 | 2,4 | f+3 into d+3+4",
+      "description": "These moves are very safe on block and d3+4 is very evasive, so if the opponents press highs or high profiling mids, you'll go under them and launch"
+    },
+    {
+      "command": "ff+4b into bt 1+2",
+      "description": "Root of Evil is super plus, so anything you choose from backturn will most likely counter-hit the opponent at lower ranks"
+    },
+    {
+      "command": "df+3",
+      "description": "Nasty frame traps where the opponent can't step. Abuse these at lower ranks. df4,4 is also very abusable at lower ranks since people won't react fast enough, and you can also delay the low stomp"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "d+3+4",
+      "description": "Super punishable, big evasive launcher. Do not let Lili get away with this, launch her since she is -21"
+    },
+    {
+      "command": "u+3+4",
+      "description": "Very evasive and safe on block launcher. Lili players will try to use this as a panic tool in high-pressure situations. Try to bait them, then step or backdash and launch"
+    },
+    {
+      "command": "ws+1,2,4",
+      "description": "This string can be very abusable, especially with the new dew glide transition. Duck and launch the second hit to avoid getting mixed."
+    },
+    {
+      "command": "db+4",
+      "description": "One of the slowest low sweeps in the game. Make sure to duck and launch or interrupt with a chunky mid because it is very evasive."
+    },
+    {
+      "command": "df+4,4",
+      "description": "Try to block or parry the low stomp. She only has the low extension, so it can be a little telegraphed if you are looking out for it."
+    },
+    {
+      "command": "df+3+4",
+      "description": "Try to outspace this by sidewalking or backdashing, or interrupt her with a downjab. Be careful however, there are options to beat your downjab so both players guess at the same time."
+    },
+    {
+      "command": "3,1 | 3,2",
+      "description": "Lili players love 3,1 as a heat engager, so just be on the lookout for this string. A punch parry deals with both 3,1 and 3,2, so be ready."
+    },
+    {
+      "command": "Feisty Rabbit Mix",
+      "description": "Try to stay on the ground to avoid mids and only get chipped by the low or qcf3, then get up safely when she no longer has the advantage"
+    }
+  ],
   "gameplan": [
     "Lili is the fashionista dancing diva of Tekken 8 and her gameplay shows this off with extremely long range tools that allow her to play her preferred distance which is the mid-range.",
     "Heat System: Lili's main Heat mechanic relies on setting up her Feisty Rabbit stance (\"b3\" or \"b4\"), bunny hopping around the opponent to create dangerous 50/50 mix ups on their wake-up or after massive plus frames.",
@@ -331,6 +397,7 @@
       "name": "Left Right Thrust",
       "damage": 17,
       "damageText": "5, 12",
+      "onHit": "+8",
       "notes": "Jab string, leaves her at +8 · h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -341,6 +408,7 @@
       "name": "Mars Sword",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+24a (+7)",
       "notes": "Long range knockdown/wallsplat · h, m · Hit +24a (+7)",
       "verifiedSource": "tekkendocs"
     },
@@ -351,6 +419,7 @@
       "name": "b+2,1",
       "damage": 28,
       "damageText": "15, 13",
+      "onHit": "+7",
       "notes": "Mix up into Dew Glide or backturn at +7 · h, m · Hit +7",
       "verifiedSource": "tekkendocs"
     },
@@ -361,6 +430,7 @@
       "name": "Peacock Waltz",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+14cg",
       "notes": "Long range heat engager · m, m · Hit +14cg",
       "verifiedSource": "tekkendocs"
     },
@@ -381,6 +451,7 @@
       "name": "Cane Smash",
       "damage": 18,
       "damageText": "18",
+      "onHit": "+20a (+13)",
       "notes": "Safe, knockdown mid · m · Hit +20a (+13)",
       "verifiedSource": "tekkendocs"
     },
@@ -391,6 +462,7 @@
       "name": "ws+1,2",
       "damage": 26,
       "damageText": "10, 16",
+      "onHit": "+8",
       "notes": "Hold forward to go into Dew Glide for a mix up · m, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -401,6 +473,7 @@
       "name": "Slashing Vine",
       "damage": 24,
       "damageText": "24",
+      "onHit": "+19a (+2)",
       "notes": "Safe, knockdown mid · m · Hit +19a (+2)",
       "verifiedSource": "tekkendocs"
     },
@@ -411,6 +484,7 @@
       "name": "ws+3",
       "damage": 26,
       "damageText": "26",
+      "onHit": "+62a (+46)",
       "notes": "Evasive instant tornado launcher · M · Hit +62a (+46)",
       "verifiedSource": "tekkendocs"
     },
@@ -421,6 +495,7 @@
       "name": "Delicate Uprising",
       "damage": 17,
       "damageText": "17",
+      "onHit": "+39a (+29)",
       "notes": "Good combos for punishing stagger lows · m · Hit +39a (+29)",
       "verifiedSource": "tekkendocs"
     }

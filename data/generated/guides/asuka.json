@@ -36,6 +36,69 @@
       "trap": "d+3+4"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Backdash outside of wall",
+      "description": "\"d+1+2\" has limited range so it's smart to try to move away from this move"
+    },
+    {
+      "title": "Side step right",
+      "description": "Asuka is more weak to SSR up close, especially on her main pokes so SSR is generally a strong idea"
+    },
+    {
+      "title": "Be Patient",
+      "description": "Asuka wants you to mash into her so not overextending on your pressure is generally a good idea to bait her panic moves out"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "3~4",
+      "description": "Slow low but will give a combo if they don't react"
+    },
+    {
+      "command": "1,1,3",
+      "description": "String that is easy to mash into"
+    },
+    {
+      "command": "db+4,4,3",
+      "description": "2nd low can be parried on reaction but will work at lower levels"
+    },
+    {
+      "command": "df+2 to f+2+3",
+      "description": "df+2 on block into punch sabaki will catch people punching into it"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "df+1,2",
+      "description": "Duck the second hit. The second hit is guaranteed if the first hits on counter hit. So look out for this move when your back is against the wall. She can mix this string up with \"df+1,4\""
+    },
+    {
+      "command": "b+4,2,3",
+      "description": "2nd hit is unsafe and last hit is launch punishable"
+    },
+    {
+      "command": "SS+2",
+      "description": "Very abusable mid from Asuka if not punished, it is -13 with some pushback, so test punishment"
+    },
+    {
+      "command": "b+3",
+      "description": "A mid launcher that is -19 on block with pushback, make sure to lab character specific punish for it"
+    },
+    {
+      "command": "ws+1,4",
+      "description": "Mid into high from crouching, make sure to duck it"
+    },
+    {
+      "command": "f,f+2,1",
+      "description": "Mid into high with range, make sure to duck it. Be careful as she has a -13 mid followup with \"f,f+2,1+2\""
+    },
+    {
+      "command": "f+2",
+      "description": "A launch punishable mid that Asuka's like to throw out, make sure to try and launch it when you block it"
+    }
+  ],
+  "sidestepHint": "SSR",
   "gameplan": [
     "Asuka excels in her ability to turn steal vs the opponent with her plethora of defensive tools such as \"d+3+4\", sabakis (\"b+2+3\", \"f+2+3\"), reversals (\"b+1+3\"), \"f+1+2\" power crush heat engager and fast counter tools with her 11f \"4\" and…",
     "Heat System: Can infinitely use her Naniwa gusto (NWG) moves as long as she has heat bar active. \"f,f+1+2\", \"WR1+2\" and \"u+1+2\"",
@@ -317,6 +380,7 @@
       "name": "Jab Low Kick",
       "damage": 15,
       "damageText": "5, 10",
+      "onHit": "+0",
       "notes": "1,3 for damage or 1,2 for +6 · h, l · Hit +0",
       "verifiedSource": "tekkendocs"
     },
@@ -327,6 +391,7 @@
       "name": "High Kick",
       "damage": 18,
       "damageText": "18",
+      "onHit": "+7",
       "notes": "h · Hit +7",
       "verifiedSource": "tekkendocs"
     },
@@ -337,6 +402,7 @@
       "name": "Mizu Basho",
       "damage": 29,
       "damageText": "9, 20",
+      "onHit": "+11a (-6)",
       "notes": "h, m · Hit +11a (-6)",
       "verifiedSource": "tekkendocs"
     },
@@ -347,6 +413,7 @@
       "name": "Ikutama Bash",
       "damage": 31,
       "damageText": "12, 19",
+      "onHit": "+13g",
       "notes": "With NWG, gives F3+4 followup · h, m · Hit +13g",
       "verifiedSource": "tekkendocs"
     },
@@ -357,6 +424,7 @@
       "name": "Rangetsu",
       "damage": 45,
       "damageText": "20,25",
+      "onHit": "+0d",
       "notes": "h,t · Hit +0d",
       "verifiedSource": "tekkendocs"
     },
@@ -367,6 +435,7 @@
       "name": "Rising Palm",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+35a (+25)",
       "notes": "m · Hit +35a (+25)",
       "verifiedSource": "tekkendocs"
     },
@@ -377,6 +446,7 @@
       "name": "Demon Slayer",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+33a (+23)",
       "notes": "M · Hit +33a (+23)",
       "verifiedSource": "tekkendocs"
     },
@@ -397,6 +467,7 @@
       "name": "Toe Smash",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+8",
       "notes": "m · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -407,6 +478,7 @@
       "name": "ws+2,1",
       "damage": 28,
       "damageText": "18, 10",
+      "onHit": "+9",
       "notes": "m, h · Hit +9",
       "verifiedSource": "tekkendocs"
     },
@@ -417,6 +489,7 @@
       "name": "Kohaku",
       "damage": 30,
       "damageText": "18, 12",
+      "onHit": "+17",
       "notes": "into destabilizer · m, t · Hit +17",
       "verifiedSource": "tekkendocs"
     },
@@ -427,6 +500,7 @@
       "name": "Shikeitai",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+37a (+29)",
       "notes": "Guarantees \"f+3+4\" follow up · m, h · Hit +37a (+29)",
       "verifiedSource": "tekkendocs"
     },
@@ -437,6 +511,7 @@
       "name": "Moon Scent",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+35a (+25)",
       "notes": "m · Hit +35a (+25)",
       "verifiedSource": "tekkendocs"
     }

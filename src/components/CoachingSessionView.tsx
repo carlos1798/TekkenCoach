@@ -404,7 +404,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
                   />
                   <div className="step-meta">
                     <small style={{ color: sess.isAiGenerated ? '#c4a4ff' : tierMeta.color }}>
-                      {sess.isAiGenerated ? 'AI COACH · ' : ''}
+                      {sess.isAiGenerated && !sess.matchupOpponentId ? 'AI COACH · ' : ''}
                       {sess.rankRangeLabel}
                     </small>
                     <div>{sess.title}</div>
@@ -457,7 +457,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
                 />
                 <div>
                   <div className="eyebrow">
-                    {activeSession.isAiGenerated ? 'AI CUSTOM SESSION' : activeSession.rankRangeLabel}
+                    {activeSession.isAiGenerated && !activeSession.matchupOpponentId ? 'AI CUSTOM SESSION' : activeSession.rankRangeLabel}
                     <span> · {activeSession.focusTag}</span>
                   </div>
                   <h2>{activeSession.title}</h2>

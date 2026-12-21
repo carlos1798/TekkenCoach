@@ -42,6 +42,77 @@
       "trap": "Ws+3"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestep Right",
+      "description": "Sidestep right vs Dragunov is generally good as it's considered his weak side. Dragunov players will try to keep you in place with \"df+1\". See if your character can step this after wr+2 and notice if the Dragunov player is overextending to keep you still."
+    },
+    {
+      "title": "Do not be afraid. Stay patient",
+      "description": "Dragunov's game plan is not to kill you in two interactions. While his pressure can feel oppressive at times, the majority of the time it's poke damage. Stay calm and try to make a read."
+    },
+    {
+      "title": "Scout the Wr+2s",
+      "description": "Dragunov players tend to \"WR 2\" when you are at heavy minus frames. Wr+2 can still be walked depending on the situation. Using moves to bait out WR 2 is a good defensive strategy to generate reward."
+    },
+    {
+      "title": "Fight back",
+      "description": "Sometimes your best defensive option is your offense. Establish your game plan first."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "F+2,4",
+      "description": "Dragunov players may throw out \"f+2,4\" as the 2nd hit is a delayable ch launcher that is safe."
+    },
+    {
+      "command": "B+4,2,1",
+      "description": "The last hit of \"B+4,2,1\" is duckable, but it's also plus on block and delayable. Dragunov players will fish for 1,2,1 as it frame traps."
+    },
+    {
+      "command": "1",
+      "description": "1 jab into \"1,2,1\" is a common frame trap."
+    },
+    {
+      "command": "d+2",
+      "description": "D+2 is not plus on hit. Take your turn if you notice the Dragunov player attacking."
+    },
+    {
+      "command": "4,4",
+      "description": "i12 high, high string that leaves Dragunov at +5 in crouch. You can step right or jab to interrupt this."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "Df+1,4",
+      "description": "The second hit is duckable. Full string is guaranteed on CH, but it's not hit confirmable. 2nd hit is also a ch launcher, which leads to huge damage."
+    },
+    {
+      "command": "B+4,2,1",
+      "description": "3rd hit is a high and duckable. As explained in the \"Knowledge check\" section. The last hit is also plus on block. Dragunov can frame-trap with \"1,2,1\" after"
+    },
+    {
+      "command": "F+3,1+2",
+      "description": "You can interrupt the 2nd hit with a move up to i10."
+    },
+    {
+      "command": "B+4,2,1+2",
+      "description": "Dragunov can tackle from his B+4,2 string. You can walk right the tackle in heat or interrupt. Tackle can be walked right in most cases, outside of heat smash."
+    },
+    {
+      "command": "B+4,3",
+      "description": "Very fast wall splatting move. It can be mixed with B+4,2, but its generally worth looking out to duck this string as you are rewarded with a launch."
+    },
+    {
+      "command": "2,1,3",
+      "description": "Dragunov players may finish 2,1,3 at the wall searching for a wall splat. You can duck both extensions from 2,1"
+    },
+    {
+      "command": "4,4",
+      "description": "Dragunov players tend to use 4,4 after established pressure to force a mix. You can step right or Jab float it."
+    }
+  ],
+  "sidestepHint": "SSR",
   "gameplan": [
     "Sergei Dragunov is a relentless rushdown character that controls the game with strong plus frames, complete grab game (\"F+1+4\", \"F+2+3\" and \"UF+1+2\") and amazing pokes.",
     "Heat System: Dragunov heat system emphasizes his Sambo fighting style. Giving him access to unbreakble tackles and throws from \"1,3,2~1+2\", \"ff+2,1+2\", \"H.FC Df+1, 1+2\", \"B+4,2,1+2\", \"H.",
@@ -316,6 +387,7 @@
       "name": "2,1",
       "damage": 20,
       "damageText": "10, 10",
+      "onHit": "+8",
       "notes": "Best situation hit. Free SNK mix · h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -326,6 +398,7 @@
       "name": "1,3",
       "damage": 19,
       "damageText": "5, 14",
+      "onHit": "+1",
       "notes": "Furthest reaching i10 punish. Good for moves with pushback like Bryan \"B+4\" · h, h · Hit +1",
       "verifiedSource": "tekkendocs"
     },
@@ -336,6 +409,7 @@
       "name": "Karnov Hook",
       "damage": 27,
       "damageText": "10, 17",
+      "onHit": "+8",
       "notes": "h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -346,6 +420,7 @@
       "name": "Tundra Slash",
       "damage": 31,
       "damageText": "15, 16",
+      "onHit": "+21a (+12)",
       "notes": "Heat engager punish · m, h · Hit +21a (+12)",
       "verifiedSource": "tekkendocs"
     },
@@ -356,6 +431,7 @@
       "name": "Falcon Combination",
       "damage": 38,
       "damageText": "16, 22",
+      "onHit": "+20a",
       "notes": "More damage than b+4,3, wall splats but does not put you in heat. · h, h · Hit +20a",
       "verifiedSource": "tekkendocs"
     },
@@ -366,6 +442,7 @@
       "name": "Eye Blast",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+12c",
       "notes": "Most damaging punish with crouch throw. Switches sides with opponent · h · Hit +12c",
       "verifiedSource": "tekkendocs"
     },
@@ -376,6 +453,7 @@
       "name": "Scimitar",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+28a (+18)",
       "notes": "m · Hit +28a (+18)",
       "verifiedSource": "tekkendocs"
     },
@@ -386,6 +464,7 @@
       "name": "Scabbard",
       "damage": 27,
       "damageText": "27",
+      "onHit": "+35d",
       "notes": "For moves like Bear ff+2 · h · Hit +35d",
       "verifiedSource": "tekkendocs"
     },
@@ -396,6 +475,7 @@
       "name": "Gelid Smash",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+6",
       "notes": "m · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -406,6 +486,7 @@
       "name": "Frost Tackle",
       "damage": 28,
       "damageText": "28",
+      "onHit": "+19a (+9)",
       "notes": "heat engager punish. wall splats · m · Hit +19a (+9)",
       "verifiedSource": "tekkendocs"
     },
@@ -416,6 +497,7 @@
       "name": "Double Hilt",
       "damage": 28,
       "damageText": "11, 17",
+      "onHit": "+15a (+6)",
       "notes": "Knd, most damage in rage.Wall splats · m, m · Hit +15a (+6)",
       "verifiedSource": "tekkendocs"
     },
@@ -426,6 +508,7 @@
       "name": "Qullion",
       "damage": 25,
       "damageText": "11, 14",
+      "onHit": "+10g",
       "notes": "Furthest wallsplatting punish. Keeps opponent standing in the open, large plus frames · m, h · Hit +10g",
       "verifiedSource": "tekkendocs"
     },
@@ -436,6 +519,7 @@
       "name": "Ballistic Upper",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+28a (+18)",
       "notes": "m · Hit +28a (+18)",
       "verifiedSource": "tekkendocs"
     }

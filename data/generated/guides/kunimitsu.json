@@ -37,6 +37,65 @@
       "trap": "SET.2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestep left in neutral",
+      "description": "Handles her key pokes as well in neutral if you do step left, smaller pokes like df+4 do little damage and provide minimal frame advantage."
+    },
+    {
+      "title": "Sidestep right against \"SET\" and \"KAT\"",
+      "description": "Stepping after \"2,2\" and \"1,1\" avoids all KAT options. The only option tracking is \"KAT.1,2\" if they delay the second hit. Stepping after \"f+4\" into block will protect you against most of SET's key options, and against options like \"SET.2\" will provide you with opportunities to launch your opponent. So at a distance against Kunimitsu, you should be aiming to step and walk to your right. And up close, you want to move to your left."
+    },
+    {
+      "title": "Challenge \"SET\"",
+      "description": "Although it may seem very scary to challenge, you can really dissuade Kunimitsu from relying on SET if you challenge it. Putting out a df+2 against her approach goes a long way, and especially attempt to do so if you have a safe df+2."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "1",
+      "description": "Kunimitsu has access to \"1,1,2\" and \"1,1,4\", strings that are designed to beat retaliation attempts. The last hit of both strings can be stepped to the right. Kunimitsu can use \"1,1,1\" to beat this counterplay; stepping right and immediately blocking will allow you to step the previously mentioned follow-ups and block 1,1,1. It's also worth being aware of 1 into \"1,2,4\", which is a common frame trap that can be counter-hit confirmed. Jab into either \"uf+1+2\" or \"f+1+4\" is a solid strategy as a new player."
+    },
+    {
+      "command": "u+2",
+      "description": "A very slow, jumping low attack that takes about half a second to come out. Kunimitsu can cancel this move by holding down before you reach the ground. Kunimitsu can mix into \"ws+2\" or \"hFC.1+2\". As the defender, you can hopkick to beat out the low and the cancel option."
+    },
+    {
+      "command": "d+1+2",
+      "description": "d1+2 is perfectly neutral on hit whilst leaving Kunimitsu in a crouched position. As the defender, sidestepping to your left will allow you to avoid \"ws+1\" and \"ws+4\". Depending on the character, you may even be able to manoeuvre around \"hFC.1+2\" and \"ws2\"."
+    },
+    {
+      "command": "d+1",
+      "description": "This move is a very powerful tool for Kunimitsu to force you to interact with. As the defender, using ws4 here is risky, as Kunimitsu's \"ws+2,1\" will frame-trap you. Instead, as the defender, you will have to perform some sort of guess here, but if you do want to retaliate with an action, performing a crouching jab here, or any other moves that you may have that can come out in 10 frames, is beneficial here, as it will trade with \"ws+2\". If Kunimitsu chooses a move slower than i13, like \"hFC.1+2\", which is very common in this situation, you'll gain back your turn."
+    },
+    {
+      "command": "df+1,2",
+      "description": "The second hit of this string can be heavily delayed to throw off your opponent. As the defender, if your opponent likes to delay the second hit, you can punish it with an i10, but beware of \"df+1,2,2\", which will punish you. If your character has a 14F launcher, it's better to wait for the 3rd hit to happen so you can launch it."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "3,4",
+      "description": "The first and the second hits of this move are duckable. Alternatively, if you're playing Yoshimitsu, you can flash the second hit. Regardless, you should opt to duck after blocking the first hit, especially if a Kunimitsu player struggles to confirm the second hit."
+    },
+    {
+      "command": "db+2,4,2",
+      "description": "The 3rd hit of this string is safe but can be interrupted with an i17 move after blocking the second hit."
+    },
+    {
+      "command": "1,2,2",
+      "description": "If used as a punish incorrectly, the last hit can be ducked. Be careful, as the Kunimitsu player can also use \"1,2,4\" which will hit duck attempts."
+    },
+    {
+      "command": "SET.1,2,2",
+      "description": "The second hit of this string is duckable, and the third hit can be stepped to the right. If you choose to duck, Kunimitsu can heavily delay the timing of the second hit to throw off your duck timing; opt to hold duck or to quickly tap it based on what you feel is best against your opponent."
+    },
+    {
+      "command": "BT.1,4",
+      "description": "Kunimitsu players may opt to use this move to perform a heat dash. The first and second hits are high and duckable."
+    }
+  ],
+  "sidestepHint": "SSL / SSR",
   "gameplan": [
     "Kunimitsu is the first new addition to Season 3, continuing her new era of Kunoichi, succeeding her Mother. She's a fast, poking-oriented character who can strike at any range from anywhere.",
     "Heat System: Kunimitsu's heat improves her ability to force backturn mix-ups with \"H.u+1+2\". Kunimitsu also gains an extremely evasive low from KAT stance with \"H.KAT.d+1+2\". She also gains access to a new safe launcher with \"H.db+1+2\".",
@@ -315,6 +374,7 @@
       "name": "Spinning Slash",
       "damage": 23,
       "damageText": "5, 8, 10",
+      "onHit": "+5",
       "notes": "Can hold back to transition into backturn. · h, h, h · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -325,6 +385,7 @@
       "name": "Raging Blizzard",
       "damage": 34,
       "damageText": "11, 23",
+      "onHit": "+10c",
       "notes": "Execution gated punish. Wall splats. Hard to buffer. · m, h · Hit +10c",
       "verifiedSource": "tekkendocs"
     },
@@ -335,6 +396,7 @@
       "name": "Kagenade Slash",
       "damage": 28,
       "damageText": "15, 13",
+      "onHit": "+6",
       "notes": "Into backturn. · h, h · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -345,6 +407,7 @@
       "name": "Phoenix Tail",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+20a (+11)",
       "notes": "Wall splats and knocks down the player at an angle. · h, h · Hit +20a (+11)",
       "verifiedSource": "tekkendocs"
     },
@@ -355,6 +418,7 @@
       "name": "Oboro Engetsu",
       "damage": 24,
       "damageText": "24",
+      "onHit": "+8a",
       "notes": "Execution gated punish, long-range punish for moves like Bear ff+2 · M · Hit +8a",
       "verifiedSource": "tekkendocs"
     },
@@ -365,6 +429,7 @@
       "name": "Tensho Kaisen",
       "damage": 36,
       "damageText": "15,21",
+      "onHit": "+73a (+57)",
       "notes": "Execution gated launcher. Can be buffered. · M,h · Hit +73a (+57)",
       "verifiedSource": "tekkendocs"
     },
@@ -375,6 +440,7 @@
       "name": "Double Rising Knee",
       "damage": 33,
       "damageText": "13,20",
+      "onHit": "+25a (+18)",
       "notes": "m,m · Hit +25a (+18)",
       "verifiedSource": "tekkendocs"
     },
@@ -385,6 +451,7 @@
       "name": "Savage Kunai Throw",
       "damage": 38,
       "damageText": "10,28",
+      "onHit": "-4d",
       "notes": "For Paul's deathfist (qcf+2). · sm,t · Hit -4d",
       "verifiedSource": "tekkendocs"
     },
@@ -395,6 +462,7 @@
       "name": "Raging Blizzard",
       "damage": 34,
       "damageText": "11, 23",
+      "onHit": "+10c",
       "notes": "Execution gated punish. Wall splats. · m, h · Hit +10c",
       "verifiedSource": "tekkendocs"
     },
@@ -405,6 +473,7 @@
       "name": "Fox Toe Smash",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+5",
       "notes": "m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -415,6 +484,7 @@
       "name": "Shigure",
       "damage": 26,
       "damageText": "11, 15",
+      "onHit": "+8c",
       "notes": "m, m · Hit +8c",
       "verifiedSource": "tekkendocs"
     },
@@ -425,6 +495,7 @@
       "name": "Kaisen Ryujin",
       "damage": 34,
       "damageText": "14, 20",
+      "onHit": "+18a (+9)",
       "notes": "Heat engager. Wall splats. Knocks at an angle when heat is spent. · m, m · Hit +18a (+9)",
       "verifiedSource": "tekkendocs"
     },
@@ -435,6 +506,7 @@
       "name": "Tensho Kaisen",
       "damage": 36,
       "damageText": "15,21",
+      "onHit": "+73a (+57)",
       "notes": "Execution gated launcher. Can be buffered. · M,h · Hit +73a (+57)",
       "verifiedSource": "tekkendocs"
     },
@@ -445,6 +517,7 @@
       "name": "Kaede",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+32a (+22)",
       "notes": "m · Hit +32a (+22)",
       "verifiedSource": "tekkendocs"
     }

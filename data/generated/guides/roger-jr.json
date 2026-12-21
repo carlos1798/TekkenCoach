@@ -20,6 +20,9 @@
   ],
   "heatTips": [],
   "frameTraps": [],
+  "defensiveTips": [],
+  "knowledgeChecks": [],
+  "defensiveMoves": [],
   "gameplan": [
     "Frame data oficial verificada (131 movimientos en TekkenDocs último parche)."
   ],
@@ -230,31 +233,34 @@
     {
       "frames": 10,
       "stance": "standing",
-      "notation": "1,2,3",
-      "name": "One Two Kangaroo Combo",
-      "damage": 37,
-      "damageText": "5, 10, 22",
-      "notes": "h, h, h · Block -5 · Hit +19a (+10)",
+      "notation": "2,1",
+      "name": "Half Beat Combo",
+      "damage": 26,
+      "damageText": "12, 14",
+      "onHit": "+9",
+      "notes": "h, m · Block -1 · Hit +9",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 12,
       "stance": "standing",
-      "notation": "Back throw",
-      "name": "Wild Piggyback",
-      "damage": 50,
-      "damageText": "50",
-      "notes": "t · Block - · Hit +0d",
+      "notation": "f+3",
+      "name": "Tail Snap",
+      "damage": 17,
+      "damageText": "17",
+      "onHit": "+5c",
+      "notes": "h · Block -9 · Hit +5c",
       "verifiedSource": "tekkendocs"
     },
     {
-      "frames": 14,
+      "frames": 13,
       "stance": "standing",
-      "notation": "b+2,1,1+2",
-      "name": "Generation Combo",
-      "damage": 51,
-      "damageText": "10, 9, 32",
-      "notes": "m, m, m · Block -17 · Hit +19a (+9)",
+      "notation": "3,4",
+      "name": "Animal Sobat Combo",
+      "damage": 33,
+      "damageText": "13, 20",
+      "onHit": "+10a (+1)",
+      "notes": "m, m · Block -13 · Hit +10a (+1)",
       "verifiedSource": "tekkendocs"
     },
     {
@@ -264,6 +270,7 @@
       "name": "Tail Pillar Combo",
       "damage": 34,
       "damageText": "14, 20",
+      "onHit": "+22a (+13)",
       "notes": "m, h · Block -8 · Hit +22a (+13)",
       "verifiedSource": "tekkendocs"
     },
@@ -274,6 +281,7 @@
       "name": "Toe Smash",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+5",
       "notes": "m · Block -6 · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -284,6 +292,7 @@
       "name": "Boomerang Bash",
       "damage": 35,
       "damageText": "12, 23",
+      "onHit": "+15a (+6)",
       "notes": "m, h · Block -7 · Hit +15a (+6)",
       "verifiedSource": "tekkendocs"
     },
@@ -294,6 +303,7 @@
       "name": "Liftoff Knuckle",
       "damage": 22,
       "damageText": "22",
+      "onHit": "+44a (+34) AST",
       "notes": "m · Block -16 · Hit +44a (+34) AST",
       "verifiedSource": "tekkendocs"
     }
@@ -513,14 +523,14 @@
     {
       "id": "roger-jr-tut-i10",
       "module": "Fundamentals",
-      "title": "Castigo Rápido i10 (1,2,3)",
-      "notation": "1,2,3",
+      "title": "Castigo Rápido i10 (2,1)",
+      "notation": "2,1",
       "targetReps": 3,
-      "explanation": "Castigo oficial de Roger Jr.: 1,2,3 (i10, 5, 10, 22 dmg). h, h, h · Block -5 · Hit +19a (+10).",
+      "explanation": "Castigo oficial de Roger Jr.: 2,1 (i10, 12, 14 dmg). h, m · Block -1 · Hit +9.",
       "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
       "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
       "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
-      "expectedDamage": 37
+      "expectedDamage": 26
     },
     {
       "id": "roger-jr-tut-poke",
@@ -537,14 +547,14 @@
     {
       "id": "roger-jr-tut-punish",
       "module": "Punishment",
-      "title": "Castigo i12 (Back throw)",
-      "notation": "Back throw",
+      "title": "Castigo i12 (f+3)",
+      "notation": "f+3",
       "targetReps": 3,
-      "explanation": "Castigo clave de Roger Jr.: Back throw (i12, 50 dmg). t · Block - · Hit +0d.",
+      "explanation": "Castigo clave de Roger Jr.: f+3 (i12, 17 dmg). h · Block -9 · Hit +5c.",
       "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
       "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
       "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
-      "expectedDamage": 50
+      "expectedDamage": 17
     },
     {
       "id": "roger-jr-tut-ws",

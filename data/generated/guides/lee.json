@@ -40,6 +40,68 @@
       "trap": "HMS 1,1,1"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Too many highs",
+      "description": "Lee's best moves are highs, so high crushing is pretty good unless he hopkicks a lot"
+    },
+    {
+      "title": "Beware of frames",
+      "description": "Lee has fast counter hits, but they're punishable. Either try not to overextend and punish, or stay frame tight"
+    },
+    {
+      "title": "Bad tracking",
+      "description": "Despite 1+2 being a major threat, he's quite easy to step on a read"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "f,f+4",
+      "description": "Anytime you expect a jab"
+    },
+    {
+      "command": "HMS 1+2 into HMS 3",
+      "description": "Safe move into stance powercrush. It's alright"
+    },
+    {
+      "command": "HMS 1+2 into punch parry",
+      "description": "Same thing, but it beats jabs and quick df1"
+    },
+    {
+      "command": "d+4,4,4,4 HMS",
+      "description": "The final mid is -11 with crazy pushback, but nobody seems to know so they'll try to punish harder and fail"
+    },
+    {
+      "command": "Slide",
+      "description": "From the right range it's safer or even safe"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "HMS",
+      "description": "You can beat most of the stance with a well-timed sidestep duck"
+    },
+    {
+      "command": "d+4,4,4,4",
+      "description": "You can low parry the following lows even if the previous ones hit you"
+    },
+    {
+      "command": "df+4,4 | 4,4,4 | HMS 1,1,1",
+      "description": "Duck the final, hit there is not mixup"
+    },
+    {
+      "command": "4,3,4",
+      "description": "Duck the second hit and punish quick"
+    },
+    {
+      "command": "f,f+2",
+      "description": "Don't try to whiff punish with a high"
+    },
+    {
+      "command": "HMS 3",
+      "description": "Make sure you duck even if you press into it"
+    }
+  ],
   "gameplan": [
     "Lee is a great all rounder with a focus on keepout (\"b,b+4\"), quick pokes (\"df+1\", \"b+3,3\" and jabs), and counter hits (\"4,4:4\", \"4,3,4\", \"2,2,3\"). He thrives on his opponents trying to stop him from pestering them.",
     "Heat System: His heat was improved in season 2, but is still not that great. His heatsmash being a low can be quite threatening, but it does the lowest damage out of any low smash. It's also the slowest and is steppable, unlike the others",
@@ -307,6 +369,7 @@
       "name": "[[Acid Rain]]",
       "damage": 28,
       "damageText": "5, 5, 4, 14",
+      "onHit": "+14a",
       "notes": "Highest damage no splat/launch · h, h, m, h · Hit +14a",
       "verifiedSource": "tekkendocs"
     },
@@ -317,6 +380,7 @@
       "name": "Machinegun Kicks Cardinal",
       "damage": 40,
       "damageText": "14, 5 (3), 12 (6)",
+      "onHit": "+15a (+6)",
       "notes": "Wallsplat/heat engager HIGH · h, h, h · Hit +15a (+6)",
       "verifiedSource": "tekkendocs"
     },
@@ -327,6 +391,7 @@
       "name": "Fabulous Whip",
       "damage": 33,
       "damageText": "13, 20",
+      "onHit": "+10g",
       "notes": "wallsplat/heat engager MID · m, h · Hit +10g",
       "verifiedSource": "tekkendocs"
     },
@@ -337,6 +402,7 @@
       "name": "Triple Fang Cardinal",
       "damage": 41,
       "damageText": "12,6, 23",
+      "onHit": "+39d (-19)",
       "notes": "Big damage wallsplat, good range · h,m, h · Hit +39d (-19)",
       "verifiedSource": "tekkendocs"
     },
@@ -347,6 +413,7 @@
       "name": "Silver Arrow",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+31a (+21)",
       "notes": "Standard hopkick but worse range · m · Hit +31a (+21)",
       "verifiedSource": "tekkendocs"
     },
@@ -357,6 +424,7 @@
       "name": "Acid Storm",
       "damage": 60,
       "damageText": "6, 3, 3, 3, 3, 25 (17)",
+      "onHit": "+27a (+12)",
       "notes": "Long range but worse combo than hopknee · m, m, h, h, h, h · Hit +27a (+12)",
       "verifiedSource": "tekkendocs"
     },
@@ -367,6 +435,7 @@
       "name": "ws+3,3",
       "damage": 27,
       "damageText": "16, 11",
+      "onHit": "-4c",
       "notes": "Good damage, minus frames but can mixup with followups · M, m · Hit -4c",
       "verifiedSource": "tekkendocs"
     },
@@ -377,6 +446,7 @@
       "name": "Toe Smash",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+5",
       "notes": "Can transition into HMS and isn't minus · m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -387,6 +457,7 @@
       "name": "Wonderful Combo",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+4",
       "notes": "Good damage but not much potential · m, h · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -407,6 +478,7 @@
       "name": "Rocket Heel",
       "damage": 36,
       "damageText": "12, 24",
+      "onHit": "+32a (+22)",
       "notes": "Launch · m, m · Hit +32a (+22)",
       "verifiedSource": "tekkendocs"
     },
@@ -417,6 +489,7 @@
       "name": "Twister Heel",
       "damage": 35,
       "damageText": "12, 23",
+      "onHit": "+13g",
       "notes": "wallsplat · m, h · Hit +13g",
       "verifiedSource": "tekkendocs"
     },

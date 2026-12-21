@@ -381,11 +381,41 @@ def lookup_move(fd_lookup: Dict[str, Dict[str, Any]], cmd: str) -> Optional[Dict
     return None
 
 
+def matchup_fields(guide: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    fields: Dict[str, Any] = {}
+    for field in ("defensiveTips", "knowledgeChecks", "defensiveMoves"):
+        key = "title" if field == "defensiveTips" else "command"
+        entries = []
+        for item in (guide or {}).get(field) or []:
+            if not isinstance(item, dict):
+                continue
+            raw = (item.get(key) or "").strip()
+            label = clean_prose(raw) if key == "title" else clean_notation(raw)
+            description = clean_prose(item.get("description") or "", 2000)
+            if label and description:
+                entries.append({key: label, "description": description})
+        fields[field] = entries
+
+    # Some guides recommend different sides for specific moves or stances.
+    directions = []
+    for tip in fields["defensiveTips"]:
+        for match in re.finditer(r"\b(?:ss([rl])|(?:side\s*)?step\s+(right|left))\b",
+                                 f"{tip['title']} {tip['description']}", re.I):
+            direction = "SS" + (match[1] or match[2])[0].upper()
+            if direction not in directions:
+                directions.append(direction)
+    if directions:
+        fields["sidestepHint"] = " / ".join(directions)
+    return fields
+
+
 def auto_pick_punishers(pack: Dict[str, Any]) -> List[Dict[str, Any]]:
     clean = [
         m for m in pack["moves"]
         if m["totalDamage"] and m["startup"].startswith("i")
-        and len(m["command"]) <= 18
+        # Skip throws, charged attacks, stance-only attacks and long strings.
+        and re.fullmatch(r"(?:ws\+?|[ud]?[fb]\+|[ud]\+)?[1-4](?:\+[1-4])?(?:,[1-4])?", m["command"], re.I)
+        and re.fullmatch(r"[mh](?:,\s*[mh])?", m["hitLevel"], re.I)
         and m["command"] != "2+3"
     ]
     out: List[Dict[str, Any]] = []
@@ -419,6 +449,7 @@ def auto_pick_punishers(pack: Dict[str, Any]) -> List[Dict[str, Any]]:
             "name": best["name"] or clean_notation(best["command"]),
             "damage": best["totalDamage"] or 0,
             "damageText": best["damageText"],
+            "onHit": best["onHit"],
             "notes": f"{best['hitLevel']} · Block {best['onBlock']} · Hit {best['onHit']}",
             "verifiedSource": "tekkendocs",
         })
@@ -610,6 +641,12 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
                 if not raw_cmd:
                     continue
                 disp = clean_notation(raw_cmd)
+                # Some crouching tables omit the WS prefix. Only accept a
+                # matching while-standing row at the guide's stated speed.
+                if stance == "crouching" and re.fullmatch(r"[1-4][1-4,+]*", disp):
+                    ws = lookup_move(fd_lookup, "ws+" + disp)
+                    if ws and re.match(r"^i" + re.escape(str(item.get("startup"))) + r"\b", ws["startup"]):
+                        raw_cmd = "ws+" + disp
                 real = lookup_move(fd_lookup, raw_cmd)
                 if not real:
                     real = lookup_move(fd_lookup, raw_cmd.split()[0])
@@ -628,6 +665,7 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
                     "name": (real["name"] if real and real["name"] else disp),
                     "damage": (real["totalDamage"] if real and real["totalDamage"] else 0),
                     "damageText": (real["damageText"] if real else "-"),
+                    **({"onHit": real["onHit"]} if real else {}),
                     "notes": (desc + extra).strip(" ·") or f"Castigo {stance} i{frames}",
                     "verifiedSource": "tekkendocs" if real else None,
                 })
@@ -899,6 +937,7 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
         "weaknesses": weaknesses,
         "heatTips": heat_tips,
         "frameTraps": frame_traps,
+        **matchup_fields(td_guide),
         "gameplan": gameplan,
         "keyMoves": key_moves,
         "punishers": punishers,

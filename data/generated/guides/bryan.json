@@ -38,6 +38,72 @@
       "trap": "1,2,1"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Do not techroll at the wall",
+      "description": "At the wall, roll on the floor without getting up to avoid taunt. If you techroll after a combo, you may die to taunt which gives unblockable followups."
+    },
+    {
+      "title": "Be careful at the midrange",
+      "description": "Trying to attack or move too much at the midrange is risky, due to his large plethora of midrange CH buttons, as well as heat engagers like QCF1+2 which will catch you stepping"
+    },
+    {
+      "title": "Don't be passive, try to be aggressive",
+      "description": "Bryan is much stronger when his opponent is passive, and he can run his offense. If you stay in his face and avoid the CH buttons, he can struggle to fight with you up close."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "df+3",
+      "description": "Snake edge, reactable low launcher"
+    },
+    {
+      "command": "SS 2,1",
+      "description": "Mid-high duckable string"
+    },
+    {
+      "command": "d+3,2",
+      "description": "Low-high string, duckable even on hit"
+    },
+    {
+      "command": "db+3 > ws+3",
+      "description": "Both options unsafe, low rank Bryans flowchart these often"
+    },
+    {
+      "command": "3+4,2 & 3+4,2",
+      "description": "Uncharged beats anything (step, attack, etc.) Charged is a wallsplat guardbreak that can be interrupted on reaction"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "df+2,3 | d+2,3",
+      "description": "df+2,3 is -13 with pushback, and d+2,3 is -10."
+    },
+    {
+      "command": "df+1,1,1,1,2",
+      "description": "Last hit is -15, all 1's after the first are -10."
+    },
+    {
+      "command": "1+2,2",
+      "description": "Two hit homing mid string, second hit is -14"
+    },
+    {
+      "command": "qcb+2,4",
+      "description": "Second hit is high"
+    },
+    {
+      "command": "FC df+2,1",
+      "description": "Second hit is high"
+    },
+    {
+      "command": "qcb+4",
+      "description": "-12 mid launcher, hits grounded."
+    },
+    {
+      "command": "f+4,1",
+      "description": "-13, leaves you crouching"
+    }
+  ],
   "gameplan": [
     "Bryan is a unique and rewarding character, boasting a large amount of CH launchers, extremely high combo damage, space control and keepout, and an unorthodox, but strong poking game",
     "Heat System: In heat, you permanently have your snake eyes install, and can do snake eyes moves several times in a row. However, each snake eyes move will drain your heat bar slightly",
@@ -281,6 +347,7 @@
       "name": "1,4",
       "damage": 19,
       "damageText": "5, 14",
+      "onHit": "+4",
       "notes": "your go-to 10f punisher · h, h · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -291,6 +358,7 @@
       "name": "PK Combination",
       "damage": 24,
       "damageText": "10, 14",
+      "onHit": "+6",
       "notes": "more + and does more damage, but has poor range and pushes them back very far. · h, m · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -301,6 +369,7 @@
       "name": "Viper Bite",
       "damage": 30,
       "damageText": "15, 15",
+      "onHit": "+7",
       "notes": "Transition to backsway with B · h, h · Hit +7",
       "verifiedSource": "tekkendocs"
     },
@@ -311,6 +380,7 @@
       "name": "Bloody War",
       "damage": 34,
       "damageText": "6, 4, 4, 20",
+      "onHit": "+30a (+12)",
       "notes": "Use snake eyes version if you have it · m, m, m, m · Hit +30a (+12)",
       "verifiedSource": "tekkendocs"
     },
@@ -321,6 +391,7 @@
       "name": "Blackout Combo",
       "damage": 23,
       "damageText": "12, 11",
+      "onHit": "+5",
       "notes": "m, h · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -341,6 +412,7 @@
       "name": "Right Left > Spin Kick > Snake Eyes",
       "damage": 42,
       "damageText": "10, 12, 20",
+      "onHit": "+3a",
       "notes": "m, m, m · Hit +3a",
       "verifiedSource": "tekkendocs"
     },
@@ -361,6 +433,7 @@
       "name": "Toe Smash",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+5",
       "notes": "m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -371,6 +444,7 @@
       "name": "High Knee Kick",
       "damage": 17,
       "damageText": "17",
+      "onHit": "+4",
       "notes": "m · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -391,6 +465,7 @@
       "name": "Left Upper",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+35a (+25)",
       "notes": "m · Hit +35a (+25)",
       "verifiedSource": "tekkendocs"
     },
@@ -401,6 +476,7 @@
       "name": "Fisherman's Slam",
       "damage": 30,
       "damageText": "10,20",
+      "onHit": "+50a",
       "notes": "Time F+2 during hit to gain blue spark · m,t · Hit +50a",
       "verifiedSource": "tekkendocs"
     }

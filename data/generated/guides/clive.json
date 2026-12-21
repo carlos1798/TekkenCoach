@@ -46,6 +46,60 @@
       "trap": "1+2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestepping",
+      "description": "Try to sidestep on his plus-frames. If he's +1 to +4~5, he doesn't have options to catch your step, let alone walk"
+    },
+    {
+      "title": "Interrupting",
+      "description": "Try to interrupt his rekka and play with his mind. Just because it's a mind game doesn't mean you are the victim."
+    },
+    {
+      "title": "Learn the way of defending the PHX",
+      "description": "Hop on practice mode and learn how to defend the PHX. What the situations are and where Clive can actually maybe get something out of it."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "PHX 2",
+      "description": "into \"f3\" crushes many jabs and even some mids"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "f+2,1",
+      "description": "Duck the second one"
+    },
+    {
+      "command": "df+1,2",
+      "description": "Duck the second one"
+    },
+    {
+      "command": "f+3",
+      "description": "Always be ready to catch people panicking. -14"
+    },
+    {
+      "command": "db+4",
+      "description": "Maybe it is fast, but you have to be faster. Launch it."
+    },
+    {
+      "command": "2,2,2",
+      "description": "It's now -11, don't forget the recent nerfs"
+    },
+    {
+      "command": "2,2,1+2",
+      "description": "You have 10 frames to interrupt and sidestep it."
+    },
+    {
+      "command": "FC df+2",
+      "description": "Now it's -13, keep that in mind"
+    },
+    {
+      "command": "b+2",
+      "description": "You have 10 frames to interrupt as well. Don't let the +frames make you patient. It's Tekken 8, damn it."
+    }
+  ],
   "gameplan": [
     "Clive is a fundamentally demanding character who requires good defence from the player to find the perfect opening for a heat engager.",
     "Heat System: \"H f+2,2,1\" last one if charged gives guard break for +11",
@@ -268,6 +322,7 @@
       "name": "Finishing Steel",
       "damage": 25,
       "damageText": "5, 20",
+      "onHit": "+22a (+17)",
       "notes": "gives ZAN · h, M · Hit +22a (+17)",
       "verifiedSource": "tekkendocs"
     },
@@ -278,6 +333,7 @@
       "name": "Magic Burst",
       "damage": 31,
       "damageText": "11, 20",
+      "onHit": "+8a (-1)",
       "notes": "wallsplat · h, h · Hit +8a (-1)",
       "verifiedSource": "tekkendocs"
     },
@@ -288,6 +344,7 @@
       "name": "Roundabout",
       "damage": 21,
       "damageText": "8, 13",
+      "onHit": "+0",
       "notes": "Free PHX. Punishes weird -12 \nmoves, like Anna HAM4 · m, h · Hit +0",
       "verifiedSource": "tekkendocs"
     },
@@ -298,6 +355,7 @@
       "name": "Flame Bash",
       "damage": 21,
       "damageText": "21",
+      "onHit": "+2",
       "notes": "Heatengage, less dmg than \"2,1\" · m · Hit +2",
       "verifiedSource": "tekkendocs"
     },
@@ -308,6 +366,7 @@
       "name": "Outlaw Burst",
       "damage": 38,
       "damageText": "10, 13, 15",
+      "onHit": "+32a (+11)",
       "notes": "wallsplat, can do bluespark. · m, h, m · Hit +32a (+11)",
       "verifiedSource": "tekkendocs"
     },
@@ -318,6 +377,7 @@
       "name": "Wyrm Killer",
       "damage": 15,
       "damageText": "5,10",
+      "onHit": "+30a (+20)",
       "notes": "launch, duh · m,m · Hit +30a (+20)",
       "verifiedSource": "tekkendocs"
     },
@@ -328,6 +388,7 @@
       "name": "Prominence",
       "damage": 28,
       "damageText": "10,18",
+      "onHit": "+20a (+10)",
       "notes": "your long range one, plus heat engager · m,m · Hit +20a (+10)",
       "verifiedSource": "tekkendocs"
     },
@@ -338,6 +399,7 @@
       "name": "Wicked Wheel",
       "damage": 90,
       "damageText": "10,12 (8),12 (6), 30 (12)",
+      "onHit": "+24a (-14) / +11a (+1)",
       "notes": "poser · m,m,m, h · Hit +24a (-14) / +11a (+1)",
       "verifiedSource": "tekkendocs"
     },
@@ -348,6 +410,7 @@
       "name": "Sabaton Smash",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+6",
       "notes": "into PHX or not · m · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -358,6 +421,7 @@
       "name": "Wild Steel",
       "damage": 30,
       "damageText": "11, 19",
+      "onHit": "+9",
       "notes": "Wallsplats, gives ZAN. WS1 alone can go into PHX · m, m · Hit +9",
       "verifiedSource": "tekkendocs"
     },
@@ -378,6 +442,7 @@
       "name": "Echo Breaker",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+53a",
       "notes": "launch · m · Hit +53a",
       "verifiedSource": "tekkendocs"
     },
@@ -388,6 +453,7 @@
       "name": "Wicked Wheel",
       "damage": 90,
       "damageText": "10,12 (8),12 (6), 30 (12)",
+      "onHit": "+24a (-14) / +11a (+1)",
       "notes": "launch · m,m,m, h · Hit +24a (-14) / +11a (+1)",
       "verifiedSource": "tekkendocs"
     }

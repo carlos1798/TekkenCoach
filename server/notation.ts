@@ -29,6 +29,7 @@ export function parseTekkenNotation(notation: string): ParsedToken[] {
     .replace(/\(CH\)/gi, '')
     .replace(/>/g, ',')
     .replace(/~/g, ',')
+    .replace(/:/g, ',')
     .replace(/\bqcf\+/gi, 'd,df,f+')
     .replace(/\bqcb\+/gi, 'd,db,b+')
     .replace(/\bqcf\b/gi, 'd,df,f')

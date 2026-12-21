@@ -46,6 +46,76 @@
       "trap": "ws+4 | ws+1"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Take and maintain control",
+      "description": "Devil Jin shines when he controls the pace and has momentum. Keeping him pinned down and limiting his options with consistent pressure forces him into riskier defensive choices that can be heavily punished if blocked. To keep him uncomfortable, it’s best to maintain pressure and avoid extended neutral or spacing scenarios, where he thrives and becomes much harder to deal with."
+    },
+    {
+      "title": "Know your zones",
+      "description": "A lot of Devil Jin’s moves are linear and require constant realignment, often causing him to overextend. It's important to learn which of his key moves track to which direction so the player can make informed judgment calls on whether to interrupt or sidestep and force a whiff."
+    },
+    {
+      "title": "War of attrition",
+      "description": "Devil Jin can struggle to open up opponents who play solid defense. It’s not uncommon for Devil Jin players to get frustrated after repeated mids are blocked, eventually resorting to a hellsweep just to get some damage in. Recognizing the pacing and patience of a Devil Jin player can often give insight into when a hellsweep is likely coming."
+    },
+    {
+      "title": "Use their execution(or lack thereof) against them",
+      "description": "Inexperienced Mishima players are often only comfortable on one side. Forcing them onto the other player's side can expose execution issues or sloppy movement, especially with demanding inputs like wavedashing and electrics. This can give a noticeable mental edge, as the Devil Jin player may grow impatient or frustrated and start taking unnecessary risks to compensate for their discomfort. This may also apply to other Mishima matchups"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "EWGF on block",
+      "description": "Immediately follow with an \"u/f+1\". It catches many players unfamiliar with its range as they try to move. EWGF's pushback creates the ideal range for \"u/f+1\"."
+    },
+    {
+      "command": "b,f+2,1,2",
+      "description": "The 2nd and 3rd hit of the move can be delayed. It's a free knowledge check string for those who don't know how to sidestep the 3rd hit. Delaying the 2nd and 3rd punches of the string can catch people pressing, trying to take their turn back"
+    },
+    {
+      "command": "uf+1",
+      "description": "Following up with \"MCR.1+2\" can confuse players who don't know that it's a high unblockable move, uninterruptible and also breaks through power crushes. It's free damage until they realize it needs to be crouched. Overusing this will eventually get you launched if they learn to crouch the \"MCR.1+2\"."
+    },
+    {
+      "command": "Full screen away f+3, MCR.2,2",
+      "description": "Players unfamiliar with Devil Jin's ability to close gaps from max ranges can be caught in their movement by \"MCR.2,2\". Best done if heat is active to have the option to cancel into a heat dash for added safety"
+    },
+    {
+      "command": "Full charge db+1+2",
+      "description": "The full charge version of \"d/b+1+2\" is a guard break that guarantees a free \"1,1,2\" follow-up. While it's now very linear and easy to sidestep, newer players often freeze up when they see it charging. On hit, it knocks down or wall splats. If the opponent starts trying to interrupt the full charge, it can be released early to catch them with a counter hit, leading to a free \"b+4\"."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "f,n,d,df:2",
+      "description": "It's not uncommon for Devil Jin players to fall into set timings with their EWGF usage. This can be exploited by hovering just outside its effective range and baiting it out for a whiff punish. A classic method that still works well is dashing into crouch, a technique dating back to the Tekken Tag 1 era. Maintaining close-range pressure is key, as it makes it significantly harder for Devil Jin to execute EWGF's cleanly under stress. However, it's during neutral and mid-range spacing where this move becomes most threatening, so that's where players need to stay especially alert."
+    },
+    {
+      "command": "f,f+2",
+      "description": "\"f,f+2\" has weak tracking unless the Devil Jin player extends the dash to realign, which can be interrupted if there's a read on the attempt. On immediate timing, the move is fairly easy to sidestep. After blocking it, consider using counter-hit options, as it's common for Devil Jin players to keep pressing in an attempt to avoid giving up pressure."
+    },
+    {
+      "command": "uf+4",
+      "description": "\"u/f+4\" tracks to Devil Jin’s right but has no tracking to his left, making sidestep right a strong option if this move or an immediate \"f,f+2\" is expected. On block, it's common for Devil Jin players to continue pressing to maintain or prevent pressure, so responding with a counter-hit option can be a good way to challenge their momentum."
+    },
+    {
+      "command": "uf+1",
+      "description": "Get familiar with the range of \"u/f+1\", as this will help in dealing with it more effectively. It's possible to crouch at certain distances if there's a read that the move is coming. On block, only attempt to float with a jab if there's a strong expectation of \"MCR.1\"; otherwise, continuing to press will get you clipped by \"MCR.1+2\" or \"MCR.2,2\", which need to be respected either by ducking or blocking. The move is terrible on whiff, so with enough focus, it’s possible to punish with a launch even from max range."
+    },
+    {
+      "command": "Hellsweep",
+      "description": "Hellsweeps have no tracking to Devil Jin’s right side but are consistent at catching sidesteps to his left. To evade them, sidestep right into an immediate crouch, this usually blocks not only the hellsweep but also avoids \"f,f+2\" and \"u/f+4\" when done on immediate timing, assuming the Devil Jin player isn't compensating with movement to improve tracking. On block, always go for a full launch punish. Most Devil Jin players will hesitate to throw out another hellsweep immediately afterward, giving some breathing room and reducing the threat of another one in the near future."
+    },
+    {
+      "command": "1,1,2",
+      "description": "\"1,1,2\" is often used as a panic string by Devil Jin players when under pressure. Recognizing how much pressure you're applying up close can help you make a read. If it feels like they're getting impatient, you can attempt to crouch or sidestep the third hit. It's important to respect the \"1,1\" itself, as it's only -1 on block, allowing Devil Jin to move freely afterward. However, be mindful of the final hit of the string, consistently disrespecting it might encourage the Devil Jin player to eventually commit to the full \"1,1,2\", which is launch punishable on block if anticipated."
+    },
+    {
+      "command": "db+1+2",
+      "description": "Devil Jin’s fully charged \"d/b+1+2\" is a guard break that guarantees a free \"1,1,2\" follow-up, and knocks down or wall splats on hit. While it’s very linear and easy to sidestep, newer players often freeze when they see the charge animation. If the full charge is being interrupted, the Devil Jin player can release it early to catch button presses for a counter hit, leading to a guaranteed \"b+4\". The best way to deal with it is to stay mobile, sidestepping shuts it down completely, and avoid panicking during the charge animation. Recognizing the timing also allows players to safely interrupt the early release version without getting clipped."
+    }
+  ],
   "gameplan": [
     "Devil Jin is a high-risk, high-reward character that shines with calculated aggression, and he’s the kind of character whose strength grows with the player's fundamentals.",
     "Heat System: Devil Jin gains access to enhanced versions of some of his moves, and all his wind godfist inputs automatically become the EWGF version.",
@@ -333,6 +403,7 @@
       "name": "Flash Claw Combo",
       "damage": 25,
       "damageText": "5, 6, 14",
+      "onHit": "+18a (+13)",
       "notes": "h, h, m · Hit +18a (+13)",
       "verifiedSource": "tekkendocs"
     },
@@ -343,6 +414,7 @@
       "name": "Brimstone Strike",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+23a (+13)",
       "notes": "wall splats · h, m · Hit +23a (+13)",
       "verifiedSource": "tekkendocs"
     },
@@ -353,6 +425,7 @@
       "name": "Dark Twin Lancer",
       "damage": 31,
       "damageText": "11, 20",
+      "onHit": "+26a (+16)",
       "notes": "wall splats · m, h · Hit +26a (+16)",
       "verifiedSource": "tekkendocs"
     },
@@ -363,6 +436,7 @@
       "name": "Rakshasa's Fury",
       "damage": 34,
       "damageText": "11, 23",
+      "onHit": "+8a (-1)",
       "notes": "heat engager · h, m · Hit +8a (-1)",
       "verifiedSource": "tekkendocs"
     },
@@ -373,6 +447,7 @@
       "name": "Double Lift Kicks",
       "damage": 25,
       "damageText": "5,20",
+      "onHit": "+30a (+20)",
       "notes": "launcher · m,m · Hit +30a (+20)",
       "verifiedSource": "tekkendocs"
     },
@@ -383,6 +458,7 @@
       "name": "Crouch Jab",
       "damage": 5,
       "damageText": "5",
+      "onHit": "+6",
       "notes": "sl · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -393,6 +469,7 @@
       "name": "Wretched Heel",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+7c",
       "notes": "m, M · Hit +7c",
       "verifiedSource": "tekkendocs"
     },
@@ -403,6 +480,7 @@
       "name": "Solo Piston > Bloody Glaive",
       "damage": 27,
       "damageText": "12, 15",
+      "onHit": "+6",
       "notes": "Can hold forward to transition into MCR but ws+4,4 is still preferred due to superior damage and frame advantage · m, m · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -413,6 +491,7 @@
       "name": "Alaya",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+72a (+56)",
       "notes": "instant tornado launcher · m · Hit +72a (+56)",
       "verifiedSource": "tekkendocs"
     }

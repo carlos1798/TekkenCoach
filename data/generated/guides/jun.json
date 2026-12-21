@@ -45,6 +45,89 @@
       "trap": "GEN 3,2 | GEN 2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Stay patient, play defensive",
+      "description": "As the guide has mentioned before, it is really difficult for Jun to really open up defensive opponents. She has lows that don't grant her much on normal hit unless she's going for very slow or limited options, and gains big rewards when interacting with your offense. VS defensive players, Jun is mostly forced to resort to poking, which in her case does little damage"
+    },
+    {
+      "title": "Watch your surroundings, know when to step",
+      "description": "Jun is a character with incredible tracking. She has access to 10 homing moves and has multiple moves tracking to both her strong and weak sides. Jun also has multiple unique knockdown travels with moves like DF3, FC DF1, etc. When near a wall, try to play quickly and safely, do small steps so you don't get clipped by DF3"
+    },
+    {
+      "title": "Understand Jun's strength in heat",
+      "description": "Jun becomes a strong character in heat, has more and safer ways to retaliate your offense, and grants access to a hitconfirm launcher! A good tip is to occasionally step to Jun's strong side in heat, as her hitconfirm launcher has little tracking to SSL. Also remember that again Jun in heat grants rewards from big mids and retaliation, staying patient is still a good recommendation, even if she goes crazy with some bigger moves in heat"
+    },
+    {
+      "title": "Don't lowparry D3+4 and don't nuetral guard vs D3+4",
+      "description": "Cancans in T8 can't be lowparried, and with a lowparry attempt will actually launch on normal hit! It is very important to just press D or DB when expecting a cancan! Also, there's a 9-frame gap between the two hits. If you're just standing and not holding guard, there's a big chance you'll get launched. There is never a reason not to block by holding back in this match up!"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "1+4, 3, 4",
+      "description": "Low, high, mid, low string, this string has a mid ender as well, but there is a lot of difference in speed between the two hits. Good players will react to the string ender, but the low is the most common and the fastest option"
+    },
+    {
+      "command": "ff+3 3+4",
+      "description": "This is a ranged homing mid that's -9 OB, and the follow-up becomes +3 OB, however, you can interrupt the string up to 12 frames and float Jun out of the attack. Another recommendation is to side walk right in order to not commit to an attack, whilst evading the string ender"
+    },
+    {
+      "command": "db+4 (4,4)",
+      "description": "DB4 is an old Kazama low with good range and tracking, however, it's on the slow side and not that rewarding on hit. This old low can be extended up to 3 times and can lead to her heron dance ( 1+4 etc ) all these attacks are lows, and can be low parried OB and OH which is reccomended, as only the first DB4 is punishable, any other extentions are safe OB, so always be sure to get your guaranteed dmg by low parrying this slow extention low"
+    },
+    {
+      "command": "f+2+3",
+      "description": "The punch sebaki is effective for a big read and has fast sebaki frames ( sebaki starts at I4 ). This move, however, is i29, so it's pretty slow, it's also 0 OB and a high, so it's recommended to look out for this sebaki when you expect it, react, duck, and punish"
+    },
+    {
+      "command": "b+1+3",
+      "description": "Another version Jun has to counter offense is by using B1+3. This reversal goes into an animation when used correctly. It's the same reversal as Asuka has, and unlike Asuka, Jun has no way to extend the reversal window. If a jun player uses the reversal after offense, wait it out and punish her. In case you don't want to slow down your offense for this move, remember that reversals can also be punished by using a throw!"
+    },
+    {
+      "command": "MIA 2",
+      "description": "With the new S2 install, the MIA 2 range hitbox has become quite popular. However, remember that this move is still -20 OB! Most characters will have a punish for this, might not always be launch, but it's good to know what your options are. Almost all rage arts can punish this move as well, so if you're low on health and Jun is preparing the sniper, be sure to punish the move with your RA! Also, remember that the move is a forward momentum beam, so it's linear. Don't try and interact with her from a range, just step or block, stay patient, and observe. This button will be quite strong when in heat, as she can make it safe, but even then, you're forcing Jun to spend her most important resource, as her heat is really strong for her!"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "b+3",
+      "description": "Keepout launcher that's very punishable when blocked, find your ranged punish and counter this move accordingly"
+    },
+    {
+      "command": "d+3+4",
+      "description": "Low/high that launches on CH, can be side-stepped both directions, and can be punished OH if only the first hit connects and the 2nd hit whiffs ( this mostly happens during side-stepping, so you can recognize the situation in time ). Jun is -14 if the 2nd hit whiffs OH!"
+    },
+    {
+      "command": "1+4, 3, (4)",
+      "description": "I've mentioned this move before, but I do find this to be an important one to mention. the mid-low/mid string ender is important to memorize and practice as it grants her access to a chunky low that's +4 OH, one of her actual scary lows that's locked to a committing slow string! Get memorized with the string ender pattern, you can always duck first and react to the string mix. The low is i25, and the mid ss i33, so it's easy to see and confirm which move is being used. If you want a safe OS, always duck after the mid kick, and react to the mid ender coming out!"
+    },
+    {
+      "command": "df+3+4 (4)",
+      "description": "Jun also has access to the previously mentioned stringmix by using df3+4, in which the startup of the move on its own is i24. Yet again her raw transition to this mix is very visually telling and reactable once you get memorized with its animation!"
+    },
+    {
+      "command": "ws+1,4 ( 1+2 )",
+      "description": "This is a WS string introduced in TTT2. The propperties stayed exactly the same, the string enders are a low/mid mix. in this case you can't really react and you just have to guess, but the mid ender is a heavy hitting KND, and the low is 0 OH and does little dmg, so i would reccomend to just take the low it's not that scary. In case you do guess right: The mid ender is -20 OB, and the low is -16 OB, so both options can be launched when blocked!"
+    },
+    {
+      "command": "f+2+3",
+      "description": "Again mentioned before, but it's an important tool to duck for. As the Sebaki frames start at I4, it can be a risky but rewarding way to disrespect big frames, so in order to give Jun less offensive options, try to react to the sebaki when you see it!"
+    },
+    {
+      "command": "ff+3 3+4",
+      "description": "FF3 has really good range and when not dealt with properly, actually gives Jun a really strong way to approach the opponent! Remember to side step right in between the two hits of this string! I'd recommend side-stepping over floating as she can make a risky play and duck to retaliate against the float attempt. You might give Jun mental frames, but you're not giving her any damage potential!"
+    },
+    {
+      "command": "b+2,2 and b+2,1",
+      "description": "Ofc this move has a really good hitbox and tracking, but retaliating into that b2,1,2 ender can be very risky. I would recommend either blocking, as any B2 string hits are always -8 or -9 OB, or try to read the B2,1 by ducking. B2,2 on its own is not scary OH, or CH, and pushes you away OH, so there's little offense that can be continued from her new B2 mix"
+    },
+    {
+      "command": "SS4 loops",
+      "description": "It is pretty popular to loop SS4 as it is heavy + OB, but SS4 is linear in either direction! Also, with that said, moves like \"F3\", \"1,2\", etc, can transition to SS4 as well. Jun does have access to a new homing move, but SS4 is a widely popular option as it's the only scary option to use. If you see a Jun loop SS4, or get too comfortable with using the built-in steps into SS4, remember that you can side step/walk and punish her!"
+    }
+  ],
+  "sidestepHint": "SSL",
   "gameplan": [
     "Jun Kazama, a woman shrouded in mystery, spiritually connected to nature, fighting to protect her family, has finally made her return to another canon Tekken title.",
     "Heat System: Jun's heat furthur amplifies her CH heavy conditioning gameplan, by gaining access to \"F1+2\" which in heat turns into a parry ( parry frames start at frame 5 ) and can be turned into a combo by spending the heat on a guaranteed \"MIA 2~F\"",
@@ -330,6 +413,7 @@
       "name": "Spear Step > Izumo Strike",
       "damage": 25,
       "damageText": "5, 8, 12",
+      "onHit": "+11",
       "notes": "Hitconfirm into stance pressure, +11 OH, and grants a little health when landed successfully. Would consider using \"1,2,2\" over UF1 when you're low on health, and there are no walls nearby for a KND · h, h, h · Hit +11",
       "verifiedSource": "tekkendocs"
     },
@@ -340,6 +424,7 @@
       "name": "Divine Exile - Heaven",
       "damage": 36,
       "damageText": "6,30",
+      "onHit": "+12a (+3)",
       "notes": "KND punish · h,h · Hit +12a (+3)",
       "verifiedSource": "tekkendocs"
     },
@@ -350,6 +435,7 @@
       "name": "Byakuren Tsukinuki",
       "damage": 58,
       "damageText": "7, 9, 12, 30",
+      "onHit": "+10a (+1)",
       "notes": "Hitconfirm 3 hit string, does 28 dmg, can end the full string OB to deal +2 chip dmg, but you'll be -9 with pushback. Just doing 2,1,4 leaves you at -1 on close range · h, m, m, m · Hit +10a (+1)",
       "verifiedSource": "tekkendocs"
     },
@@ -360,6 +446,7 @@
       "name": "Shunkei",
       "damage": 26,
       "damageText": "26",
+      "onHit": "+28a",
       "notes": "Heat engager · m · Hit +28a",
       "verifiedSource": "tekkendocs"
     },
@@ -370,6 +457,7 @@
       "name": "Shirabyoushi",
       "damage": 31,
       "damageText": "14, 17",
+      "onHit": "+12g",
       "notes": "Situational hitconfirm punish, leaves you +6 OH · m, M · Hit +12g",
       "verifiedSource": "tekkendocs"
     },
@@ -380,6 +468,7 @@
       "name": "Hourai's Dance",
       "damage": 45,
       "damageText": "7, 8, 5,5,20",
+      "onHit": "+21a (+11)",
       "notes": "hitconfirm 45 dmg into KND, grants healing when landed successfully. hitconfirm must be done with db1,1, which will leave you at -11 · m, m, m,m,m · Hit +21a (+11)",
       "verifiedSource": "tekkendocs"
     },
@@ -390,6 +479,7 @@
       "name": "Ame-no-Murakumo",
       "damage": 26,
       "damageText": "14, 12",
+      "onHit": "+38a (+28)",
       "notes": "Best launcher out of the 3 i16 launch options, does the most dmg and grants you the best combo routes · m, M · Hit +38a (+28)",
       "verifiedSource": "tekkendocs"
     },
@@ -400,6 +490,7 @@
       "name": "Demon Slayer",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+33a (+23)",
       "notes": "Long ranged launcher · M · Hit +33a (+23)",
       "verifiedSource": "tekkendocs"
     },
@@ -420,6 +511,7 @@
       "name": "Ichikaku",
       "damage": 21,
       "damageText": "21",
+      "onHit": "+18a (+11)",
       "notes": "KND punish with good oki · m · Hit +18a (+11)",
       "verifiedSource": "tekkendocs"
     },
@@ -430,6 +522,7 @@
       "name": "Hyakkaou",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+19a (10)",
       "notes": "KND punish with wallsplat properties, recommended option if the wall is right behind the opponent, so you don't have to spend health for a wallsplat · m, m · Hit +19a (10)",
       "verifiedSource": "tekkendocs"
     },
@@ -440,6 +533,7 @@
       "name": "Gioh",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+25a (+5)",
       "notes": "Her fastest WS launcher · M · Hit +25a (+5)",
       "verifiedSource": "tekkendocs"
     },
@@ -450,6 +544,7 @@
       "name": "Housenka - Misogi",
       "damage": 38,
       "damageText": "10, 8,20",
+      "onHit": "+84a (+68)",
       "notes": "Hopkick launcher, would only recommend when your opponent is on a weird off-axis angle · m, m,M · Hit +84a (+68)",
       "verifiedSource": "tekkendocs"
     },
@@ -460,6 +555,7 @@
       "name": "Flowing Moon Scent",
       "damage": 23,
       "damageText": "23",
+      "onHit": "+38a (+28)",
       "notes": "Strongest WS launcher, granting big dmg · m · Hit +38a (+28)",
       "verifiedSource": "tekkendocs"
     }

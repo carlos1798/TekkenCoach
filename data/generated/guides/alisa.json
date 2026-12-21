@@ -38,6 +38,76 @@
       "trap": "DES 1"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Duck (sometimes)",
+      "description": "A lot of Alisa's best buttons in neutral are highs and lows. Don't be afraid to commit to a duck and call out one of these moves every once in a while."
+    },
+    {
+      "title": "Stay Close",
+      "description": "Alisa wants space to get her high reward stuff off, try your best to smother her."
+    },
+    {
+      "title": "Rethink your pressure",
+      "description": "Alisa has amazing panic options and fantastic movement. Leave gaps in your pressure to avoid her panic options, and rely on your homing moves more than you typically would, especially in small frame situations."
+    },
+    {
+      "title": "Defending against DES and DBT",
+      "description": "When playing against DES, rotate all of your defensive options to discourage her from running degenerate mix. This includes using your power crushes, hopkicks, small checks, movement, and various other panic options you may have. Sometimes it isn't always as cut and dry as duck or don't. When defending against DBT off entrances like \"DES D+2\" and \"DES F1+2\" (on block), use single jabs as an interrupt and avoid heat burst due to the CH-launching \"DBT 3\"."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "b+1,1+2",
+      "description": "This 3-hit string has two staggered hits, the latter of the two CH launch. Alisa can be interrupted with a quicker button (hopkick, mid poke, etc.) or stepped right after blocking the second hit, or just wait and use a long-range i16 or faster punish on the last hit."
+    },
+    {
+      "command": "2,3,3",
+      "description": "A true stomper at all levels. Non-MU knowers will press on the third hit and get CH launched, and an experienced player will try to call out the delay/missed CH confirm (Alisa players will try to confirm this sometimes) and get CH launched. Be wary of the last hit and weigh risk/reward when trying to punish the first two hits."
+    },
+    {
+      "command": "b+3+4, 3+4",
+      "description": "Newer Alisa players will use this move a lot, since the reward is high and she is +6 on block after the full string. You can beat this by floating her after or moving in either direction after the first hit. Some characters have an option select that can float/launch both (Yoshimitsu's DF2 for example)."
+    },
+    {
+      "command": "f,f+3,4,4",
+      "description": "Alisa players will almost always finish this string, and it is -10 on block. The second hit can be canceled into DES at heavy minus frames, but it's not threatening at all."
+    },
+    {
+      "command": "FUFT 1+2, 3",
+      "description": "Alisa players will use this special wake-up option to catch you off guard. It's slow, linear, and -10 on block."
+    },
+    {
+      "command": "ws+1,2,3",
+      "description": "3 hit mid high mid string that is -10 on block. Duck and launch the second hit."
+    },
+    {
+      "command": "CLK D+3",
+      "description": "i30, -12 launching low used to catch you looking out for CLK 3. Feel free to interrupt her with a small poke or use a power crush after WS+3."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "b+3+4",
+      "description": "High reward panic option. -17 on block, launch every time."
+    },
+    {
+      "command": "df+1,4",
+      "description": "Mid mid string where the second hit is super rewarding on CH. -11 on block, punish this every time."
+    },
+    {
+      "command": "3,2",
+      "description": "Mid high string. Duck and launch every time, especially on a missed punish. The mid option in \"3,F2\" isn't threatening enough to warrant not ducking."
+    },
+    {
+      "command": "b+4,4",
+      "description": "Long range big damage move. The full string is -37 with pushback and -19 if she transitions to one of her Boot stances. Lab out your characters OS to beat both of the options. (For example, Ling Xiaoyu's B1+2 can launch both of them) Single B4 is a -13 on block CH launcher, try to punish this sometimes."
+    },
+    {
+      "command": "1,1",
+      "description": "Non-jailing jab string with decent reward in a -3 DES transition on block. Duck and launch."
+    }
+  ],
   "gameplan": [
     "Alisa Bosconovitch is an extremely well-rounded and simple character who's all about frustrating the opponent into making mistakes and killing them.",
     "Heat System: Alisa's heat system is all about her launching engagers and new ways to enter chainsaws. Those powerful engagers are \"F2,1\", \"UF+2\", and \"DES F2,1,2\", the latter of which is fully CH confirmable and can cancel into DBT after the first two…",
@@ -318,6 +388,7 @@
       "name": "Stop Bit",
       "damage": 23,
       "damageText": "5, 18",
+      "onHit": "+5",
       "notes": "Great i10 punish. Can shift to DES. · h, h · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -328,6 +399,7 @@
       "name": "Troubleshooting",
       "damage": 32,
       "damageText": "10, 22",
+      "onHit": "+15a (+5)",
       "notes": "Big damage punish that knocks down. Can be pretty stubby, especially when trying to punish moves that her i10 punish can hit like Leo's LTG B3,1,2. · h, h · Hit +15a (+5)",
       "verifiedSource": "tekkendocs"
     },
@@ -338,6 +410,7 @@
       "name": "Quick Trim",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+20a (+11)",
       "notes": "Amazing mid high i13 heat engager punish. · m, h · Hit +20a (+11)",
       "verifiedSource": "tekkendocs"
     },
@@ -348,6 +421,7 @@
       "name": "Lost Access",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+39d (+31)",
       "notes": "Coveted i14 punisher. Can use DES B1+2 or DES F212 as a followup after, the latter of which can heat dash launch for a combo. · h, h · Hit +39d (+31)",
       "verifiedSource": "tekkendocs"
     },
@@ -358,6 +432,7 @@
       "name": "Inbound Kick",
       "damage": 16,
       "damageText": "8, 8",
+      "onHit": "+45a (+37)",
       "notes": "Alisa's go to i15 punish, which is her hopkick. · m, M · Hit +45a (+37)",
       "verifiedSource": "tekkendocs"
     },
@@ -368,6 +443,7 @@
       "name": "Double Override",
       "damage": 34,
       "damageText": "17, 17",
+      "onHit": "+9a (-1)",
       "notes": "Gives a guaranteed SBT 1,2,1,3+4 or DBT 2,1 on normal hit. · m, M · Hit +9a (-1)",
       "verifiedSource": "tekkendocs"
     },
@@ -378,6 +454,7 @@
       "name": "Pickup",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+32a (+22)",
       "notes": "m · Hit +32a (+22)",
       "verifiedSource": "tekkendocs"
     },
@@ -388,6 +465,7 @@
       "name": "Cradle Star",
       "damage": 45,
       "damageText": "15, 30",
+      "onHit": "+6c",
       "notes": "Use this for moves like Asuka/Jun B3 on block. · m, m · Hit +6c",
       "verifiedSource": "tekkendocs"
     },
@@ -398,6 +476,7 @@
       "name": "Key Smash",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+6",
       "notes": "Generic WS4, albeit on the stubbier side. · m · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -408,6 +487,7 @@
       "name": "ws+1,2",
       "damage": 24,
       "damageText": "12, 12",
+      "onHit": "+6",
       "notes": "Just an okay WS punisher. Can shift to DES at +6 on hit. · M, h · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -418,6 +498,7 @@
       "name": "Inbound Kick",
       "damage": 16,
       "damageText": "8, 8",
+      "onHit": "+45a (+37)",
       "notes": "m, M · Hit +45a (+37)",
       "verifiedSource": "tekkendocs"
     },
@@ -428,6 +509,7 @@
       "name": "Digital Lift",
       "damage": 24,
       "damageText": "24",
+      "onHit": "+33a (+23)",
       "notes": "Big damage WS launcher. · m · Hit +33a (+23)",
       "verifiedSource": "tekkendocs"
     }

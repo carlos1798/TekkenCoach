@@ -46,6 +46,89 @@
       "trap": "FLK+1,D,1"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestep Left Duck (SSL)",
+      "description": "Steve is highly susceptible to SSL duck, especially if the Steve is playing on immediate timing. Steve's highs such as 1,2,1 and B+1 have good tracking, but his mids, such as QCF+1 and DF+2, have poor tracking to the left/no tracking at all. This makes him ultra vulnerable to SSL duck as this beats most of his key mids and highs in one movement and \"option selects\" a lot of his moves. The Steve will have to start delaying his timing and realigning with movement to beat this."
+    },
+    {
+      "title": "Be patient",
+      "description": "Steve has an arsenal of strong mids and highs, but very poor lows. He struggles to open up highly defensive players who leave little to no gaps for CH, which therefore makes him start taking risks by going low. Remain vigilant and let him mash himself to death by making one right read on a low or high attack and punish accordingly."
+    },
+    {
+      "title": "Recognise common UB+3 setups.",
+      "description": "Don't be so eager to take your turn back all the time. Steve players will place UB+3 after certain pokes like df+1, 121, and behind bigger moves like UB+3. If you have a hard read, you can call out the UB+3 with an advancing move, but this leaves you open to B+1, so be careful."
+    },
+    {
+      "title": "Dont duck at the wall",
+      "description": "Steve has a variety of mids which will ruin your life at the wall from QCF+1 to LNH+1, and while running 2. All of these, should they land at the wall, usually spell death, if not extremely heavy damage taken. Unless you're in a life or death situation or you have a big read, you should do your best not to duck at the wall and either gradually get off the wall using movement or time a reversal, such as a power crush/fast button to interrupt pressure."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "-3 into weave (4) or",
+      "description": "Steve players abuse -3 into weave, as people may not know how to properly deal with weave on block, which allows the Steve to loop offence. E.G. QCF1-b into weave and LNH+1 into weave."
+    },
+    {
+      "command": "2,1-b,FLK1,ALB2,ub+3",
+      "description": "One of the more common flow charts and spacing traps you'll see Steve players abuse. What makes this potent is the whole string frame traps if the opponent presses, and if they block the \"alb 2\", then Steve has a free get out jail card with ub3."
+    },
+    {
+      "command": "FLK 1,D+1 into buttons",
+      "description": "Many players don't know FLK 1,D,1 is 0 on block and mash slow buttons on retaliation, allowing the Steve player to walk them onto a free B1 counter hit or 1,2,1 sequence for big damage."
+    },
+    {
+      "command": "ALB 2 into b+1",
+      "description": "Another overused knowledge check as alb,2 this year is -3 on block, leaving the Steve player safe enough to move or mash depending on how the opponent responds. B+1 is a common move Steve's can throw out after \"alb 2\", due to the small amount of pushback it creates and the frame situation being so low."
+    },
+    {
+      "command": "PAB df+1,2 | 4,1,2 | 3,1,2 | B,1,2 into LNH+1 on block.",
+      "description": "All of these Lionheart transitions are +3 on block, which means LNH+1 is not guaranteed, and Steve can be jabbed out if he attempts to mash LNH+1 after these moves. Be wary though, as Steve can simply weave, sway, or use ducking stance to beat your high attack, which creates a small mindgame but most opponents will be unaware of the situation and will attempt to move or mash something too slow, opening them up to LNH+1"
+    },
+    {
+      "command": "-9 into B+3,2",
+      "description": "Steve players will knowledge check you with -9 setups into Snake Charmer (\"B+3,2\"). Common -9 setups are F+3, 1+2, 1+2,1+2 into Snake charmer and UF+4 into Snake Charmer. To avoid this, simply mid-check the Steve or launch if you have a hard read, or block and punish as Snake Charmer is -18 on block."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "df+1,2",
+      "description": "All df+1 extensions can either be ducked or interrupted. Be on the lookout for Steve's overusing the extensions, as you can duck launch him/place a button in between."
+    },
+    {
+      "command": "2,1-b, FLK+1",
+      "description": "Common flowchart for Steve players to abuse as this sequence is +3 on block and a frame trap. This loses to downjab/fast high crushing move as the flicker jab is a high, so don't be afraid to place them after you eat 2,1 on block, but beware of 2,1,2/2,1-b into weave, 2,1-b into U2 to call out the downjab/high crushing attack."
+    },
+    {
+      "command": "FLK 1,D,1",
+      "description": "This move is a high, and Steve players fish for it alot especially at the wall, due to the massive reward it gives. Be sure to call this out a few times with a hard duck, but beware of 1,f,1 the mid extension,"
+    },
+    {
+      "command": "1,2,1,D,2",
+      "description": "Low extension is very slow and should be reacted to and punished/low parried if you're sharp."
+    },
+    {
+      "command": "B+1,2",
+      "description": "Fuzzy duck this as a bare minimum, be careful committing to a duck punish as B1,2~1 will CH launch you if you get clipped by it."
+    },
+    {
+      "command": "3,1,f,1,1",
+      "description": "Last hit is a high, so be on the lookout for a free duck punish opportunity. Good Steve players may also delay this string/rarely finish it, so again be on the lookout for the final hit."
+    },
+    {
+      "command": "PAB B+1,1,2,1",
+      "description": "Second hit is a high, so be on the lookout for it and duck punish. First hit of this string is also -19 on block, so don't let a Steve mindgame you with just the first hit."
+    },
+    {
+      "command": "ALB.2",
+      "description": "If a Steve player keeps chucking this out at range, then make sure to Sidestep right (SSR). This move is much weaker to SSR compared to SSL, so make sure you're going the right way if you want to call it out. But beware of QCF+1 at closer ranges, as that tracks SSR."
+    },
+    {
+      "command": "Wr,2",
+      "description": "Linear so step either side, if the Steve lands this on block, his most threatening option at +6 is QCF+1. Don't be afraid to call this out with an SSL/SSL duck to option select the most common options, as SSL duck will beat the highs and mids on immediate timing."
+    }
+  ],
+  "sidestepHint": "SSL",
   "gameplan": [
     "Steve Fox the \"Counter Hitting Paragon\", is in my opinion one of the most rewarding characters in the game to learn. He is a counter hit specialist with the best safety in the game, amazing defensive tools, and evasion with (\"4\") (\"3\") and…",
     "Heat System: Steve's heat gives him access to very strong pressure tools, new ways to close the gap and a variety of new ways to impose your will onto your opponent.",
@@ -313,6 +396,7 @@
       "name": "Lightning Combo",
       "damage": 25,
       "damageText": "5, 7, 13",
+      "onHit": "+4",
       "notes": "Does good damage on block and can also be cancelled into duck weave and sway stances. · h, h, h · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -323,6 +407,7 @@
       "name": "Cromwell Combination",
       "damage": 29,
       "damageText": "12, 17",
+      "onHit": "+6",
       "notes": "His most damaging 12f punish and leaves him at +6 on block after, good situation to continue pressure. · h, m · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -333,6 +418,7 @@
       "name": "2,1",
       "damage": 26,
       "damageText": "12, 14",
+      "onHit": "+6",
       "notes": "Sacrifice some damage for stance mix. 2,1~f gives steve access to PAB stance at +13 guarded. (Guarded means you have no follow-ups guaranteed, even with the massive plus frames.) 2,1~b leaves Steve in Flicker stance at +14 · h, h · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -343,6 +429,7 @@
       "name": "Quick Draw",
       "damage": 27,
       "damageText": "10, 17",
+      "onHit": "+8",
       "notes": "Transitions Steve into Lionheart stance and gives a free mix-up on hit. · h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -353,6 +440,7 @@
       "name": "Sonic Fang",
       "damage": 28,
       "damageText": "7,21",
+      "onHit": "+18a (+11)",
       "notes": "Heat engager punish. Can also be used to punish moves with a lot of pushback, which are -14 or riskier · m,m · Hit +18a (+11)",
       "verifiedSource": "tekkendocs"
     },
@@ -363,6 +451,7 @@
       "name": "Shotgun Combination",
       "damage": 42,
       "damageText": "10,12, 20",
+      "onHit": "+3d",
       "notes": "Hard knock down and leaves no grey health. Chunk of damage · m,h, m · Hit +3d",
       "verifiedSource": "tekkendocs"
     },
@@ -373,6 +462,7 @@
       "name": "Rocket Launcher",
       "damage": 21,
       "damageText": "21",
+      "onHit": "+16a (+7)",
       "notes": "Launcher in heat if you hold f to heat dash · m · Hit +16a (+7)",
       "verifiedSource": "tekkendocs"
     },
@@ -383,6 +473,7 @@
       "name": "Dreadnought Uppercut",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+34a (+24)",
       "notes": "Steve's fastest standing launcher · m · Hit +34a (+24)",
       "verifiedSource": "tekkendocs"
     },
@@ -393,6 +484,7 @@
       "name": "Wildman",
       "damage": 29,
       "damageText": "12, 17",
+      "onHit": "+3c",
       "notes": "Forces opponent into crouch, leaving steve +3. His main while standing punisher · m, m · Hit +3c",
       "verifiedSource": "tekkendocs"
     },
@@ -403,6 +495,7 @@
       "name": "Nighthawk Combination",
       "damage": 32,
       "damageText": "17, 15",
+      "onHit": "+11",
       "notes": "Enters Lionheart stance for a free mix-up opportunity. Good chunk of damage. · m, m · Hit +11",
       "verifiedSource": "tekkendocs"
     },

@@ -42,6 +42,7 @@ import {
   type ReplayFrameItem,
 } from './replayAnalyzer.js';
 import { fetchOfficialFrameData } from './tekkendocsSync.js';
+import { buildAntiMatchupSession, buildMatchupReport } from './matchupEngine.js';
 
 const PORT = Number(process.env.PORT || 4780);
 const ROOT_DIR = process.cwd();
@@ -680,6 +681,40 @@ app.post('/api/mode', (req, res) => {
     return;
   }
   res.status(400).json({ ok: false, error: 'Invalid mode' });
+});
+
+app.get('/api/matchup/:opponentId', async (req, res) => {
+  const opponent = getCharacterById(req.params.opponentId);
+  if (!opponent) return res.status(404).json({ ok: false, error: 'Rival desconocido.' });
+  const pack = await fetchOfficialFrameData(opponent.id, false).catch(() => null);
+  res.json({ ok: true, report: buildMatchupReport(engine.getCharacter(), opponent, pack) });
+});
+
+app.post('/api/matchup/create-session', async (req, res) => {
+  const opponent = getCharacterById(req.body?.opponentId);
+  if (!opponent) return res.status(400).json({ ok: false, error: 'Selecciona un rival válido.' });
+  try {
+    const pack = await fetchOfficialFrameData(opponent.id, false);
+    const player = engine.getCharacter();
+    if (req.body.playerId && req.body.playerId !== player.id) {
+      return res.status(409).json({ ok: false, error: 'Tu luchador ha cambiado. Vuelve a crear la sesión.' });
+    }
+    const report = buildMatchupReport(player, opponent, pack);
+    const plan = buildAntiMatchupSession(player, opponent, report, engine.getSessionState()?.currentRankNumber ?? 1);
+    const sessionState = engine.addCustomSession(plan);
+    engine.setMode('session');
+    const comment = commentator.pushComment({
+      source: 'instant', tone: 'coach', speakable: true, moveNotation: plan.scenarios[0].notation,
+      text: commentator.getConfig().language === 'es'
+        ? `Sesión ${plan.title} lista. Empieza con ${plan.scenarios[0].notation}.`
+        : `${plan.title} ready. Start with ${plan.scenarios[0].notation}.`,
+    });
+    broadcast({ type: 'live_comment', comment, liveComments: commentator.getComments() });
+    broadcastState();
+    res.json({ ok: true, plan, sessionState, sessions: engine.getAvailableSessions() });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: (err as Error).message });
+  }
 });
 
 // --- Ranked Coaching Sessions & AI Scenario Builder ---

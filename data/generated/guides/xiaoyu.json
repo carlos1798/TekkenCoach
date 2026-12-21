@@ -44,6 +44,88 @@
       "trap": "HYP.2 | HYP.3 | HYP.4"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Don't mash and be patient!",
+      "description": "Xiaoyu excels at evading moves after one of her moves gets blocked. Mashing only helps her evade more stuff which can tilt you but that's exactly what she wants so she can retaliate even more. When you are patient she kind of blows herself up since she cannot block in her stances and has to play more risky."
+    },
+    {
+      "title": "Backdash",
+      "description": "Xiaoyu has T-Rex arms and legs. So if you backdash a lot, many of her moves are going to whiff. When she notices that she has to approach you. And that's where she doesn't excel at and is can be quite risky for her."
+    },
+    {
+      "title": "Know your low hitting mids",
+      "description": "You know that she is going into AOP as her next move? Great! Hit her out of it. In order to do that lab what moves hit her out of it in Practice Mode and make her do \"AOP (d+1+2)\" and \"Butterfly (AOP.d)\" (the dodgier version of AOP) and see what moves you can hit her with. Generally speaking, generic low kicks should work well since she can't launch them."
+    },
+    {
+      "title": "Low parry the lows",
+      "description": "Xiao often has a follow up high or she can make the low 'safe' by parrying afterwards. So if you don't want to do a guessing game after blocking a low then low parry is the way."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "df+3",
+      "description": "A low that gives a full combo on hit. Good players will block this move on reaction."
+    },
+    {
+      "command": "df+3,b > BT.4",
+      "description": "Often used as a 'mixup' when the opponent knows about the low. But this is fuzzy guardable. So don't mash into her hell sweep cancel or else it will blow you up."
+    },
+    {
+      "command": "H.f+2,1,2 | H.ff+1,2",
+      "description": "Is +6 on block. Last hit can be avoided by SSR. Don't mash, or else you are going to get CH launched."
+    },
+    {
+      "command": "BT.f+3+4,3+4",
+      "description": "Crushes highs, evades some mids, and is a full launcher. Especially used after 1,d+2 on block. Do a mid which hits her out of it or be patient and punish her."
+    },
+    {
+      "command": "BT.f+2+3",
+      "description": "This move and its other versions are called Hop and Throw and they are a three-way throw mixup with a potential launching throw which you don't have to take when you evade them by crouching."
+    },
+    {
+      "command": "f,f+1+2,1+2",
+      "description": "The second hit is highly delayable and also a CH Launcher. So don't be tempted to press after the first move or else you'll lose a lot of health - especially on whiff."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "H.f+2,1,2",
+      "description": "Side step right the last hit. This string is a natural wall splatting combo that is often used at the wall for big damage. If she goes for the other options in Hypnotist every single move can be avoided with a SSR duck. The only option which hits you out of that is her \"f+2,1,4\" which is -13."
+    },
+    {
+      "command": "1,d+2",
+      "description": "It's not really this move which is problematic it's the possible follow ups. If you do a high she can SS launch you or caliroll launch you. If you do a linear move she can SS launch you. If you do a slow move she can the full string \"1,d+2,1+2\" to launch you. So what should you do? Being patient is the motto. Doing a SSL block beats most of her follow-ups while also taking a low risk. See what the Xiaoyu player tends to do afterwards and try to punish them for it. She likes to SS afterwards? Do a tracking move. She likes to caliroll? Hit her with a move that hits her out of it or punish her if she goes for the launcher. She likes to go into HYP afterwards? Launch her."
+    },
+    {
+      "command": "d+1+2",
+      "description": "I may be repeating myself but Xiaoyu is all about AOP. So be careful with your highs and know which mids are hitting her out of the stance. Keep in mind that she can enhance her evasion by doing SSR into AOP or ducking into AOP. The ladder has the same effect as \"AOP.d\"."
+    },
+    {
+      "command": "BT.f+3+4,3+4",
+      "description": "This move is only -11 and has a quick recovery. So be on point with your punish or else she might do the same move again and launch you."
+    },
+    {
+      "command": "BT.d+3,4",
+      "description": "If you anticipate the low (\"BT.d+3\") low parry it. Because if she sees you blocking the low she can still opt for the follow up high giving her a mini combo on CH."
+    },
+    {
+      "command": "1,d+2,1+2",
+      "description": "Side step the last hit to the right. That not only makes the move whiff but also the follow ups from BT if she decides to a BT move after the d+2."
+    },
+    {
+      "command": "SS4",
+      "description": "That low is -2 on hit (and -14 on block). So once in a while you can try retaliating. But beware of her AOP and ws2 which she likes to do afterwards."
+    },
+    {
+      "command": "BT.f+2+3",
+      "description": "If you see her hopping at you: crouch jab! That way you can escape her three-way-mixup and counter her in case she cancels. Or if that is too hard for you to react: Just crouch to avoid her throw mixup."
+    },
+    {
+      "command": "AOP.1+2",
+      "description": "This move is a CH Launcher while only beeing -1 oB. So be careful with your retaliation since Xiaoyu can evade a lot of moves afterwards."
+    }
+  ],
   "gameplan": [
     "Xiaoyu is a character that likes to dance around their opponent's feet with a lot of stance transitions and quick pokes in order to crush her opponent's highs (and dreams) and to also evade their mids with her enhanced side step in BT or…",
     "Heat System: Additional string extensions (\"H.f,f+1,2\", \"H.f+2,1,2\")",
@@ -324,6 +406,7 @@
       "name": "Fan Dance",
       "damage": 15,
       "damageText": "5, 10",
+      "onHit": "+8",
       "notes": "h, m · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -334,6 +417,7 @@
       "name": "Clouded Peak",
       "damage": 30,
       "damageText": "30",
+      "onHit": "+15d (+10)",
       "notes": "m · Hit +15d (+10)",
       "verifiedSource": "tekkendocs"
     },
@@ -344,6 +428,7 @@
       "name": "Moonhare Palm",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+14cg",
       "notes": "heat engager · m, m · Hit +14cg",
       "verifiedSource": "tekkendocs"
     },
@@ -354,6 +439,7 @@
       "name": "Cloud Kick",
       "damage": 17,
       "damageText": "17",
+      "onHit": "+22a",
       "notes": "launcher · h · Hit +22a",
       "verifiedSource": "tekkendocs"
     },
@@ -364,6 +450,7 @@
       "name": "Moon Scorched Feather Tackle",
       "damage": 40,
       "damageText": "15, 25",
+      "onHit": "+21a (+16)",
       "notes": "high damage wall splat · m, m · Hit +21a (+16)",
       "verifiedSource": "tekkendocs"
     },
@@ -374,6 +461,7 @@
       "name": "Cross Lifting Palms",
       "damage": 20,
       "damageText": "8,12",
+      "onHit": "+29a (+19)",
       "notes": "M,M · Hit +29a (+19)",
       "verifiedSource": "tekkendocs"
     },
@@ -384,6 +472,7 @@
       "name": "From the Ashes",
       "damage": 23,
       "damageText": "23",
+      "onHit": "+36a (+26)",
       "notes": "most damaging launcher · m · Hit +36a (+26)",
       "verifiedSource": "tekkendocs"
     },
@@ -404,6 +493,7 @@
       "name": "Skyscraper Kick",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+20a (+13)",
       "notes": "m · Hit +20a (+13)",
       "verifiedSource": "tekkendocs"
     },
@@ -414,6 +504,7 @@
       "name": "Whirlwind Cross Kick",
       "damage": 24,
       "damageText": "8, 16",
+      "onHit": "+12g",
       "notes": "m, m · Hit +12g",
       "verifiedSource": "tekkendocs"
     },
@@ -424,6 +515,7 @@
       "name": "X Marks the Spot",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+7c",
       "notes": "m, m · Hit +7c",
       "verifiedSource": "tekkendocs"
     },
@@ -434,6 +526,7 @@
       "name": "Bolting Rabbit",
       "damage": 13,
       "damageText": "13",
+      "onHit": "+29a (+19)",
       "notes": "fastest launcher from crouch · m · Hit +29a (+19)",
       "verifiedSource": "tekkendocs"
     },
@@ -444,6 +537,7 @@
       "name": "From the Ashes",
       "damage": 23,
       "damageText": "23",
+      "onHit": "+36a (+26)",
       "notes": "most damaging launcher · m · Hit +36a (+26)",
       "verifiedSource": "tekkendocs"
     },
@@ -454,6 +548,7 @@
       "name": "Jasmine Blossom",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+38a (+28)",
       "notes": "safe launcher · m · Hit +38a (+28)",
       "verifiedSource": "tekkendocs"
     }

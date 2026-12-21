@@ -45,6 +45,65 @@
       "trap": "ws+4"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestep left",
+      "description": "Jack-8's moves are generally weak to SSL. His general counterplay to this is his 2 jab or playing the FC game, but those don't punish stepping too hard. Eventually, the Jack-8 player will have to commit unsafe buttons to try to snipe the sidestep, and then you can take the momentum back."
+    },
+    {
+      "title": "Hit him first",
+      "description": "Jack-8 has strong powercrushes but otherwise has defensive problems. Staying on him with fast buttons such as jabs can be frustrating for the Jack-8 player."
+    },
+    {
+      "title": "Stay calm",
+      "description": "It takes many \"db+1\"s if Jack-8 is forced to win with just lows. It's important to not be rushed into mashing too often vs Jack-8 as he can do massive damage vs opponents who mash at inopportune times."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "1,1",
+      "description": "If they press in between, then you get \"GMH.f1\" or \"GMH.3\" as a follow-up on CH. If they freeze up can annoy them by doing 1 by itself into buffering a throw or taking frames with \"ss2\". Also can do \"1,1,d\" into \"GMH.3\" or \"GMH.4\" into \"1,1\" again for an infinite pressure loop if opponents are not used to Jack-8 counterplay."
+    },
+    {
+      "command": "2",
+      "description": "Jab into throw is a strong flowchart in the early ranks, so \"2\" into \"qcb+2\" or \"qcf+1\", for example. If they jab back can do \"2\" into \"d+1+2\" for a huge combo."
+    },
+    {
+      "command": "FC.df+1,2,1,1",
+      "description": "Windmill string if they don't duck last hit high, then free \"df2\" launch guaranteed."
+    },
+    {
+      "command": "ub+1+2",
+      "description": "If they get hit by this move in the open, you can run up and do \"3\" d into \"GMH.f1\" to catch people holding back."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "3,1+2",
+      "description": "Punishable with ws4"
+    },
+    {
+      "command": "ws+2,4",
+      "description": "Jack-8 has a mid mixup to this with \"ws2,1\", but it is pretty unsafe at -14fc so it is worth looking to duck ws2,4 sometimes."
+    },
+    {
+      "command": "b+4,4",
+      "description": "Can interrupt before 2nd hit with i10 moves."
+    },
+    {
+      "command": "b+1+2",
+      "description": "Important to know your character's long range punish for this move as if unpunished it is abusable."
+    },
+    {
+      "command": "f+1,1",
+      "description": "Second hit duckable, no mid extensions on this string."
+    },
+    {
+      "command": "f,f+1+2",
+      "description": "Long-range homing launcher that Jack-8 players want to use. Usually, you should launch-punish with i15 move, as they often won't commit to extensions. Hopkick is a punish that also option-selects the low extension."
+    }
+  ],
+  "sidestepHint": "SSL",
   "gameplan": [
     "Jack-8 specializes in poking and rushdown using his powerful lows such as \"db+1\" and \"hFC.db+1\" to chip away at opponents. He has strong approach tools, including his long-reaching \"2\" jab, while his threatening FC mix and Gamma Howl (GMH)…",
     "Heat System: Jack-8 gains access to \"H.f+3+4\" and \"H.uf+3\", which are enhanced versions of the original moves. He also gains access to his Gamma Charge moves (\"GMC.1\", \"GMC.2\", \"GMC.3+4\").",
@@ -316,6 +375,7 @@
       "name": "Pinpoint Assault",
       "damage": 22,
       "damageText": "22",
+      "onHit": "+5",
       "notes": "Long-range i10 that reaches hard-to-punish moves such as Bryan \"B+4\". · h · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -326,6 +386,7 @@
       "name": "Mimesis Savage Knee",
       "damage": 28,
       "damageText": "10, 18",
+      "onHit": "+5",
       "notes": "The \"go-to\" punish in most situations. Since the move is +5 on hit, if you do \"df+4\", it'll trade if they mash jab, and you can combo with \"f,F+1+2\". · h, m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -336,6 +397,7 @@
       "name": "Jab > Jackhammer",
       "damage": 32,
       "damageText": "10, 22",
+      "onHit": "+4c",
       "notes": "More damage than \"2,3\" but has range issues, so only do this over \"2,3\" if you know it works. · h, m · Hit +4c",
       "verifiedSource": "tekkendocs"
     },
@@ -346,6 +408,7 @@
       "name": "Dump Truck",
       "damage": 28,
       "damageText": "28",
+      "onHit": "+10a (+1)",
       "notes": "Specific punish for situations requiring a mid such as \"b+1\" from bears. Also useful at wall as a punish that gives wallsplat. · m · Hit +10a (+1)",
       "verifiedSource": "tekkendocs"
     },
@@ -356,6 +419,7 @@
       "name": "Impact Driver",
       "damage": 38,
       "damageText": "13, 25",
+      "onHit": "+8d (-1)",
       "notes": "Wallsplatting i14 punish. · m, h · Hit +8d (-1)",
       "verifiedSource": "tekkendocs"
     },
@@ -366,6 +430,7 @@
       "name": "Tyulpan Blast",
       "damage": 28,
       "damageText": "28",
+      "onHit": "-1d (-10)",
       "notes": "Long range punish and heat engager. · m · Hit -1d (-10)",
       "verifiedSource": "tekkendocs"
     },
@@ -376,6 +441,7 @@
       "name": "Cosmic Sweeper (charged)",
       "damage": 67,
       "damageText": "13, 22 (32)",
+      "onHit": "+69a (+53)",
       "notes": "Launcher, commit to follow up if you are confident in the punish landing. · m, h · Hit +69a (+53)",
       "verifiedSource": "tekkendocs"
     },
@@ -386,6 +452,7 @@
       "name": "f,f+1+2",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+22cs",
       "notes": "Specific long-range punish vs moves such as Asuka \"b+3\" · m · Hit +22cs",
       "verifiedSource": "tekkendocs"
     },
@@ -396,6 +463,7 @@
       "name": "Toe Smash",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+5",
       "notes": "Solid 20 damage. · m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -406,6 +474,7 @@
       "name": "Mimesis Spike Press",
       "damage": 27,
       "damageText": "10, 17",
+      "onHit": "+4c",
       "notes": "Leaves opponents in FC. · m, M · Hit +4c",
       "verifiedSource": "tekkendocs"
     },
@@ -416,6 +485,7 @@
       "name": "V-Deathblow",
       "damage": 36,
       "damageText": "10, 26",
+      "onHit": "+21a (+11)",
       "notes": "Wallsplats from far range. · m, h · Hit +21a (+11)",
       "verifiedSource": "tekkendocs"
     },
@@ -426,6 +496,7 @@
       "name": "Killing Uppercut",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+34a (+24)",
       "notes": "Launcher · m · Hit +34a (+24)",
       "verifiedSource": "tekkendocs"
     }

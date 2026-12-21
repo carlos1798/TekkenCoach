@@ -115,6 +115,7 @@ export function MoveNotation({ notation, style, size = 'md', matchedCount }: Pro
   const resolvedStyle = style ?? context.style;
   const parts = notation.replace(/([du])\/([fb])/gi, '$1$2').replace(/\s*\+\s*/g, '+')
     .replace(/\(advanced:\s*/gi, '|').replace(/\(low parry\)/gi, 'low-parry')
+    .replace(/\bws(?=[1-4])/gi, 'ws+').replace(/:/g, ',')
     .split(/([,>~→|])/).map(s => s.trim()).filter(Boolean);
   let index = 0;
   return (

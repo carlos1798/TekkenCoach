@@ -20,6 +20,9 @@
   ],
   "heatTips": [],
   "frameTraps": [],
+  "defensiveTips": [],
+  "knowledgeChecks": [],
+  "defensiveMoves": [],
   "gameplan": [
     "Frame data oficial verificada (161 movimientos en TekkenDocs último parche)."
   ],
@@ -230,41 +233,45 @@
     {
       "frames": 10,
       "stance": "standing",
-      "notation": "2,1,4",
-      "name": "Barista Swirl",
-      "damage": 38,
-      "damageText": "8, 10, 20",
-      "notes": "h, m, m · Block -10 · Hit +11d",
+      "notation": "1,4",
+      "name": "Course Sarat",
+      "damage": 20,
+      "damageText": "5, 15",
+      "onHit": "+5",
+      "notes": "h, h · Block -6 · Hit +5",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 12,
       "stance": "standing",
-      "notation": "uf+1+2",
-      "name": "Shatter the Cask",
-      "damage": 85,
-      "damageText": "40 (45)",
-      "notes": "t · Block -3 · Hit +0d",
+      "notation": "f+2,3",
+      "name": "Circle Whopper",
+      "damage": 32,
+      "damageText": "10, 22",
+      "onHit": "+12a (+3)",
+      "notes": "h, M · Block -15 · Hit +12a (+3)",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 13,
       "stance": "standing",
-      "notation": "b+2,2,4,4",
-      "name": "Combination Bitter",
-      "damage": 57,
-      "damageText": "12, 12, 13, 20",
-      "notes": "m, h, m, h · Block -7 · Hit +18a (+9)",
+      "notation": "df+4,4",
+      "name": "Spicy Ring",
+      "damage": 36,
+      "damageText": "12, 24",
+      "onHit": "+11a (+2)",
+      "notes": "h, m · Block -13 · Hit +11a (+2)",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 15,
       "stance": "standing",
-      "notation": "b+4,3",
-      "name": "Combination Zesty",
-      "damage": 73,
-      "damageText": "13, 16,20 (24)",
-      "notes": "m, m,h · Block -9 · Hit +17a (+0)",
+      "notation": "d+2,4",
+      "name": "Combination Baldo",
+      "damage": 33,
+      "damageText": "12, 21",
+      "onHit": "+14a (+7)",
+      "notes": "m, m · Block -13 · Hit +14a (+7)",
       "verifiedSource": "tekkendocs"
     },
     {
@@ -274,6 +281,7 @@
       "name": "Toe Smash",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+5",
       "notes": "m · Block -6 · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -284,6 +292,7 @@
       "name": "Hot Guimauve",
       "damage": 36,
       "damageText": "11, 25",
+      "onHit": "+11a (+2)",
       "notes": "m, M · Block -13 · Hit +11a (+2)",
       "verifiedSource": "tekkendocs"
     },
@@ -294,6 +303,7 @@
       "name": "Rising Matzo",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+17a (+10)",
       "notes": "m · Block -8 · Hit +17a (+10)",
       "verifiedSource": "tekkendocs"
     }
@@ -631,14 +641,14 @@
     {
       "id": "bob-tut-i10",
       "module": "Fundamentals",
-      "title": "Castigo Rápido i10 (2,1,4)",
-      "notation": "2,1,4",
+      "title": "Castigo Rápido i10 (1,4)",
+      "notation": "1,4",
       "targetReps": 3,
-      "explanation": "Castigo oficial de Bob: 2,1,4 (i10, 8, 10, 20 dmg). h, m, m · Block -10 · Hit +11d.",
+      "explanation": "Castigo oficial de Bob: 1,4 (i10, 5, 15 dmg). h, h · Block -6 · Hit +5.",
       "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
       "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
       "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
-      "expectedDamage": 38
+      "expectedDamage": 20
     },
     {
       "id": "bob-tut-poke",
@@ -655,14 +665,14 @@
     {
       "id": "bob-tut-punish",
       "module": "Punishment",
-      "title": "Castigo i12 (uf+1+2)",
-      "notation": "uf+1+2",
+      "title": "Castigo i12 (f+2,3)",
+      "notation": "f+2,3",
       "targetReps": 3,
-      "explanation": "Castigo clave de Bob: uf+1+2 (i12, 40 (45) dmg). t · Block -3 · Hit +0d.",
+      "explanation": "Castigo clave de Bob: f+2,3 (i12, 10, 22 dmg). h, M · Block -15 · Hit +12a (+3).",
       "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
       "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
       "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
-      "expectedDamage": 85
+      "expectedDamage": 32
     },
     {
       "id": "bob-tut-ws",

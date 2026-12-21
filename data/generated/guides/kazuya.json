@@ -43,6 +43,69 @@
       "trap": "ws+1+2. However, they can power crush"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "key moves to step/walk",
+      "description": "Electric: SSL or SSL duck. Hellsweep: SWL. FF3: SSL. FF2: It’s possible to go SSL, but I find going SSR/SWR is much easier. However, his other key moves can hit you 1,1: SWR CD1+2: SWL Db1,2: -SWL"
+    },
+    {
+      "title": "Don't be scared to stay on the ground",
+      "description": "If Kazuya is always trying to go for a mix on your wake-up from the floor, it's not a bad option to stay on the floor and possibly wake up and punish right after, cause this forces a layer from the Kazuya player to think when he uses his oki."
+    },
+    {
+      "title": "Take the space",
+      "description": "Kazuya lacks tools to fight at range 0, so if you consistently put him in those situations to play small poke interactions to control him, it would force him to move a lot more, allowing you to place homing buttons or bigger moves. However, be careful to throw jabs sometimes, cause EWGF can high-crush"
+    },
+    {
+      "title": "Timing (EWGF)",
+      "description": "This is more of an experience skill that gets developed over time, but knowing when Mishimas use electric can help you win a lot more, cause not only are you punishing them for it, it will also make them feel scared to keep doing it, so you won't always have a fear of a launcher coming out"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "1,2,4,3",
+      "description": "YOU CAN GET LOW PARRIED ON THE 3RD HIT OF THE STRING. But for real, the string isn't that good unless you use it for back turn punishes, or if someone just mashes, I guess. Also, if they block the 3rd hit, they can mash WS4 to hit you before you press 3"
+    },
+    {
+      "command": "df+3,1",
+      "description": "This is a new string. To be honest, no one really uses it, but the last hit is duckable. It's underrated in matchups vs characters who use parries to stop immediate timing offense and also could be used on oki setups since \"df3\" has a weird hitbox"
+    },
+    {
+      "command": "df+3,2,1",
+      "description": "Old head string, the 2nd hit is minus 11. However, the last hit is a ch launcher that's unscaled, and if you charge it, it's plus 11 ON BLOCK, so it could be used at the wall for pressure and also kinda a mixup with DF3,1"
+    },
+    {
+      "command": "df+1,df+2",
+      "description": "Since it's a safe ch launcher (df2), sometimes Kazuya players like to do his punch sabaki (\"F1+2\"), and the sabaki is also safe (-9)"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "EWGF",
+      "description": "Kazuyas electric is weak to SSL and tracks right, so if you have the Kazuya player electric timing down, you can either SSL launch or SSL duck and launch"
+    },
+    {
+      "command": "ff+3",
+      "description": "Loses to SSL. However, it tracks a bit to the right, but still possible to SSR (you can SSL duck so you don't get tagged by electric and hellsweep if they kazuya player decides to mix those options in)"
+    },
+    {
+      "command": "ff+2",
+      "description": "If Kazuya is without heat, you can step/walk to either side. However, in HEAT, the move tracks more on his left. It's possible, but I don't recommend it. I personally go right vs HEAT MODE FF2. Pay attention to the ranges the Kazuya player uses ff2, and make the timing easier, but this move needs a tracking nerf regardless, so sometimes you're going to lose to it"
+    },
+    {
+      "command": "Hellsweep",
+      "description": "Same as I mentioned with EWGF and FF3, the Kazuya player adds those moves along with hellsweep for mixups since that's how he cashes out with big reward (2 launchers and a low that creates a vortex situation to loop back into itself). So to beat this move, you can SWL the move or SSL duck to clear multiple options, and it's a stagger low"
+    },
+    {
+      "command": "f,n,d,df+1+2",
+      "description": "NGL, this is not a move he should have. You can step left. It tracks right a bit, but prefer to WALK the move instead. I feel like that's a better way to deal with it, but be careful cause if you're walking, you can't block. But if this move hits you on block, his \"df1\" can stop you from moving both sides, but anything else you step to the respective side. Kazuya players use this move when they feel you're standing still enough to force a mix-up and to also destroy your fuzzy timing for ff3 and sweep. It's plus 5 on block"
+    },
+    {
+      "command": "db+4",
+      "description": "This move is super cheap because if the Kazuya player uses \"1,1,2\" or \"1,2,2\" right after, you're not able to step (unless you're a character with strong movement). So you have to pay attention to what the Kazuya player does after db4 to make your decision. If you play a strong movement character, you can avoid \"1,1,2\", \"1,2,2\", \"b2\", \"df4\", electric, sweep, etc., to their respective sides, so it's up to the Kazuya to make actual decisions to make you stand still again, all from a -12 low btw"
+    }
+  ],
+  "sidestepHint": "SSL / SSR",
   "gameplan": [
     "Kazuya Mishima is a simple but HIGHLY effective execution 50/50 vortex oki high damage character that excels in mixups with his wavedash ability that teaches you Mishima-style gameplay",
     "Heat System: Kazuya's Heat Mode gives him access to stronger versions of his already existing moves. Extensions such as \"DVK 1,1,2,F\" sideswitch and does33 dmg. \"DVK 1,1,2,D\" is also 33 dmg but stays on the same side.",
@@ -325,6 +388,7 @@
       "name": "Flash Punch Combo",
       "damage": 25,
       "damageText": "5, 6, 14",
+      "onHit": "+20a (+15)",
       "notes": "Kazuya's best vortex starter move · h, h, m · Hit +20a (+15)",
       "verifiedSource": "tekkendocs"
     },
@@ -335,6 +399,7 @@
       "name": "Back Fist Combo",
       "damage": 25,
       "damageText": "5, 8, 12",
+      "onHit": "+4",
       "notes": "An alternative, if you want to leave the opponent left standing and be plus 4 in their face · h, h, h · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -345,6 +410,7 @@
       "name": "Sokushitsu Goda",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+9a (+0)",
       "notes": "A wallsplatting hit confirmable high mid that does 30 damage · h, m · Hit +9a (+0)",
       "verifiedSource": "tekkendocs"
     },
@@ -355,6 +421,7 @@
       "name": "Acute Pain",
       "damage": 25,
       "damageText": "5,20",
+      "onHit": "+13a",
       "notes": "25 damage mid mid that knocks down and can possibly lead into a FF2 follow-up if the opponent gets up wrong · m,m · Hit +13a",
       "verifiedSource": "tekkendocs"
     },
@@ -365,6 +432,7 @@
       "name": "Tsunami Kick",
       "damage": 26,
       "damageText": "10, 16",
+      "onHit": "+0c",
       "notes": "If you don't wanna use \"db1,2\", this move is hit-confirmable. 0 on hit (the first hit is plus 2) · m, m · Hit +0c",
       "verifiedSource": "tekkendocs"
     },
@@ -375,6 +443,7 @@
       "name": "Goutsuiken",
       "damage": 30,
       "damageText": "7, 8,15",
+      "onHit": "+9a (-8)",
       "notes": "Heat engaging mid mid that's 30 damage that wallsplats · m, M,M · Hit +9a (-8)",
       "verifiedSource": "tekkendocs"
     },
@@ -385,6 +454,7 @@
       "name": "Abolishing Fist",
       "damage": 22,
       "damageText": "22",
+      "onHit": "+5",
       "notes": "Plus 5 homing mid that leaves the opponent standing · m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -405,6 +475,7 @@
       "name": "Slaughter High Kick",
       "damage": 31,
       "damageText": "11, 20",
+      "onHit": "+42a",
       "notes": "If you don't have the execution to perform EWGF, this is a safer alternative since it grants two follow-ups (\"F,F+4\" for oki or \"D3+4\" for damage · m, h · Hit +42a",
       "verifiedSource": "tekkendocs"
     },
@@ -425,6 +496,7 @@
       "name": "Tsunami Kick",
       "damage": 29,
       "damageText": "13, 16",
+      "onHit": "+0c",
       "notes": "Not hit confirmable, but the first hit is plus 8 on hit, so you play off frames, and if you finish it, it's 0 on hit, so there's possible mind games · m, m · Hit +0c",
       "verifiedSource": "tekkendocs"
     },
@@ -435,6 +507,7 @@
       "name": "Twin Pistons",
       "damage": 22,
       "damageText": "10, 12",
+      "onHit": "+73a(+57)",
       "notes": "Fast WS launcher. However, Kazuya has short range, so beware of spaced-out lows. Also really good to use to punish strings that have fast recovery · m, m · Hit +73a(+57)",
       "verifiedSource": "tekkendocs"
     },
@@ -445,6 +518,7 @@
       "name": "Demon God Fist",
       "damage": 25,
       "damageText": "25",
+      "onHit": "+57a",
       "notes": "Mostly used for stagger lows but can be used to punish strings · m · Hit +57a",
       "verifiedSource": "tekkendocs"
     }

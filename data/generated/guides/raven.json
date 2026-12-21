@@ -45,6 +45,105 @@
       "trap": "ws+2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Dont step too much in neutral",
+      "description": "Raven tracks very well in the neutral with \"db+2\", and \"df+1\". Instead, wait for Raven to do a move that gives up his turn. However if you want to step in neutral, stepping right covers most options"
+    },
+    {
+      "title": "Dont be too passive",
+      "description": "Raven does not have a lot of + on block moves. Don't let the Raven get too comfortable with enabling his mixups. Doing a hopkick once in a while when he is in stance/wavedashing forces him to think twice about his offense."
+    },
+    {
+      "title": "Know your punishes",
+      "description": "Raven has a lof of punishable moves. recognising and punishing them correctly helps a lot."
+    },
+    {
+      "title": "Interrupt soulzone (ob)",
+      "description": "You can interrupt all of Raven's strings (except \"b+1\") that go into soulzone on block with a 15f or faster mid, as long as it has a high enough hitbox to catch SZN 3+4."
+    },
+    {
+      "title": "Dont step too little",
+      "description": "Raven's BT is weak to side step left and side step left -> duck."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "db+3",
+      "description": "Slow jumping low. Looks deceiving for players who don't know the match up."
+    },
+    {
+      "command": "df+1 into ws+2",
+      "description": "Being -2, Raven goes into crouch to avoid the opponent from taking back his turn with fast highs, like a jab, and beats them with \"WS 2\"."
+    },
+    {
+      "command": "b+4,B+4",
+      "description": "Mid mid that is plus on block, with a low mixup in \"b+4,B+4~3,3+4\". Both are interruptable with a move up til 15f. \"b+4,B+4\" itself is jailing so can't be mixed with the extension."
+    },
+    {
+      "command": "uf+3+4",
+      "description": "Got a mid followup that is -25 ob (uf+3+4, 3+4), and a low string followup (uf+3+4,4,2) low parry the low, or launch the mid."
+    },
+    {
+      "command": "BT b+2,4",
+      "description": "raven teleports into bt, crouched or front at +0"
+    },
+    {
+      "command": "SZN 3",
+      "description": "raven teleports into bt, crouched or front at -1"
+    },
+    {
+      "command": "SZN 3+4",
+      "description": "A slow but very evasive mid launcher from stance. Can be used to discourage opponents frm pressing against SZN"
+    },
+    {
+      "command": "BT f+4 | FC df+3",
+      "description": "Both lows are -9 on block, and leave Raven in BT. A common flowchart is for the Raven player is to do either escape parry or attack parry after the blocked low."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "ws+2",
+      "description": "Raven players will throw this move out often as it is a fast ch launching mid. It is -8 on block, so take your turn after blocking this move."
+    },
+    {
+      "command": "f,f,f+3",
+      "description": "A lot of Ravens will approach using this move. It is steppable to both sides."
+    },
+    {
+      "command": "Any clone move",
+      "description": "When raven isnt in heat, every clone move is -13 on block (purple clones). When he is in heat they are all -3 on block (gold clones). Make sure to punish his clones when they are purple, and know they aren't plus when they are gold."
+    },
+    {
+      "command": "db+3",
+      "description": "A 28f jumping low. It is only -12 on block."
+    },
+    {
+      "command": "db+2,1",
+      "description": "Commonly used mid poke. The second hit is a high that can be ducked and launched."
+    },
+    {
+      "command": "FC df+3+4",
+      "description": "Raven's hellsweep. Holding f after getting hit, avoids every immediate soulzone mix-up"
+    },
+    {
+      "command": "f+1+2",
+      "description": "His powercrush. -13 ob"
+    },
+    {
+      "command": "qcf+1+2",
+      "description": "Leaves Raven in cruched at -0 on block. be carefull of ws2 and fc sweep."
+    },
+    {
+      "command": "qcf+1 -> SZN",
+      "description": "The transition to SZN on block, can be OBS with a 15f (or faster) mid, as long as the hitbox is high enough to hit SZN 3+4"
+    },
+    {
+      "command": "d+4",
+      "description": "Raven's d+4 is -2 on hit. If the raven player wants to enforce a crouch mix after hitting d+4, a df+1 will beat all options except for a dickjab"
+    }
+  ],
+  "sidestepHint": "SSL",
   "gameplan": [
     "Raven is a tricky char, that excels in the midrange with keep-out moves like \"qcf+4\", a high-evading launcher, that is hard to punish on whiff, or mid range pokes such as \"3,3\" and \"f+2,3\".",
     "Heat System: In heat Raven has access to \"gold clones\" instead of the usual purple ones, transforming all of his clone moves (\"WS 3,2\", \"df+1,4\", \"b+2,4,2\", \"SZN 1,4\", \"SZN 3,2\") from -13 without heat to -3 in heat (\"b+1+2\" is an exception, as it stays…",
@@ -321,6 +420,7 @@
       "name": "PK Combo",
       "damage": 25,
       "damageText": "9, 16",
+      "onHit": "+8",
       "notes": "high damage and can go into multiple stances by choice (hold d for crouch. b for BT, f for wavedash and nothing for frontturn) · h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -341,6 +441,7 @@
       "name": "Brocken Connect",
       "damage": 29,
       "damageText": "16, 13",
+      "onHit": "+7~+8",
       "notes": "Goes into BT · h, h · Hit +7~+8",
       "verifiedSource": "tekkendocs"
     },
@@ -351,6 +452,7 @@
       "name": "Assassin's Sting Combo",
       "damage": 28,
       "damageText": "13, 15",
+      "onHit": "+8~+9",
       "notes": "28 damage and plus 8 · m, h · Hit +8~+9",
       "verifiedSource": "tekkendocs"
     },
@@ -361,6 +463,7 @@
       "name": "Crusader",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+15a",
       "notes": "Heat engager and launcher in heat · m · Hit +15a",
       "verifiedSource": "tekkendocs"
     },
@@ -371,6 +474,7 @@
       "name": "Body Blow > Phantom Mace",
       "damage": 38,
       "damageText": "13, 25",
+      "onHit": "+6c",
       "notes": "Damage and wallsplat · m, sm · Hit +6c",
       "verifiedSource": "tekkendocs"
     },
@@ -381,6 +485,7 @@
       "name": "Skull Smasher",
       "damage": 33,
       "damageText": "13, 20",
+      "onHit": "+6c~+8c",
       "notes": "Goes into BT · m, m · Hit +6c~+8c",
       "verifiedSource": "tekkendocs"
     },
@@ -391,6 +496,7 @@
       "name": "Lance Kick",
       "damage": 17,
       "damageText": "17",
+      "onHit": "+67a (+51)",
       "notes": "Launcher · h · Hit +67a (+51)",
       "verifiedSource": "tekkendocs"
     },
@@ -401,6 +507,7 @@
       "name": "Tartaros",
       "damage": 23,
       "damageText": "10, 13",
+      "onHit": "+6c~+7c",
       "notes": "For when f4 wont connect · m, M · Hit +6c~+7c",
       "verifiedSource": "tekkendocs"
     },
@@ -411,6 +518,7 @@
       "name": "Uppercut",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+30a (+20)",
       "notes": "Mid launcher · m · Hit +30a (+20)",
       "verifiedSource": "tekkendocs"
     },
@@ -431,6 +539,7 @@
       "name": "Shadow Snap Kick",
       "damage": 18,
       "damageText": "18",
+      "onHit": "+7~+8",
       "notes": "m · Hit +7~+8",
       "verifiedSource": "tekkendocs"
     },
@@ -441,6 +550,7 @@
       "name": "Rising Uppercut",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+35a (+25)",
       "notes": "launcher · m · Hit +35a (+25)",
       "verifiedSource": "tekkendocs"
     }

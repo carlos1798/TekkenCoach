@@ -42,6 +42,44 @@
       "trap": "d+2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "movement side",
+      "description": "Fahkumram can side step, but he can not side walk well"
+    },
+    {
+      "title": "-13 + lows",
+      "description": "All of Fahkumram's lows are at least -13 on block"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "GRF f+2,1,2",
+      "description": "The last hit is +2 on block. If the opponent does not side step this move, it is super good"
+    },
+    {
+      "command": "GRF d+3,4, 3~4*",
+      "description": "Good string to knowledge checks into Rama mix"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "3,1",
+      "description": "Duck the 2 hit and punish"
+    },
+    {
+      "command": "df+1,4",
+      "description": "Duck the 2 hit and punish"
+    },
+    {
+      "command": "3+4",
+      "description": "side step left"
+    },
+    {
+      "command": "b,f+4",
+      "description": "Side step right"
+    }
+  ],
   "gameplan": [
     "Fahkumram is a character with clear strengths and weaknesses. He has an unique design that requires a unique concept in terms of movement and mix-ups. You will need to learn how to side STEP ( not side WALK) with this character.",
     "Heat System: Gets access to his Garuda install, with moves like \"GRF df+3+4,3\" and \"GRF f+2,1,2\"",
@@ -282,6 +320,7 @@
       "name": "Jab > High Kick",
       "damage": 22,
       "damageText": "5, 17",
+      "onHit": "+8",
       "notes": "22 dmg +8 · h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -292,6 +331,7 @@
       "name": "Double Elbow Strike",
       "damage": 33,
       "damageText": "13, 20",
+      "onHit": "+15a (+6)",
       "notes": "33 dmg wall splat knd · h, h · Hit +15a (+6)",
       "verifiedSource": "tekkendocs"
     },
@@ -302,6 +342,7 @@
       "name": "3,1",
       "damage": 23,
       "damageText": "11, 12",
+      "onHit": "+7",
       "notes": "mid 23 dmg +7 great range · m, h · Hit +7",
       "verifiedSource": "tekkendocs"
     },
@@ -312,6 +353,7 @@
       "name": "Surging Elbow",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+34a",
       "notes": "great range combo with ff1+2 · m · Hit +34a",
       "verifiedSource": "tekkendocs"
     },
@@ -322,6 +364,7 @@
       "name": "Searing High Switch",
       "damage": 21,
       "damageText": "10, 11",
+      "onHit": "+52cs",
       "notes": "mid high launcher on hit · m, h · Hit +52cs",
       "verifiedSource": "tekkendocs"
     },
@@ -332,6 +375,7 @@
       "name": "Toe Smash",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+5",
       "notes": "generic ws4 · m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -342,6 +386,7 @@
       "name": "Khorat Combination",
       "damage": 37,
       "damageText": "12, 25",
+      "onHit": "+20a (11)",
       "notes": "heat enganger wall splat · m, h · Hit +20a (11)",
       "verifiedSource": "tekkendocs"
     },
@@ -352,6 +397,7 @@
       "name": "Demonbreaker",
       "damage": 33,
       "damageText": "13, 20",
+      "onHit": "+34a",
       "notes": "combo with ff 1+2 and wall splat · m, m · Hit +34a",
       "verifiedSource": "tekkendocs"
     },
@@ -362,6 +408,7 @@
       "name": "Sumeru Knee",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+55a",
       "notes": "ws launcher · m · Hit +55a",
       "verifiedSource": "tekkendocs"
     }

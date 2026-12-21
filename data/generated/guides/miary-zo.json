@@ -43,6 +43,73 @@
       "trap": "ws+1,4"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Don't be afraid to interact with BAO",
+      "description": "BAO's strengths rely on you losing your mental, the only two options you really need to have for it are a jab and a crouching guard. Crouching guard beats jab and the hellsweep. Floating with a jab beats every other option, and you can perform your counterplay options even after being hit with \"4,4\" or blocking \"HS\"."
+    },
+    {
+      "title": "Sidestep Left",
+      "description": "Sidestep left is a good choice against Miary and will avoid a lot of her key moves, but you still have to keep an eye out for \"d+3\" and \"u+3\""
+    },
+    {
+      "title": "Watch df+2 usage",
+      "description": "Miary's df+2 is very good, but newer players may over-rely on it, leading to it being used in a predictable manner. Pay attention to how your opponent is using it, and you can try to backdash, SSR, or launch it."
+    },
+    {
+      "title": "When leading, let her come to you",
+      "description": "Miary likes it when the opponent has to approach her. She doesn't enjoy it, however, when she has to come to you, so play close attention to when she's trying to approach you, create a wall between you and your opponent using counter hit tools and other options that your character has that are effective for keep-out."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "1,1,2~f",
+      "description": "Miary will cancel her 10F punish into Morengy, Morengy crushes highs for the duration of the stance, which will make it so you're not able to punish her with a high. You can blow up punish attempts with \"MOR.2\""
+    },
+    {
+      "command": "uf+2",
+      "description": "A round ender string where Miary can choose \"uf2,4\", which is a mid, or \"uf2,3\", which is a low. Both of these moves do not hit on the same frame with uf2,4 hitting later than uf2,3. So you can effectively block both options by performing a crouching guard first, then performing a standing guard."
+    },
+    {
+      "command": "1",
+      "description": "1 jab into \"1,2,2\" is a powerful frame trap that you can use, especially if your opponent's back is against the wall."
+    },
+    {
+      "command": "uf+3",
+      "description": "After uf+3 you can duck and retaliate with a launcher as your opponent might not be aware that the move is safe."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "MOR.1,2",
+      "description": "The second hit is duckable. It's a multi-hitting attack, so you'll need to practice punishing this move correctly. This move can be mixed up with \"MOR.1,4\" as well, so it's worth keeping that in mind. As a general tip, however, opt to duck first for the MOR.1,2 because the reward you get is better if your opponent does pick that option, additionally, getting hit by \"MOR.1,4\" doesn't do that much damage (unless it's on counter hit)"
+    },
+    {
+      "command": "b+3,4,2",
+      "description": "This is primarily used as a combo move. If used out in neutral, you can duck the second and the third hit."
+    },
+    {
+      "command": "df+1,1",
+      "description": "The second hit is duckable, so you can duck and launch. Similar to \"MOR.1,2\" Miary can opt to do \"df1,4\", which is a mid extension that can counter hit you trying to punish, so keep that in mind."
+    },
+    {
+      "command": "b+1,4",
+      "description": "Not only is this move punishable on block, but the second hit is a high, making it a risky whiff punish for Miary to use, if a Miary uses this incorrectly, duck and launch."
+    },
+    {
+      "command": "3,2",
+      "description": "Key whiff punisher, the second hit is duckable, the Miary can \"mix\" this up with \"3,1\", but 3,1 is a jailing string, meaning you're able to freely duck for the 3,2 and you'll block 3,1 anyway."
+    },
+    {
+      "command": "f+4,2",
+      "description": "This move is very powerful, but it also has a very big weakness. The initial hit of this move has minimal tracking, and the follow-up is one of only a few moves in the game to have zero tracking, meaning that if you step the initial kick in neutral, it's extremely rare for the follow-up to connect. Additionally, you can power crush in between the two hits to get back their turn."
+    },
+    {
+      "command": "b+2,3,2",
+      "description": "Although you cannot duck the jailing portion of this string (\"b+2,3\") The third hit is duckable, so you can duck and launch it."
+    }
+  ],
+  "sidestepHint": "SSL / SSR",
   "gameplan": [
     "Miary is a versatile character that can be played in a variety of different ways. For beginners, she's a great starting point for learning how to play Tekken 8 as she has all the tools necessary for a well-rounded character.",
     "Heat System: Activating heat with Miary gives her access to additional moves \"H.uf+3,2\" and \"H.u+3,2\".",
@@ -329,6 +396,7 @@
       "name": "Mandihy ny Aye-aye",
       "damage": 22,
       "damageText": "5, 5, 4,8",
+      "onHit": "+2",
       "notes": "Transitions into MOR for a mixup. · h, h, h,h · Hit +2",
       "verifiedSource": "tekkendocs"
     },
@@ -339,6 +407,7 @@
       "name": "Lefon'aina",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+14d",
       "notes": "More damage than i10, wall splats. · h, h · Hit +14d",
       "verifiedSource": "tekkendocs"
     },
@@ -349,6 +418,7 @@
       "name": "Vavaky ny Avana",
       "damage": 31,
       "damageText": "10, 21",
+      "onHit": "+16a (-1)",
       "notes": "wall splats. · h, h · Hit +16a (-1)",
       "verifiedSource": "tekkendocs"
     },
@@ -359,6 +429,7 @@
       "name": "Basy Lelafo",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+24a (+14)",
       "notes": "Heat engager punish, wall splats. · m, h · Hit +24a (+14)",
       "verifiedSource": "tekkendocs"
     },
@@ -369,6 +440,7 @@
       "name": "Oram-Baratra",
       "damage": 30,
       "damageText": "3,3, 3,2,2, 5,12",
+      "onHit": "+6a (-11)",
       "notes": "Slightly less damage than \"3,2\" but can be done to avoid spending heat. · m,m, m,m,m, m,m · Hit +6a (-11)",
       "verifiedSource": "tekkendocs"
     },
@@ -379,6 +451,7 @@
       "name": "Sifaka An'ala",
       "damage": 12,
       "damageText": "12",
+      "onHit": "+34a (+24)",
       "notes": "Safe generic launcher, doesn't launch crouching targets · m · Hit +34a (+24)",
       "verifiedSource": "tekkendocs"
     },
@@ -389,6 +462,7 @@
       "name": "uf+4",
       "damage": 10,
       "damageText": "10",
+      "onHit": "-7s",
       "notes": "Launches crouches, but instant tornadoes. · m · Hit -7s",
       "verifiedSource": "tekkendocs"
     },
@@ -399,6 +473,7 @@
       "name": "Ranomandry",
       "damage": 25,
       "damageText": "25",
+      "onHit": "+25a (+15)",
       "notes": "Long-range whiff punisher that can punish Paul's deathfist (qcf+2) · m · Hit +25a (+15)",
       "verifiedSource": "tekkendocs"
     },
@@ -409,6 +484,7 @@
       "name": "Fanasin'ny Mpamsavy",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+64a (+48)",
       "notes": "Super long range whiff punisher that can easily punish moves like Bear ff+2 · m, m · Hit +64a (+48)",
       "verifiedSource": "tekkendocs"
     },
@@ -419,6 +495,7 @@
       "name": "Toe Smash",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+7",
       "notes": "m · Hit +7",
       "verifiedSource": "tekkendocs"
     },
@@ -429,6 +506,7 @@
       "name": "Volamena Roa",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+18a (+9)",
       "notes": "Heat engager punish, wall splats. · m, m · Hit +18a (+9)",
       "verifiedSource": "tekkendocs"
     },
@@ -439,6 +517,7 @@
       "name": "Daroka Henjana",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+32a (+22)",
       "notes": "Launcher. · m · Hit +32a (+22)",
       "verifiedSource": "tekkendocs"
     }

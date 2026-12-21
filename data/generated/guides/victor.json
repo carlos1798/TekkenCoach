@@ -43,6 +43,69 @@
       "trap": "1+2."
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestep Right.",
+      "description": "Most of Victor's core moves are weak to SSR. If you're attempting to SSR in the right circumstances, Victor players will be forced to play far more compact and honest, making SSR the best defensive option you have against him. This is not always full-proof, as Victor has \"ub+2\" and \"uf+2\" to combat SSR. SSR can be particularly effective when you anticipate a while-running attack, as both of his while running options lose to SSR."
+    },
+    {
+      "title": "Try not to duck low too often in neutral.",
+      "description": "Not only does Victor not have a complete grab game, but his low options in neutral are very subpar. Although \"PER.1\" is great, it's choreographed by the stance transition and is weak to SSR. Although \"f,f,f+1+2\" can be threatening, it's again beaten by SSR. The only time it's generally in your interest to duck against Victor is when he's in IAI stance (and you have a read on the low), or when he's in heat and in close proximity to you."
+    },
+    {
+      "title": "Approach Carefully.",
+      "description": "In neutral, Victor plays off of your mistakes so that he can carry you to the wall and abuse IAI stance. Don't overextend your offensive, or you'll be punished by his defensive/keep-out options (\"b+1+2\", \"db+4\", etc.) Be on the lookout for said options and be proactive about baiting/punishing them accordingly."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "2,2,2",
+      "description": "If the opponent is consistently showing that they aren't ducking the third hit, this gives you a tell-tale sign that the opponent doesn't know the matchup. However, even if the opponent ducks the third hit, this doesn't necessarily mean they know the matchup very well, as 2,2,2 is a very surface-level knowledge check."
+    },
+    {
+      "command": "qcf+2",
+      "description": "While you're in neutral and happen to be somewhat far away, qcf+2 is something that every Victor player will innately feel the need to do. Given this, aware opponents will pre-emptively duck, see Victor press qcf+2, and attempt to punish him. Victor can challenge this with \"IAI.3\". If the opponent isn't atleast trying to play around qcf+2, they aren't knowledgeable in the matchup. Even if an opponent consistently ducks and attempts to punish, given qcf+2 is Victor player instinct/is heavily used, there still might be gaps in their knowledge."
+    },
+    {
+      "command": "uf+1,1",
+      "description": "Cancelling uf+1,1 into IAI stance is Victor's primary knowledge check. If the opponent doesn't try to challenge you correctly after the uf+1,1,d cancel, you get free access to IAI stance. Players who challenge correctly after uf+1 tend to know the matchup very well. You can learn more about how to challenge \"uf+1,1\" in the \"defensive move handling\" section."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "uf+1,1",
+      "description": "You want to challenge Victor's \"uf1,1\" cancel with a fast mid that nets you some sort of reward (Clive's \"1+2\" and Victor's \"1+2\" are great examples). Challenging with fast high attacks or a down jab may prove difficult, as knowledgeable Victor players can press forward in stance to avoid/beat both options."
+    },
+    {
+      "command": "qcf+2",
+      "description": "When in neutral with a large amount of space between yourself and Victor, always look for \"qcf+2\". Keep in mind that \"qcf+2\" forces Victor into IAI stance on block, hit, and on whiff. You can duck the high and punish if you're close enough to Victor. If you're too late/far, Victor players will often hit you with \"IAI.3\", his IAI armor move. Learn the ranges and timing in which you can punish without getting hit by \"IAI.3\"."
+    },
+    {
+      "command": "f+4,1",
+      "description": "Although somewhat of a poor man's version of Dragunov's \"b+4,3\", Victor plays will often fish for this when they have your back near the wall, or when they're desperate to activate their heat. Identify and punish this move, but know that \"f+4,2\" exists as well."
+    },
+    {
+      "command": "d+2",
+      "description": "Good Victor players will often utilize \"d+2\" to elicit some sort of reaction from their opponent. After blocking a \"d+2\", see what the Victor player likes to do so that you can adjust your approach accordingly."
+    },
+    {
+      "command": "IAI 1,2 | IAI 1,2,2",
+      "description": "If a Victor player senses that you'll duck \"IAI.1,1+2\", these options catch ducking opponents, and both wall splat. However, both extensions are launch punishable, so being patient is often a great option after you've successfully ducked a \"IAI.1,1+2\". You can OS both options by utilizing a i13 punish on the second hit, which will float the third hit for a combo. Keep in mind that blocking the last hit of \"IAI.1,2,2\" leaves you in full crouch."
+    },
+    {
+      "command": "1+2",
+      "description": "Though it seems difficult to play around, after blocking \"1+2\" Victor becomes -9. Take this as an opportunity to establish your offense, as Victor has essentially given up his turn and will most likely be blocking/waiting in most scenarios."
+    },
+    {
+      "command": "Uf+1+2",
+      "description": "When on a stage with a floor blast/break, be most wary of \"uf+1+2\", as this is Victor's only floor-breaking throw."
+    },
+    {
+      "command": "h.2+3",
+      "description": "When your back is against a stage hazard, be especially aware of \"h.2+3\", as Victor players will always be fishing for their heat smash when a wall presents itself."
+    }
+  ],
+  "sidestepHint": "SSR",
   "gameplan": [
     "Victor Chevalier is a weapons-based fighter who overwhelms opponents with his relentless stance pressure, while simultaneously boasting strong keep-out options.",
     "Heat System: Victor's heat system primarily enhances his Katana, the Takemikazuchi. This gives him access to a low-hitting heat smash that breaks & activates wall-stage hazards.",
@@ -326,6 +389,7 @@
       "name": "Double Cabochon Cut",
       "damage": 22,
       "damageText": "5, 5, 5,7",
+      "onHit": "+3",
       "notes": "Great damage for a i10 punish, can transition into PRF at +7. · h, h, h,h · Hit +3",
       "verifiedSource": "tekkendocs"
     },
@@ -336,6 +400,7 @@
       "name": "Crybaby Sophia",
       "damage": 32,
       "damageText": "10, 5,5, 12",
+      "onHit": "+4",
       "notes": "Forces Victor into IAI, gives decent plus frames. · h, m,m, h · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -346,6 +411,7 @@
       "name": "Good Communication",
       "damage": 30,
       "damageText": "11, 9,10",
+      "onHit": "+5",
       "notes": "Less damage than 2,2,2, but grants 1 more frame of advantage. Mostly inferior to 2,2,2. · h, h,h · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -356,6 +422,7 @@
       "name": "Gringolet",
       "damage": 30,
       "damageText": "9, 21",
+      "onHit": "+15gc",
       "notes": "Wall splats, forces crouch, and is easily hit confirmable. Can be cancelled into PRF stance. · m, m · Hit +15gc",
       "verifiedSource": "tekkendocs"
     },
@@ -366,6 +433,7 @@
       "name": "Carving Cameo",
       "damage": 36,
       "damageText": "15, 21",
+      "onHit": "+18a (+9)",
       "notes": "Heat engages and wall splats. · m, h · Hit +18a (+9)",
       "verifiedSource": "tekkendocs"
     },
@@ -376,6 +444,7 @@
       "name": "Llamrei",
       "damage": 28,
       "damageText": "28",
+      "onHit": "+16a (+11)",
       "notes": "Wall splats, but doesn't heat engage. Does less damage. Considered inferior to f+4,1. · m · Hit +16a (+11)",
       "verifiedSource": "tekkendocs"
     },
@@ -386,6 +455,7 @@
       "name": "Arcadia",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+31a (+21)",
       "notes": "Launch punish with above-average range. · m · Hit +31a (+21)",
       "verifiedSource": "tekkendocs"
     },
@@ -396,6 +466,7 @@
       "name": "Caval",
       "damage": 40,
       "damageText": "15, 25",
+      "onHit": "+21a (+16)",
       "notes": "For unsafe moves with large amounts of pushback like Kuma/Panda's f,f+2. · m, m · Hit +21a (+16)",
       "verifiedSource": "tekkendocs"
     },
@@ -406,6 +477,7 @@
       "name": "Praise Smash",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+5",
       "notes": "Standard i11 punish. · m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -416,6 +488,7 @@
       "name": "Gringolet",
       "damage": 30,
       "damageText": "9, 21",
+      "onHit": "+15gc",
       "notes": "We can use uf,1,1 as a ws punisher, given the uf input. The go-to -13 ws punish. · m, m · Hit +15gc",
       "verifiedSource": "tekkendocs"
     },
@@ -426,6 +499,7 @@
       "name": "Pearly Gates",
       "damage": 22,
       "damageText": "10,12",
+      "onHit": "+8",
       "notes": "Less damage than uf+1,1, without anything to warrant using it as a punisher. Inferior to \"uf+1,1\". · m,m · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -436,6 +510,7 @@
       "name": "Iridescence of Faith",
       "damage": 39,
       "damageText": "16, 23",
+      "onHit": "+17a (+10a)",
       "notes": "Deals 9 more damage than uf+1,1, and knocks down. Doesn't go into stance/doesn't entail a guaranteed mix-up like uf+1,1. Used when more immediate damage is needed. · h, sm · Hit +17a (+10a)",
       "verifiedSource": "tekkendocs"
     },
@@ -446,6 +521,7 @@
       "name": "Oval Cut",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+53a",
       "notes": "Chunky, launching mid. Your go-to for -15 punishes. · m · Hit +53a",
       "verifiedSource": "tekkendocs"
     },

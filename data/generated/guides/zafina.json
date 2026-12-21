@@ -20,6 +20,9 @@
   ],
   "heatTips": [],
   "frameTraps": [],
+  "defensiveTips": [],
+  "knowledgeChecks": [],
+  "defensiveMoves": [],
   "gameplan": [
     "Frame data oficial verificada (146 movimientos en TekkenDocs último parche)."
   ],
@@ -253,31 +256,34 @@
     {
       "frames": 10,
       "stance": "standing",
-      "notation": "2,2,1+2",
-      "name": "Anamalech",
-      "damage": 52,
-      "damageText": "8, 12, 7,11,14",
-      "notes": "h, m, m,m,m · Block -9c · Hit +19d (-16)",
+      "notation": "1,4",
+      "name": "Ecdysis",
+      "damage": 22,
+      "damageText": "5, 17",
+      "onHit": "+8",
+      "notes": "h, m · Block -5 · Hit +8",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 12,
       "stance": "standing",
-      "notation": "H.2+3",
-      "name": "Curse of Azazel",
-      "damage": 51,
-      "damageText": "51",
-      "notes": "h,sm · Block +3 · Hit +0d",
+      "notation": "d+1,1",
+      "name": "Ningishzida",
+      "damage": 28,
+      "damageText": "11, 17",
+      "onHit": "+19a (+12)",
+      "notes": "m, m · Block -12 · Hit +19a (+12)",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 13,
       "stance": "standing",
-      "notation": "df+1,2,1+2",
-      "name": "Calamity Trifecta",
-      "damage": 83,
-      "damageText": "10, 16, 10,10 (7),20 (10)",
-      "notes": "m, m, sm · Block -9 · Hit +17a (+16)",
+      "notation": "df+4,1",
+      "name": "Miasma Bearer",
+      "damage": 36,
+      "damageText": "14, 22",
+      "onHit": "+3a",
+      "notes": "m, m · Block -9 · Hit +3a",
       "verifiedSource": "tekkendocs"
     },
     {
@@ -287,6 +293,7 @@
       "name": "Dueling Scimitars",
       "damage": 32,
       "damageText": "15, 17",
+      "onHit": "+22a",
       "notes": "m, h · Block -6 · Hit +22a",
       "verifiedSource": "tekkendocs"
     },
@@ -297,6 +304,7 @@
       "name": "Bashmu",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+4",
       "notes": "m · Block -7 · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -307,6 +315,7 @@
       "name": "Alraune",
       "damage": 16,
       "damageText": "8, 8",
+      "onHit": "+36a (+26)",
       "notes": "m, m · Block -13 · Hit +36a (+26)",
       "verifiedSource": "tekkendocs"
     }
@@ -625,14 +634,14 @@
     {
       "id": "zafina-tut-i10",
       "module": "Fundamentals",
-      "title": "Castigo Rápido i10 (2,2,1+2)",
-      "notation": "2,2,1+2",
+      "title": "Castigo Rápido i10 (1,4)",
+      "notation": "1,4",
       "targetReps": 3,
-      "explanation": "Castigo oficial de Zafina: 2,2,1+2 (i10, 8, 12, 7,11,14 dmg). h, m, m,m,m · Block -9c · Hit +19d (-16).",
+      "explanation": "Castigo oficial de Zafina: 1,4 (i10, 5, 17 dmg). h, m · Block -5 · Hit +8.",
       "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
       "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
       "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
-      "expectedDamage": 52
+      "expectedDamage": 22
     },
     {
       "id": "zafina-tut-poke",
@@ -649,14 +658,14 @@
     {
       "id": "zafina-tut-punish",
       "module": "Punishment",
-      "title": "Castigo i12 (H.2+3)",
-      "notation": "H.2+3",
+      "title": "Castigo i12 (d+1,1)",
+      "notation": "d+1,1",
       "targetReps": 3,
-      "explanation": "Castigo clave de Zafina: H.2+3 (i12, 51 dmg). h,sm · Block +3 · Hit +0d.",
+      "explanation": "Castigo clave de Zafina: d+1,1 (i12, 11, 17 dmg). m, m · Block -12 · Hit +19a (+12).",
       "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
       "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
       "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
-      "expectedDamage": 51
+      "expectedDamage": 28
     },
     {
       "id": "zafina-tut-ws",

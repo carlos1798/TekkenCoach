@@ -20,6 +20,9 @@
   ],
   "heatTips": [],
   "frameTraps": [],
+  "defensiveTips": [],
+  "knowledgeChecks": [],
+  "defensiveMoves": [],
   "gameplan": [
     "Frame data oficial verificada (215 movimientos en TekkenDocs último parche)."
   ],
@@ -246,41 +249,45 @@
     {
       "frames": 10,
       "stance": "standing",
-      "notation": "AIR.f,f,f+2+4",
-      "name": "Running Jaguar Bomb",
-      "damage": 135,
-      "damageText": "65(70)",
-      "notes": "t(a) · Block - · Hit +4d",
+      "notation": "2,1",
+      "name": "Right Jab > Uppercut",
+      "damage": 25,
+      "damageText": "10, 15",
+      "onHit": "+8",
+      "notes": "h, m · Block -3 · Hit +8",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 12,
       "stance": "standing",
-      "notation": "f,hcf+2",
-      "name": "Tijuana Twister",
-      "damage": 105,
-      "damageText": "50(55)",
-      "notes": "t · Block -6 · Hit +1d",
+      "notation": "b+1,4",
+      "name": "Quick Hook > Heel Kick",
+      "damage": 36,
+      "damageText": "13, 23",
+      "onHit": "+1d",
+      "notes": "h, m · Block -10d · Hit +1d",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 14,
       "stance": "standing",
-      "notation": "df+4,3,4",
-      "name": "Mincer",
-      "damage": 48,
-      "damageText": "10, 11, 27",
-      "notes": "l, h, m · Block -15 · Hit +6a (-3)",
+      "notation": "b+2,1",
+      "name": "Chupacabra > Spinning Back Elbow",
+      "damage": 37,
+      "damageText": "16, 21",
+      "onHit": "+19a (+10)",
+      "notes": "h, h · Block -9 · Hit +19a (+10)",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 15,
       "stance": "standing",
-      "notation": "3,2,2*",
-      "name": "Stampede Crush (Hold)",
-      "damage": 65,
-      "damageText": "17, 18, 30",
-      "notes": "h, m, m · Block +9c · Hit +25a (+15)",
+      "notation": "f+2,1",
+      "name": "Elbow Impact",
+      "damage": 37,
+      "damageText": "12, 25",
+      "onHit": "+16a",
+      "notes": "m, h · Block -9 · Hit +16a",
       "verifiedSource": "tekkendocs"
     },
     {
@@ -290,6 +297,7 @@
       "name": "Toe Smash",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+5",
       "notes": "m · Block -6 · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -300,6 +308,7 @@
       "name": "Round Trip Chop",
       "damage": 36,
       "damageText": "11, 25",
+      "onHit": "+12g",
       "notes": "m, m · Block -12 · Hit +12g",
       "verifiedSource": "tekkendocs"
     },
@@ -310,6 +319,7 @@
       "name": "ws+3",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+22a(+12)",
       "notes": "h · Block 0 · Hit +22a(+12)",
       "verifiedSource": "tekkendocs"
     }
@@ -714,14 +724,14 @@
     {
       "id": "king-tut-i10",
       "module": "Fundamentals",
-      "title": "Castigo Rápido i10 (AIR.f,f,f+2+4)",
-      "notation": "AIR.f,f,f+2+4",
+      "title": "Castigo Rápido i10 (2,1)",
+      "notation": "2,1",
       "targetReps": 3,
-      "explanation": "Castigo oficial de King: AIR.f,f,f+2+4 (i10, 65(70) dmg). t(a) · Block - · Hit +4d.",
+      "explanation": "Castigo oficial de King: 2,1 (i10, 10, 15 dmg). h, m · Block -3 · Hit +8.",
       "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
       "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
       "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
-      "expectedDamage": 135
+      "expectedDamage": 25
     },
     {
       "id": "king-tut-poke",
@@ -738,14 +748,14 @@
     {
       "id": "king-tut-punish",
       "module": "Punishment",
-      "title": "Castigo i12 (f,hcf+2)",
-      "notation": "f,hcf+2",
+      "title": "Castigo i12 (b+1,4)",
+      "notation": "b+1,4",
       "targetReps": 3,
-      "explanation": "Castigo clave de King: f,hcf+2 (i12, 50(55) dmg). t · Block -6 · Hit +1d.",
+      "explanation": "Castigo clave de King: b+1,4 (i12, 13, 23 dmg). h, m · Block -10d · Hit +1d.",
       "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
       "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
       "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
-      "expectedDamage": 105
+      "expectedDamage": 36
     },
     {
       "id": "king-tut-ws",

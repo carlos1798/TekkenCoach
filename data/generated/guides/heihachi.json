@@ -48,6 +48,81 @@
       "trap": "d+1,2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestep right",
+      "description": "Tradionally Heihachi is SSL, but \"b4\" and \"FUJ.2\" track to the left, so if your opponent is using these a lot, sidestep right."
+    },
+    {
+      "title": "Let him take risk",
+      "description": "Heihachis lows are very punishable. If you stay patient and let him go low or try to stance grab you, you can launch him."
+    },
+    {
+      "title": "Bait out Warrior Instinct",
+      "description": "His install activation hits low, meaning with the right read, you can hop kick or do any low beating move to hit him when he activates it. While he has his install active, play very safe as he now has an i12 launcher."
+    },
+    {
+      "title": "Stance options",
+      "description": "Most Heihachis will use \"RAI.1\" or \"RAI.2\", which outside of his install can be parried. Use parry if you have one to make him second-guess his mixup."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "df+4,2",
+      "description": "String that can be delayed, second hit will counter hit launch if they mash."
+    },
+    {
+      "command": "df+1,1",
+      "description": "Only -2 making \"1,b2,2\" good if they press something i13 or slower, and \"b1+2\" a good parry option if they press after."
+    },
+    {
+      "command": "1,b+2,4",
+      "description": "Most players don't know you can jab and float this string, making it very spammable for pressure as it leaves you +5"
+    },
+    {
+      "command": "ws+2",
+      "description": "Evasive mid from crouch, will surprise opponents after they put you into a crouched state"
+    },
+    {
+      "command": "F,n,d,df+4",
+      "description": "First hit of hellsweep is +8, if you only do the first hit, most people assume you lost your turn, and they mash, making \"b4\" an amazing frame trap."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "Df+1,1",
+      "description": "You can duck and launch the second hit"
+    },
+    {
+      "command": "Df+1:2*",
+      "description": "When he goes for the blue or gold spark, you can sidestep right and launch him."
+    },
+    {
+      "command": "FUJ.2",
+      "description": "Sidestep right beats this move even when Heihachi is plus."
+    },
+    {
+      "command": "1,b+2,4",
+      "description": "Can be floated with a jab, can't consistently sidestep this string"
+    },
+    {
+      "command": "Ws+4,4",
+      "description": "Is launch punishable, even if he goes into stance."
+    },
+    {
+      "command": "B+4",
+      "description": "Tracks very well to the left. Sidestep him right when you predict this move is coming"
+    },
+    {
+      "command": "B+3,2",
+      "description": "Second hit can be ducked, he can do \"b3,3\" instead as a mid that puts you in crouch, so punish with i12"
+    },
+    {
+      "command": "1,2,4",
+      "description": "Third hit can be ducked, especially when he charges it he'll be +6 if you don't duck."
+    }
+  ],
+  "sidestepHint": "SSR / SSL",
   "gameplan": [
     "Heihachi Mishima is a powerhouse character that excels at doing high-damage combos and pressuring you with high coverage mids. Heihachi, of course, has classic Mishima tools like a wave dash (\"f,n,d,df\") and an EWGF (\"f,n,d,df:2\").",
     "Heat System: Heihachi in heat becomes even more damaging and makes you think twice before trying to sidestep him. Heat grants him extensions to his homing moves \"H. b3,3,2\", \"H.",
@@ -342,6 +417,7 @@
       "name": "Flash Punch Combo",
       "damage": 27,
       "damageText": "5, 6, 16",
+      "onHit": "+19a (+9)",
       "notes": "Wall splats. One of the best jab punishes in the game · h, h, m · Hit +19a (+9)",
       "verifiedSource": "tekkendocs"
     },
@@ -352,6 +428,7 @@
       "name": "Back Fist Combo",
       "damage": 25,
       "damageText": "5, 8, 12",
+      "onHit": "+4",
       "notes": "Useful for when you aren't near a wall, can also go into FUJ stance. · h, h, h · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -362,6 +439,7 @@
       "name": "Chrome Dome",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+14c",
       "notes": "You can follow up with any i14f or quicker mid. Can guarantee a heat engager, a wallsplat, and even a launcher in Warrior Instinct. · h · Hit +14c",
       "verifiedSource": "tekkendocs"
     },
@@ -372,6 +450,7 @@
       "name": "Reverse Muso Renken",
       "damage": 28,
       "damageText": "8, 20",
+      "onHit": "+12a (+5)",
       "notes": "Launches in Warrior Instinct, outside of that, just use f1+2 · m, m · Hit +12a (+5)",
       "verifiedSource": "tekkendocs"
     },
@@ -382,6 +461,7 @@
       "name": "Rapid Crush Combo",
       "damage": 33,
       "damageText": "10, 23",
+      "onHit": "+9a (+0)",
       "notes": "Wall splats, combo scales less than doing \"f1+2\" first, so try to use this instead if they're -13 · m, m · Hit +9a (+0)",
       "verifiedSource": "tekkendocs"
     },
@@ -392,6 +472,7 @@
       "name": "Iron Hand",
       "damage": 30,
       "damageText": "30",
+      "onHit": "+18a (+8)",
       "notes": "Heat engages and wallsplats, doing \"f1+2\" first does more damage but scales more if you get a wall splat combo · m · Hit +18a (+8)",
       "verifiedSource": "tekkendocs"
     },
@@ -402,6 +483,7 @@
       "name": "Gokotai Rampage",
       "damage": 44,
       "damageText": "10, 3,3,3, 25",
+      "onHit": "+20a (+15)",
       "notes": "Good damage string, Heihachi doesn't have a i15 launcher. · m, h,m,m, m · Hit +20a (+15)",
       "verifiedSource": "tekkendocs"
     },
@@ -412,6 +494,7 @@
       "name": "Tsunami Kick",
       "damage": 29,
       "damageText": "13, 16",
+      "onHit": "+0c",
       "notes": "Can go into FUJ stance · m, m · Hit +0c",
       "verifiedSource": "tekkendocs"
     },
@@ -422,6 +505,7 @@
       "name": "Quick Iron Fist",
       "damage": 17,
       "damageText": "17",
+      "onHit": "+35d (+27)",
       "notes": "Guarantees a grounded hitting follow-up or qcf+2 · m · Hit +35d (+27)",
       "verifiedSource": "tekkendocs"
     },
@@ -432,6 +516,7 @@
       "name": "Ascension Upper",
       "damage": 17,
       "damageText": "17",
+      "onHit": "+37a (+27)",
       "notes": "Launcher · m · Hit +37a (+27)",
       "verifiedSource": "tekkendocs"
     }

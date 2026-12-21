@@ -42,6 +42,85 @@
       "trap": "f+1+4"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestep right",
+      "description": "Many of Paul's moves lack tracking to his left (your right). \"Df1\" is his good left-tracking move, but it shouldn't deter you from sidestepping right. Many Paul players fish for DF2s, and many of his DF1 options are avoidable with a sidestep right duck."
+    },
+    {
+      "title": "Stay far away OR stay very close",
+      "description": "Paul's most dangerous range is around range 2, as many of his keep-out moves go that far out. You can go even further out to bait out his keep-out moves and punish, or you can stay even closer so he's forced to use his panic moves (which are very punishable). Many of Paul's good moves have long start-up, making him susceptible to quick counter-hit moves."
+    },
+    {
+      "title": "Don't techroll immediately at the wall",
+      "description": "If you tech roll immediately at the wall, you are in his mercy. His 50/50 is too good at the wall (or even in neutral). You can mitigate this by staying down and getting up after they hit you on the ground, or roll to the side (to get out of the wall) and hold back to get up safely. To quote my buddy RemyMartin, '50/50 is only a mixup if you participate in it, so don't participate.'"
+    },
+    {
+      "title": "Consider stand blocking",
+      "description": "Many of Paul's low do little damage or have very short range (a single backdash will avoid Demolition Man even at the wall). Try to stand block most of the time against him."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "df+1,1,2",
+      "description": "2nd hit of df1,1,2 is a high. You must duck under to avoid it and launch before the last hit comes. If you are too slow, you will get hit with the last 2, and it gives a follow-up deathfist."
+    },
+    {
+      "command": "qcf+1 > df+2",
+      "description": "Paul players do this to launch the retaliation jab after \"qcf1\". \"Df2\" will go under many jabs."
+    },
+    {
+      "command": "H. d+1,2*",
+      "description": "This is Paul's guard break. You can retaliate with a duck jab or jab on block, and on d1 hit (not ch), hold back. On block, you can also SSR and do a launcher."
+    },
+    {
+      "command": "H. b+2,1*",
+      "description": "Another Paul's guard break. Retaliate with a duck jab or jab on block. People will do this at the wall a lot. Be sure to hold back and press jab or duck jab to interrupt the 2nd hit."
+    },
+    {
+      "command": "qcb+3,2,1 | qcb+3,2,3",
+      "description": "The last hit is either a high or a mid. You can fuzzy duck the last hit to always block the last move. If you duck, launch with a WS launcher. If you block, use your 13F WS punisher."
+    },
+    {
+      "command": "f+2 > d+1+2",
+      "description": "D1+2 used to avoid jabs, not anymore. The only thing you need to do is jab to stop the d1+2."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "df+1,1,2",
+      "description": "The second hit is a high, so duck and punish it. If you are too late or get counter-hit, the last hit is guaranteed and gives a deathfist follow-up."
+    },
+    {
+      "command": "df+1",
+      "description": "Almost all of the df1 options (backsway) are avoidable if you do SSR duck. This will avoid the mid (\"qcb2\", \"qcb1\", \"qcb1+2\"), the homing high (\"qcb4\"), and the low (\"qcb3\")."
+    },
+    {
+      "command": "f+1+4 | u+1+2",
+      "description": "All Pauls will use this move to get out of a panic situation. You can beat it by pausing your offense occasionally. Usually, they use this when their back is to the wall or if you are using a stance move on block."
+    },
+    {
+      "command": "ws+1,2 (string) | df+1",
+      "description": "On block, you can challenge with a quick mid (preferably 12F) or jab to stop almost all options (qcb1+2 will still go under). Pay attention to their moves on block."
+    },
+    {
+      "command": "3,2",
+      "description": "3,2 is a mid-high move that many lower ranked paul's will do to get access to their backsway option. Always duck the last hit to launch it."
+    },
+    {
+      "command": "f+1+2 | f+1+2 DPD",
+      "description": "F1+2 only gives +3 on block. Many of his options after are avoidable or can be blocked if you backdash. If he goes to deep dive, you can interrupt with a ws4 (which should trade) or just block the moves after."
+    },
+    {
+      "command": "df+1+3",
+      "description": "This will give a wall splat or a launch to the wall if he has heat. Breaking it is important."
+    },
+    {
+      "command": "ub+2* | H.ff+2,1+2",
+      "description": "Both of these moves only give +1 on block. Challenge to interrupt the moves after."
+    }
+  ],
+  "sidestepHint": "SSR",
   "gameplan": [
     "In this sea of aggression that is Tekken 8, Paul is a refreshing defensive character that relies on reads for BIG payoffs. His block punishments from 10 frames all the way to 18 frames are extremely punishing and designed specifically to…",
     "Heat System: Paul has guard-break attacks when he has heat (\"H.D1,2*\", \"H.B2,1*\"). His deathfist is also safer at -12. Oftentimes it is completely safe because of the spacing.",
@@ -322,6 +401,7 @@
       "name": "Left Right Combo",
       "damage": 17,
       "damageText": "5, 12",
+      "onHit": "+8",
       "notes": "10F punisher, minimal damage · h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -332,6 +412,7 @@
       "name": "Goodnight",
       "damage": 22,
       "damageText": "8, 14",
+      "onHit": "+8",
       "notes": "10F Punisher, outclasses 1,2 in damage. Gives +8 on hit. High, High · h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -342,6 +423,7 @@
       "name": "Double Wing",
       "damage": 31,
       "damageText": "10, 21",
+      "onHit": "+16d (-1) FDFA",
       "notes": "High, mid wall splatting punisher, gives knockdown for oki in neutral and wall splat near wall · h, m · Hit +16d (-1) FDFA",
       "verifiedSource": "tekkendocs"
     },
@@ -352,6 +434,7 @@
       "name": "Shoulder Smash",
       "damage": 28,
       "damageText": "28",
+      "onHit": "+16d (+11)",
       "notes": "m · Hit +16d (+11)",
       "verifiedSource": "tekkendocs"
     },
@@ -362,6 +445,7 @@
       "name": "Phoenix Hook, Tiger Claw",
       "damage": 34,
       "damageText": "12,22",
+      "onHit": "+9",
       "notes": "High, heat engager punish · h,t · Hit +9",
       "verifiedSource": "tekkendocs"
     },
@@ -372,6 +456,7 @@
       "name": "Lights Out",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+31a (+25)",
       "notes": "Paul's 14F launcher, short range but can punish things like low heat smash reliably · h · Hit +31a (+25)",
       "verifiedSource": "tekkendocs"
     },
@@ -382,6 +467,7 @@
       "name": "Kurenai",
       "damage": 13,
       "damageText": "13",
+      "onHit": "+33a (+23)",
       "notes": "m · Hit +33a (+23)",
       "verifiedSource": "tekkendocs"
     },
@@ -392,6 +478,7 @@
       "name": "Shredder",
       "damage": 25,
       "damageText": "15, 10",
+      "onHit": "+32a (+22)",
       "notes": "Paul's shredder, better than normal hopkick because of the double kick property, people run into these. · m, m · Hit +32a (+22)",
       "verifiedSource": "tekkendocs"
     },
@@ -402,6 +489,7 @@
       "name": "Unseen Gust",
       "damage": 22,
       "damageText": "22",
+      "onHit": "+37a (+27)",
       "notes": "Paul's long range and highest damaging punisher. For punishing -18 moves and more. · m · Hit +37a (+27)",
       "verifiedSource": "tekkendocs"
     },
@@ -412,6 +500,7 @@
       "name": "Toe Smash",
       "damage": 18,
       "damageText": "18",
+      "onHit": "+5",
       "notes": "m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -422,6 +511,7 @@
       "name": "Shioh",
       "damage": 37,
       "damageText": "16, 21",
+      "onHit": "+17d (+8)",
       "notes": "Fully hit confirmable, wall splats · M, h · Hit +17d (+8)",
       "verifiedSource": "tekkendocs"
     },
@@ -442,6 +532,7 @@
       "name": "Thunder Palm",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+27a (+17)",
       "notes": "Gives full combo now unlike in T7 · m · Hit +27a (+17)",
       "verifiedSource": "tekkendocs"
     }

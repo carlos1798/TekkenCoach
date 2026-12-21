@@ -35,6 +35,64 @@
       "trap": "b+4 | df+2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Play with timing",
+      "description": "If you can time your moves well against Hwoarang, you can catch him with a good counter hit. That’s why timing is so important in this matchup."
+    },
+    {
+      "title": "Use your side steps",
+      "description": "Hwoarang has some of the highest frame advantage in the game, but he's also highly susceptible to sidestep. In particular, when he's in Flamingo stance, many of his options can be avoided with proper sidewalking or by ducking at the right time"
+    },
+    {
+      "title": "Duck at the right time",
+      "description": "He has tons of strings, but if you read them well and crouch at the right moment, you can get an easy launch"
+    },
+    {
+      "title": "Don't hit when he have a heat",
+      "description": "When Hwoarang activates Heat, he becomes extremely dangerous. Avoid attacking recklessly getting caught by a counter hit move like d/b+4 can cost you a huge chunk of health."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "ff+3",
+      "description": "After this move \"b4\" works most of the time"
+    },
+    {
+      "command": "df+1,3 into b+1",
+      "description": "even on block you can usethis move many player pressing after df1,3"
+    },
+    {
+      "command": "db+4~f > RFS f+4,4",
+      "description": "On block if they try to punish, you can launch with counter hit"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "RFS d+4,3,4",
+      "description": "Last hit is a high, you can duck and launch"
+    },
+    {
+      "command": "ws+2,3",
+      "description": "15f low launcher, 2 hit is high, you can launch"
+    },
+    {
+      "command": "RFF 3~4",
+      "description": "This move is high, not many player is ducking, you can launch at the right timing,"
+    },
+    {
+      "command": "b+3",
+      "description": "This move is -19, mostly they are using it for the wiff punish after block launch"
+    },
+    {
+      "command": "ws+3",
+      "description": "This move is -12, most players don't know you can punish"
+    },
+    {
+      "command": "RFF 2,3",
+      "description": "At the wall, they are using this move, 2 hit is high, you can launch"
+    }
+  ],
   "gameplan": [
     "Hwoarang has always been one of the most offensive and aggressive characters in the Tekken series. The gameplay style of Tekken 8 fits Hwoarang extremely well.",
     "Heat System: Hwoarang has several safe launchers that work well with the Heat System. Examples include \"LFS f+3\", \"RFS b+3\" Or FF4 launcher.",
@@ -295,6 +353,7 @@
       "name": "Right Jab Side Kick",
       "damage": 23,
       "damageText": "9, 14",
+      "onHit": "+9",
       "notes": "good damage and mix-ups · h, m · Hit +9",
       "verifiedSource": "tekkendocs"
     },
@@ -305,6 +364,7 @@
       "name": "Right Left Kick Combo",
       "damage": 30,
       "damageText": "14, 16",
+      "onHit": "+5",
       "notes": "safe punish 2, hit wall splat on ch · h, m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -315,6 +375,7 @@
       "name": "Left Uppercut & Middle Kick",
       "damage": 25,
       "damageText": "10, 15",
+      "onHit": "+6",
       "notes": "m, m · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -325,6 +386,7 @@
       "name": "Flashing Trident",
       "damage": 31,
       "damageText": "10,8, 13",
+      "onHit": "+7",
       "notes": "m,h, m · Hit +7",
       "verifiedSource": "tekkendocs"
     },
@@ -335,6 +397,7 @@
       "name": "Right Uppercut",
       "damage": 13,
       "damageText": "13",
+      "onHit": "+34a (+24)",
       "notes": "m · Hit +34a (+24)",
       "verifiedSource": "tekkendocs"
     },
@@ -345,6 +408,7 @@
       "name": "Left Plasma Blade",
       "damage": 17,
       "damageText": "17",
+      "onHit": "+35a (+25)",
       "notes": "one of the best wiff punish · M · Hit +35a (+25)",
       "verifiedSource": "tekkendocs"
     },
@@ -361,42 +425,46 @@
     {
       "frames": 11,
       "stance": "crouching",
-      "notation": "4,4",
-      "name": "4,4",
-      "damage": 27,
-      "damageText": "14, 13",
-      "notes": "After hit, gives you mix-ups · h, h · Hit +10g",
+      "notation": "ws+4,4",
+      "name": "Tsunami Kick",
+      "damage": 25,
+      "damageText": "12, 13",
+      "onHit": "+4c",
+      "notes": "After hit, gives you mix-ups · m, M · Hit +4c",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 12,
       "stance": "crouching",
-      "notation": "1,4",
-      "name": "1,4",
-      "damage": 0,
-      "damageText": "-",
-      "notes": "Plus frames and mix-ups",
-      "verifiedSource": null
+      "notation": "ws+1,4",
+      "name": "Twin Mustang",
+      "damage": 30,
+      "damageText": "12, 18",
+      "onHit": "+8",
+      "notes": "Plus frames and mix-ups · m, m · Hit +8",
+      "verifiedSource": "tekkendocs"
     },
     {
       "frames": 14,
       "stance": "crouching",
-      "notation": "3",
-      "name": "3",
-      "damage": 15,
-      "damageText": "15",
-      "notes": "after hit guaranteed 14f punish · h · Hit +4",
+      "notation": "ws+3",
+      "name": "Iron Heel",
+      "damage": 22,
+      "damageText": "22",
+      "onHit": "+14c",
+      "notes": "after hit guaranteed 14f punish · m · Hit +14c",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 15,
       "stance": "crouching",
-      "notation": "2,3",
-      "name": "2,3",
-      "damage": 0,
-      "damageText": "-",
-      "notes": "mid high launcher",
-      "verifiedSource": null
+      "notation": "ws+2,3",
+      "name": "Chonsan Spin",
+      "damage": 37,
+      "damageText": "12, 10 (15)",
+      "onHit": "+72a (+56) / +10",
+      "notes": "mid high launcher · m, h · Hit +72a (+56) / +10",
+      "verifiedSource": "tekkendocs"
     }
   ],
   "combos": [

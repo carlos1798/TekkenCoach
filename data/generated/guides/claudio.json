@@ -41,6 +41,64 @@
       "trap": "df+2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Dont duck too much",
+      "description": "His lows are not too dangerous compared to his mids It is not worth to duck a lot against Claudio"
+    },
+    {
+      "title": "Play with your fast moves",
+      "description": "As his best tools are rather slow working with your fast moves to keep him in check will give Claudio a hard time to get started"
+    },
+    {
+      "title": "Try to stay close",
+      "description": "He excels at mid range so being close is not where he wants to play"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "db+3",
+      "description": "Slow low but will give a guaranteed ws1,1 on counter hit"
+    },
+    {
+      "command": "b+1 into uf+4",
+      "description": "Pushback setup so they run into the hopkick"
+    },
+    {
+      "command": "At wall: df+3,2 into d+1+2",
+      "description": "His shoulder beats jabs and is a fast wallsplat"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "uf+4",
+      "description": "Regular hopkick. Claudio players will use it a lot though so be ready to punish it with your go to 12f or 13f punisher"
+    },
+    {
+      "command": "f,f,f+2",
+      "description": "A lot of Claudios will approach using this move. On mid range when you see him running towards you duck and launch it"
+    },
+    {
+      "command": "d+1,2 | ws+1,2",
+      "description": "Very abusable mid if not dealt with. The second hit can be stepped to the left or powercrushed in between. This applies for both variations with or without STB"
+    },
+    {
+      "command": "db+3",
+      "description": "A slow chunky low. It is -15 on block so the majority of the cast can launch it on block"
+    },
+    {
+      "command": "df+2",
+      "description": "A popular round starter for Claudios. -13 so punish it"
+    },
+    {
+      "command": "SS.4",
+      "description": "His go to low especially close to the wall. It's only -12 keep that in mind."
+    },
+    {
+      "command": "3,2",
+      "description": "His 14f heat engager. Second hit is a high so duck and punish it"
+    }
+  ],
   "gameplan": [
     "Claudio is a simple character that controls the mid range perfectly with his tools such as \"b+1\" a homing safe mid knockdown or fast approaches like \"f,F+4\" and \"f,f,F+2\".",
     "Heat System: Has access to Starburst during heat making him able to mixup the opponent a lot with his safe mid launcher \"STB.f+1+2,1+2\", and low risk low heatsmash \"H.2+3\".",
@@ -324,6 +382,7 @@
       "name": "Scattered Ashes",
       "damage": 17,
       "damageText": "5, 12",
+      "onHit": "+8",
       "notes": "h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -334,6 +393,7 @@
       "name": "Deadly Sin",
       "damage": 29,
       "damageText": "9, 20",
+      "onHit": "+18a (-13)",
       "notes": "Grants STB on hit · h, m · Hit +18a (-13)",
       "verifiedSource": "tekkendocs"
     },
@@ -344,6 +404,7 @@
       "name": "Requiescat",
       "damage": 36,
       "damageText": "14, 22",
+      "onHit": "+25a (+16)",
       "notes": "Heat engager · m, h · Hit +25a (+16)",
       "verifiedSource": "tekkendocs"
     },
@@ -354,6 +415,7 @@
       "name": "Sky Slash Nova",
       "damage": 13,
       "damageText": "13",
+      "onHit": "+33a (+23)",
       "notes": "m · Hit +33a (+23)",
       "verifiedSource": "tekkendocs"
     },
@@ -364,6 +426,7 @@
       "name": "Shining Ray",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+29a (+3)",
       "notes": "Deathfist punisher · m, m · Hit +29a (+3)",
       "verifiedSource": "tekkendocs"
     },
@@ -384,6 +447,7 @@
       "name": "Holy Smash",
       "damage": 18,
       "damageText": "18",
+      "onHit": "+5",
       "notes": "m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -394,6 +458,7 @@
       "name": "Noble Step",
       "damage": 27,
       "damageText": "12, 15",
+      "onHit": "+19g c",
       "notes": "STB.ws1,2 for wallsplat · m, h · Hit +19g c",
       "verifiedSource": "tekkendocs"
     },
@@ -414,6 +479,7 @@
       "name": "Sylvia",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+26a (+16)",
       "notes": "m · Hit +26a (+16)",
       "verifiedSource": "tekkendocs"
     }

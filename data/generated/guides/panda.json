@@ -20,6 +20,9 @@
   ],
   "heatTips": [],
   "frameTraps": [],
+  "defensiveTips": [],
+  "knowledgeChecks": [],
+  "defensiveMoves": [],
   "gameplan": [
     "Frame data oficial verificada (132 movimientos en TekkenDocs último parche)."
   ],
@@ -225,41 +228,45 @@
     {
       "frames": 10,
       "stance": "standing",
-      "notation": "2,1,2",
-      "name": "Bear Combo Middle",
-      "damage": 43,
-      "damageText": "10, 11, 22",
-      "notes": "h, m, m · Block -14 · Hit +31a (+21)",
+      "notation": "1,2",
+      "name": "Angry Lumberjack",
+      "damage": 30,
+      "damageText": "5, 25",
+      "onHit": "+11 (+2)",
+      "notes": "h, h · Block -5 · Hit +11 (+2)",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 12,
       "stance": "standing",
-      "notation": "Back throw",
-      "name": "Swing Swung",
-      "damage": 70,
-      "damageText": "70",
-      "notes": "th(h) · Block - · Hit +1",
+      "notation": "f+2,1",
+      "name": "Wild Lumberjack",
+      "damage": 31,
+      "damageText": "11, 20",
+      "onHit": "+36a (+10)",
+      "notes": "h, h · Block -5 · Hit +36a (+10)",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 14,
       "stance": "standing",
-      "notation": "db+1,2**",
-      "name": "Fresh Wild Slap",
-      "damage": 41,
-      "damageText": "11, 30",
-      "notes": "h, M · Block +3 · Hit +42a",
+      "notation": "db+1,2",
+      "name": "Double Wild Slap",
+      "damage": 31,
+      "damageText": "11, 20",
+      "onHit": "+4",
+      "notes": "h, M · Block -13 · Hit +4",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 15,
       "stance": "standing",
-      "notation": "b+2,2,1",
-      "name": "Salmon Massacre",
-      "damage": 52,
-      "damageText": "12, 15, 25",
-      "notes": "m, m, m · Block -15 · Hit +25a (+15)",
+      "notation": "df+2,1",
+      "name": "Kuma Musou",
+      "damage": 22,
+      "damageText": "10, 12",
+      "onHit": "+35a (+25)",
+      "notes": "m, m · Block -16 · Hit +35a (+25)",
       "verifiedSource": "tekkendocs"
     },
     {
@@ -269,17 +276,19 @@
       "name": "Paw Smash",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+5",
       "notes": "m · Block -6 · Hit +5",
       "verifiedSource": "tekkendocs"
     },
     {
       "frames": 13,
       "stance": "crouching",
-      "notation": "ws+1,2**",
-      "name": "Fresh Killing Claws",
-      "damage": 51,
-      "damageText": "13, 38",
-      "notes": "m, m · Block +3 · Hit +27a (-9)",
+      "notation": "ws+1,2",
+      "name": "Killing Claws",
+      "damage": 33,
+      "damageText": "13, 20",
+      "onHit": "+6 (+20g)",
+      "notes": "m, m · Block -13 · Hit +6 (+20g)",
       "verifiedSource": "tekkendocs"
     },
     {
@@ -289,6 +298,7 @@
       "name": "Mad Angler",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+29a (+19)",
       "notes": "m · Block -12 · Hit +29a (+19)",
       "verifiedSource": "tekkendocs"
     }
@@ -623,14 +633,14 @@
     {
       "id": "panda-tut-i10",
       "module": "Fundamentals",
-      "title": "Castigo Rápido i10 (2,1,2)",
-      "notation": "2,1,2",
+      "title": "Castigo Rápido i10 (1,2)",
+      "notation": "1,2",
       "targetReps": 3,
-      "explanation": "Castigo oficial de Panda: 2,1,2 (i10, 10, 11, 22 dmg). h, m, m · Block -14 · Hit +31a (+21).",
+      "explanation": "Castigo oficial de Panda: 1,2 (i10, 5, 25 dmg). h, h · Block -5 · Hit +11 (+2).",
       "whyItMatters": "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
       "practiceSetup": "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
       "commonMistake": "No metas botones extra si el rival bloquea; confirma el castigo.",
-      "expectedDamage": 43
+      "expectedDamage": 30
     },
     {
       "id": "panda-tut-poke",
@@ -647,14 +657,14 @@
     {
       "id": "panda-tut-punish",
       "module": "Punishment",
-      "title": "Castigo i12 (Back throw)",
-      "notation": "Back throw",
+      "title": "Castigo i12 (f+2,1)",
+      "notation": "f+2,1",
       "targetReps": 3,
-      "explanation": "Castigo clave de Panda: Back throw (i12, 70 dmg). th(h) · Block - · Hit +1.",
+      "explanation": "Castigo clave de Panda: f+2,1 (i12, 11, 20 dmg). h, h · Block -5 · Hit +36a (+10).",
       "whyItMatters": "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
       "practiceSetup": "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
       "commonMistake": "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
-      "expectedDamage": 70
+      "expectedDamage": 31
     },
     {
       "id": "panda-tut-ws",

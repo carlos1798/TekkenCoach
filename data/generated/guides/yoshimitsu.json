@@ -45,6 +45,76 @@
       "trap": "1+2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Lab a move that flash can't hit consistently",
+      "description": "For example, Lili's Df3+4 is extremely difficult for flash to hit, so this is a good move to use as a read but also to keep playing neutral."
+    },
+    {
+      "title": "Keep your homing moves in hand",
+      "description": "Yoshi can use manji spins, and it's important to know your homing moves or to use a generic throw to keep him in check"
+    },
+    {
+      "title": "Turtle harder than yoshi is",
+      "description": "Yoshi can't easily open up an opponent in neutral without CH's or whiff punishers, so turtling is a great strategy"
+    },
+    {
+      "title": "Sidestepping to your left side",
+      "description": "Yoshi's very weak to sidesteps when he's not using \"f+1+2\" or a homing move"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "b+1,1,db+3,3",
+      "description": "Good for ending rounds"
+    },
+    {
+      "command": "df+1 > f,n,d,df+2",
+      "description": "Goes under all highs in the game with flashing steel"
+    },
+    {
+      "command": "db+4 > CD 2",
+      "description": "Goes under all highs in the game with flashing steel"
+    },
+    {
+      "command": "b+1 > 1+4",
+      "description": "If B1 CH's it combos into flash but if the opponent tries to press after B1 on block it's still a frametrap"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "3~4",
+      "description": "If he goes into DGF stance, a one jab will always punish it. If he doesn't, he's -6, so a df1 is a good option, or just playing patient"
+    },
+    {
+      "command": "f,f,f+3 | 3,1",
+      "description": "You can jab Yoshi out of any option that isn't frametrapping such as \"DGF f+1+2\" or \"DGF 2,4\". The last hit of \"3,1\" is duckable"
+    },
+    {
+      "command": "NSS FC df+3",
+      "description": "This is Yoshi's hellsweep, and if he doesn't do it after his \"NSS uf+1+3\" frog jump, it doesn't have a real mid mix. You can fuzzy 90% of any mids that he would try to mix for this low (since most mids are faster than this low)"
+    },
+    {
+      "command": "NSS FC df+1,2",
+      "description": "The second hit gives a guaranteed wallsplat, so just wait for it to finish to punish, and if he doesn't, he cannot pressure you after blocking the low"
+    },
+    {
+      "command": "FC df+1",
+      "description": "If you're on the ground you can wait on the ground and punish him with a getup kick or even a launcher depending on how good you are at punishing it"
+    },
+    {
+      "command": "db+4 | df+1 into CD 2",
+      "description": "You can either interrupt this setup with a mid or block it and punish with a 13-frame or faster move"
+    },
+    {
+      "command": "db+3,3,4",
+      "description": "The lows jail so you can mash a quick punish like WS4 to stop the mid kick at the end"
+    },
+    {
+      "command": "f,f+3 into KIN",
+      "description": "An i10 downjab beats every option he does except an unblockable, which is easily punishable by getting out of the way. On block, you can SSR duck as an option select. This makes the high whiff and the mids from his \"KIN 1+2\" will hit in a weird way, where you can punish him with a launcher once the move finishes"
+    }
+  ],
   "gameplan": [
     "Yoshimitsu is a character who is jack of all trades but master of none. He has a punish, setup, or a panic tool for every situation possible, making him one of the best characters in the game at everything but playing solid neutral.",
     "Heat System: Yoshi's \"f+1+2\" is the longest reaching launcher in the game and has amazing tracking",
@@ -305,6 +375,7 @@
       "name": "Naguri Kabuto Wari",
       "damage": 24,
       "damageText": "5, 19",
+      "onHit": "+4c",
       "notes": "KND in NSS or Heat · h, m · Hit +4c",
       "verifiedSource": "tekkendocs"
     },
@@ -315,6 +386,7 @@
       "name": "Mushibami",
       "damage": 28,
       "damageText": "10, 18",
+      "onHit": "+15g",
       "notes": "Plus 15 / Can go into stance · h, h · Hit +15g",
       "verifiedSource": "tekkendocs"
     },
@@ -325,6 +397,7 @@
       "name": "Autumn Leaves",
       "damage": 31,
       "damageText": "14, 17",
+      "onHit": "+4",
       "notes": "Plus 4 on hit · m, m · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -335,6 +408,7 @@
       "name": "Oma Kugiuchi",
       "damage": 33,
       "damageText": "12, 21",
+      "onHit": "+2a",
       "notes": "Heat engager · m, h · Hit +2a",
       "verifiedSource": "tekkendocs"
     },
@@ -345,6 +419,7 @@
       "name": "Basic Uppercut",
       "damage": 13,
       "damageText": "13",
+      "onHit": "+34a (+24)",
       "notes": "Launcher · m · Hit +34a (+24)",
       "verifiedSource": "tekkendocs"
     },
@@ -355,6 +430,7 @@
       "name": "Toe Smash",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+5",
       "notes": "Standard punish · m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -365,6 +441,7 @@
       "name": "Door Knocker to Back Knuckle",
       "damage": 30,
       "damageText": "12, 18",
+      "onHit": "+14g",
       "notes": "Plus 14 on hit · m, h · Hit +14g",
       "verifiedSource": "tekkendocs"
     },
@@ -375,6 +452,7 @@
       "name": "Scowling Moon God",
       "damage": 27,
       "damageText": "13, 14",
+      "onHit": "+36a (+26)",
       "notes": "Launcher · m, m · Hit +36a (+26)",
       "verifiedSource": "tekkendocs"
     }

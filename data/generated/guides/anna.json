@@ -43,6 +43,81 @@
       "trap": "ws+3"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestepping Left in Neutral, CJM, and FC. Sidestepping right during Hammer Chance",
+      "description": "Most of Anna's moves from neutral, FC, and CJM are steppable to the left. When Anna is in HAM, almost all of her moves will whiff if stepping to the right. Anna players will try to lock you with \"SS3\" or other + on block moves, then perform pokes that can catch steps to the right. \"SS3\" can be stepped, and characters with good movement can still step left after being locked down with \"SS3\"."
+    },
+    {
+      "title": "Keep your distance",
+      "description": "Anna excels much better in close range. She only has a few tools that can cover the mid range (\"FF2\", \"FF3,2\" and her WR moves), making her predictable. All FF and WR moves are linear and can be stepped apart from \"FF2\", which is can be ducked and launched."
+    },
+    {
+      "title": "Properly punish her 50/50 mixups",
+      "description": "In Season 3, Anna has become more committal in her FC stance with the \"FC DF1\" and \"FC DF2\" nerfs. This makes her much easier to step to the left. However, she continues to have moves that can catch steppers, by using her \"WS2\" or \"QCF2,1\". While these moves track to her left, they are incredibly committal, leading her to be punished if blocked."
+    },
+    {
+      "title": "Interrupt with fast low/mid pokes or \"Down Jab\"",
+      "description": "Anna's \"HAM\" stance is one of the best stances in the game, being able to cancel and block so quickly. However, a simple down jab can interrupt Anna from transitioning into \"HAM\" and can condition her to play less aggressive. If Anna can quickly read that the opponent is down jabbing her frequently, she can press \"B3\" after HAM to go into CJM and low parry the attack. However, if the opponent chooses not to down jab, Anna becomes exposed and is unable to block in CJM, being prone to launchers."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "df+1,2,4",
+      "description": "Anna players can throw out the high extension of \"DF1,2\" as it is delayable, tracks, and wallsplats. It can be ducked and launched, but cannot be stepped."
+    },
+    {
+      "command": "df+3,1,1",
+      "description": "The third hit is -11 on block, but is considered safe because of the pushback. The second hit can also be delayed. On CH, the first and second hit are guaranteed The second and third hit can be stepped both ways. The second hit can also be ducked and launched."
+    },
+    {
+      "command": "1,2,1,4",
+      "description": "The third hit of this string can be delayed. If the third hit catches aggressive, mashing opponents, 4 becomes guaranteed on CH, launching the opponent. The last hit can be ducked and launched with a WS launcher."
+    },
+    {
+      "command": "HAM 2,1,2",
+      "description": "The overhead swing leaves Anna only +2 on block and left in crouch. The second hit can be ducked and the string itself can be stepped to the right. Some characters can interrupt between the second and third hit with a parry or power crush."
+    },
+    {
+      "command": "d+3,4,1",
+      "description": "This low, high, mid string leaves Anna -3 on block and can give her a launcher on third hit if it counter hits. It can high crush and everything is guaranteed if \"3\" is a counter hit. However, ducking the second hit can let the opponent launch Anna. The third hit is also parryable."
+    },
+    {
+      "command": "b+1,2,2",
+      "description": "This is a mid, high, mid string that is all guaranteed on CH. The first hit is -2 on block. The second hit is -11 on block and can be ducked. The third hit is -12 on block and can be delayed."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "db+3+4,4",
+      "description": "This move can be launched on block. It has a clean hit property and the second hit can be ducked. On clean hit, it can wall break. Anna must be at close range to be able to obtain a clean hit. This move is more commonly used when she performs a heat engager, such as \"3+4\" and \"HAM1\""
+    },
+    {
+      "command": "HAM 2,2",
+      "description": "The string is a mid-mid that can be side walked to the right. If the string hits, it gives a guaranteed followup from \"TOM\" stance. The second hit is -14 on block with little pushback. Characters with i14 launchers, such as Bryan and Lars, can punish this string consistently. Other characters can use their i14 or faster heat engagers, or strong punishment tools."
+    },
+    {
+      "command": "df+4",
+      "description": "This low poke looks like it isn't incredibly risky, but it is actually -15 on block, leaving Anna exposed to being launched by the majority of the roster. It tracks to the right, gives a knockdown with guaranteed followup on CH, and is quick and unreactable at i16. It can be mixed with \"DB4\" which is i17 and -13 on block. Both lows are steppable to the left."
+    },
+    {
+      "command": "CJM 3,2",
+      "description": "This string, as well as all of her moves in CJM, can be stepped to the left. The opponent can rage art between the first and second hits. Characters can also armor, although the bazooka shots will greatly damage them in the process."
+    },
+    {
+      "command": "uf+1,3,3+4",
+      "description": "The second hit is -16 on block with some pushback and can be delayed. The third hit can be stepped to the right. If the opponent chooses not to step, they can choose to do an i12 move or faster between the second and third hit to interrupt Anna. Performing an i12 move is most ideal method, as it catches Anna as she performs her third hit, and can punish her if she only does the first two hits."
+    },
+    {
+      "command": "d+4,1",
+      "description": "The second hit can be ducked and punished. It has good whiff recovery, therefore launch punishing is difficult. Both hits are guaranteed on CH. The second hit guarantees an i10 follow-up on CH. If Anna decides to do \"D4,1 CJM\", the opponent will be unable to duck and punish, and instead, will throw out a move from standing. If the opponent does not know this, Anna can take advantage and possibly win the match. A good tool for both \"D4,1\" and \"D4,1 CJM\" is to down jab or low poke. This will condition Anna to commit to holding CJM to low parry the down jab/low poke. The opponent can then take advantage of this and then launch her for it."
+    },
+    {
+      "command": "wr+3,2",
+      "description": "This move is incredibly linear, even if one of the bazooka shots hits the opponent in heat. It can be stepped in either side and leaves Anna incredibly exposed on whiff. On CH, everything is guaranteed. It also high crushes. It can be hopkicked or orbitalled between the first and second hit if the first hit is blocked"
+    }
+  ],
+  "sidestepHint": "SSL",
   "gameplan": [
     "Anna Williams is an oppressive, well-rounded character with a devastating 50/50 mix-up game, strong pokes, and great lockdown tools. Anna’s main gameplay is to overwhelm the opponent with her offensive pokes and pressure, while also making…",
     "Heat System: Anna's heat system quite literally \"overbuffs\" her moves and strings that involve her using her bazooka. Some strings make her fire more bazooka shots and become safe on block (\"H. CJM 3,2\", \"H. WR3,2\", \"H. 1,2,1,2\").",
@@ -322,6 +397,7 @@
       "name": "Straight Face Wash",
       "damage": 24,
       "damageText": "10, 14",
+      "onHit": "+8",
       "notes": "Leaves Anna +8 on hit and forces a mixup in CJM. · h, m · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -332,6 +408,7 @@
       "name": "Left Right Slap",
       "damage": 13,
       "damageText": "5, 8",
+      "onHit": "+8",
       "notes": "Leaves Anna +11 on hit into HAM stance, forcing a mixup. Has many extensions. · h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -342,6 +419,7 @@
       "name": "Double Slap",
       "damage": 30,
       "damageText": "10, 20",
+      "onHit": "+5",
       "notes": "Decent damage and leaves Anna +5. Jails. · h, h · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -352,6 +430,7 @@
       "name": "Uppercut Jab",
       "damage": 20,
       "damageText": "10, 10",
+      "onHit": "+2",
       "notes": "Can use mid or high extension or transition to HAM. +7 on hit to HAM, +2 when not transitioing. · m, h · Hit +2",
       "verifiedSource": "tekkendocs"
     },
@@ -362,6 +441,7 @@
       "name": "Aphrodite's Scorn",
       "damage": 26,
       "damageText": "26",
+      "onHit": "+9a (+0)",
       "notes": "Heat engager, and wallsplats. Knocks down after heat dash. Has good tracking. · m · Hit +9a (+0)",
       "verifiedSource": "tekkendocs"
     },
@@ -372,6 +452,7 @@
       "name": "Serval Cleaver",
       "damage": 37,
       "damageText": "17, 20",
+      "onHit": "+4c",
       "notes": "Decent damage and leaves Anna +4 and in crouch, forcing a mixup. · m, m · Hit +4c",
       "verifiedSource": "tekkendocs"
     },
@@ -382,6 +463,7 @@
       "name": "Poison Wire",
       "damage": 34,
       "damageText": "14, 20",
+      "onHit": "+12g",
       "notes": "Decent damage and wallsplats. Jails if not delayed. · h, h · Hit +12g",
       "verifiedSource": "tekkendocs"
     },
@@ -392,6 +474,7 @@
       "name": "Step-in Uppercut",
       "damage": 12,
       "damageText": "12",
+      "onHit": "+32a (+22)",
       "notes": "Launches on normal hit and is -12. · m · Hit +32a (+22)",
       "verifiedSource": "tekkendocs"
     },
@@ -402,6 +485,7 @@
       "name": "Face Wash",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+8",
       "notes": "Decent damage and leaves Anna +8 in CJM. Forces a mixup. Tracks to the right. · m · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -412,6 +496,7 @@
       "name": "Toe Smash",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+5",
       "notes": "Safer and less damaging version of WS3. Doesn't leave Anna in CJM. -6 in block, +5 on hit. Tracks to the left. · m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -422,6 +507,7 @@
       "name": "Ocelot Frenzy",
       "damage": 27,
       "damageText": "10, 17",
+      "onHit": "+9g",
       "notes": "Delayable 2 hit string that transitions to TOM. Forces a mixup. · m, M · Hit +9g",
       "verifiedSource": "tekkendocs"
     },
@@ -432,6 +518,7 @@
       "name": "Rising Palm",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+27a (+17)",
       "notes": "Go-to launch punish. -13 on block. Tracks to the left. · m · Hit +27a (+17)",
       "verifiedSource": "tekkendocs"
     }

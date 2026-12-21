@@ -367,7 +367,9 @@ export function hydrateCharacterGuide(
     const parsedStart = Number.parseInt(real.startup.replace(/^i/i, ''), 10);
     return {
       ...p,
-      frames: Number.isFinite(parsedStart) ? parsedStart : p.frames,
+      // Motion inputs can make a guide's punish window longer than attack startup.
+      frames: Number.isFinite(parsedStart) ? Math.max(p.frames, parsedStart) : p.frames,
+      onHit: real.onHit,
       name: real.name || p.name,
       damage: real.totalDamage ?? p.damage,
       damageText: real.damageText,

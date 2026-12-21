@@ -41,6 +41,45 @@
       "trap": "b+4 (this isn't technically a frame trap, but this sequence is so op and has so much option coverage it might as well be. They have to crouch jab to beat this and ws+4 trades and leaves you plus. Doing b+4 after db+3"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Get away from him",
+      "description": "Law is a monster up close. The tools he uses to get in are ff3, b2, and uf2 and f3,1. Sometimes they will rip a random DSS f4 (legend kick) from far away or a wr3, but you want to go left against all of these moves from range 3."
+    },
+    {
+      "title": "Hold your timing",
+      "description": "After ws4 or anything that goes into DSS sidestep right block is very good to do. Depending on your character the DSS f2 will track right and so will 1+2. But 1+2 is -13 outside of heat mode."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "4,u+3 > d+2,3",
+      "description": "This was my main setup when I was 13 years old and it's the noobiest thing in the world. Don't do this on anyone that knows 4,u3 is -1."
+    },
+    {
+      "command": "4,3",
+      "description": "Don't do this on anyone that has been playing Tekken longer than 4 years or looked at the Speedkicks Law drill. But it's kind of cheap in heat mode because of the punch parry. You have safer and faster counter hit options, and better options for DSS."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "4,3",
+      "description": "Duck the second."
+    },
+    {
+      "command": "uf+1,3",
+      "description": "Low parry the second hit"
+    },
+    {
+      "command": "ws+4",
+      "description": "Sidestep right when you block this and then beat the option they do to beat your step."
+    },
+    {
+      "command": "1 | f+1+2 | df+1 | b+1",
+      "description": "Sidestep right to beat these options. He has to use lows, b4, rip and random 1+2, or pray df2 hits you when you start doing this. Anything else that could hit you is either really slow and you can hit him out of it or a suicide technique. Law's f2 is godlike"
+    }
+  ],
+  "sidestepHint": "SSR",
   "gameplan": [
     "Law is a rushdown control character that uses various rekka's (3-hit delayable strings) to get people to respect his offense. He is one of three \"slide\" (\"FC df,d,df+3\") characters in the game, which is a full crouch low used to get…",
     "Heat System: \"1+2\" becomes a safe normal hit launcher at -8 with pushback",
@@ -317,6 +356,7 @@
       "name": "Knuckle Barrage Combo",
       "damage": 22,
       "damageText": "5, 5, 12",
+      "onHit": "+6",
       "notes": "Standard i10 punish that goes into stance · h, h, h · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -327,6 +367,7 @@
       "name": "High Kick > Bloody Cleaver",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+19a (+10)",
       "notes": "Knockdown good damage. Uf+1 is really situational · h, h · Hit +19a (+10)",
       "verifiedSource": "tekkendocs"
     },
@@ -337,6 +378,7 @@
       "name": "Blast Claw",
       "damage": 34,
       "damageText": "10, 24",
+      "onHit": "+9",
       "notes": "In most cases his 3,4 is his optimal punish but there will be situations where you'll need to use df+1 and 4,3 · m, h · Hit +9",
       "verifiedSource": "tekkendocs"
     },
@@ -347,6 +389,7 @@
       "name": "Wild Dragon's Flight",
       "damage": 40,
       "damageText": "5,10, 25",
+      "onHit": "+5c",
       "notes": "Your main whiff punishers. b+4,3 is better near a wall. · m,m, h · Hit +5c",
       "verifiedSource": "tekkendocs"
     },
@@ -357,6 +400,7 @@
       "name": "Dragon Raise",
       "damage": 12,
       "damageText": "12",
+      "onHit": "+34a (+24)",
       "notes": "You'll need to hopkick to punish things like Eddy b3,3 since it leaves him in crouch · m · Hit +34a (+24)",
       "verifiedSource": "tekkendocs"
     },
@@ -367,6 +411,7 @@
       "name": "Dragon's Rising Cannon",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+30a (+20)",
       "notes": "m · Hit +30a (+20)",
       "verifiedSource": "tekkendocs"
     },
@@ -377,6 +422,7 @@
       "name": "Crouch Jab",
       "damage": 5,
       "damageText": "5",
+      "onHit": "+6",
       "notes": "Crouch jab · sl · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -387,6 +433,7 @@
       "name": "ws+4",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+4",
       "notes": "m · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -397,6 +444,7 @@
       "name": "Flash Fist",
       "damage": 35,
       "damageText": "10, 25",
+      "onHit": "+14c",
       "notes": "m, h · Hit +14c",
       "verifiedSource": "tekkendocs"
     },
@@ -407,6 +455,7 @@
       "name": "Catapult Kick",
       "damage": 30,
       "damageText": "30",
+      "onHit": "+0a (-17)",
       "notes": "If you really want to · m · Hit +0a (-17)",
       "verifiedSource": "tekkendocs"
     },
@@ -417,6 +466,7 @@
       "name": "Dragon Uppercut",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+31a (+21)",
       "notes": "m · Hit +31a (+21)",
       "verifiedSource": "tekkendocs"
     }

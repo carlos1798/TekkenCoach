@@ -34,6 +34,40 @@
       "trap": "HRS.2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Hold back and react",
+      "description": "This character needs good defense to react to the rival and hit confirm all the time."
+    },
+    {
+      "title": "Side step",
+      "description": "You can sidestep to both sides vs this character. The most important is to check if the Lidia player uses more \"df+1\" or \"df+2\". \"df+1\" has tracking to the left and \"df+2\" has tracking to the right."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "df+2 > CAT.4",
+      "description": "high crushes"
+    },
+    {
+      "command": "f,f+2 > HRS.1+2",
+      "description": "high crushes"
+    },
+    {
+      "command": "b+4 > d+2",
+      "description": "high crushes"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "H.wr+1",
+      "description": "If you side step right and duck you option select the mixup of \"HAE.2\" and \"HAE.1+2\"."
+    },
+    {
+      "command": "f,f+2",
+      "description": "Mid jab wins vs most of Lidia moves, but it loses vs \"HRS.3\"."
+    }
+  ],
   "gameplan": [
     "The general game plan is to use one move and try to hit confirm it and see how the opponent reacts.",
     "Heat System: In heat, \"f,f+2\" and \"WR+1\" can not be countered with power crush or parries.",
@@ -275,6 +309,7 @@
       "name": "Flurry > Mid Chaser",
       "damage": 23,
       "damageText": "5, 8, 10",
+      "onHit": "+8",
       "notes": "10 punish with stance · h, h, m · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -285,6 +320,7 @@
       "name": "Double Twisting Chop",
       "damage": 28,
       "damageText": "8, 20",
+      "onHit": "+11g",
       "notes": "wallsplat and super plus on hit · h, h · Hit +11g",
       "verifiedSource": "tekkendocs"
     },
@@ -295,6 +331,7 @@
       "name": "Horned Lark",
       "damage": 33,
       "damageText": "10, 23",
+      "onHit": "+16a (+7)",
       "notes": "good range and wallsplats · h, h · Hit +16a (+7)",
       "verifiedSource": "tekkendocs"
     },
@@ -305,6 +342,7 @@
       "name": "Mid Left Hook Thrust > Reverse Chop",
       "damage": 23,
       "damageText": "13, 10",
+      "onHit": "+4",
       "notes": "m, h · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -315,6 +353,7 @@
       "name": "Political Storm",
       "damage": 38,
       "damageText": "5,4, 5, 4,20",
+      "onHit": "+20d (+15)",
       "notes": "great range and heat engager · h,m, m, m,m · Hit +20d (+15)",
       "verifiedSource": "tekkendocs"
     },
@@ -325,6 +364,7 @@
       "name": "Gankaku",
       "damage": 19,
       "damageText": "9, 10",
+      "onHit": "+58a",
       "notes": "high, high, great damage · h, h · Hit +58a",
       "verifiedSource": "tekkendocs"
     },
@@ -335,6 +375,7 @@
       "name": "Cleaving Spirit",
       "damage": 49,
       "damageText": "10,23 (16)",
+      "onHit": "+69a (+53)",
       "notes": "mid launcher · m,h · Hit +69a (+53)",
       "verifiedSource": "tekkendocs"
     },
@@ -355,6 +396,7 @@
       "name": "Caustic Retort",
       "damage": 25,
       "damageText": "13, 12",
+      "onHit": "+8",
       "notes": "auto stance · m, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -365,6 +407,7 @@
       "name": "Flash Elbow",
       "damage": 22,
       "damageText": "22",
+      "onHit": "+9a",
       "notes": "heat engager, wallsplats, great range · m · Hit +9a",
       "verifiedSource": "tekkendocs"
     },
@@ -375,6 +418,7 @@
       "name": "Wild Eagle",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+21a (+16)",
       "notes": "wallsplat · m, m · Hit +21a (+16)",
       "verifiedSource": "tekkendocs"
     },
@@ -385,6 +429,7 @@
       "name": "Bridging the Gap",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+32a (+24)",
       "notes": "combo with \"f,f+1+2\" or \"d+2\" · m · Hit +32a (+24)",
       "verifiedSource": "tekkendocs"
     },
@@ -395,6 +440,7 @@
       "name": "Upward Thrust",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+29a (+19)",
       "notes": "launcher and great range · m · Hit +29a (+19)",
       "verifiedSource": "tekkendocs"
     }

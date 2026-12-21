@@ -40,6 +40,65 @@
       "trap": "1,1,2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Side step Left",
+      "description": "Reina's Weak side is generally SSL."
+    },
+    {
+      "title": "Dont challenge her in neutral",
+      "description": "A lot of players make the mistake of trying to beat Reina in neutral, which she is designed to win. FF2 and Electric alone make trying to approach this character a nightmare. You want Reina to commit to going in against you. Make them get impatient or hasty, move a lot (especially left in neutral) to beat ff2 and counter. Grabbing a whiffed FF2 has less risk since her high crushes won't CH you, and it covers the whiff FF2 into Sen1 powercrush."
+    },
+    {
+      "title": "Backswing blows after heat engager",
+      "description": "Some characters can get out of Reina's heat engager sequence of Heat engager -> D2 1+2 in heat. Certain characters have evasive backswings or powercrushes, or parries that stop that sequence."
+    },
+    {
+      "title": "Pressure",
+      "description": "It's not a bad idea to pressure Reina and force her to play defense. Her panic buttons aren't really good or have very good rewards outside of the obvious EWGF. But she takes plenty of risk when she can't reset neutral. Locking her down is key to stopping a Reina's offense"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "3+4 into ws+3+4",
+      "description": "\"3+4\" goes into crouch and -8 on block, so responding immediately with a jab gets you hit by \"WS3+4\", which leads to FF+2 or PEWGF"
+    },
+    {
+      "command": "EWGK into FC df+3",
+      "description": "EWGK is a -9 mid from crouch dash, but responding with a jab here gets you hit with \"FC DF+3\", a high crushing normal hit launcher that -17 on block"
+    },
+    {
+      "command": "db+4,1+2",
+      "description": "Low that is -13 on block, but she has a -12 mid extension to catch you pressing into the low."
+    },
+    {
+      "command": "ff+2 -> SEN1+2 -> WRA1+2",
+      "description": "Reina players who do SEN1+2 on block are -6, but they use the powercrush to stop retaliation from the opponent. After SEN1+2, you can attempt to grab her for free, and she can't do anything to stop it except break the grab. She can high crush with \"WRA D4\", but it won't CH, so she gets minimal reward"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "1,2,3,4",
+      "description": "Reina has a 4-Hit string in 1,2,3,4. NEVER let Reina get away with it. You can downjab after the 3 to option-select the 4 AND punish the 3 (-10)"
+    },
+    {
+      "command": "df+4,2,3",
+      "description": "DF4,2,3 is a mid-mid-high string. You can also downjab to stop her from transitioning into WRA from DF4,2, and if she finishes it, it'll evade and hit the 3"
+    },
+    {
+      "command": "3+4",
+      "description": "Never let Reina take her turn after 3+4. You can mid-check her after this move, and it stops ALL offense after. She can rip 3+4,4 to CH launch, but if you wait, she can't delay the extension, so simply mid-checking on delayed timing shuts down her offense."
+    },
+    {
+      "command": "SSR Duck",
+      "description": "After her CD4,2 hellsweep into WRA, she's +6. The timing is strict, but you can SSR-Duck almost all options from the stance. The only tricky parts are \"WRA 3+4\" and \"WRA 1+3\". If you time it when Reina's leg drops from WRA 3+4, you can SSR-duck the move"
+    },
+    {
+      "command": "ff+2",
+      "description": "FF2 is a very oppressive move, even on block. SSL duck covers 6/8 options, while SWR covers the other 2 (SEN1,2 and SEN 1+2). SSL duck covers the rest"
+    }
+  ],
+  "sidestepHint": "SSL",
   "gameplan": [
     "Reina is a character who offers you access to all aspects of what a Tekken Character can have. With one of the larger movesets in the roster, she offers something for all skill levels and playstyle preferences.",
     "Heat System: Like other Mishimas, she has auto just-frames for Electrics, but spends heat if done incorrectly",
@@ -318,6 +377,7 @@
       "name": "Flash Punch Combo",
       "damage": 23,
       "damageText": "5, 6, 12",
+      "onHit": "+11",
       "notes": "1,1,2 can enter SEN stance, and if cancelled near the wall, it gives a free +14 stagger. 1,2,2 is mainly used for max damage from standing i10 · h, h, m · Hit +11",
       "verifiedSource": "tekkendocs"
     },
@@ -328,6 +388,7 @@
       "name": "Ganzan Basara",
       "damage": 30,
       "damageText": "5, 5, 20",
+      "onHit": "+12a",
       "notes": "Can be hit confirmed and leads to a wall splat. Can also go into different extensions from 2,2, which can lead to various mind games · h, h, m · Hit +12a",
       "verifiedSource": "tekkendocs"
     },
@@ -338,6 +399,7 @@
       "name": "Muso Basara",
       "damage": 28,
       "damageText": "8, 20",
+      "onHit": "+12a",
       "notes": "DF1,2 for heat, F2,3 for long reach, and SEN mix · m, m · Hit +12a",
       "verifiedSource": "tekkendocs"
     },
@@ -368,6 +430,7 @@
       "name": "Silver Gleam",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+70a (+54)",
       "notes": "m · Hit +70a (+54)",
       "verifiedSource": "tekkendocs"
     },
@@ -378,6 +441,7 @@
       "name": "Seven Seas Splits Kick",
       "damage": 25,
       "damageText": "10, 15",
+      "onHit": "-1c",
       "notes": "Hold down to enter HW stance · m, m · Hit -1c",
       "verifiedSource": "tekkendocs"
     },
@@ -388,6 +452,7 @@
       "name": "Jewel Snatcher",
       "damage": 12,
       "damageText": "12",
+      "onHit": "+13 SEN",
       "notes": "Automatically goes into SEN on hit, and you can choose to use \"SEN 3\" to heat engage or \"SEN 2\" for WRA mix if you hold down · m · Hit +13 SEN",
       "verifiedSource": "tekkendocs"
     },
@@ -398,6 +463,7 @@
       "name": "Hen Gyakujo-geri",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+14",
       "notes": "Very short reach, gives free +14 move · m · Hit +14",
       "verifiedSource": "tekkendocs"
     },

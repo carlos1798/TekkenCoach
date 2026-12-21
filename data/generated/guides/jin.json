@@ -39,6 +39,72 @@
       "trap": "\"ws+4,4\""
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Do not give any space",
+      "description": "Jin can easily get back into the round and pressure you down. Always keep your aggression and don't back out."
+    },
+    {
+      "title": "Sidestep and Sidewalk",
+      "description": "Jin is fairly linear. His key moves like ff+2 , d+2 , f+4 and also his ZEN Moves be sidestepped or sidewalked."
+    },
+    {
+      "title": "React and respond at the wall",
+      "description": "At the wall, Jins pressure can get disgusting, especially if you block or eat his \"ZEN3+4\". His ZEN Moves are slow, react to them with either jabbing, sidewalking or sidestepping. Be patient and don't immediately press."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "db+4 into 1,2",
+      "description": "Jab is always guaranteed if they try to press back. Check when they will start to realize this"
+    },
+    {
+      "command": "At the wall: H.2+3,4 into df+1,4",
+      "description": "If heatsmash gets blocked at the wall, df+1,4 will guarantee a wallsplat if your opponent tries to heat burst, which is not uncommon for opponents to do in this situation."
+    },
+    {
+      "command": "ZEN.3+4,df",
+      "description": "Plus frames on block into ZEN transition. The move itself can be ducked, sidestepped or sidewalked but lower ranked players might not know this and make you get free wins."
+    },
+    {
+      "command": "1,2,3 into uf+2",
+      "description": "Classic trap and always works if opponent tries to attack after blocking 1,2,3."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "uf+4",
+      "description": "Low evading hopkick. Most Jins take a gamble and will randomly go for a hopkick, even if its still your turn. Punish it on block, its -13!"
+    },
+    {
+      "command": "1,2,3",
+      "description": "You can sidestep or interrupt the 3rd hit. Jin players will switch it up with 1,2,4 or 1,2,1 if you keep interrupting or sidestepping it so watch out for that."
+    },
+    {
+      "command": "d+2",
+      "description": "-14 on block and easily reactable. Prefer low parrying rather than blocking it."
+    },
+    {
+      "command": "ZEN.u+1",
+      "description": "Very good panic move. It is launch punishable on block, dont let him get away with it. Some Jins will also try to go for the perfect timing to launch you with this move."
+    },
+    {
+      "command": "uf+2",
+      "description": "Frame trap and a good move to get out of pressure. You can sidestep this to the right! This move is mostly used if you block Jins 1,2,3. It is now also unsafe at -10."
+    },
+    {
+      "command": "2,1 | 2,1,4",
+      "description": "High mid mid string. Be patient here, if the Jin goes for the full string and you block it you can punish it. Also watch out for the 3rd low hit alternative, which is a slow and reactable sweep. It is punishable on block. If the Jin whiffs 2,1 or delays the 3rd hit , you can sidestep the last hit. This string has become unsafe in Season 2 at -10. Be specifically more cautious about this string at the wall, since it wallsplats on CH."
+    },
+    {
+      "command": "f,f+2",
+      "description": "Jins best heat engager. Linear move, you can step it. Mostly used from a short to mid distance."
+    },
+    {
+      "command": "2,4",
+      "description": "Jins 10 frame punish. It is not safe anymore in Season 2 so if a Jin fails the timing and you block the 2,4 you can punish it."
+    }
+  ],
   "gameplan": [
     "Jin is an all-round character in TEKKEN 8 with many tools to work with. He excels in extreme pressuring and also in defensive playstyles, making him an ideal pick for both aggressive and defensive players.",
     "Heat System: One of the best heat smashes in the game. \"H.2+3\" gives mixup opportunites on block due to auto ZEN transitioning. \"H.2+3,4\" can wallsplat and balcony or wall break from a far distance, giving you combo opportunities.",
@@ -322,6 +388,7 @@
       "name": "Left Right Combo",
       "damage": 17,
       "damageText": "5, 12",
+      "onHit": "+6",
       "notes": "Has 3 different enders: 1,2,1 | 1,2,3 | 1,2,4 · h, h · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -332,6 +399,7 @@
       "name": "Switchblade",
       "damage": 29,
       "damageText": "9, 20",
+      "onHit": "+7",
       "notes": "Can transition into ZEN + wallsplats and wall / balcony breaks. It is also a tornado, which can be used during combos. · h, h · Hit +7",
       "verifiedSource": "tekkendocs"
     },
@@ -342,6 +410,7 @@
       "name": "Median Line Destruction",
       "damage": 24,
       "damageText": "4,4,16",
+      "onHit": "+12a (+3)",
       "notes": "Heat engager · m,m,m · Hit +12a (+3)",
       "verifiedSource": "tekkendocs"
     },
@@ -352,6 +421,7 @@
       "name": "Double Chamber Punch",
       "damage": 38,
       "damageText": "14,24",
+      "onHit": "+21a (+11)",
       "notes": "Wallsplats, wall & balcony breaks · h,h · Hit +21a (+11)",
       "verifiedSource": "tekkendocs"
     },
@@ -362,6 +432,7 @@
       "name": "Double Lift Kick",
       "damage": 20,
       "damageText": "5,15",
+      "onHit": "+32a (+22)",
       "notes": "Launcher · m,m · Hit +32a (+22)",
       "verifiedSource": "tekkendocs"
     },
@@ -372,6 +443,7 @@
       "name": "Double Cross Kicks",
       "damage": 28,
       "damageText": "13, 15",
+      "onHit": "+4",
       "notes": "m, h · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -382,6 +454,7 @@
       "name": "Twin Lancer",
       "damage": 26,
       "damageText": "7, 19",
+      "onHit": "+3c",
       "notes": "Can transition into ZEN. Alternatively, \"ws1,3,2,1,4,2\" can be used or \"ws1,3b\" which distances you from your opponent. · m, m · Hit +3c",
       "verifiedSource": "tekkendocs"
     },
@@ -392,6 +465,7 @@
       "name": "Crouching Uppercut",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+39a (+29)",
       "notes": "Launcher · m · Hit +39a (+29)",
       "verifiedSource": "tekkendocs"
     },
@@ -402,6 +476,7 @@
       "name": "Right Sweep (2)",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+2c",
       "notes": "High crushing low counter hit launcher which can also go into ZEN. · L · Hit +2c",
       "verifiedSource": "tekkendocs"
     }

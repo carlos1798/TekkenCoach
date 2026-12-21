@@ -50,6 +50,100 @@
       "trap": "df+2 | f+3+4,2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Crouchjab/challenging her pressure",
+      "description": "After moves like \"df1,2\", crouch jab beats every option except the mid extension, which is -14. So I recommend using crouchjab a lot against her, and if your character has a 10f counterhit button, it's a good way to check her after df12"
+    },
+    {
+      "title": "look out for FC DF4",
+      "description": "Whenever you use a move that puts Nina in crouching or if she enters manually be ready to block her FCDF4 wipe the floor"
+    },
+    {
+      "title": "Don't mash on ss1",
+      "description": "ss1 does have some interruptable options like ss1~qcf1+2,ss1~db3 or a ss1 loop but it is not worth the risk since she has access to so many counterhit launchers and is way too plus (+10).It is better to just backdash after ss1 on block so that she cannot loop it.On hit ss1 is +27 so don't try anything"
+    },
+    {
+      "title": "Keepout",
+      "description": "As mentioned earlier, Nina excels at range 0, so it's important to space her out and use keepout buttons that don't let her go in easily. In neutral, look out for her slide \"qcf3\", and also \"f4,2\" is a common neutral button used by Nina players"
+    },
+    {
+      "title": "Which way to step",
+      "description": "In general, you want to step Nina to your right. However, when she is in heat, she has her heat smash, which is almost homing to the right, and her \"qcf2\" heatdash launcher, which tracks right as well. The simplest way to step her if she has no heat is to the right, and if she has heat, to the left"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "d+3,4,3 | d+3,2",
+      "description": "low, high, mid, that's safe and all-natural on counterhit, and gives a \"qcf2\" guaranteed follow-up. There is also \"d3,2\", low mid that's +11, so it gives her a guaranteed \"db1+2\" heat engager wallsplat"
+    },
+    {
+      "command": "d+2,2",
+      "description": "low mid that's only -12.The second part is a counterhit launcher. Very useful to end rounds"
+    },
+    {
+      "command": "uf+4,3,4",
+      "description": "high low high, that can also be canceled into sidestep. Good to knowledge check against low level opponents"
+    },
+    {
+      "command": "ss4 frames on hit",
+      "description": "A lot of people don't know that ss4 is +6 on hit, so you can do a \"df2\" after as a frame trap. A lot of people will fall for it"
+    },
+    {
+      "command": "df+3,2",
+      "description": "Plus on block mid high that's hit confirmable. If it gets blocked, you can hold back to do a backsway and be more plus and use while standing 2 as a frame trap"
+    },
+    {
+      "command": "ss1",
+      "description": "Your best move, and a lot of people don't know the frames of it. So you use it a lot to get counterhit launchers on anyone who tries to mash. ss1~qcf1 works a lot on people who aren't very experienced against Nina"
+    },
+    {
+      "command": "f+3",
+      "description": "14f high high counterhit launcher that is +3 on block and has great tracking. The highs don't jail, so it can be ducked on block, but it's not easy, so it can be used as a knowledge check, and you will most likely not be punished for it unless you use it too much"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "d+4,1",
+      "description": "This move is super important to punish cause she can spam and get away with a lot if you don't. Since she can cancel it into a sidestep, you have to do your 15f while standing launcher really fast, or use your 13f / 11f"
+    },
+    {
+      "command": "ub+1",
+      "description": "Her evasive mid launcher. It is launch punishable -16"
+    },
+    {
+      "command": "b+2,2,2",
+      "description": "The last hit is a non-jailing high that can be canceled into a sidestep; however, if you do a fuzzy duck into your punish, you can always punish it if she goes for the last hit"
+    },
+    {
+      "command": "2,3",
+      "description": "Nina's fastest option.10f counterhit that goes into her chain throw. -13"
+    },
+    {
+      "command": "4,4",
+      "description": "In season 3, Nina has a magic 4 launcher. But the 2nd hit is a non-jailing high, so duck it and launch. Nina also has \"4,3\"; however, the mid extension can be fuzzy guarded"
+    },
+    {
+      "command": "qcf+3",
+      "description": "This move can be up to -20; however, if fully spaced out, the negative frames will be reduced, and it won't be launch punishable anymore. So use a punish based on the distance (but mostly it will be higher than -15"
+    },
+    {
+      "command": "f+2,1,3",
+      "description": "f2,1 on its own is -13; however, Nina has a safe high follow-up and -15 mid follow-up"
+    },
+    {
+      "command": "db+4,3 | d+3,4,3",
+      "description": "high crush counterhit options. Db43 is -12 on block, and d343 is low, high, mid, so duck and launch the 2nd hit or parry the last hit"
+    },
+    {
+      "command": "f+1+2",
+      "description": "Nina has an amazing 17f powercrush that has long range and can be done from crouching and her crouchdash. -14 on block. Some characters can launch it"
+    },
+    {
+      "command": "ss2",
+      "description": "ss2 is her fastest launcher and can be used both offensively and defensively as a quick evasive button to punish a linear move (like crouch jab).-14 on block"
+    }
+  ],
   "gameplan": [
     "Nina Williams is very well-rounded and has some of the best small Tekken in the game. She is a jack of all trades while excelling at range 0 poking.",
     "Heat System: Nina has a very good heat game, mainly because she gains access to her amplified guns. Buttons like \"f3+4,2\", \"b1+2\", \"1,2,1, 1+2\", \"df1,2,1,1+2\", \"ws1,1+2\" and \"b3+4, 1+2\" become a nightmare to deal with.",
@@ -331,6 +425,7 @@
       "name": "PK Combo",
       "damage": 22,
       "damageText": "5, 17",
+      "onHit": "+1",
       "notes": "You usually use 1,4 for 10f punishes; however, it's only +1 on hit. 1,2 does less damage but is more plus on hit and can be canceled into sidestep to start her pressure · h, h · Hit +1",
       "verifiedSource": "tekkendocs"
     },
@@ -341,6 +436,7 @@
       "name": "Reverberation Palm Bomb",
       "damage": 27,
       "damageText": "5,22",
+      "onHit": "+10a (+1)",
       "notes": "11f High mid heatengager that wallsplats.One of the best punishers and should be your go-to punish if you want to heat engager. · h,m · Hit +10a (+1)",
       "verifiedSource": "tekkendocs"
     },
@@ -351,6 +447,7 @@
       "name": "Throat Slasher > Glass Jaw",
       "damage": 32,
       "damageText": "10, 22",
+      "onHit": "+7",
       "notes": "High damage and long range 12f punish, and it's +7 on hit. It is your go-to punish if you don't want to heat engager · h, M · Hit +7",
       "verifiedSource": "tekkendocs"
     },
@@ -361,6 +458,7 @@
       "name": "Impact Palm Bomb",
       "damage": 34,
       "damageText": "12, 22",
+      "onHit": "+10a (+1)",
       "notes": "Mid mid heat engager that wallsplats and has a lot of range. It does more damage than db1+2 · m, m · Hit +10a (+1)",
       "verifiedSource": "tekkendocs"
     },
@@ -371,6 +469,7 @@
       "name": "Out of Sight > Kiss Shot",
       "damage": 34,
       "damageText": "16, 6,6,6",
+      "onHit": "+8cg",
       "notes": "This is her most damaging punish. It is twitch confirmable, and it gets amplified in heat and wallsplats from very far away. You go for this punish if you are already in heat or near a wall · h, h,h,h · Hit +8cg",
       "verifiedSource": "tekkendocs"
     },
@@ -381,6 +480,7 @@
       "name": "Silent Uppercut",
       "damage": 12,
       "damageText": "12",
+      "onHit": "+34a (+24)",
       "notes": "safe df2 normal hit launcher. However, it does not launch crouching opponents! · m · Hit +34a (+24)",
       "verifiedSource": "tekkendocs"
     },
@@ -391,6 +491,7 @@
       "name": "Reverse Ivory Cutter",
       "damage": 18,
       "damageText": "4,14",
+      "onHit": "+34a (+24)",
       "notes": "Long-range normal hit launcher. Does more damage than df2, but it's -15 on block! · m,m · Hit +34a (+24)",
       "verifiedSource": "tekkendocs"
     },
@@ -401,6 +502,7 @@
       "name": "Geyser Cannon",
       "damage": 21,
       "damageText": "21",
+      "onHit": "+36a (+26)",
       "notes": "Long range mid and leads into very high damaging combos. Used to punish stuff like Law WS 2 and Kazuya db1+2 · m · Hit +36a (+26)",
       "verifiedSource": "tekkendocs"
     },
@@ -411,6 +513,7 @@
       "name": "Toe Smash",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+7",
       "notes": "Classic Ws 4 punish. +7 on hit, but it does have an extension \"ws4,3,1+2\", and that is all guaranteed on counterhit (can be used, for example, to interrupt Kazuya 1,2,4,3 · m · Hit +7",
       "verifiedSource": "tekkendocs"
     },
@@ -421,6 +524,7 @@
       "name": "Fluttering Kiss Shot",
       "damage": 35,
       "damageText": "17, 6,6,6",
+      "onHit": "+8c",
       "notes": "mid high (doesn't jail) that wallsplats.It gets amplified in heat, which causes it to do way more damage and wallsplat from further away · m, h,h,h · Hit +8c",
       "verifiedSource": "tekkendocs"
     },
@@ -441,6 +545,7 @@
       "name": "Palm Uppercut",
       "damage": 15,
       "damageText": "15",
+      "onHit": "+28a (+18)",
       "notes": "classic 15f normal hit launcher. -13 on block · m · Hit +28a (+18)",
       "verifiedSource": "tekkendocs"
     },
@@ -451,6 +556,7 @@
       "name": "Geyser Cannon",
       "damage": 21,
       "damageText": "21",
+      "onHit": "+36a (+26)",
       "notes": "Her most damaging and longest range punish. Usually used to punish hellsweeps or if a low whiffs after backdash ducking. Launch punishable on block · m · Hit +36a (+26)",
       "verifiedSource": "tekkendocs"
     }

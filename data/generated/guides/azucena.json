@@ -43,6 +43,72 @@
       "trap": "LIB.2"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Play your aggression",
+      "description": "Azucena struggles quite a bit when playing neutral; her pokes are quite lackluster, and her scariest tools that give her damage are her punishes or her counter hits. Keep this in mind and try and play aggressively when you're fighting up close."
+    },
+    {
+      "title": "Side walk left",
+      "description": "Azucena is relatively weak to SWL, and although she has better options to deal with her opponents constantly walking to the left, they're not perfect. Key options like \"df+1,4\" and \"2,1\" can still be evaded by you simplay walking even when she has plus frames on hit and block, She can have 4F's of advantage and you can still walk. Keep this in mind especially if your opponent heavily uses these buttons on immediate timing."
+    },
+    {
+      "title": "Watch for backswing blow",
+      "description": "Azucena players can abuse the backswing blow if they really want to, outside of your pressure situations, stance situations, etc, so try to keep that in mind if they use it a lot."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "db+3, BT.1+2",
+      "description": "A very strong sequence that gives a full launcher if you trade with a jab. Wait out the sequence and punish it if they're abusing it."
+    },
+    {
+      "command": "1,1 on hit, LIB.2",
+      "description": "A strong sequence that you cannot armor against, best to not challenge unless you want to sabaki the punch."
+    },
+    {
+      "command": "ws+4,1, LIB.2",
+      "description": "A trapping situations that gives you the same frame advantage as 1,1 on hit, you're unable to use armor so your only option is to sabaki."
+    },
+    {
+      "command": "f+3,2",
+      "description": "The second hit can be ducked. Be careful now as in Season 2 she can cover this option with a mid (f+3,4)"
+    },
+    {
+      "command": "d+1+2",
+      "description": "A crawling low grab, unlike most throws in tekken that requires you to press a key, this throw break requires you to hold down. the input can be db, d, or df."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "wr+3,2",
+      "description": "WR.3,2 is linear, so if you read that Azucena is going to go for it, you can attempt a side walk to punish it, additionally if you can get a read on timing and your confident, you can jab as she's advancing forward which will float Azucena. After blocking WR.3,2 she can go into stance at +2, performing a generic crouching jab will protect you a lot of Azucena's key options. In addition to allowing you to blow up options like LIB.3+4 due to it being a high power crush."
+    },
+    {
+      "command": "df+1,4,1 | df+1,4,1~2",
+      "description": "df+1,4,1 is an extension to her df+1,4 string that you can duck, but if you duck, you have to guess whether or not she's going to use df+1,4,1~2. You can avoid both options with SSR into block."
+    },
+    {
+      "command": "3,3",
+      "description": "If not used correctly as her 14F punisher, you can duck the second hit."
+    },
+    {
+      "command": "df+4,1",
+      "description": "Mostly used as her tornado, but some Azucenas may try and use it during neutral. If a bad whiff punish attempt is made, you can duck the second hit."
+    },
+    {
+      "command": "f+3,2",
+      "description": "If a bad whiff punish attempt was made, you can duck the second hit. In Season 2, however, they may opt to do \"f+3,4\", so keep that in mind."
+    },
+    {
+      "command": "ws+4,1,3",
+      "description": "ws+4,1,3 is a 3-hit string that is mid, high, mid. If you duck the second hit and quickly perform your punish, the third hit will not hit you."
+    },
+    {
+      "command": "db+1+2",
+      "description": "A big, high crushing uppercut that some Azucenas may try and throw out. It's launch-punishable, so make sure that you launch it!"
+    }
+  ],
   "gameplan": [
     "Azucena is the self-proclaimed coffee queen of Tekken. She's easy to pick up character, perfect for new players that want to try out a character with easy to understand stance options, \"WR.3,2\" is an excellent tool to close the gap between…",
     "Heat System: Has access to an enhanced version of Libertador, strengthened auto evasion for Highs and Lows, and the addition of d+3+4 (\"H. LIB d+3+4\")",
@@ -332,6 +398,7 @@
       "name": "High Roast Combo",
       "damage": 28,
       "damageText": "5, 23",
+      "onHit": "+8",
       "notes": "Wall splats, Can hold back to transition into BT. · h, h · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -342,6 +409,7 @@
       "name": "Guapuño",
       "damage": 29,
       "damageText": "15, 14",
+      "onHit": "+4",
       "notes": "Enters backturn. · h, h · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -352,6 +420,7 @@
       "name": "df+1,4",
       "damage": 24,
       "damageText": "11, 13",
+      "onHit": "+4",
       "notes": "Can hold back to transition into BT. · m, h · Hit +4",
       "verifiedSource": "tekkendocs"
     },
@@ -362,6 +431,7 @@
       "name": "Groovy Punalada",
       "damage": 36,
       "damageText": "13, 23",
+      "onHit": "+17cg",
       "notes": "Wall splats, Heat engager · m, h · Hit +17cg",
       "verifiedSource": "tekkendocs"
     },
@@ -372,6 +442,7 @@
       "name": "Mount Rainier",
       "damage": 12,
       "damageText": "12",
+      "onHit": "+28a (+18)",
       "notes": "Generic launcher. · m · Hit +28a (+18)",
       "verifiedSource": "tekkendocs"
     },
@@ -392,6 +463,7 @@
       "name": "ws+4,1",
       "damage": 23,
       "damageText": "13, 10",
+      "onHit": "+6",
       "notes": "stance transition, +8 LIB situation · m, h · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -402,6 +474,7 @@
       "name": "Smell the Coffee",
       "damage": 35,
       "damageText": "35",
+      "onHit": "+0d",
       "notes": "only works on crouch recovering opponents. · t(m) · Hit +0d",
       "verifiedSource": "tekkendocs"
     },
@@ -412,6 +485,7 @@
       "name": "Gold Mountain Fist",
       "damage": 17,
       "damageText": "17",
+      "onHit": "+6",
       "notes": "counter-hit launcher, bad punish · m · Hit +6",
       "verifiedSource": "tekkendocs"
     },
@@ -422,6 +496,7 @@
       "name": "Rainbow Mountain Swing",
       "damage": 14,
       "damageText": "14",
+      "onHit": "+32a (+22)",
       "notes": "launcher · m · Hit +32a (+22)",
       "verifiedSource": "tekkendocs"
     },
@@ -432,6 +507,7 @@
       "name": "Viento Fuerte",
       "damage": 23,
       "damageText": "23",
+      "onHit": "+16cg",
       "notes": "pressure tool, bad punish · m · Hit +16cg",
       "verifiedSource": "tekkendocs"
     }

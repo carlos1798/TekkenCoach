@@ -39,6 +39,77 @@
       "trap": "df+2 | f+4"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Low jab his stance transitions",
+      "description": "Shaheen's \"db+2\", \"d+3\", \"FC.df+4\", and \"H.f1+2\" into SNK are all fake transitions on HIT! Make sure not to let him get away with fake pressure. Some characters like Leo can SSR duck to beat every option in SNK after these transitions, so check if your character can also launch him for it."
+    },
+    {
+      "title": "Optimize your slide float combo",
+      "description": "Shaheen does 30 damage total by sliding and doing the follow-up. Learning your float combo and doing the most damage you can when blocking that move deters the Shaheen player from sliding."
+    },
+    {
+      "title": "Create space",
+      "description": "Shaheen does really well up close and excels at momentum. Creating the space and doing keepout moves that make it harder for Shaheen to start his pressure is essential. Not letting him crouch in your face or get free pressure from manual SNK is also really important, so learn your fast mids to space him."
+    },
+    {
+      "title": "Movement",
+      "description": "Most of Shaheen's strong moves are weak to the right side. He does have df+1 to track that way but if you don't see them using that move properly, be sure to SSR block."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "f+2,4,4",
+      "description": "High, low, low string that is safe on block(can low parry second hit and duck third hit), and CH launches on second hit. If you delay the second hit, it catches people even in the top 1% ranks sometimes."
+    },
+    {
+      "command": "2,1 ▶ db+4",
+      "description": "High mid jab string that people often jab after to establish their turn. Db+4 is a high-evading launcher."
+    },
+    {
+      "command": "db+2~df | df+4,1~df",
+      "description": "Fast, easily accessible moves that go into SNK. If they don't interrupt in between, it's a free SNK mix between SNK 1+2, SNK 4, etc. If they do start to catch on, start ripping the full strings(db+2,1 | df+4,1,3)"
+    },
+    {
+      "command": "SNK.df+1,2 ▶ b+3+4",
+      "description": "String in stance that removes grey health and is -4 ob. If they don't duck it, it is just one of the best moves to throw out in that stance. If they block it, b3+4 is a safe power crush to catch them if they try to take their turn."
+    },
+    {
+      "command": "b+3+4",
+      "description": "You can fit this move anywhere. It is a safe powercrush, knocks down, and wallsplats on hit too."
+    },
+    {
+      "command": "df+4,3",
+      "description": "A safe wall-splat near the wall. If they block it near the wall, \"b3+4\" is a good flow chart after it."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "f+2,4,4",
+      "description": "Low parry second hit to option select it completely, duck second hit, and stay ducking for the third hit."
+    },
+    {
+      "command": "d+3 (snk) | FC.df+4 (snk) | H.f+1+2",
+      "description": "LOW JAB! On hit, every option gets beaten by low jab except for SNK 3, which is an option no one does in stance. Make them cancel the stance and have to not autopilot their pressure. Certain characters can also SSR duck every option, such as Leo. Test if your character can as well."
+    },
+    {
+      "command": "SS.1+2",
+      "description": "This is the most annoying move that Shaheen has. I recommend not pressing into it and just backdash because, although it is only +3, sidestep is a common option, and so is frame trapping with df1. A lot of people loop it, doing SS.1+2 and doing it again. If you see jabs as a common option, parry after is also good."
+    },
+    {
+      "command": "SNK.1+2",
+      "description": "This is also a move you're going to see a LOT. This is a +4 mid heat engager that comes out of stance. You can sidestep this move to the right, and SSR beats a lot of other options in SNK. If you block it, you can SSR duck. SSR duck beats a lot of options but loses to ws1. I recommend backdash into duck. It makes everything but ws2 whiff, and beats slide."
+    },
+    {
+      "command": "FC.df+4,1",
+      "description": "Do not let him get away with this move. Even on hit, you can still duck the second hit and launch."
+    },
+    {
+      "command": "Db+2,1",
+      "description": "Duck second hit and launch."
+    }
+  ],
+  "sidestepHint": "SSR",
   "gameplan": [
     "Shaheen is a poke-heavy rushdown character with great punishment, solid movement, and strong mixups from both Full Crouch (FC) and Stealth Step (SNK).",
     "Heat System: Al Ghul Master (\"H.D*,u+2\") becomes a guard break, giving +13. You can decide to either remove grey health using \"f:b2\" or \"f+2,3\" for an oki situation. At the wall, \"2,3\" into SNK after Al Ghul Master gives +10 into SNK mix.",
@@ -316,6 +387,7 @@
       "name": "Porrima Blinding Sands",
       "damage": 23,
       "damageText": "10, 13",
+      "onHit": "+3",
       "notes": "Goes +10 into stance, safe if blocked. · h, h · Hit +3",
       "verifiedSource": "tekkendocs"
     },
@@ -326,6 +398,7 @@
       "name": "Silent Sting",
       "damage": 33,
       "damageText": "10, 23",
+      "onHit": "+21a (+16)",
       "notes": "High damage knockdown, does not wallsplat. · h, h · Hit +21a (+16)",
       "verifiedSource": "tekkendocs"
     },
@@ -336,6 +409,7 @@
       "name": "Hornet",
       "damage": 42,
       "damageText": "42",
+      "onHit": "+0d",
       "notes": "Grey health removal, swaps sides. · h · Hit +0d",
       "verifiedSource": "tekkendocs"
     },
@@ -346,6 +420,7 @@
       "name": "Rapid Strikes",
       "damage": 35,
       "damageText": "11, 24",
+      "onHit": "+15c",
       "notes": "Heat engager, can hit-confirm on CH with practice. · m, h · Hit +15c",
       "verifiedSource": "tekkendocs"
     },
@@ -356,6 +431,7 @@
       "name": "Altair",
       "damage": 13,
       "damageText": "13",
+      "onHit": "+33 (+23)",
       "notes": "m · Hit +33 (+23)",
       "verifiedSource": "tekkendocs"
     },
@@ -376,6 +452,7 @@
       "name": "Jaw Smash",
       "damage": 16,
       "damageText": "16",
+      "onHit": "+5",
       "notes": "m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -386,6 +463,7 @@
       "name": "Double Scorpion",
       "damage": 34,
       "damageText": "9, 25",
+      "onHit": "+11a (+2)",
       "notes": "Wallsplats · m, m · Hit +11a (+2)",
       "verifiedSource": "tekkendocs"
     },
@@ -396,6 +474,7 @@
       "name": "Altair",
       "damage": 13,
       "damageText": "13",
+      "onHit": "+33 (+23)",
       "notes": "Fastest launcher · m · Hit +33 (+23)",
       "verifiedSource": "tekkendocs"
     },
@@ -406,6 +485,7 @@
       "name": "Hawk Edge",
       "damage": 21,
       "damageText": "21",
+      "onHit": "+57",
       "notes": "m · Hit +57",
       "verifiedSource": "tekkendocs"
     },
@@ -416,6 +496,7 @@
       "name": "Crescent Cleaver",
       "damage": 22,
       "damageText": "22",
+      "onHit": "+24",
       "notes": "Highest damage launcher · m · Hit +24",
       "verifiedSource": "tekkendocs"
     }

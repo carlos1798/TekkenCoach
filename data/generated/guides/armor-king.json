@@ -42,6 +42,93 @@
       "trap": "Plus 3 on hit and +6 on CH, Armor King gets a plethora of trap options if the opponent attempts to move afterwards, but one of the most noteworthy is ws+2 checking if they're mashing afterwards"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestep right",
+      "description": "Armor King's weaker stepping direction is similar to King's, where Sidestep Right beats a good chunk of his options. However, you have to be wary of his slower tracking moves like b3+4. This move is -9, so he loses his turn. \"ff3\" is a high, so sidestep right duck can be used there. Then you run the risk of b3+4"
+    },
+    {
+      "title": "Labbing throw breaks",
+      "description": "Armor King's tracking throws make him a formidable opponent, while not as powerful as King with his grapples, Armor King still has stance throws that track in heat that are breakable. A big note is to gauage between Armor King's ground throw game, which he can pick you up and reset for even more damage then his standard wall combo with a free b1,2 follow up that is capable of mixing by going into BAD. The main threat at the wall is a 2 break for pick up throw, and the seasaw whip throw ( db1+3 ) is a 1 break."
+    },
+    {
+      "title": "Get in his face",
+      "description": "Armor King is a character that's easy to suffocate, especially with the removal of \"CH b1\". Pressuring Armor King to the point where he has to play risky is the best way to take him down. They'll use ub1+2 to escape pressure situations ( -14 on block ) and db3 to escape high attacks ( -26 ob )."
+    },
+    {
+      "title": "Watch for iSW",
+      "description": "Like King, Armor King's iSW is one of his strongest tools, coming out at 13f at the fastest. Armor King's iSW is also capable of wall splatting. Keep yourself aware of breaking 1+2 when near the wall, and be wary of Armor King's immediately doing giant swing afterwards. Take your break frames and prevent Armor King from trying to play you."
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "df+1,2",
+      "description": "df1,2 has a second hit that's a high that enables a CH to give a free crouch throw interaction, they'll throw this out to check the opponent from stepping after Armor King's frames or prevent anyone from pressing on his -3 on block"
+    },
+    {
+      "command": "f+3,2,1",
+      "description": "f3,2,1 is normally an uninteruptable string; if you try to jab between it, you'll get counter hit launched. Armor Kings look for this to test opponents' knowledge. The secondary layer to this is f3,2df, which allows Armor King to go into a crouch dash mix. However, Armor King is normally punishable here with fast mid checks. If you try to jab check, you'll run the risk of running into an Armor King using f3,2df~ub1+2. The use of straight arrow makes the opponent's jabs whiff here and possibly gives him a grounded follow-up. Armor King can also charge \"ub1+2\" if the opponent tries to check it. So f3,2,1 and f3,2df become somewhat of a knowledge check mix."
+    },
+    {
+      "command": "b+2,1,2",
+      "description": "This is a 13f mid mid high string, the second hit on block is -12 and not safe"
+    },
+    {
+      "command": "uf+2,1",
+      "description": "uf2 alone is -12 on block, so if an Armor King attempts to get away with this attack, punish them for it. The 2nd hit is -13"
+    },
+    {
+      "command": "d+2,4,3",
+      "description": "The blackjack combo string is an old wall combo from Tekken 7. The second hit is -14 on block, and the third hit, if attempted, is jab floatable"
+    },
+    {
+      "command": "3,4,1",
+      "description": "One of Armor King's delayable strings, if CH on the second hit, the third hit becomes guaranteed. The first hit is high, and the third hit, if blocked, is -13."
+    },
+    {
+      "command": "OTG d+4,4,4 | OTG d+4,4,3+4",
+      "description": "Often these are used as okizeme tools after cd1 or a BT situation with Armor King ( d2,4,3 ). After cd1 d4,4,4 is guaranteed, but because of your wake-up situation, Armor King can f1+4 any wake-up. You can opt to stay down to watch Armor King whiff his shoulder. However, you're at risk of being stomp looped in this situation or even picked up by a ground throw."
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "b+1,2",
+      "description": "High mid string that goes into stance even on block, in stance, Armor King cannot block up to 19f, if he doesn't go into stance, it's a standard -12. This move is hit confirmable, so do not press into him after the first hit is blocked"
+    },
+    {
+      "command": "df+2,1",
+      "description": "The Second hit is a high attack and can go into stance even on block or whiff. Your 10f can hit their power crush, but it'll still be absorbed on block. Be sure to duck and launch the second hit"
+    },
+    {
+      "command": "d+3+4,1",
+      "description": "d3+4,1 is a low high string, great round ender for Armor King, if you try to launch or press into d3+4 on block the second hit with 1 is delayable enough and can interrupt 11f while standing 4s, d3+4,3 can be interrupted with ws4 but that's apart of the mind game, be sure to opt to block the second hit because d3+4,3 is launch at -15"
+    },
+    {
+      "command": "df+1,2",
+      "description": "13f mid high string, the first hit is -3 on block and +7 on hit, but you can duck the second hit even if hit, so you can opt to launch Armor King for doing so with any while standing launcher, the second hit is +8 on hit if CH, always look for this string as the second hit enables a CH follow up with his crouch throws"
+    },
+    {
+      "command": "ff,n,2",
+      "description": "This is one of Armor King's main neutral skip tools. It can easily be stepped on approach to the right side, is -13 on block, and cannot stance transition on block either. If you're Kazuya or Eddy Gordo, you can punish Armor King with a launcher. This move high crushes quite often, so Armor King's using it especially without wave dash should be punished with either a low parry or a pre-emptive sidestep to launch"
+    },
+    {
+      "command": "f+1+2",
+      "description": "Armor King's long-winded power crush that transitions into stance and is +26 on hit, be wary of this attack as it's -12 on block, and since it's a power crush, you can punish optimally with your throws. For the mirror match or with King, your main punishment tool will be either Tombstone Piledriver ( in the middle of the stage ) or Giant Swing ( with your back to the wall )"
+    },
+    {
+      "command": "b+3+4 | ff+3",
+      "description": "These are Armor King's homing attacks, b3+4 has terrible range, so spacing this move out should be relatively easy. It's a mid 20f homing move that's -9 on block, so you can take your turn freely. FF3 is a high plus on block homing move that you're going to definitely want to duck upon approach, making it scary with usage between ff2 and ffn2"
+    },
+    {
+      "command": "ub+1",
+      "description": "ub1 is a homing +5 on block KND tool that guarantees d4,4,3+4 on hit, with this you can also go into stance in heat only. In Heat this move ALSO becomes a launcher instead of a traditional KND tool. Its biggest flaw is it's start up time."
+    },
+    {
+      "command": "db+2,4,2 | 3,4,1 | d+2,4,3",
+      "description": "These are Armor King's delayable strings, these are common knowledge checks with Armor King. d2,4,3 being the exception as it's not delayable, this string is jab floatable with certain cast members and can be used for a full combo, the second hit on block is -14. db2,4,2 is a mid high mid string, and the main goal is to duck the second attack. It doesn't help that there are two mid follow-ups with it, as in heat AK also gets db2,1 and normally gets db2,3. Be wary as these both wall splat. 3,4,1 is a delayable string often used into wall combos now, is also a CH confirmable string with the second hit enabling a wall splat ( same can be said for db2,4,2 ) wait for the third hit to come out and you'll be rewarded with a -13 punish"
+    }
+  ],
+  "sidestepHint": "SSR",
   "gameplan": [
     "Armor King is a grappler+mishima fusion character where they marry the greatest aspects of both sides. He's a whiff punish and poking based character with a strong throw game ( \"F,HCF+1\", \"DB,N,F2+4\", \"UF1+2\", \"DB1+2\", etc ), while also…",
     "Heat System: Armor King's heat abilities work similarly to King's, giving his main command throws, Hades Drop, Shining Wizard, and Giant Swing, tracking capabilities. On top of this, a string gets a new mid option, \"BAD 3\" becomes a string with \"H.",
@@ -314,6 +401,7 @@
       "name": "Right Jab > Uppercut",
       "damage": 25,
       "damageText": "10, 15",
+      "onHit": "+7",
       "notes": "10f Standard Punish, leaving Armor King at +7 · h, m · Hit +7",
       "verifiedSource": "tekkendocs"
     },
@@ -324,6 +412,7 @@
       "name": "Dark Jab > Hell Stab",
       "damage": 32,
       "damageText": "12, 20",
+      "onHit": "+8",
       "notes": "Leaves Armor King +8 on hit and goes into Bad Jaguar Stance for potential stance mix-ups after holding forward. You can choose your own mix-ups here · h, m · Hit +8",
       "verifiedSource": "tekkendocs"
     },
@@ -334,6 +423,7 @@
       "name": "High Kick Tornado",
       "damage": 35,
       "damageText": "17, 18",
+      "onHit": "+9",
       "notes": "+9 on hit enabling Armor King to do anything within his moveset, most of all throw set ups. f1+4 is a KND mid that enables a wave dash mix up · h, h · Hit +9",
       "verifiedSource": "tekkendocs"
     },
@@ -344,6 +434,7 @@
       "name": "Killer PK Combo",
       "damage": 34,
       "damageText": "12, 22",
+      "onHit": "+11a (+2)",
       "notes": "db2,3 is a KND wall splatting tool, you can mix into wave dash after, db2,4 grants Armor King +7 on hit, and Dark Upper is his launcher, similar to Wind God Fist/EWGF. · m, m · Hit +11a (+2)",
       "verifiedSource": "tekkendocs"
     },
@@ -354,6 +445,7 @@
       "name": "Death Sandwich",
       "damage": 17,
       "damageText": "7, 10",
+      "onHit": "+45a (+37)",
       "notes": "uf2,1 is the most reliable launcher, netting the second highest damage to Dark Upper, uf4 is the most used, but its range is terrible. f2,1 is the heat engager, which becomes a launcher in heat, f3,2df enables a crouch dash mix up, and b4,1+2 grants the stone cold stunner, allowing Armor King to KND into a neutral reset situation · m, m · Hit +45a (+37)",
       "verifiedSource": "tekkendocs"
     },
@@ -364,6 +456,7 @@
       "name": "Brawler Kick",
       "damage": 25,
       "damageText": "25",
+      "onHit": "+13cg",
       "notes": "These are highly specific for dealing with longer range moves, but ff4 is capable of reaching moves like Heihachi's ff2, b3 is for moves like Death Fist, capable of an easy launch and easy whiff punish with confidence, without much worry of Dark Upper Placement · m · Hit +13cg",
       "verifiedSource": "tekkendocs"
     },
@@ -374,6 +467,7 @@
       "name": "Toe Smash",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+5",
       "notes": "Generic while standing 4, does 20 damage, and plus 5 on hit · m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -384,6 +478,7 @@
       "name": "Storm Maker",
       "damage": 35,
       "damageText": "35",
+      "onHit": "+0d",
       "notes": "These are crouch throw punishes, meant for punishing specific lows that recover in a crouching state ( Dragunov d2, Armor King SS2, Anna SS2, King fcdf1/cd1, Leo Df2+3, Miary Zo d3 ) · th(m) · Hit +0d",
       "verifiedSource": "tekkendocs"
     },
@@ -394,6 +489,7 @@
       "name": "Prison Crusher",
       "damage": 36,
       "damageText": "12, 24",
+      "onHit": "+28a (+2)",
       "notes": "36 damage heat engager that's capable of wall splatting, powerful tool for combo extension, first hit is -6, so it's safe on block, and you can fully hit confirm it. (In the mirror match, you can parry the second hit with f3+4 ) · m, m · Hit +28a (+2)",
       "verifiedSource": "tekkendocs"
     },
@@ -404,6 +500,7 @@
       "name": "Death Sandwich",
       "damage": 17,
       "damageText": "7, 10",
+      "onHit": "+45a (+37)",
       "notes": "uf2,1 is the highest damaging option, as explained before, but you have ease of access with the uf input, uf4 is 3rd best option, but ws1 remains the second best as it remains the all-time easiest move while being -12 on block. · m, m · Hit +45a (+37)",
       "verifiedSource": "tekkendocs"
     },

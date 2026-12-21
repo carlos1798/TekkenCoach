@@ -84,6 +84,7 @@ export interface PunisherEntry {
   name: string;
   damage: number;
   damageText?: string;
+  onHit?: string;
   notes: string;
   verifiedSource?: 'tekkendocs';
 }
@@ -145,6 +146,10 @@ export interface CharacterGuide {
   strengths: string[];
   weaknesses: string[];
   heatTips?: string[];
+  defensiveTips?: Array<{ title: string; description: string }>;
+  knowledgeChecks?: Array<{ command: string; description: string }>;
+  defensiveMoves?: Array<{ command: string; description: string }>;
+  sidestepHint?: string;
   frameTraps?: Array<{ starter: string; trap: string }>;
   gameplan: string[];
   keyMoves: MoveData[];
@@ -152,6 +157,33 @@ export interface CharacterGuide {
   combos: ComboRoute[];
   tutorial: TutorialStep[];
   isAutoHydrated?: boolean;
+}
+
+export type MatchupMove = Pick<OfficialFrameDataRow, 'command' | 'hitLevel' | 'startup' | 'onBlock' | 'damageText'>;
+
+export interface MatchupCheck extends Partial<MatchupMove> {
+  command: string;
+  description: string;
+}
+
+export interface MatchupPunish extends Omit<MatchupMove, 'onBlock'> {
+  onBlock: number;
+  onBlockText: string;
+  stance: PunisherEntry['stance'];
+  punisher: PunisherEntry;
+}
+
+export interface MatchupReport {
+  playerId: string;
+  playerName: string;
+  opponentId: string;
+  opponentName: string;
+  opponentSource: string | null;
+  sidestepHint: string | null;
+  defensiveTips: NonNullable<CharacterGuide['defensiveTips']>;
+  knowledgeChecks: MatchupCheck[];
+  punishMatrix: { standing: MatchupPunish[]; crouching: MatchupPunish[] };
+  duckableHighs: Array<MatchupCheck & { highHit: number | null; punisher: PunisherEntry | null; launcher: boolean }>;
 }
 
 export interface InputFrame {
@@ -382,6 +414,7 @@ export interface CoachingSessionPlan {
   minRankNumber: number;
   targetRankNumber: number;
   isAiGenerated?: boolean;
+  matchupOpponentId?: string;
   focusTag: string;
   briefing: string;
   winCondition: string;

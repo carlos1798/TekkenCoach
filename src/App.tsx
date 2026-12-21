@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Award, ChevronDown, Crosshair, Flame, Gamepad2, Grid3x3, Monitor, Search, ShieldCheck, Sparkles, ScanLine, Target, X } from 'lucide-react';
+import { Award, ChevronDown, Crosshair, Flame, Gamepad2, Grid3x3, Monitor, Search, ShieldAlert, ShieldCheck, Sparkles, ScanLine, Target, X } from 'lucide-react';
 import { buttonStyles, keyBindings, NotationContext, type ButtonStyle } from './components/MoveNotation';
 import mark from './mark.svg';
 import type {
@@ -29,10 +29,11 @@ import { CompactHudOverlay } from './components/CompactHudOverlay';
 import { InputHistoryStrip } from './components/InputHistoryStrip';
 import { LiveCommentaryBar } from './components/LiveCommentaryBar';
 import { LiveReviewView } from './components/LiveReviewView';
+import { MatchupView } from './components/MatchupView';
 import { TutorialView } from './components/TutorialView';
 import type { ComboStatsSummary } from './lib/comboAnalytics';
 
-type TabId = ActivePracticeMode | 'dojo';
+type TabId = ActivePracticeMode | 'dojo' | 'matchup';
 
 interface ComboState {
   activeComboId: string | null;
@@ -51,6 +52,7 @@ export default function App() {
     return 'tekken';
   });
   const [activeTab, setActiveTab] = useState<TabId>('session');
+  const [opponentId, setOpponentId] = useState('dragunov');
   const [characters, setCharacters] = useState<CharacterGuide[]>([]);
   const [character, setCharacter] = useState<CharacterGuide | null>(null);
   const [drill, setDrill] = useState<DrillMatchProgress | null>(null);
@@ -165,7 +167,7 @@ export default function App() {
 
   // Sync active tab mode with backend so Combo Lab and Tutorial never clash
   useEffect(() => {
-    const backendMode: ActivePracticeMode = activeTab === 'dojo' ? 'session' : activeTab;
+    const backendMode: ActivePracticeMode = activeTab === 'dojo' ? 'session' : activeTab === 'matchup' ? 'coach' : activeTab;
     fetch('/api/mode', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -586,6 +588,7 @@ export default function App() {
             {([
               ['session', Award, 'Coaching Session', 'Session'],
               ['dojo', Target, 'Combo Dojo', 'Dojo'],
+              ['matchup', ShieldAlert, 'Anti-Matchup', 'Anti-Matchup'],
               ['tutorial', Crosshair, 'Step-by-Step Tutor', 'Tutor'],
               ['combos', Flame, 'Combos & Frame Data', 'Combo Lab'],
               ['coach', ScanLine, 'Live Screen & Codex Coach', 'Live Coach'],
@@ -609,7 +612,7 @@ export default function App() {
         </div>
       </header>
 
-      {character && <section className="banner">
+      {character && activeTab !== 'matchup' && <section className="banner">
         <div className="wrap fighter">
           {!bannerFallback[character.id] ? (
             <img
@@ -770,7 +773,7 @@ export default function App() {
           </div>
         )}
 
-        <InputHistoryStrip
+        {activeTab !== 'matchup' && <InputHistoryStrip
           recentInputs={telemetry.recentInputs}
           side={telemetry.controller.side}
           keyboardMode={keyboardMode}
@@ -782,7 +785,7 @@ export default function App() {
           onSimulateInput={simulateInput}
           onClearInputs={handleClearInputs}
           onUpdateKeybinds={handleUpdateKeybinds}
-        />
+        />}
 
         {/* Real-Time Tekken 8 Practice Mode HUD Sync Strip (Direct OCR from Tekken 8!) */}
         <section className={`console live-hud-strip ${telemetry.liveHud?.synced ? 'synced' : ''}`}>
@@ -846,6 +849,26 @@ export default function App() {
 
         {character && drill && stats ? (
           <>
+            {activeTab === 'matchup' && (
+              <MatchupView
+                key={character.id}
+                player={character}
+                characters={characters}
+                opponentId={opponentId}
+                onOpponent={setOpponentId}
+                onPickPlayer={() => setRosterOpen(open => !open)}
+                onSession={(state, list) => {
+                  setSessionState(state);
+                  setSessions(list);
+                  setActiveTab('session');
+                }}
+                onAsk={question => {
+                  setActiveTab('coach');
+                  void handleSendChat(question, false);
+                }}
+              />
+            )}
+
             {activeTab === 'session' && (
               <CoachingSessionView
                 character={character}

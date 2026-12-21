@@ -34,6 +34,69 @@
       "trap": "Running 1+2 is plus 3 on block, and the \"HBS 1, 2\" is i12 start up, so if the opponent presses, you win because it's a frame trap"
     }
   ],
+  "defensiveTips": [
+    {
+      "title": "Sidestep",
+      "description": "Kuma and Panda are weak to sidestep right"
+    },
+    {
+      "title": "Charge Moves",
+      "description": "Kuma and Panda's charge moves are very easy to step in both directions"
+    },
+    {
+      "title": "Lows",
+      "description": "Be careful to use lows against Kuma and Panda, because they have short legs, and most of your lows will not hit"
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "command": "u 1+2 hold d and press 1+2",
+      "description": "This flowchart is good for lower ranks because if your opponent is going to jab, you will high crush and launch him"
+    },
+    {
+      "command": "f+1 into B F 2",
+      "description": "If they are going to jab after \"F1\", it will also be a CH launch because of high crush"
+    },
+    {
+      "command": "f+1 into db+4",
+      "description": "The same if they are going tojab after F1, it will be a CH launch because of high crush"
+    },
+    {
+      "command": "d,df,f+2,2",
+      "description": "The second hit is a low that gives a full combo on hit, but on block, it is launch-punishable. It can be blocked on reaction, and it also comes out slower than the mid (\"d,df,f+2,1\")"
+    }
+  ],
+  "defensiveMoves": [
+    {
+      "command": "B+2,1",
+      "description": "B+2,1 is a mid-high, and you have to duck, but there is also \"b+2,2\" which is a mid-mid, and it's minus 10"
+    },
+    {
+      "command": "1,2",
+      "description": "The second move is a high, and you have to duck, but there is also \"1 1\", which is minus 15"
+    },
+    {
+      "command": "1,1,1",
+      "description": "This string is minus 16, and the second Hit is still minus 15"
+    },
+    {
+      "command": "2,1,3",
+      "description": "This jab string is his 10-frame punish, but the last hit is a low and can be blocked by ducking"
+    },
+    {
+      "command": "Df 1,2",
+      "description": "The second hit of this tring is minus 11"
+    },
+    {
+      "command": "Df+1,2,1+2",
+      "description": "The last hit is minus 14, and you are in FC"
+    },
+    {
+      "command": "2,1,2",
+      "description": "The last hit is a normal hit launcher, the last hit is minus 13"
+    }
+  ],
+  "sidestepHint": "SSR",
   "gameplan": [
     "Kuma is a very cool character and differs in a few ways from the other characters in Tekken 8. Kuma is a large character with a large hitbox, which means that Kuma can be hit more often by many characters and thus takes more damage.",
     "Heat System: Kuma has a special move in heat, \"H.df+2+3\". It's an electric mid plus 5 on block and a launcher. He can charge the electric so that it becomes plus 8. Both electrics can be stepped to the right.",
@@ -270,6 +333,7 @@
       "name": "2,1",
       "damage": 21,
       "damageText": "10, 11",
+      "onHit": "+2",
       "notes": "Good 10 Frame punish · h, m · Hit +2",
       "verifiedSource": "tekkendocs"
     },
@@ -280,6 +344,7 @@
       "name": "Wild Lumberjack",
       "damage": 31,
       "damageText": "11, 20",
+      "onHit": "+36a (+10)",
       "notes": "Good damage and wallsplat · h, h · Hit +36a (+10)",
       "verifiedSource": "tekkendocs"
     },
@@ -290,6 +355,7 @@
       "name": "Demon Bear Breath",
       "damage": 25,
       "damageText": "25",
+      "onHit": "+18cg",
       "notes": "Wallsplat and heat engage · m · Hit +18cg",
       "verifiedSource": "tekkendocs"
     },
@@ -300,6 +366,7 @@
       "name": "Hip Smash",
       "damage": 23,
       "damageText": "23",
+      "onHit": "+13d (+3)",
       "notes": "Wallsplat and OK damage · M · Hit +13d (+3)",
       "verifiedSource": "tekkendocs"
     },
@@ -310,6 +377,7 @@
       "name": "Kuma Musou",
       "damage": 22,
       "damageText": "10, 12",
+      "onHit": "+35a (+25)",
       "notes": "Best whiffpunisher from Kuma · m, m · Hit +35a (+25)",
       "verifiedSource": "tekkendocs"
     },
@@ -320,6 +388,7 @@
       "name": "Paw Smash",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+5",
       "notes": "Plus on hit and nice damage · m · Hit +5",
       "verifiedSource": "tekkendocs"
     },
@@ -330,6 +399,7 @@
       "name": "Killing Claws",
       "damage": 33,
       "damageText": "13, 20",
+      "onHit": "+6 (+20g)",
       "notes": "No wallsplat, but plus on hit · m, m · Hit +6 (+20g)",
       "verifiedSource": "tekkendocs"
     },
@@ -340,6 +410,7 @@
       "name": "Mad Angler",
       "damage": 20,
       "damageText": "20",
+      "onHit": "+29a (+19)",
       "notes": "His 15 frame launch · m · Hit +29a (+19)",
       "verifiedSource": "tekkendocs"
     }
