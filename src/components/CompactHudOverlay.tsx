@@ -47,6 +47,10 @@ export function CompactHudOverlay({
   const damage = liveHud.inCombo ? liveHud.activeComboDamage : liveHud.lastComboDamage;
   const hits = liveHud.inCombo ? liveHud.activeComboHits : liveHud.lastComboHits;
   const ready = consistencySummary?.rankedReady;
+  const waiting = !liveHud.synced || liveHud.totalDamage === null;
+  const status = waiting ? 'Esperando HUD' :
+    drillStatus === 'missed' && liveHud.lastComboVerification?.outcome === 'wrong_move'
+      ? 'Otro movimiento' : statusLabels[drillStatus] ?? drillStatus;
   return (
     <dialog
       ref={dialog}
@@ -61,15 +65,15 @@ export function CompactHudOverlay({
           </strong>
           <span>Combo Dojo · Modo Compacto</span>
           <span className="compact-status">
-            <span className={liveHud.synced ? 'live-dot on green' : 'live-dot'} />
-            TEKKEN 8 HUD {liveHud.synced ? 'LIVE' : 'STANDBY'}
+            <span className={waiting ? 'live-dot' : 'live-dot on green'} />
+            TEKKEN 8 HUD {waiting ? 'STANDBY' : 'LIVE'}
           </span>
           <button className="btn" onClick={onExitCompact}><LogOut size={16} /> Salir de Modo Compacto</button>
         </div>
 
         <div className="compact-stage">
           <div className="compact-phase">
-            <span data-status={drillStatus}>{statusLabels[drillStatus] ?? drillStatus}</span>
+            <span data-status={drillStatus}>{status}</span>
             <h2>{activeTitle}</h2>
           </div>
           <MoveNotation notation={activeNotation} size="lg" matchedCount={matchedCount} liveSegmentIndex={liveHud.liveSegmentIndex} />
@@ -106,7 +110,9 @@ export function CompactHudOverlay({
 
         <div className="compact-coach" role="status">
           <strong><Mic size={19} /> Luna</strong>
-          <div><RichCoachText text={latestComment?.text || 'Pulsa F9 para pedirle a Luna que revise tu ejecución.'} /></div>
+          <div><RichCoachText text={waiting
+            ? 'Sin lectura de daño. Vuelve a Práctica con Attack Info visible. Las repeticiones se cuentan cuando el HUD esté en LIVE.'
+            : latestComment?.text || 'Pulsa F9 para pedirle a Luna que revise tu ejecución.'} /></div>
         </div>
         <div className="compact-actions">
           <div className="compact-hotkeys">

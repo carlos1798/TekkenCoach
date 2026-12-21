@@ -674,6 +674,17 @@ def parse_combo_counter_lines(lines: List[Dict[str, Any]]) -> Dict[str, int]:
     return result
 
 
+def hud_box(rect, shifted=False, counter=False):
+    # Displaying Command History moves the entire Attack Info panel ~9% right.
+    # Preserve the calibrated width and vertical bands in both layouts.
+    x1, y1, x2, y2 = (0.02, 0.24, 0.28, 0.52) if counter else (0.04, 0.575, 0.285, 0.905)
+    offset = 0.09 if shifted else 0
+    return (int(rect["left"] + rect["width"] * (x1 + offset)),
+            int(rect["top"] + rect["height"] * y1),
+            int(rect["left"] + rect["width"] * (x2 + offset)),
+            int(rect["top"] + rect["height"] * y2))
+
+
 def hud_ocr_worker_loop(get_window_fn) -> None:
     """
     Polls up to 11 Hz in a background thread reading Tekken 8's Practice Mode Attack Info HUD
@@ -697,6 +708,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
     combo_slots = [os.path.join(cache_dir, f"hud_combo_ocr_{i}.png") for i in range(2)]
     combo_slot = 0
     last_total = None
+    pending_total = None
     active_until = 0
 
     try:
@@ -725,6 +737,8 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
     prev_thumb = None
     last_emitted: Optional[Dict[str, Any]] = None
     last_sync_lost_emitted = False
+    shifted = False
+    misses = 0
 
     while True:
         poll_started = time.monotonic()
@@ -745,57 +759,68 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
                 time.sleep(0.5)
                 continue
 
-            bbox = (
-                int(r["left"] + w * 0.04),
-                int(r["top"] + h * 0.575),
-                int(r["left"] + w * 0.285),
-                int(r["top"] + h * 0.905),
-            )
+            bbox = hud_box(r, shifted)
             captured_at = int(time.time() * 1000)
             crop = ImageGrab.grab(bbox=bbox, all_screens=True)
 
             # Fast pixel-change check on right value column so idle frames take ~0ms CPU
-            small = np.asarray(crop.resize((64, 48)).convert("L"), dtype=np.int16)
+            values = crop.crop((crop.width // 2, 0, crop.width, crop.height))
+            small = np.asarray(values.resize((64, 48)).convert("L"), dtype=np.int16)
             if prev_thumb is not None:
                 diff = float(np.mean(np.abs(small - prev_thumb)))
                 if diff < 0.55:
                     time.sleep(0.09)
                     continue
-            prev_thumb = small
-
             crop_path = crop_slots[slot_idx]
             slot_idx = 1 - slot_idx
-            crop.save(crop_path, format="PNG")
+            crop.save(crop_path, format="PNG", compress_level=1)
             lines = run_shared_ocr(crop_path)
-            if lines:
-                hud = parse_practice_hud_lines(lines)
-                if hud:
-                    # Closing the practice menu can restore the exact same HUD values.
-                    if last_sync_lost_emitted or hud != last_emitted:
-                        total = hud.get("totalDamage")
-                        if total is not None:
-                            if last_total is not None and total != last_total:
-                                active_until = captured_at + 1750 if total > last_total else 0
-                            last_total = total
-                        counter = {}
-                        if captured_at < active_until:
-                            # Separate crop preserves Attack Info row coordinates. Counter failure
-                            # must never discard a valid Total Damage sample.
-                            try:
-                                box = (int(r["left"] + w * 0.02), int(r["top"] + h * 0.24),
-                                       int(r["left"] + w * 0.28), int(r["top"] + h * 0.52))
-                                combo_path = combo_slots[combo_slot]
-                                combo_slot = 1 - combo_slot
-                                ImageGrab.grab(bbox=box, all_screens=True).save(combo_path, format="PNG")
-                                counter = parse_combo_counter_lines(run_shared_ocr(combo_path))
-                            except OSError:
-                                pass
-                        last_emitted = hud
-                        emit({"type": "hud_state", "timestamp": captured_at, **hud, **counter})
-                    last_sync_lost_emitted = False
-                elif last_emitted and not last_sync_lost_emitted:
-                    last_sync_lost_emitted = True
-                    emit({"type": "hud_state", "synced": False, "timestamp": int(time.time() * 1000)})
+            hud = parse_practice_hud_lines(lines)
+            if not hud or hud["totalDamage"] is None:
+                prev_thumb = None
+                misses += 1
+                if misses >= 2:
+                    shifted = not shifted
+                    misses = 0
+                    if last_emitted and not last_sync_lost_emitted:
+                        last_sync_lost_emitted = True
+                        emit({"type": "hud_state", "synced": False, "timestamp": captured_at})
+                time.sleep(0.09)
+                continue
+            misses = 0
+            total = hud["totalDamage"]
+            # WinRT can briefly drop a digit (8017 -> 8 -> 8017) or mistake
+            # the last digit. Never turn a single suspect reading into a reset.
+            if last_total is not None and total != last_total and total != 0:
+                delta = total - last_total
+                suspicious = delta < 0 or delta > 150 or (
+                    hud["lastHitDamage"] is not None and delta < hud["lastHitDamage"])
+                if suspicious and pending_total != total:
+                    pending_total = total
+                    prev_thumb = None
+                    continue
+            pending_total = None
+            prev_thumb = small
+            # Closing the practice menu can restore the exact same HUD values.
+            if last_sync_lost_emitted or hud != last_emitted:
+                if last_total is not None and total != last_total:
+                    active_until = captured_at + 1750 if total > last_total else 0
+                last_total = total
+                counter = {}
+                if captured_at < active_until:
+                    # Separate crop preserves Attack Info row coordinates. Counter failure
+                    # must never discard a valid Total Damage sample.
+                    try:
+                        box = hud_box(r, shifted, counter=True)
+                        combo_path = combo_slots[combo_slot]
+                        combo_slot = 1 - combo_slot
+                        ImageGrab.grab(bbox=box, all_screens=True).save(combo_path, format="PNG")
+                        counter = parse_combo_counter_lines(run_shared_ocr(combo_path))
+                    except OSError:
+                        pass
+                last_emitted = hud
+                emit({"type": "hud_state", "timestamp": captured_at, **hud, **counter})
+            last_sync_lost_emitted = False
         except Exception:
             pass
 

@@ -5,7 +5,6 @@ Add-Type -AssemblyName System.Runtime.WindowsRuntime
 
 [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType=WindowsRuntime] | Out-Null
 [Windows.Graphics.Imaging.BitmapDecoder, Windows.Foundation, ContentType=WindowsRuntime] | Out-Null
-[Windows.Storage.StorageFile, Windows.Foundation, ContentType=WindowsRuntime] | Out-Null
 
 $asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object {
   $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1'
@@ -32,8 +31,11 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
   if ($imgPath -eq "__EXIT__") { break }
 
   try {
-    $file = Await-WinRT ([Windows.Storage.StorageFile]::GetFileFromPathAsync($imgPath)) ([Windows.Storage.StorageFile])
-    $stream = Await-WinRT ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
+    # Release the crop file before OCR. WinRT can retain a StorageFile handle
+    # across frames even when the previous decoder has already returned.
+    $bytes = [System.IO.File]::ReadAllBytes($imgPath)
+    $memory = [System.IO.MemoryStream]::new($bytes)
+    $stream = [System.IO.WindowsRuntimeStreamExtensions]::AsRandomAccessStream($memory)
     $decoder = Await-WinRT ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
     $sbmp = Await-WinRT ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
     $res = Await-WinRT ($engine.RecognizeAsync($sbmp)) ([Windows.Media.Ocr.OcrResult])
@@ -55,9 +57,6 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
       }
     }
 
-    $stream.Dispose()
-    $sbmp.Dispose()
-
     $out = @{ ok = $true; lines = $items } | ConvertTo-Json -Compress -Depth 4
     [Console]::Out.WriteLine($out)
     [Console]::Out.Flush()
@@ -65,5 +64,9 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
     $errOut = @{ ok = $false; error = $_.Exception.Message } | ConvertTo-Json -Compress
     [Console]::Out.WriteLine($errOut)
     [Console]::Out.Flush()
+  } finally {
+    if ($sbmp) { $sbmp.Dispose(); $sbmp = $null }
+    if ($stream) { $stream.Dispose(); $stream = $null }
+    if ($memory) { $memory.Dispose(); $memory = $null }
   }
 }

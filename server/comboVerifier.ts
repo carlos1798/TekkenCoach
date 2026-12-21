@@ -39,9 +39,12 @@ export interface ComboHudResult {
   comboStartTs?: number;
   comboEndTs?: number;
   expectedDamage?: number;
+  inputLookbackMs?: number;
+  starterDamageMatched?: boolean;
+  conflictingMove?: string;
 }
 
-function matches(attack: AttackSignature, frames: readonly Frame[], index: number) {
+function matches(attack: AttackSignature, frames: readonly Frame[], index: number, confirmedMotion = false) {
   const frame = frames[index];
   if (frame.buttons.length !== attack.buttons.length ||
       !attack.buttons.every(b => frame.buttons.includes(b))) return false;
@@ -51,7 +54,13 @@ function matches(attack: AttackSignature, frames: readonly Frame[], index: numbe
     (motionHint === 'qcb' && d === 'db') || (motionHint === 'qcf' && d === 'df');
   if (accepts(frame.direction)) return true;
   if (frame.direction !== 'n') return false;
-  for (let i = index - 1; i >= 0 && frame.timestamp - frames[i].timestamp <= 120; i--) {
+  // State-change timestamps mark when a direction was pressed. Its release
+  // is the NEXT sample. Allow extra neutral drift only on a damage-confirmed motion.
+  const grace = confirmedMotion && motionHint ? 220 : 120;
+  for (let i = index - 1; i >= 0; i--) {
+    const releasedAt = i + 1 < index ? frames[i + 1].timestamp : frames[i].timestamp;
+    if (frame.timestamp - releasedAt > grace) break;
+    if (frames[i].buttons.some(b => !frame.buttons.includes(b))) break;
     if (frames[i].direction !== 'n') return accepts(frames[i].direction);
   }
   return false;
@@ -61,7 +70,7 @@ export function matchComboInputs(notation: string, inputs: readonly Frame[], hud
   const segments = parseComboSegments(notation);
   const start = hud.comboStartTs ?? -Infinity;
   const end = hud.comboEndTs ?? Infinity;
-  const frames = inputs.filter(f => f.timestamp >= start - 450 && f.timestamp <= end + 150);
+  const frames = inputs.filter(f => f.timestamp >= start - (hud.inputLookbackMs ?? 450) && f.timestamp <= end + 150);
   const presses = attackPressIndices(frames);
   const expectedAttackCount = segments.reduce((n, s) => n + s.attacks.length, 0);
   let cursor = 0;
@@ -73,10 +82,12 @@ export function matchComboInputs(notation: string, inputs: readonly Frame[], hud
     let next = cursor;
     let complete = true;
     for (const [step, attack] of segment.attacks.entries()) {
-      while (next < presses.length && !matches(attack, frames, presses[next])) next++;
+      const starter = index === 0 && step === 0;
+      while (next < presses.length &&
+          !matches(attack, frames, presses[next], starter && hud.starterDamageMatched)) next++;
       // A late finisher with the same buttons cannot retroactively validate the launch.
-      if (index === 0 && step === 0) {
-        starterMatched = next < presses.length &&
+      if (starter) {
+        starterMatched = !hud.conflictingMove && next < presses.length &&
           (hud.comboStartTs == null || frames[presses[next]].timestamp <= start + 150);
         if (!starterMatched) next = presses.length;
       }
@@ -118,7 +129,7 @@ export function evaluateComboAttempt(notation: string, inputs: readonly Frame[],
   const landed = starterMatched && hudDamage > 0 && (single
     ? complete && singleConfirmed
     : hudHits >= minHits && hudDamage >= minDamage && (complete || bufferedEnd));
-  const outcome: ComboVerification['outcome'] = landed ? 'landed'
+  const outcome: ComboVerification['outcome'] = hud.conflictingMove ? 'wrong_move' : landed ? 'landed'
     : !starterMatched && (!totalSegments || matchedSegments * 2 < totalSegments) ? 'wrong_move'
     : 'dropped';
 
@@ -131,7 +142,9 @@ export function evaluateComboAttempt(notation: string, inputs: readonly Frame[],
     return i < reached ? 'matched' as const : 'pending' as const;
   });
   const result = `${hudHits} hits · ${hudDamage} DMG`;
-  const summary = landed ? `✓ Combo confirmado en Tekken 8 (${result}).`
+  const summary = hud.conflictingMove
+    ? `El daño del primer golpe coincide con ${hud.conflictingMove}. Para ${segments[0].notation}, pulsa los botones mientras mantienes la dirección final.`
+    : landed ? `✓ Combo confirmado en Tekken 8 (${result}).`
     : outcome === 'wrong_move'
       ? `Conectaste ${result}, pero no fue el combo objetivo (empieza con ${segments[0]?.notation ?? notation}).`
       : `Se cayó tras segmento ${reached}/${totalSegments} (${result}) antes de ${droppedBefore}.`;

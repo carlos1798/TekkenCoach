@@ -26,6 +26,8 @@ import { hydrateCharacterGuide, hydrateSessionPlans } from './tekkendocsSync.js'
 
 const MAX_RECENT_INPUTS = 36;
 const HUD_IDLE_MS = 1750;
+// Includes move startup, game display latency and the interval between OCR samples.
+const HUD_INPUT_LOOKBACK_MS = 850;
 
 export type HudSample = Pick<LiveGameHudState, 'synced'> & Partial<Pick<LiveGameHudState,
   'totalDamage' | 'maxComboDamage' | 'hitProperty' | 'lastHitDamage' | 'lastHitScaling' |
@@ -128,6 +130,9 @@ export class CoachEngine {
     lastHitVerifiedAt: null,
   };
   private hudStart: number | null = null;
+  private starterDamageMatched = false;
+  private conflictingMove?: string;
+  private previousWindowEnd = -Infinity;
   private sawScaledHit = false;
   private damageDelta = 0;
   private firstTargetInputId = 1;
@@ -597,7 +602,10 @@ export class CoachEngine {
   }
 
   private clearHudWindow() {
+    if (this.hudStart !== null) this.previousWindowEnd = this.liveHud.lastHitVerifiedAt!;
     this.hudStart = null;
+    this.starterDamageMatched = false;
+    this.conflictingMove = undefined;
     this.sawScaledHit = false;
     this.damageDelta = 0;
     this.liveHud.inCombo = false;
@@ -613,12 +621,33 @@ export class CoachEngine {
   }
 
   private windowInputs() {
-    return this.inputHistory.filter(f => f.id >= this.firstTargetInputId && f.timestamp >= this.hudStart! - 450);
+    return this.inputHistory.filter(f => f.id >= this.firstTargetInputId && f.timestamp > this.previousWindowEnd &&
+      f.timestamp >= this.hudStart! - HUD_INPUT_LOOKBACK_MS);
+  }
+
+  private checkStarterDamage(damage: number) {
+    const target = this.hudTarget();
+    const first = target?.notation.split('>')[0].trim().toLowerCase();
+    const motion = first?.match(/^qc([bf])\+([1-4](?:\+[1-4])*)$/);
+    if (!motion) return;
+    const moves = this.getFrameDataPack()?.moves ?? [];
+    const expected = moves.find(m => m.command.toLowerCase() === first)?.totalDamage ??
+      this.character.keyMoves.find(m => m.notation.toLowerCase() === first)?.damage;
+    if (!expected) return;
+    this.starterDamageMatched = expected === damage;
+    if (this.starterDamageMatched) return;
+    const [, dir, buttons] = motion;
+    const alternatives = [buttons, dir + '+' + buttons, 'd' + dir + '+' + buttons];
+    this.conflictingMove = moves.find(m =>
+      m.totalDamage === damage && alternatives.includes(m.command.toLowerCase()))?.command;
   }
 
   private windowHud() {
     return {
       comboStartTs: this.hudStart!,
+      inputLookbackMs: HUD_INPUT_LOOKBACK_MS,
+      starterDamageMatched: this.starterDamageMatched,
+      conflictingMove: this.conflictingMove,
       comboEndTs: this.liveHud.lastHitVerifiedAt!,
       hudDamage: this.liveHud.activeComboDamage,
       hudHits: this.liveHud.activeComboHits,
@@ -741,6 +770,9 @@ export class CoachEngine {
     if (info.status) hud.status = info.status;
     if (info.distance != null) hud.distance = info.distance;
     if (hit) {
+      if (!hud.inCombo && info.lastHitScaling === '100%' && (comboHits ?? 1) === 1) {
+        this.checkStarterDamage(delta);
+      }
       this.hudStart ??= now;
       hud.inCombo = true;
       hud.lastHitVerifiedAt = now;
