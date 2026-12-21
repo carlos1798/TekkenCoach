@@ -176,12 +176,24 @@ export function MatchupView({ player, characters, opponentId, onOpponent, onPick
       <section className="mu-top">
         <div className="mu-vs">
           <button onClick={onPickPlayer} disabled={creating}>
-            <img src={player.portraitUrl} alt="" />
+            <img
+              src={`/banners/${player.id}.webp`}
+              onError={(e) => {
+                if (player.portraitUrl) e.currentTarget.src = player.portraitUrl;
+              }}
+              alt=""
+            />
             <span><small>Tu luchador <ChevronDown size={15} /></small>{player.name}</span>
           </button>
           <em>VS</em>
           <button onClick={() => setShowAll(!showAll)} aria-expanded={showAll} disabled={creating}>
-            <img src={opponent?.portraitUrl} alt="" />
+            <img
+              src={`/banners/${opponent?.id ?? opponentId}.webp`}
+              onError={(e) => {
+                if (opponent?.portraitUrl) e.currentTarget.src = opponent.portraitUrl;
+              }}
+              alt=""
+            />
             <span><small>Rival <ChevronDown size={15} /></small>{opponent?.name ?? opponentId}</span>
           </button>
         </div>
@@ -197,7 +209,13 @@ export function MatchupView({ player, characters, opponentId, onOpponent, onPick
             {choices.map(c => (
               <button key={c.id} disabled={creating} aria-label={c.name} title={c.name} aria-pressed={c.id === opponentId}
                 onClick={() => { onOpponent(c.id); setQuery(''); setShowAll(false); }}>
-                <img src={c.portraitUrl} alt="" />{c.id.replaceAll('-', ' ')}
+                <img
+                  src={`/banners/${c.id}.webp`}
+                  onError={(e) => {
+                    if (c.portraitUrl) e.currentTarget.src = c.portraitUrl;
+                  }}
+                  alt=""
+                />{c.id.replaceAll('-', ' ')}
               </button>
             ))}
           </div>
