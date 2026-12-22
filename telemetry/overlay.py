@@ -551,7 +551,8 @@ class Overlay:
         style = cfg["buttonStyle"]
         u = max(0.6, rect["height"] / 1080) * SCALES[cfg["scale"]]
         pad = 10 * u
-        inner = min(480 * u, rect["width"] * 0.94) - pad * 2
+        max_w = rect["width"] * (0.76 if cfg["position"].endswith("center") else 0.56)
+        inner = min(1150 * u, max_w) - pad * 2
         c = self.canvas
         c.delete("all")
         if len(self.glyphs.cache) > 300:
