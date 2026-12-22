@@ -1,24 +1,16 @@
 @import '@chatscope/chat-ui-kit-styles/dist/default/styles.css' layer(chatscope);
 
-/* Keep the toggle reachable while scrolling. The second row on small screens is the mode bar. */
-.app-shell { --topbar-height: 73px; }
-.app-shell .topbar { position: sticky; top: 0; z-index: 51; height: var(--topbar-height); }
-.topbar .header-inner { width: min(96%, 1840px); height: 100%; }
-.topbar nav button { white-space: nowrap; font-size: clamp(15px, 1.15vw, 17px); padding-inline: 9px; gap: 7px; }
-.topbar-tools, .coach-toggle, .coach-status, .coach-actions, .coach-dock button {
+.coach-toggle, .coach-status, .coach-actions, .coach-dock button {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.topbar-tools { flex: none; }
 .coach-toggle {
   position: relative;
-  height: 42px;
+  height: 38px;
   padding: 0 12px;
   color: #effbff;
-  font: 700 17px/1 var(--hud);
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  font: 700 16px/1 var(--hud);
   background: linear-gradient(110deg, #00d4ff16, #00d4ff04), #10151e;
   border: 1px solid #00d4ff65;
   clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
@@ -55,32 +47,7 @@
 @keyframes coach-pulse {
   50% { box-shadow: 0 0 4px currentColor, 0 0 0 5px color-mix(in srgb, currentColor 17%, transparent); }
 }
-@media (max-width: 1820px) {
-  .topbar nav .long { display: none; }
-  .topbar nav .short { display: inline; }
-}
-@media (max-width: 1250px) {
-  .topbar nav button { padding-inline: 7px; gap: 5px; }
-  .topbar nav button svg { display: none; }
-}
-@media (max-width: 1050px) {
-  .topbar .style-switch select { width: 57px; height: 40px; padding: 0; color: transparent; }
-  .topbar .style-switch option { color: white; }
-  .topbar .style-switch svg:last-child { right: 6px; }
-}
-@media (max-width: 930px) {
-  .app-shell { --topbar-height: 101px; }
-  .topbar .header-inner { flex-wrap: wrap; gap: 0; padding-top: 10px; }
-  .topbar nav { order: 3; width: 100%; height: 48px; overflow-x: auto; }
-  .topbar nav button { flex: 1 0 auto; }
-}
 @media (max-width: 420px) {
-  .topbar .brand img { display: none; }
-  .topbar .brand { font-size: 20px; }
-  .topbar-tools { gap: 5px; }
-  .topbar .style-switch select { width: 38px; }
-  .topbar .style-switch svg:first-child { left: 9px; }
-  .topbar .style-switch svg:last-child { display: none; }
   .coach-toggle { padding-inline: 7px; gap: 5px; font-size: 15px; }
 }
 

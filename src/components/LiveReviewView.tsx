@@ -70,12 +70,12 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
 
   return (
     <div className="stack review">
-      <div className="controls replay-modes" role="group" aria-label="Modo de revisión">
-        <button className="btn" aria-pressed={replayMode} onClick={() => setReplayMode(true)}>
-          <Film size={16} /> Analizador de Replays
+      <div className="segmented" role="group" aria-label="Modo de revisión">
+        <button aria-pressed={replayMode} onClick={() => setReplayMode(true)}>
+          <Film size={16} /> Analizar replay
         </button>
-        <button className="btn" aria-pressed={!replayMode} onClick={() => setReplayMode(false)}>
-          <Camera size={16} /> Captura &amp; Revisión IA
+        <button aria-pressed={!replayMode} onClick={() => setReplayMode(false)}>
+          <Camera size={16} /> Captura y revisión IA
         </button>
       </div>
       <div hidden={!replayMode}>
@@ -90,32 +90,26 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
       </div>
       {!replayMode && <>
       {/* Live Screen / Replay Capture Coach */}
-      <div className="card">
-        <div className="card-header">
-          <div className="card-title">
-            <Camera size={16} color="#38bdf8" />
-            Live screen & replay
+      <div className="card stage">
+        <header className="stage-head">
+          <div>
+            <h2>Captura en vivo</h2>
+            <p>Practice Mode o My Replays, con Frame Data y Command History visibles</p>
           </div>
-          <span className="pill fair">
-            <ShieldCheck size={13} /> Fair play · Screen capture only
-          </span>
-        </div>
-
-        <p>
-          In <strong>Practice Mode</strong> or <strong>My Replays &amp; Tips</strong>, enable Frame Data and Command History.
-          Capture a frame or upload a screenshot for Codex to review alongside your inputs and {character.name}’s frame data.
-        </p>
+          <span className="tag" data-kind="beginner"><ShieldCheck size={13} /> Fair play</span>
+        </header>
+        <p>Luna revisa un fotograma junto a tus inputs y el frame data de {character.name}.</p>
 
         <div className="controls">
           <button
-            className="btn btn-codex"
+            className="btn primary"
             disabled={codexLoading || !codexStatus?.loggedIn}
             onClick={onCaptureAndReview}
           >
             {codexLoading ? <Loader2 size={15} className="spin" /> : <Camera size={15} />}
             {telemetry.window.detected
-              ? 'Review Tekken 8 window'
-              : 'Review full screen'}
+              ? 'Revisar ventana de Tekken 8'
+              : 'Revisar pantalla completa'}
           </button>
 
           <button
@@ -124,7 +118,7 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
             onClick={() => fileInputRef.current?.click()}
           >
             <Upload size={15} />
-            Upload screenshot
+            Subir captura
           </button>
           <input
             ref={fileInputRef}
@@ -140,23 +134,22 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
             onClick={onSessionReview}
           >
             <Sparkles size={15} />
-            Review inputs only
+            Revisar solo inputs
           </button>
         </div>
 
         {!codexStatus?.loggedIn && (
-          <div className="diagnostic-box missed" style={{ marginTop: 12 }}>
-            Codex CLI is not signed in yet. Run <code className="mono">codex login</code> in your
-            terminal with your ChatGPT subscription and refresh.
+          <div className="diagnostic-box missed">
+            Codex CLI no ha iniciado sesión. Ejecuta <code>codex login</code> en tu terminal y recarga la página.
           </div>
         )}
 
         {latestScreenshotUrl && (
-          <div style={{ marginTop: 14 }}>
-            <div className="info-label">Latest Analyzed Frame</div>
+          <div>
+            <h3>Último fotograma analizado</h3>
             <img
               src={latestScreenshotUrl}
-              alt="Captured Tekken 8 screen"
+              alt="Captura de Tekken 8"
               className="snapshot-img"
             />
           </div>

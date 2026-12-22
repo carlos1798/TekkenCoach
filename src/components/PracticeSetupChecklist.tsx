@@ -117,7 +117,7 @@ export function PracticeSetupChecklist({
       <div className="practice-pro-launch">
         <button
           type="button"
-          className="btn preset-btn"
+          className="btn small"
           disabled={!hudSynced || busy || launching}
           onClick={launchPunishment}
         >

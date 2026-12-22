@@ -1,25 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  CheckCircle2,
-  ChevronRight,
-  Flame,
-  Loader2,
-  Monitor,
-  Play,
-  RotateCcw,
-  Search,
-  Sparkles,
-  Swords,
-  Target,
-  Trophy,
-  Wand2,
-  Zap,
+  CheckCircle2, ChevronDown, ChevronRight, Crosshair, Flame, Loader2, Monitor, RotateCcw, Search,
+  Sparkles, Timer, Trophy, Zap,
 } from 'lucide-react';
 import type {
   ActiveSessionState,
   CharacterGuide,
   ComboRoute,
-  LiveComment,
   LiveGameHudState,
 } from '../../shared/types';
 import {
@@ -34,8 +21,10 @@ import {
   saveComboAnalytics,
   type ComboStatsSummary,
 } from '../lib/comboAnalytics';
-import { CompactHudOverlay } from './CompactHudOverlay';
+import { CATEGORY_LABELS, ComboBreakdown } from './ComboBreakdown';
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import { PracticeSetup } from './PracticeSetup';
+import { Disclosure, RepLine, ScenarioTabs } from './ui';
 import './dojo-pro.css';
 
 type DojoCategoryFilter = 'all' | 'beginner' | 'optimal' | 'wall' | 'mini';
@@ -51,11 +40,16 @@ interface ComboDojoViewProps {
   onSelectScenario: (scenarioIndex: number) => void;
   onResetScenario: () => void;
   onAskCodexCombo: (question: string) => void;
-  onToggleCompactMode?: () => void;
-  compactMode?: boolean;
-  latestComment?: LiveComment | null;
+  onToggleCompactMode: () => void;
+  compactMode: boolean;
   onConsistencySummaryChange?: (summary: ComboStatsSummary) => void;
 }
+
+const STATUS_LABELS: Record<string, string> = {
+  step_complete: '¡Fase completada!',
+  rep_complete: '¡Rep limpia verificada!',
+  in_progress: 'Ejecutando…',
+};
 
 const PB_STORAGE_KEY = 'tekkencoach.comboBestDmg.v1';
 
@@ -79,7 +73,7 @@ function ConsistencyCard({ summary, onReset }: { summary: ComboStatsSummary; onR
           <div style={{ width: consistencyPct + '%' }} />
         </div>
         {rankedReady ? (
-          <span className="dojo-ready"><CheckCircle2 size={14} /> LISTO PARA RANKED (≥{RANKED_READY_MIN_PCT}%)</span>
+          <span className="dojo-ready"><CheckCircle2 size={14} /> Listo para ranked (≥{RANKED_READY_MIN_PCT}%)</span>
         ) : (
           <span className="dojo-goal">
             {remaining > 0
@@ -95,7 +89,7 @@ function ConsistencyCard({ summary, onReset }: { summary: ComboStatsSummary; onR
       <div>
         <div className="dojo-history-title">
           Últimos {COMBO_RUN_LIMIT} intentos
-          <button className="btn quiet" onClick={onReset} disabled={!attempts} aria-label="Reiniciar estadísticas de este combo">
+          <button className="btn quiet small" onClick={onReset} disabled={!attempts} aria-label="Reiniciar estadísticas de este combo">
             <RotateCcw size={14} /> Reiniciar
           </button>
         </div>
@@ -131,23 +125,20 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   onAskCodexCombo,
   onToggleCompactMode,
   compactMode,
-  latestComment,
   onConsistencySummaryChange,
 }) => {
   const [category, setCategory] = useState<DojoCategoryFilter>('all');
   const [query, setQuery] = useState('');
-  const [autoSettingUp, setAutoSettingUp] = useState(false);
-  const [setupStatus, setSetupStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [picking, setPicking] = useState(false);
   const [bestMap, setBestMap] = useState<Record<string, { dmg: number; hits: number }>>(readBestMap);
   const [analytics, setAnalytics] = useState(loadComboAnalytics);
-  const [localCompact, setLocalCompact] = useState(false);
   const cursor = useRef<ReturnType<typeof observeCombo>['cursor'] | null>(null);
 
   // Reset filters when switching fighter
   useEffect(() => {
     setCategory('all');
     setQuery('');
-    setSetupStatus(null);
+    setPicking(false);
   }, [character.id]);
 
   // Determine active combo (prefer explicit dojo selection, else match active combo-class session, else first combo)
@@ -239,70 +230,6 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
     }
   }, [bestMap]);
 
-  const readMenuKeys = (): Record<string, string> => {
-    try {
-      const saved = localStorage.getItem('tekkencoach.menuKeys');
-      if (saved) return JSON.parse(saved) as Record<string, string>;
-    } catch {
-      // ignore
-    }
-    return {
-      menu: 'KeyB',
-      confirm: 'KeyJ',
-      back: 'KeyK',
-      restartMod: 'KeyV',
-      up: 'KeyW',
-      down: 'KeyS',
-      left: 'KeyA',
-      right: 'KeyD',
-    };
-  };
-
-  const handlePrepareTekken = async () => {
-    if (!activeScenario) return;
-    setAutoSettingUp(true);
-    setSetupStatus(null);
-    try {
-      const res = await fetch('/api/practice/auto-setup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          scenario: activeScenario.dummySetup,
-          menuKeys: readMenuKeys(),
-        }),
-      });
-      const data = await res.json();
-      if (!data.ok) {
-        setSetupStatus({ ok: false, text: data.error || 'No se pudo configurar Practice Mode.' });
-      } else {
-        const summary = Array.isArray(data.steps) ? data.steps.join(' · ') : '¡Tekken 8 configurado y reiniciado!';
-        setSetupStatus({ ok: true, text: summary });
-      }
-    } catch (err) {
-      setSetupStatus({ ok: false, text: (err as Error).message });
-    } finally {
-      setAutoSettingUp(false);
-    }
-  };
-
-  const handleRestartTekken = async () => {
-    setSetupStatus(null);
-    try {
-      const res = await fetch('/api/practice/restart', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ menuKeys: readMenuKeys() }),
-      });
-      const data = await res.json();
-      setSetupStatus({
-        ok: Boolean(data.ok),
-        text: data.ok ? 'Practice Mode reiniciado (V+J).' : data.error || 'Error al reiniciar.',
-      });
-    } catch (err) {
-      setSetupStatus({ ok: false, text: (err as Error).message });
-    }
-  };
-
   const personalBest = comboKey ? bestMap[comboKey] : undefined;
   const latest = verification?.targetId === activeScenario?.id ? verification : undefined;
   const adviceQuestion = latest?.outcome === 'dropped'
@@ -312,384 +239,143 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
       : latest?.outcome === 'landed'
         ? '¿Qué ritmo seguí en mi último acierto y cómo puedo repetirlo de forma consistente?'
         : 'Elige un enlace de esta fase para practicar. ¿Qué pulso y cómo sé en el contador si lo he conectado?';
-  const repPct =
-    drill && drill.targetReps > 0
-      ? Math.min(100, Math.round((drill.completedReps / drill.targetReps) * 100))
-      : 0;
-
   return (
     <div className="stack dojo-root">
-      {localCompact && activeCombo && (
-        <CompactHudOverlay
-          character={character}
-          activeTitle={activeScenario?.title ?? activeCombo.name}
-          activeNotation={activeScenario?.notation ?? activeCombo.fullNotation}
-          matchedCount={drill?.matchedCount ?? 0}
-          completedReps={drill?.completedReps ?? 0}
-          targetReps={drill?.targetReps ?? 0}
-          drillStatus={drill?.status ?? 'idle'}
-          liveHud={liveHud}
-          latestComment={latestComment ?? null}
-          consistencySummary={summary}
-          dummySetup={activeScenario?.dummySetup}
-          onReset={onResetScenario}
-          onNext={activeIdx < scenarios.length - 1 ? () => onSelectScenario(activeIdx + 1) : undefined}
-          onPrepareTekken={activeScenario && !autoSettingUp ? handlePrepareTekken : undefined}
-          onRestartTekken={handleRestartTekken}
-          onExitCompact={() => setLocalCompact(false)}
-        />
-      )}
-      {/* 1. Combo Selector Strip — Pick ANY real community combo */}
-      <section className="card dojo-picker-card">
-        <div className="card-header">
+      {/* The active combo is the screen. Choosing another one is a toggle away. */}
+      <section className="card stage dojo-stage">
+        <header className="stage-head">
           <div>
-            <div className="eyebrow" style={{ color: '#43eabd' }}>
-              <Target size={13} /> Combo Dojo · Entrenamiento Enfocado ({character.name})
-            </div>
-            <h2 style={{ margin: '4px 0 0' }}>
-              <Flame size={21} /> Elige un combo y aprende paso a paso
-            </h2>
+            <h2>{activeCombo?.name ?? 'Combo Dojo'}</h2>
+            {activeCombo && (
+              <p>
+                <span className="tag" data-kind={activeCombo.category}>{CATEGORY_LABELS[activeCombo.category ?? 'optimal']}</span>
+                {activeCombo.source ?? 'Comunidad'} · {activeCombo.wallCarry} wall carry
+              </p>
+            )}
           </div>
-          <button
-            className="btn dojo-compact-toggle"
-            aria-pressed={onToggleCompactMode ? Boolean(compactMode) : localCompact}
-            disabled={!activeCombo}
-            onClick={onToggleCompactMode ?? (() => setLocalCompact(true))}
-          >
-            <Monitor size={18} /> Modo Compacto (2º Monitor)
-          </button>
-          <div className="movelist-search">
-            <Search size={15} />
-            <input
-              className="text-input"
-              placeholder="Buscar starter o combo (ej: df+2, b+3, wall)…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </div>
-        </div>
-
-        <div className="preset-row" style={{ marginTop: 0, marginBottom: 12 }}>
-          {(
-            [
-              ['all', `Todos (${character.combos.length})`],
-              ['beginner', `Beginner (${character.combos.filter((c) => c.category === 'beginner').length})`],
-              ['optimal', `Optimal BnB (${character.combos.filter((c) => c.category === 'optimal').length})`],
-              ['wall', `Wall (${character.combos.filter((c) => c.category === 'wall').length})`],
-              ['mini', `Mini-Combos (${character.combos.filter((c) => c.category === 'mini').length})`],
-            ] as Array<[DojoCategoryFilter, string]>
-          ).map(([cat, label]) => (
-            <button
-              key={cat}
-              className="btn preset-btn"
-              aria-pressed={category === cat}
-              onClick={() => setCategory(cat)}
-            >
-              {label}
+          <div className="controls">
+            <button className="btn" aria-expanded={picking} onClick={() => setPicking(v => !v)}>
+              <Flame size={15} /> Cambiar combo ({character.combos.length}) <ChevronDown size={15} className="chevron" />
             </button>
-          ))}
-        </div>
+            <button className="btn" aria-pressed={compactMode} disabled={!activeCombo} onClick={onToggleCompactMode}
+              title="Vista grande para un segundo monitor">
+              <Monitor size={15} /> Modo compacto
+            </button>
+            <button className="btn ai" disabled={codexLoading || !activeScenario}
+              onClick={() => onAskCodexCombo(`${character.name} · ${activeScenario?.notation}. ${adviceQuestion}`)}>
+              <Sparkles size={15} /> {codexLoading ? 'Analizando…' : 'Consejo Luna'}
+            </button>
+          </div>
+        </header>
 
-        <div className="dojo-combo-grid">
-          {filteredCombos.map((c) => {
-            const key = `${character.id}:${c.id}`;
-            const pb = bestMap[key];
-            const stats = computeComboSummary(analytics[key] ?? []);
-            const isSelected = activeCombo?.id === c.id;
-            return (
-              <button
-                key={c.id}
-                className={`dojo-combo-tile ${isSelected ? 'active' : ''}`}
-                aria-pressed={isSelected}
-                onClick={() => {
-                  setSetupStatus(null);
-                  onSelectDojoCombo(c.id);
-                }}
-              >
-                <div className="dojo-tile-top">
-                  <span className={`dojo-cat-pill cat-${c.category ?? 'optimal'}`}>
-                    {(c.category ?? c.difficulty).toUpperCase()}
-                  </span>
-                  {pb ? (
-                    <span className="dojo-pb-pill">
-                      <Trophy size={11} /> {pb.dmg} DMG
+        {picking && (
+          <div className="dojo-picker">
+            <div className="toolbar">
+              <div className="controls">
+                {(['all', 'beginner', 'optimal', 'wall', 'mini'] as const).map((cat) => (
+                  <button key={cat} className="btn small" aria-pressed={category === cat} onClick={() => setCategory(cat)}>
+                    {cat === 'all' ? 'Todos' : CATEGORY_LABELS[cat]}
+                    <span className="count">{cat === 'all' ? character.combos.length : character.combos.filter(c => c.category === cat).length}</span>
+                  </button>
+                ))}
+              </div>
+              <label className="field">
+                <Search size={15} />
+                <input type="search" aria-label="Buscar combo" placeholder="Starter o combo (df+2, wall…)" autoFocus
+                  value={query} onChange={(e) => setQuery(e.target.value)} />
+              </label>
+            </div>
+            <div className="dojo-combo-grid">
+              {filteredCombos.map((c) => {
+                const key = `verified:${character.id}:${c.id}:${c.id}-step-full`;
+                const pb = bestMap[key];
+                const stats = computeComboSummary(analytics[key] ?? []);
+                return (
+                  <button key={c.id} className="tile" aria-pressed={activeCombo?.id === c.id}
+                    onClick={() => {
+                      setPicking(false);
+                      if (c.id !== activeCombo?.id) onSelectDojoCombo(c.id);
+                    }}>
+                    <span className="tile-top">
+                      <span className="tag" data-kind={c.category}>{CATEGORY_LABELS[c.category ?? 'optimal']}</span>
+                      {pb ? <span className="gold"><Trophy size={12} /> {pb.dmg} DMG</span> : <span>{c.wallCarry} carry</span>}
                     </span>
-                  ) : (
-                    <span className="dojo-carry-pill">{c.wallCarry} Carry</span>
-                  )}
-                </div>
-                <div className="dojo-tile-name">{c.name}</div>
-                <div className="dojo-tile-starter">
-                  <MoveNotation notation={c.starter} />
-                </div>
-                <div className="dojo-tile-rate">
-                  <span>Consistencia <b>{stats.consistencyPct}%</b></span>
-                  {stats.rankedReady && <span className="dojo-ready">RANKED READY</span>}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 2. Active Combo Dojo Workspace (Auto-Prep + 3-Phase Stepper + Live Rep Stage) */}
-      {activeCombo && (
-        <>
-          <section className="card dojo-prep-bar">
-            <div className="dojo-prep-info">
-              <div className="eyebrow" style={{ color: '#fbbf24' }}>
-                <Zap size={13} /> Preparación Automática en Tekken 8 · {activeCombo.source ?? 'Comunidad'}
-              </div>
-              <h3 className="dojo-active-title">{activeCombo.name}</h3>
-              {activeScenario && (
-                <div className="dojo-setup-pills">
-                  <span className="dojo-pill">
-                    Dummy: <b>{activeScenario.dummySetup.action}</b>
-                  </span>
-                  <span className="dojo-pill">
-                    Guardia: <b>{activeScenario.dummySetup.guard}</b>
-                  </span>
-                  <span
-                    className={`dojo-pill ${
-                      /wall/i.test(activeScenario.dummySetup.position) ? 'accent-wall' : ''
-                    }`}
-                  >
-                    Posición: <b>{activeScenario.dummySetup.position}</b>
-                  </span>
-                  {activeScenario.dummySetup.counterHit && (
-                    <span className="dojo-pill accent-ch">
-                      Counter Hit: <b>ON</b>
-                    </span>
-                  )}
-                </div>
-              )}
+                    <strong>{c.name}</strong>
+                    <MoveNotation notation={c.starter} size="sm" />
+                    {stats.attempts > 0 && (
+                      <span className="tile-top">
+                        <span>Consistencia {stats.consistencyPct}%</span>
+                        {stats.rankedReady && <span className="dojo-ready">Ranked ready</span>}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+              {!filteredCombos.length && <p>Ningún combo coincide con la búsqueda.</p>}
             </div>
+          </div>
+        )}
 
-            <div className="dojo-prep-actions">
-              <button
-                className="btn btn-primary dojo-prep-cta"
-                disabled={autoSettingUp || !liveHud.synced || !activeScenario}
-                onClick={handlePrepareTekken}
-                title={
-                  liveHud.synced
-                    ? 'Abre Practice Settings & Restart Settings automáticamente y deja el dummy listo para este combo'
-                    : 'Entra en Tekken 8 Practice Mode con Attack Info visible (HUD LIVE en verde)'
-                }
-              >
-                {autoSettingUp ? <Loader2 size={16} className="spin" /> : <Wand2 size={16} />}
-                {autoSettingUp ? 'Preparando Tekken 8…' : 'Preparar Todo en Tekken 8'}
-              </button>
-              <button
-                className="btn"
-                disabled={!liveHud.synced}
-                onClick={handleRestartTekken}
-              >
-                <RotateCcw size={15} /> Restart (V+J)
-              </button>
+        {activeScenario && drill ? (
+          <>
+            <ScenarioTabs scenarios={scenarios} active={activeIdx} completed={completedIds} onSelect={onSelectScenario} />
+            <div className="command-deck" data-status={drill.status}>
+              <span className="deck-label"><Crosshair size={14} /> {STATUS_LABELS[drill.status] ?? 'En vivo · Pulsa en Tekken 8'}</span>
+              <span className="deck-stat" data-live={liveHud.inCombo || undefined}>
+                {liveHud.inCombo
+                  ? <><Zap size={14} /> {liveHud.activeComboHits} hits · {liveHud.activeComboDamage} DMG</>
+                  : personalBest && <><Trophy size={14} /> Récord {personalBest.dmg} DMG · {personalBest.hits} hits</>}
+              </span>
+              <MoveNotation notation={activeScenario.notation} size="lg"
+                matchedCount={drill.matchedCount} liveSegmentIndex={liveHud.liveSegmentIndex} />
+              <code>{activeScenario.notation}</code>
             </div>
-
-            <div className="dojo-hud-strip">
-              <div className="dojo-hud-stat">
-                <small>{liveHud.inCombo ? 'COMBO EN CURSO' : 'ÚLTIMO INTENTO EN TEKKEN 8'}</small>
-                <b style={{ color: liveHud.inCombo ? '#43eabd' : '#f8fafc' }}>
-                  {liveHud.inCombo
-                    ? `${liveHud.activeComboHits} HITS · ${liveHud.activeComboDamage} DMG`
-                    : liveHud.lastComboDamage > 0
-                      ? `${liveHud.lastComboHits} HITS · ${liveHud.lastComboDamage} DMG`
-                      : liveHud.synced
-                        ? 'Listo — lanza el starter'
-                        : 'Esperando HUD Tekken 8'}
-                </b>
-              </div>
-              <div className="dojo-hud-stat">
-                <small>TU RÉCORD EN ESTA FASE</small>
-                <b style={{ color: '#fbbf24' }}>
-                  {personalBest ? `${personalBest.dmg} DMG (${personalBest.hits} hits)` : 'Sin récord aún'}
-                </b>
-              </div>
-              <div className="dojo-hud-stat">
-                <small>MAX COMBO SESIÓN</small>
-                <b>{liveHud.maxComboDamage != null ? `${liveHud.maxComboDamage} DMG` : '—'}</b>
+            <div className="rep-row">
+              <RepLine done={drill.completedReps} target={drill.targetReps} />
+              <div className="controls">
+                <button className="btn quiet" onClick={onResetScenario}><RotateCcw size={14} /> Reiniciar</button>
+                {activeIdx < scenarios.length - 1 && (
+                  <button className="btn primary" onClick={() => onSelectScenario(activeIdx + 1)}>
+                    Siguiente fase <ChevronRight size={16} />
+                  </button>
+                )}
               </div>
             </div>
-
-            {setupStatus && (
-              <div className={`diagnostic-box ${setupStatus.ok ? 'success' : 'missed'}`} style={{ marginTop: 10 }}>
-                <span>{setupStatus.text}</span>
+            {drill.lastDiagnostic && (
+              <div role="status" className={`diagnostic-box ${drill.status === 'missed' ? 'missed' : 'success'}`}>
+                <RichCoachText text={drill.lastDiagnostic} />
               </div>
             )}
-          </section>
+            <PracticeSetup scenario={activeScenario} hudSynced={liveHud.synced} />
+            <div className="info-grid">
+              <div>
+                <h3><Crosshair size={16} /> Objetivo</h3>
+                <p><RichCoachText text={activeScenario.objective} /></p>
+              </div>
+              <div>
+                <h3><Timer size={16} /> Tip de ritmo</h3>
+                <p><RichCoachText text={activeScenario.coachTip} /></p>
+              </div>
+            </div>
+          </>
+        ) : (
+          <p className="loading">{activeCombo
+            ? <><Loader2 size={18} className="spin" /> Preparando las fases de {activeCombo.name}…</>
+            : 'Este luchador aún no tiene combos en la guía.'}</p>
+        )}
+      </section>
 
+      {activeCombo && (
+        <>
           <ConsistencyCard
             summary={summary}
             onReset={() => {
               if (comboKey) setAnalytics(prev => clearComboAnalyticsForKey(prev, comboKey));
             }}
           />
-
-          {/* 3. Progressive 3-Phase Learning Stepper + Center Stage Drill */}
-          <section className="card dojo-stage-card">
-            <div className="card-header">
-              <div className="card-title">
-                <Swords size={18} color="#f43f5e" />
-                Progresión Paso a Paso ({scenarios.filter((s) => completedIds.has(s.id)).length}/{scenarios.length || 3} fases dominadas)
-              </div>
-              <div className="controls">
-                <button className="btn quiet" onClick={onResetScenario}>
-                  <RotateCcw size={14} /> Reiniciar fase
-                </button>
-                {activeIdx < scenarios.length - 1 && (
-                  <button className="btn" onClick={() => onSelectScenario(activeIdx + 1)}>
-                    Siguiente fase <ChevronRight size={15} />
-                  </button>
-                )}
-                <button
-                  className="btn btn-codex"
-                  disabled={codexLoading || !activeScenario}
-                  onClick={() =>
-                    onAskCodexCombo(
-                      `${character.name} · ${activeScenario?.notation}. ${adviceQuestion}`
-                    )
-                  }
-                >
-                  <Sparkles size={15} />
-                  {codexLoading ? 'Analizando…' : 'Consejo Luna AI'}
-                </button>
-              </div>
-            </div>
-
-            {/* Phase Selector Tabs */}
-            <div className="dojo-phases">
-              {scenarios.map((sc, idx) => {
-                const isDone = completedIds.has(sc.id);
-                const isActive = idx === activeIdx;
-                return (
-                  <button
-                    key={sc.id}
-                    className={`dojo-phase-btn ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}`}
-                    aria-pressed={isActive}
-                    onClick={() => onSelectScenario(idx)}
-                  >
-                    <div className="dojo-phase-head">
-                      <span className="dojo-phase-num">
-                        {isDone ? <CheckCircle2 size={15} color="#43eabd" /> : <Play size={13} />}
-                        FASE {idx + 1}
-                      </span>
-                      <span className="dojo-phase-reps">×{sc.targetReps} reps</span>
-                    </div>
-                    <div className="dojo-phase-title">{sc.title}</div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Giant Center-Stage Notation & Live Rep Meter */}
-            {activeScenario && drill ? (
-              <div className="dojo-center-stage">
-                <div className="dojo-stage-top">
-                  <div>
-                    <div className="eyebrow">
-                      {drill.status === 'step_complete'
-                        ? '¡FASE COMPLETADA!'
-                        : drill.status === 'rep_complete'
-                          ? '¡REP LIMPIA VERIFICADA!'
-                          : drill.status === 'in_progress'
-                            ? 'EJECUTANDO…'
-                            : 'EN VIVO · PULSA EN TEKKEN 8'}
-                    </div>
-                    <h3 style={{ margin: '4px 0 6px', fontSize: 19 }}>{activeScenario.title}</h3>
-                    <p style={{ margin: 0, fontSize: 13.5, color: '#cbd5e1' }}>
-                      <RichCoachText text={activeScenario.objective} />
-                    </p>
-                  </div>
-
-                  <div className="dojo-rep-box">
-                    <div className="dojo-rep-num">
-                      <span>{drill.completedReps}</span>
-                      <small>/ {drill.targetReps}</small>
-                    </div>
-                    <div className="dojo-rep-bar">
-                      <div className="dojo-rep-fill" style={{ width: `${repPct}%` }} />
-                    </div>
-                    <small style={{ color: '#94a3b8' }}>Repeticiones limpias</small>
-                  </div>
-                </div>
-
-                <div className="dojo-notation-hero">
-                  <MoveNotation
-                    notation={activeScenario.notation}
-                    size="lg"
-                    matchedCount={drill.matchedCount}
-                    liveSegmentIndex={liveHud.liveSegmentIndex}
-                  />
-                </div>
-
-                <div className="dojo-tip-line">
-                  <strong>Tip de ritmo:</strong> <RichCoachText text={activeScenario.coachTip} />
-                </div>
-
-                {drill.lastDiagnostic && (
-                  <div
-                    className={`diagnostic-box ${
-                      drill.status === 'missed' ? 'missed' : 'success'
-                    }`}
-                  >
-                    <span>
-                      <RichCoachText text={drill.lastDiagnostic} />
-                    </span>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="dojo-loading">
-                <Loader2 size={18} className="spin" /> Preparando fases progresivas para {activeCombo.name}…
-              </div>
-            )}
-          </section>
-
-          {/* 4. Full Combo Segment-by-Segment Breakdown & Common Drops */}
-          <section className="card">
-            <div className="card-header">
-              <div className="card-title">
-                <Flame size={17} color="#f97316" />
-                Desglose Completo de la Ruta ({activeCombo.segments.length} segmentos)
-              </div>
-              <span className="eyebrow">{activeCombo.wallCarry} wall carry</span>
-            </div>
-
-            <div className="route" style={{ marginBottom: 14 }}>
-              <div className="eyebrow">
-                Ruta completa · {activeCombo.damageNote ?? 'Daño real verificado en HUD de Tekken 8'}
-              </div>
-              <MoveNotation notation={activeCombo.fullNotation} />
-              <p><RichCoachText text={activeCombo.whyUseIt} /></p>
-            </div>
-
-            <div className="combo-segments">
-              {activeCombo.segments.map((seg, idx) => (
-                <div key={idx} className={`segment dojo-seg role-${seg.role} ${segmentState(idx)}`}>
-                  <h3>
-                    {idx + 1} / {seg.label}
-                  </h3>
-                  <MoveNotation notation={seg.notation} />
-                  <p><RichCoachText text={seg.tip} /></p>
-                </div>
-              ))}
-            </div>
-
-            {activeCombo.commonMistakes.length > 0 && (
-              <div style={{ marginTop: 14 }}>
-                <div className="info-label">Errores frecuentes al aprender este combo</div>
-                <ul style={{ margin: '6px 0 0', paddingLeft: 18, color: '#cbd5e1', fontSize: 13 }}>
-                  {activeCombo.commonMistakes.map((m, i) => (
-                    <li key={i} style={{ marginBottom: 4 }}>
-                      <RichCoachText text={m} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </section>
+          <Disclosure icon={<Flame size={18} />} title="Desglose de la ruta" count={activeCombo.segments.length}>
+            <ComboBreakdown combo={activeCombo} segmentClass={segmentState} />
+          </Disclosure>
         </>
       )}
     </div>

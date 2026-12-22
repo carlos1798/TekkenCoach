@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Bot, ChevronDown, Footprints, Grid3x3, Search, ShieldAlert, Swords, Zap } from 'lucide-react';
+import { ArrowRight, ChevronDown, Footprints, Grid3x3, Sparkles, Zap } from 'lucide-react';
 import type {
   ActiveSessionState, CharacterGuide, CoachingSessionPlan, MatchupCheck, MatchupReport,
 } from '../../shared/types';
+import { CharacterSelectModal } from './CharacterSelectModal';
+import { FighterArt, rosterName } from './FighterArt';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import './matchup.css';
 
@@ -17,7 +19,8 @@ interface Props {
 }
 
 const quickPicks = ['dragunov', 'jin', 'kazuya', 'king', 'victor', 'hwoarang', 'bryan', 'reina', 'clive', 'xiaoyu'];
-const filters = ['Todos', 'De pie (Standing)', 'Lows (Agachado)', 'Launch Punish (-15+)'];
+const filters = ['Todos', 'De pie', 'Agachado', 'Launch (−15)'];
+const CHECKS_SHOWN = 3;
 
 function PunishTable({ report }: { report: MatchupReport }) {
   const [filter, setFilter] = useState(0);
@@ -29,15 +32,14 @@ function PunishTable({ report }: { report: MatchupReport }) {
   return (
     <section className="card">
       <div className="card-header">
-        <h2><Swords />Tu tabla de castigos vs {report.opponentName}</h2>
+        <h2>Castigos contra {report.opponentName}</h2>
         <div className="controls">
           {filters.map((label, index) => (
-            <button key={label} className="btn" aria-pressed={filter === index}
+            <button key={label} className="btn small" aria-pressed={filter === index}
               onClick={() => { setFilter(index); setExpanded(false); }}>{label}</button>
           ))}
         </div>
       </div>
-      <p className="mu-note">Tras bloquear, usa el castigo de mayor daño que cabe por frames. Comprueba el alcance en práctica. A −15 o peor, revisa si llegas a lanzar.</p>
       {!rows.length && <p>No hay castigos verificados para este filtro.</p>}
       {rows.slice(0, expanded ? rows.length : 6).map(row => (
         <div className="mu-row" key={row.command}>
@@ -47,7 +49,7 @@ function PunishTable({ report }: { report: MatchupReport }) {
             <span>{row.hitLevel}</span>
             <strong className="mu-minus">{row.onBlockText}</strong>
           </div>
-          <div className="mu-response"><ArrowRight size={17} /> Tu castigo</div>
+          <div className="mu-response"><ArrowRight size={18} aria-label="Tu castigo" /></div>
           <div className="mu-move">
             <MoveNotation notation={row.punisher.notation} size="sm" />
             <code>{row.punisher.notation}</code>
@@ -57,8 +59,9 @@ function PunishTable({ report }: { report: MatchupReport }) {
         </div>
       ))}
       {rows.length > 6 && <button className="btn quiet mu-more" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-        {expanded ? 'Ver menos' : `Ver los ${rows.length} castigos`} <ChevronDown size={16} />
+        {expanded ? 'Ver menos' : `Ver los ${rows.length} castigos`} <ChevronDown size={16} className="chevron" />
       </button>}
+      <p className="source">Mayor daño que cabe por frames tras bloquear. Comprueba el alcance en práctica.</p>
     </section>
   );
 }
@@ -80,13 +83,24 @@ function Check({ check }: { check: MatchupCheck }) {
 function Defense({ report }: { report: MatchupReport }) {
   const highs = new Map(report.duckableHighs.map(h => [h.command, h]));
   const ws = report.duckableHighs[0];
+  const [showChecks, setShowChecks] = useState(false);
+  const checks = report.knowledgeChecks;
   return (
     <div className="mu-defense">
       <section className="card">
-        <h2><ShieldAlert />Knowledge Checks &amp; trampas reales de {report.opponentName}</h2>
+        <h2>Knowledge checks de {report.opponentName}</h2>
+        {checks.slice(0, showChecks ? checks.length : CHECKS_SHOWN).map(check => (
+          <article key={check.command}>
+            {highs.has(check.command) && <b className="tag" data-kind="mini">Alto esquivable</b>}
+            <Check check={check} />
+          </article>
+        ))}
+        {checks.length > CHECKS_SHOWN && <button className="btn quiet mu-more" aria-expanded={showChecks} onClick={() => setShowChecks(v => !v)}>
+          {showChecks ? 'Ver menos' : `Ver los ${checks.length} checks`} <ChevronDown size={16} className="chevron" />
+        </button>}
         {!!ws && (
-          <details className="mu-highs" open={!report.knowledgeChecks.length}>
-            <summary>Altos que puedes esquivar ({highs.size})</summary>
+          <details className="more" open={!checks.length}>
+            <summary>Altos que puedes esquivar ({highs.size}) <ChevronDown size={16} className="chevron" /></summary>
             <p>Agáchate al leer el alto. Comprueba si hay tiempo para responder y cuidado con las continuaciones mid.</p>
             {ws.punisher && <div className="mu-check">
               {ws.launcher ? 'Launcher WS' : 'Respuesta WS'} · i{ws.punisher.frames}
@@ -95,43 +109,33 @@ function Defense({ report }: { report: MatchupReport }) {
             <div className="mu-high-list">
               {report.duckableHighs.map(h => <div key={h.command}>
                 <MoveNotation notation={h.command} size="sm" />
-                <code>{h.command}</code> · {h.highHit ? `Alto en golpe ${h.highHit}` : 'Ver consejo'}
+                <code>{h.command}</code> {h.highHit ? `Alto en golpe ${h.highHit}` : 'Ver consejo'}
               </div>)}
             </div>
           </details>
         )}
-        {report.knowledgeChecks.map(check => (
-          <article key={check.command}>
-            {highs.has(check.command) && <b className="mu-flag">Alto esquivable</b>}
-            <Check check={check} />
-          </article>
-        ))}
-        {!report.knowledgeChecks.length && <p>Sin trampas documentadas en la guía de TekkenDocs.</p>}
+        {!checks.length && <p>Sin trampas documentadas en la guía de TekkenDocs.</p>}
       </section>
       <section className="card" id="mu-tips">
-        <h2><Footprints />Consejos defensivos de la comunidad</h2>
-        <p className="mu-source">{report.opponentSource}</p>
+        <h2>Consejos defensivos</h2>
         {report.defensiveTips.map((tip, index) => (
           <article key={index}><h3>{tip.title}</h3><p><RichCoachText text={tip.description} /></p></article>
         ))}
         {!report.defensiveTips.length && <p>TekkenDocs aún no incluye consejos defensivos para este rival.</p>}
+        <p className="source">{report.opponentSource}</p>
       </section>
     </div>
   );
 }
 
 export function MatchupView({ player, characters, opponentId, onOpponent, onPickPlayer, onSession, onAsk }: Props) {
-  const [query, setQuery] = useState('');
-  const [showAll, setShowAll] = useState(false);
+  const [picking, setPicking] = useState(false);
   const [data, setData] = useState<MatchupReport | null>(null);
   const [error, setError] = useState('');
   const [creating, setCreating] = useState(false);
   const opponent = characters.find(c => c.id === opponentId);
   const report = data?.opponentId === opponentId ? data : null;
-  const search = query.trim().toLowerCase();
-  const choices = showAll || search
-    ? characters.filter(c => `${c.name} ${c.id}`.toLowerCase().includes(search))
-    : characters.filter(c => quickPicks.includes(c.id)).sort((a, b) => quickPicks.indexOf(a.id) - quickPicks.indexOf(b.id));
+  const favorites = quickPicks.flatMap(id => characters.find(c => c.id === id) ?? []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -173,67 +177,46 @@ export function MatchupView({ player, characters, opponentId, onOpponent, onPick
 
   return (
     <div className="stack matchup">
-      <section className="mu-top">
+      <section className="card mu-top">
         <div className="mu-vs">
           <button onClick={onPickPlayer} disabled={creating}>
-            <img
-              src={`/banners/${player.id}.webp`}
-              onError={(e) => {
-                if (player.portraitUrl) e.currentTarget.src = player.portraitUrl;
-              }}
-              alt=""
-            />
+            <FighterArt fighter={player} />
             <span><small>Tu luchador <ChevronDown size={15} /></small>{player.name}</span>
           </button>
           <em>VS</em>
-          <button onClick={() => setShowAll(!showAll)} aria-expanded={showAll} disabled={creating}>
-            <img
-              src={`/banners/${opponent?.id ?? opponentId}.webp`}
-              onError={(e) => {
-                if (opponent?.portraitUrl) e.currentTarget.src = opponent.portraitUrl;
-              }}
-              alt=""
-            />
+          <button onClick={() => setPicking(true)} disabled={creating}>
+            <FighterArt fighter={opponent ?? { id: opponentId }} />
             <span><small>Rival <ChevronDown size={15} /></small>{opponent?.name ?? opponentId}</span>
           </button>
         </div>
-        <div className="mu-picker">
-          <div className="mu-search">
-            <Search size={17} />
-            <input type="search" aria-label="Buscar rival" placeholder="Buscar rival…" value={query} onChange={e => setQuery(e.target.value)} />
-            <button className="btn" aria-expanded={showAll} onClick={() => { setQuery(''); setShowAll(!showAll); }}>
-              <Grid3x3 size={15} />{showAll ? 'Favoritos' : `Todos (${characters.length})`}
+        <div className="mu-picks" role="group" aria-label="Rivales frecuentes">
+          {favorites.map(c => (
+            <button key={c.id} disabled={creating} aria-label={c.name} title={c.name} aria-pressed={c.id === opponentId}
+              onClick={() => onOpponent(c.id)}>
+              <FighterArt fighter={c} /><span>{rosterName(c.id)}</span>
             </button>
-          </div>
-          <div className="mu-grid">
-            {choices.map(c => (
-              <button key={c.id} disabled={creating} aria-label={c.name} title={c.name} aria-pressed={c.id === opponentId}
-                onClick={() => { onOpponent(c.id); setQuery(''); setShowAll(false); }}>
-                <img
-                  src={`/banners/${c.id}.webp`}
-                  onError={(e) => {
-                    if (c.portraitUrl) e.currentTarget.src = c.portraitUrl;
-                  }}
-                  alt=""
-                />{c.id.replaceAll('-', ' ')}
-              </button>
-            ))}
-          </div>
-          {!choices.length && <p>Sin resultados.</p>}
-        </div>
-        {error && <p role="alert">{error}</p>}
-        {!report && !error && <p role="status">Cargando duelo…</p>}
-        {report && <div className="mu-actions">
-          {report.sidestepHint && <a href="#mu-tips"><Footprints size={19} /> Sidestep · {report.sidestepHint} <small>Ver cuándo</small></a>}
-          <button className="btn primary" disabled={creating || report.punishMatrix.standing.length + report.punishMatrix.crouching.length < 3}
-            onClick={createSession}><Zap size={18} />{creating ? 'Creando…' : 'Crear sesión Anti-' + report.opponentName}</button>
-          <button className="btn btn-codex" disabled={creating} onClick={() => askLuna(report)}>
-            <Bot size={18} />Preguntar a Luna AI sobre este matchup
+          ))}
+          <button className="mu-all" disabled={creating} onClick={() => setPicking(true)}>
+            <Grid3x3 size={16} /> Todos ({characters.length})
           </button>
+        </div>
+        {error && <p role="alert" className="diagnostic-box missed">{error}</p>}
+        {!report && !error && <p role="status" className="loading">Cargando duelo…</p>}
+        {report && <div className="mu-actions">
+          {report.sidestepHint && <a href="#mu-tips"><Footprints size={18} /> Sidestep · {report.sidestepHint} <small>Ver cuándo</small></a>}
+          <div className="controls">
+            <button className="btn ai" disabled={creating} onClick={() => askLuna(report)}>
+              <Sparkles size={15} /> Preguntar a Luna
+            </button>
+            <button className="btn primary" disabled={creating || report.punishMatrix.standing.length + report.punishMatrix.crouching.length < 3}
+              onClick={createSession}><Zap size={16} /> {creating ? 'Creando…' : 'Crear sesión Anti-' + report.opponentName}</button>
+          </div>
         </div>}
       </section>
       {report && <PunishTable key={opponentId} report={report} />}
       {report && <Defense key={'def-' + opponentId} report={report} />}
+      {picking && <CharacterSelectModal side="opponent" characters={characters} activeId={opponentId}
+        onSelect={onOpponent} onClose={() => setPicking(false)} />}
     </div>
   );
 }

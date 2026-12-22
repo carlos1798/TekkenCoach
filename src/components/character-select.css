@@ -1,0 +1,135 @@
+.fighter-select {
+  --slot: var(--red);
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #07080d;
+  color: var(--text);
+}
+.fighter-select[data-side=opponent] { --slot: var(--cyan); }
+.fighter-select[open] { animation: fs-in .22s ease-out; }
+@keyframes fs-in { from { opacity: 0; transform: scale(1.015); } }
+
+.fs-layout {
+  --gutter: clamp(14px, 2.4vw, 56px);
+  --stage: clamp(210px, 32dvh, 380px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--stage) auto minmax(0, 1fr);
+  height: 100%;
+}
+
+/* Hero stage: key art stays close to its native 300px height, so it never blurs. */
+.fs-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px calc(var(--gutter) + 52px) 16px var(--gutter);
+  border-bottom: 2px solid var(--slot);
+  background:
+    repeating-linear-gradient(115deg, transparent 0 12px, #ffffff06 12px 14px),
+    linear-gradient(100deg, #0a0b11 18%, color-mix(in srgb, var(--fighter) 38%, #0c0d14) 58%, #0a0b11);
+}
+.fs-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 53%;
+  aspect-ratio: 3.25;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(90deg, transparent, #000 26%, #000 76%, transparent);
+  animation: fs-hero .28s cubic-bezier(.2, .75, .2, 1);
+}
+/* Keeps the name and stats readable over any key art. */
+.fs-stage::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #0a0b11d9, transparent 46% 66%, #0a0b11d9 94%); }
+@keyframes fs-hero { from { opacity: 0; transform: translateX(calc(-50% + 36px)); } }
+.fs-art .fighter-art { object-position: center; }
+.fs-art .fighter-art[data-portrait] { object-fit: contain; }
+.fs-info { max-width: min(38%, 620px); text-shadow: 0 1px 8px #000, 0 0 3px #000; }
+.fs-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.fs-tags > span { display: flex; align-items: center; gap: 5px; padding: 3px 9px; font: 700 14px/1.3 var(--hud); text-shadow: none; background: #0f3a30; color: #8dffe0; }
+.fs-tags [data-difficulty=Intermediate] { background: #44330a; color: #ffdf8d; }
+.fs-tags [data-difficulty='Execution Heavy'] { background: #55142a; color: #ffc0ce; }
+.fs-tags .fs-current { background: #ffffff24; color: #fff; }
+.fs-info h2 { margin: 8px 0 4px; font-size: clamp(34px, min(4.6vw, 8.4dvh), 88px); line-height: 1; letter-spacing: -.025em; }
+.fs-archetype { font: 700 clamp(15px, 1.1vw, 19px)/1.3 var(--hud); color: #fff; }
+.fs-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 8px; font-size: 14px; }
+.fs-side { flex: none; display: grid; gap: 14px; justify-items: end; text-align: right; text-shadow: 0 1px 6px #000; }
+.fs-side dl { display: flex; gap: 26px; }
+.fs-side dl > div { display: flex; flex-direction: column; }
+.fs-side dd { font: italic 800 clamp(30px, 2.6vw, 46px)/1 var(--display); }
+.fs-side dt { font: 700 14px/1.3 var(--hud); color: var(--soft); }
+.fs-side small { font-size: 13px; color: var(--soft); }
+.fs-confirm { min-width: 230px; min-height: 46px; font-size: 18px; }
+.fs-confirm span { text-transform: capitalize; }
+.fs-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; background: #0a0b11cc; border: 1px solid #ffffff40; }
+.fs-close:hover { background: var(--red); border-color: var(--red); }
+
+.fs-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px var(--gutter); }
+.fs-toolbar h1 { margin-right: 8px; }
+.fs-keys { margin-left: auto; font: 700 14px/1 var(--hud); color: var(--muted); }
+.fs-keys kbd { margin-left: 10px; }
+
+/* 43 fighters read as four arcade rows of eleven that fill whatever height is left. */
+.fs-grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-auto-rows: clamp(92px, calc((100dvh - var(--stage) - 126px) / 4), 270px);
+  align-content: start;
+  gap: 8px 6px;
+  overflow: hidden auto;
+  padding: 6px calc(var(--gutter) + 12px) 18px;
+}
+.fs-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #171b25;
+  border: 2px solid #2d3341;
+  transform: skewX(-7deg);
+}
+.fs-crop { flex: 1; min-height: 0; overflow: hidden; }
+.fs-crop .fighter-art { transform: skewX(7deg) scale(1.2); filter: saturate(.72) brightness(.78); transition: filter .15s, transform .25s cubic-bezier(.2, .75, .2, 1); }
+.fs-name { padding: 3px 4px 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; text-transform: uppercase; font: 700 clamp(13px, 1vw, 17px)/1.25 var(--hud); color: #dfe4ee; }
+.fs-tile[aria-pressed=true] { border-color: var(--slot); }
+.fs-tile[aria-pressed=true] .fs-name { background: color-mix(in srgb, var(--slot) 62%, #10131b); color: #fff; }
+.fs-tile[data-preview=true] { z-index: 1; border-color: #fff; outline: 0; box-shadow: 0 0 0 2px var(--slot), 0 0 26px color-mix(in srgb, var(--slot) 55%, transparent); }
+.fs-tile[data-preview=true]:not([aria-pressed=true]) .fs-name { background: #fff; color: #0b0d13; }
+.fs-tile:is([data-preview=true], [aria-pressed=true]) .fighter-art { filter: none; }
+.fs-tile[data-preview=true] .fighter-art { transform: skewX(7deg) scale(1.28); }
+.fs-empty { grid-column: 1 / -1; grid-row: span 2; display: grid; place-content: center; justify-items: center; gap: 12px; }
+
+@media (max-height: 820px) {
+  .fs-summary { display: none; }
+}
+@media (max-width: 1180px) {
+  .fs-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: clamp(92px, 11.5vw, 130px); }
+  .fs-keys { display: none; }
+  .fs-info { max-width: 46%; }
+  .fs-summary { display: none; }
+  .fs-art { left: 58%; }
+}
+@media (max-width: 720px) {
+  .fs-layout { --stage: 224px; }
+  .fs-stage { align-items: flex-end; padding: 12px var(--gutter); }
+  .fs-info { max-width: 58%; }
+  .fs-info h2 { font-size: 34px; }
+  .fs-art { left: 66%; bottom: 18%; }
+  .fs-side dl { gap: 12px; }
+  .fs-side dd { font-size: 24px; }
+  .fs-side dt { font-size: 13px; }
+  .fs-side small, .fs-confirm { display: none; }
+  .fs-toolbar .field { flex: 1 1 200px; }
+  .fs-toolbar .controls { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .fs-toolbar .btn { flex: none; }
+  .fs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 104px; }
+}

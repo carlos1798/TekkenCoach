@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Camera, Crosshair, Film, Loader2, Sparkles, Swords, Trash2, X } from 'lucide-react';
+import { Camera, ChevronDown, Crosshair, History, Loader2, Sparkles, Swords, Trash2, X } from 'lucide-react';
 import type { CharacterGuide, CoachingSessionPlan } from '../../shared/types';
 import type { ReplayAnalysisReport, ReplayFrameItem } from '../../server/replayAnalyzer';
 import { MoveNotation, RichCoachText } from './MoveNotation';
@@ -155,7 +155,7 @@ export function ReplayAnalyzerPanel({
     <div className="stack replay-panel">
       <section className="card replay-capture">
         <header className="card-header">
-          <h2><Film size={21} /> Replay · {character.name}</h2>
+          <h2>Replay de {character.name}</h2>
           <span className="replay-meta">Práctica sin conexión</span>
         </header>
         <p>Pausa el replay con los datos de frames y el historial de comandos visibles. Si el juego no se detecta, la captura puede incluir toda la pantalla.</p>
@@ -201,7 +201,7 @@ export function ReplayAnalyzerPanel({
           })}
         </div>
         <div className="controls">
-          <button className="btn replay-secondary" disabled={disabled || queue.length >= 6} onClick={() => changeQueue('capture')}>
+          <button className="btn live" disabled={disabled || queue.length >= 6} onClick={() => changeQueue('capture')}>
             {busy === 'capture' ? <Loader2 className="spin" size={16} /> : <Camera size={16} />}
             Capturar Momento del Replay
           </button>
@@ -218,8 +218,11 @@ export function ReplayAnalyzerPanel({
       </section>
       {error && <div role="alert" className="replay-error">{error}</div>}
       {!!past.length && (
-        <details className="card replay-history">
-          <summary>Historial de {character.name} · {past.length}</summary>
+        <details className="card disclosure replay-history">
+          <summary>
+            <History size={18} /><span>Historial de {character.name}</span>
+            <b className="count">{past.length}</b><ChevronDown size={18} className="chevron" />
+          </summary>
           {past.map(item => (
             <button key={item.id} className="btn" disabled={disabled} aria-pressed={item.id === reportId}
               onClick={() => { setReportId(item.id); setError(''); }}>
@@ -239,7 +242,7 @@ export function ReplayAnalyzerPanel({
                 {busy === 'apply' ? <Loader2 className="spin" size={16} /> : <Crosshair size={16} />}
                 {applied === report.id ? 'Sesión creada' : 'Crear Sesión de Corrección'}
               </button>
-              {comboId && <button className="btn replay-secondary" disabled={disabled || !onOpenComboInDojo}
+              {comboId && <button className="btn" disabled={disabled || !onOpenComboInDojo}
                 onClick={() => onOpenComboInDojo?.(comboId)}>
                 <Swords size={16} /> Entrenar Combo Recomendado en Combo Dojo
               </button>}

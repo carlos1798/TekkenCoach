@@ -1,14 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  CheckCircle2,
-  Database,
-  Flame,
-  RefreshCw,
-  RotateCcw,
-  Search,
-  ShieldAlert,
-  Sparkles,
-  Swords,
+  ArrowRight, Database, Flame, History, RefreshCw, RotateCcw, Search, ShieldAlert, Sparkles, Swords,
 } from 'lucide-react';
 import type {
   CharacterFrameDataPack,
@@ -16,7 +8,9 @@ import type {
   ComboRoute,
   SessionStats,
 } from '../../shared/types';
+import { CATEGORY_LABELS, ComboBreakdown } from './ComboBreakdown';
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import { Disclosure, useSelectedInView } from './ui';
 
 interface ComboState {
   activeComboId: string | null;
@@ -40,6 +34,20 @@ interface ComboLabViewProps {
 type MoveFilter = 'all' | 'he' | 'trn' | 'hom' | 'pc' | 'plus' | 'safe' | 'punish';
 type ComboCategoryFilter = 'all' | 'beginner' | 'optimal' | 'wall' | 'mini';
 
+const MOVE_FILTERS: Array<[MoveFilter, string]> = [
+  ['all', 'Todos'],
+  ['he', 'Heat Engager'],
+  ['trn', 'Tornado'],
+  ['plus', 'Plus en bloque'],
+  ['safe', 'Seguros (≥ −9)'],
+  ['punish', 'Castigables (≤ −10)'],
+  ['hom', 'Homing'],
+  ['pc', 'Power Crush'],
+];
+
+const blockTone = (onBlock: string) =>
+  onBlock.startsWith('+') ? 'plus' : Number.parseInt(onBlock, 10) <= -10 ? 'minus' : '';
+
 export const ComboLabView: React.FC<ComboLabViewProps> = ({
   character,
   comboState,
@@ -60,6 +68,8 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
     comboState.combo ??
     filteredCombos[0] ??
     character.combos[0];
+
+  const list = useSelectedInView(activeCombo?.id);
 
   const [pack, setPack] = useState<CharacterFrameDataPack | null>(null);
   const [syncing, setSyncing] = useState(false);
@@ -121,412 +131,207 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
     });
   }, [pack, query, filter]);
 
+  const heatTips = character.heatTips ?? [];
+  const frameTraps = character.frameTraps ?? [];
+  const history = stats.comboPracticeHistory;
+
   return (
-    <div className="stack">
-      {/* Live Official TekkenDocs Patch Truth Banner */}
-      <section className="card patch-truth-bar">
-        <div className="patch-truth-left">
-          <Database size={18} color="#43eabd" />
-          <div>
-            <div className="eyebrow" style={{ color: '#43eabd' }}>
-              <CheckCircle2 size={13} /> {character.guideSource ?? 'Datos Reales · Último Parche Tekken 8 (TekkenDocs API)'}
-              {character.guideAuthor ? ` · por ${character.guideAuthor}` : ''}
-            </div>
-            <p style={{ margin: '3px 0 0', fontSize: 13 }}>
-              {pack
-                ? `${pack.moveCount} movimientos oficiales · ${character.combos.length} combos reales de comunidad · ${character.punishers.length} castigos verificados. Cero stats inventadas.`
-                : `${character.combos.length} combos de comunidad · ${character.punishers.length} castigos verificados. Sincronizando movelist oficial…`}
-            </p>
-          </div>
-        </div>
-        <div className="controls">
-          <button className="btn" disabled={syncing} onClick={handleForceSync}>
-            <RefreshCw size={14} className={syncing ? 'spin' : ''} />
-            {syncing ? 'Sincronizando…' : 'Sincronizar Parche'}
-          </button>
-        </div>
-        {syncError && <div className="diagnostic-box missed">{syncError}</div>}
-      </section>
-
-      {/* Combo Lab */}
-      <section className="card lab">
-        <div className="card-header">
-          <h2><Flame size={21} /> Combo lab</h2>
-          <div className="controls">
-            <button className="btn quiet" onClick={onResetCombo}>
-              <RotateCcw size={15} /> Reset combo
-            </button>
-            {activeCombo && (
-              <button
-                className="btn btn-primary"
-                onClick={() => onCreateClassFromCombo(activeCombo.id)}
-              >
-                <Swords size={15} /> Entrenar en Combo Dojo
-              </button>
-            )}
-            <button
-              className="btn btn-codex"
-              disabled={codexLoading}
-              onClick={() =>
-                onAskCodexCombos(
-                  `Analyze my ${character.name} combo execution for "${activeCombo?.name ?? ''}". Tell me what combos or punishers I should work on using exact latest-patch frame data.`
-                )
-              }
-            >
-              <Sparkles size={16} />
-              {codexLoading ? 'Analyzing…' : 'Review combos with Codex'}
-            </button>
-          </div>
-        </div>
-        <div className="preset-row" style={{ marginTop: 0, marginBottom: 12 }}>
-          {(
-            [
-              ['all', `Todos (${character.combos.length})`],
-              ['beginner', `Beginner (${character.combos.filter((c) => c.category === 'beginner').length})`],
-              ['optimal', `Optimal BnB (${character.combos.filter((c) => c.category === 'optimal').length})`],
-              ['wall', `Wall (${character.combos.filter((c) => c.category === 'wall').length})`],
-              ['mini', `Mini-Combos (${character.combos.filter((c) => c.category === 'mini').length})`],
-            ] as Array<[ComboCategoryFilter, string]>
-          ).map(([cat, label]) => (
-            <button
-              key={cat}
-              className="btn preset-btn"
-              aria-pressed={comboCategory === cat}
-              onClick={() => setComboCategory(cat)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="routes">
-          {filteredCombos.map((c) => (
-            <div
-              key={c.id}
-              style={{ display: 'flex', flexDirection: 'column', gap: 6 }}
-            >
-              <button
-                aria-pressed={activeCombo?.id === c.id}
-                onClick={() => onSelectCombo(c.id)}
-                style={{ width: '100%' }}
-              >
-                <small>
-                  {c.category ? c.category.toUpperCase() : c.difficulty} · {c.damage != null ? `${c.damage} DMG` : `${c.wallCarry} Carry`}
-                </small>
-                {c.name}
-              </button>
-              <button
-                className="btn quiet"
-                style={{ fontSize: 11, padding: '5px 8px', justifyContent: 'center' }}
-                onClick={() => onCreateClassFromCombo(c.id)}
-                title={`Abrir ${c.name} en el Combo Dojo`}
-              >
-                <Swords size={12} /> Combo Dojo
-              </button>
-            </div>
-          ))}
-        </div>
-        {activeCombo && (
-          <>
-            <div className="route">
-              <div className="eyebrow">
-                Full route · {activeCombo.wallCarry} wall carry
-                {activeCombo.source ? ` · ${activeCombo.source}` : ''}
-                {activeCombo.damageNote ? ` · ${activeCombo.damageNote}` : ''}
-              </div>
-              <MoveNotation notation={activeCombo.fullNotation} />
-              <p><RichCoachText text={activeCombo.whyUseIt} /></p>
-            </div>
-            <div className="combo-segments">
-              {activeCombo.segments.map((seg, idx) => (
-                <div
-                  key={idx}
-                  className={
-                    'segment ' +
-                    (idx < comboState.segmentIndex
-                      ? 'done'
-                      : idx === comboState.segmentIndex
-                        ? 'active'
-                        : '')
-                  }
-                >
-                  <h3>{idx + 1} / {seg.label}</h3>
-                  <MoveNotation notation={seg.notation} />
-                  <p><RichCoachText text={seg.tip} /></p>
-                </div>
+    <div className="stack lab">
+      <div className="split">
+        <aside className="card list-panel">
+          <div className="card-header">
+            <h2>Combos</h2>
+            <span className="count">{filteredCombos.length}/{character.combos.length}</span>
+            <div className="controls">
+              {(['all', 'beginner', 'optimal', 'wall', 'mini'] as const).map((cat) => (
+                <button key={cat} className="btn small" aria-pressed={comboCategory === cat} onClick={() => setComboCategory(cat)}>
+                  {cat === 'all' ? 'Todos' : CATEGORY_LABELS[cat]}
+                </button>
               ))}
             </div>
-            {activeCombo.commonMistakes.length > 0 && (
+          </div>
+          <div className="step-list" ref={list}>
+            {filteredCombos.map((c, i) => (
+              <button key={c.id} className="step-item" aria-current={activeCombo?.id === c.id ? 'true' : undefined}
+                onClick={() => onSelectCombo(c.id)}>
+                <b>{String(i + 1).padStart(2, '0')}</b>
+                <span className="step-meta">
+                  <small>{c.category ? CATEGORY_LABELS[c.category] : c.difficulty} · {c.damage != null ? `${c.damage} DMG` : `${c.wallCarry} carry`}</small>
+                  {c.name}
+                </span>
+                <MoveNotation notation={c.starter} size="sm" />
+              </button>
+            ))}
+            {!filteredCombos.length && <p className="list-empty">No hay combos en esta categoría.</p>}
+          </div>
+        </aside>
+
+        {activeCombo ? (
+          <section className="card stage">
+            <header className="stage-head">
               <div>
-                <h3>Common drops</h3>
-                <ul>
-                  {activeCombo.commonMistakes.map((m, i) => (
-                    <li key={i}><RichCoachText text={m} /></li>
-                  ))}
-                </ul>
+                <h2>{activeCombo.name}</h2>
+                <p>
+                  <span className="tag" data-kind={activeCombo.category}>{CATEGORY_LABELS[activeCombo.category ?? 'optimal']}</span>
+                  {activeCombo.source ? `${activeCombo.source} · ` : ''}{activeCombo.wallCarry} wall carry
+                </p>
               </div>
-            )}
-          </>
-        )}
-
-        {stats.comboPracticeHistory.length > 0 && (
-          <div style={{ marginTop: 14 }}>
-            <div className="info-label">Recent Combo Reps</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              {stats.comboPracticeHistory.slice(0, 5).map((h, i) => (
-                <div
-                  key={`${h.timestamp}-${i}`}
-                  className={`diagnostic-box ${h.completed ? 'success' : 'missed'}`}
-                  style={{ marginTop: 0 }}
-                >
-                  <span>
-                    <strong>{h.comboName}:</strong> {h.diagnostic}
-                  </span>
-                </div>
-              ))}
+              <div className="controls">
+                <button className="btn quiet" onClick={onResetCombo}><RotateCcw size={14} /> Reiniciar</button>
+                <button className="btn ai" disabled={codexLoading}
+                  onClick={() =>
+                    onAskCodexCombos(
+                      `Analyze my ${character.name} combo execution for "${activeCombo.name}". Tell me what combos or punishers I should work on using exact latest-patch frame data.`
+                    )
+                  }>
+                  <Sparkles size={15} /> {codexLoading ? 'Analizando…' : 'Revisar con Luna'}
+                </button>
+                <button className="btn primary" onClick={() => onCreateClassFromCombo(activeCombo.id)}>
+                  <Swords size={15} /> Entrenar en Dojo
+                </button>
+              </div>
+            </header>
+            <div className="command-deck compact">
+              <span className="deck-label"><Flame size={14} /> Ruta completa</span>
+              {activeCombo.damage != null && <span className="deck-stat">{activeCombo.damage} DMG</span>}
+              <MoveNotation notation={activeCombo.fullNotation} size="lg" />
+              <code>{activeCombo.fullNotation}</code>
             </div>
-          </div>
-        )}
-      </section>
+            <ComboBreakdown combo={activeCombo} segmentClass={idx =>
+              idx < comboState.segmentIndex ? 'done' : idx === comboState.segmentIndex ? 'active' : ''} />
+          </section>
+        ) : <div className="card">Este luchador aún no tiene combos en la guía.</div>}
+      </div>
 
-      {/* Standing & Crouching Punishers (Real TekkenDocs Damage & Startup) */}
-      <div className="card">
-        <div className="card-header">
-          <div className="card-title">
-            <ShieldAlert size={16} color="#38bdf8" />
-            Standing & crouching punishers (Datos reales TekkenDocs)
-          </div>
-        </div>
-        <div style={{ overflowX: 'auto' }}>
+      <Disclosure icon={<ShieldAlert size={18} />} title="Castigos de pie y agachado" count={character.punishers.length}>
+        <div className="table-wrap">
           <table className="data-table">
             <thead>
-              <tr>
-                <th>Speed</th>
-                <th>Stance</th>
-                <th>Input</th>
-                <th>Move</th>
-                <th>Real Dmg</th>
-                <th>Coach Note</th>
-              </tr>
+              <tr><th>Frames</th><th>Postura</th><th>Input</th><th>Golpe</th><th>Daño</th><th>Nota</th></tr>
             </thead>
             <tbody>
               {character.punishers.map((p, i) => (
                 <tr key={i}>
-                  <td className="mono" style={{ color: '#38bdf8' }}>i{p.frames}</td>
-                  <td style={{ textTransform: 'capitalize', color: '#94a3b8' }}>{p.stance}</td>
-                  <td className="move"><MoveNotation notation={p.notation} /></td>
+                  <td className="mono cyan">i{p.frames}</td>
+                  <td>{p.stance === 'standing' ? 'De pie' : 'Agachado'}</td>
+                  <td className="move"><MoveNotation notation={p.notation} size="sm" /></td>
                   <td>{p.name}</td>
-                  <td className="mono" style={{ color: '#34d399' }}>
-                    {p.damageText ? `${p.damage} (${p.damageText})` : p.damage}
-                  </td>
-                  <td style={{ color: '#cbd5e1' }}><RichCoachText text={p.notes} /></td>
+                  <td className="mono gold">{p.damageText ? `${p.damage} (${p.damageText})` : p.damage}</td>
+                  <td><RichCoachText text={p.notes} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
+      </Disclosure>
 
-      {/* Key Moves Frame Data (Hydrated from TekkenDocs) */}
-      <div className="card">
-        <div className="card-header">
-          <div className="card-title">
-            <Swords size={16} color="#e11d48" />
-            Core Moves & Frame Data (Parche actual)
-          </div>
-        </div>
-        <div style={{ overflowX: 'auto' }}>
+      <Disclosure icon={<Swords size={18} />} title="Golpes clave y frame data" count={character.keyMoves.length}>
+        <div className="table-wrap">
           <table className="data-table">
             <thead>
               <tr>
-                <th>Input</th>
-                <th>Name</th>
-                <th>Hit</th>
-                <th>Start</th>
-                <th>Block</th>
-                <th>On Hit</th>
-                <th>Dmg</th>
-                <th>Properties & Coach Tip</th>
+                <th>Input</th><th>Nombre</th><th>Altura</th><th>Inicio</th><th>Bloqueo</th><th>Golpe</th><th>Daño</th>
+                <th>Propiedades y consejo</th>
               </tr>
             </thead>
             <tbody>
               {character.keyMoves.map((m) => (
                 <tr key={m.id}>
-                  <td className="move"><MoveNotation notation={m.notation} /></td>
-                  <td style={{ fontWeight: 600 }}>{m.name}</td>
+                  <td className="move"><MoveNotation notation={m.notation} size="sm" /></td>
+                  <td>{m.name}</td>
                   <td className="mono">{m.hitLevel}</td>
                   <td className="mono">{m.startup}</td>
-                  <td
-                    className="mono"
-                    style={{
-                      color: m.onBlock.startsWith('+')
-                        ? '#34d399'
-                        : Number.parseInt(m.onBlock, 10) <= -10
-                          ? '#fb7185'
-                          : '#e2e8f0',
-                    }}
-                  >
-                    {m.onBlock}
-                  </td>
-                  <td className="mono" style={{ color: '#38bdf8' }}>
-                    {m.onHit}
-                    {m.counterHit ? ` / CH ${m.counterHit}` : ''}
-                  </td>
-                  <td className="mono" style={{ color: '#fbbf24' }}>
-                    {m.damageText ?? m.damage}
-                  </td>
+                  <td className={'mono ' + blockTone(m.onBlock)}>{m.onBlock}</td>
+                  <td className="mono cyan">{m.onHit}{m.counterHit ? ` / CH ${m.counterHit}` : ''}</td>
+                  <td className="mono gold">{m.damageText ?? m.damage}</td>
                   <td>
-                    <div>
-                      {m.properties.map((prop) => (
-                        <span key={prop} className="badge-tag">{prop}</span>
-                      ))}
-                    </div>
-                    <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 3 }}>
-                      <RichCoachText text={m.tip} />
-                    </div>
+                    {m.properties.map((prop) => <span key={prop} className="badge-tag">{prop}</span>)}
+                    <div><RichCoachText text={m.tip} /></div>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
+      </Disclosure>
 
-      {/* Community Heat System & Frame Traps */}
-      {((character.heatTips && character.heatTips.length > 0) ||
-        (character.frameTraps && character.frameTraps.length > 0)) && (
-        <section className="card">
-          <div className="card-header">
-            <div className="card-title">
-              <Flame size={16} color="#f97316" />
-              Heat System & Frame Traps Reales · {character.name}
+      {heatTips.length + frameTraps.length > 0 && (
+        <Disclosure icon={<Flame size={18} />} title="Heat y frame traps" count={heatTips.length + frameTraps.length}>
+          {heatTips.length > 0 && <div>
+            <h3>Plan con Heat</h3>
+            <ul>{heatTips.map((tip, i) => <li key={i}><RichCoachText text={tip} /></li>)}</ul>
+          </div>}
+          {frameTraps.length > 0 && <div>
+            <h3>Frame traps</h3>
+            <div className="trap-list">
+              {frameTraps.map((ft, i) => (
+                <div key={i}>
+                  <MoveNotation notation={ft.starter} size="sm" />
+                  <ArrowRight size={16} />
+                  <MoveNotation notation={ft.trap} size="sm" />
+                </div>
+              ))}
             </div>
-          </div>
-          {character.heatTips && character.heatTips.length > 0 && (
-            <div style={{ marginBottom: character.frameTraps?.length ? 14 : 0 }}>
-              <div className="info-label">Heat Gameplan (Guía de Comunidad)</div>
-              <ul style={{ margin: '6px 0 0', paddingLeft: 18, color: '#cbd5e1', fontSize: 13 }}>
-                {character.heatTips.map((tip, i) => (
-                  <li key={i} style={{ marginBottom: 4 }}>
-                    <RichCoachText text={tip} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {character.frameTraps && character.frameTraps.length > 0 && (
-            <div>
-              <div className="info-label">Frame Traps Verificados</div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 8 }}>
-                {character.frameTraps.map((ft, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 8,
-                      padding: '8px 12px',
-                      borderRadius: 10,
-                      background: 'rgba(15, 23, 42, 0.72)',
-                      border: '1px solid rgba(148, 163, 184, 0.2)',
-                    }}
-                  >
-                    <MoveNotation notation={ft.starter} />
-                    <span style={{ color: '#f97316', fontWeight: 700 }}>→</span>
-                    <MoveNotation notation={ft.trap} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
+          </div>}
+        </Disclosure>
       )}
 
-      {/* Complete Official Latest-Patch Movelist Explorer (All 140+ real TekkenDocs moves!) */}
-      {pack && (
-        <section className="card">
-          <div className="card-header">
-            <div className="card-title">
-              <Database size={16} color="#43eabd" />
-              Movelist Completo Oficial · {character.name} ({filteredOfficialMoves.length}/{pack.moveCount})
-            </div>
-            <div className="movelist-search">
-              <Search size={15} />
-              <input
-                className="text-input"
-                placeholder="Buscar comando, nombre o nota (ej: qcf+2, heat, ws)…"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-            </div>
-          </div>
-
-          <div className="preset-row" style={{ marginTop: 0, marginBottom: 14 }}>
-            {([
-              ['all', 'Todos'],
-              ['he', 'Heat Engager'],
-              ['trn', 'Tornado'],
-              ['plus', 'Plus (+ en bloque)'],
-              ['safe', 'Seguros (≥ -9)'],
-              ['punish', 'Castigables (≤ -10)'],
-              ['hom', 'Homing'],
-              ['pc', 'Power Crush'],
-            ] as const).map(([id, label]) => (
-              <button
-                key={id}
-                className="btn preset-btn"
-                aria-pressed={filter === id}
-                onClick={() => setFilter(id)}
-              >
-                {label}
-              </button>
+      <Disclosure icon={<Database size={18} />} title="Movelist completo" count={pack?.moveCount}>
+        <div className="toolbar">
+          <div className="controls">
+            {MOVE_FILTERS.map(([id, label]) => (
+              <button key={id} className="btn small" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
             ))}
           </div>
-
-          <div className="official-table-wrap">
+          <label className="field">
+            <Search size={15} />
+            <input type="search" aria-label="Buscar en el movelist" placeholder="Comando, nombre o nota (qcf+2, ws…)"
+              value={query} onChange={(e) => setQuery(e.target.value)} />
+          </label>
+          <button className="btn small" disabled={syncing} onClick={handleForceSync}>
+            <RefreshCw size={14} className={syncing ? 'spin' : ''} /> {syncing ? 'Sincronizando…' : 'Sincronizar parche'}
+          </button>
+        </div>
+        {syncError && <div role="alert" className="diagnostic-box missed">{syncError}</div>}
+        {pack ? (
+          <div className="table-wrap tall">
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>Command</th>
-                  <th>Name</th>
-                  <th>Hit</th>
-                  <th>Dmg</th>
-                  <th>Start</th>
-                  <th>Block</th>
-                  <th>Hit</th>
-                  <th>CH</th>
+                  <th>Comando</th><th>Nombre</th><th>Altura</th><th>Daño</th><th>Inicio</th><th>Bloqueo</th><th>Golpe</th><th>CH</th>
                 </tr>
               </thead>
               <tbody>
-                {filteredOfficialMoves.slice(0, 120).map((row) => {
-                  const blk = Number.parseInt(row.onBlock, 10);
-                  return (
-                    <tr key={row.id}>
-                      <td className="mono" style={{ color: '#f8fafc' }}>{row.command}</td>
-                      <td>{row.name || '—'}</td>
-                      <td className="mono">{row.hitLevel}</td>
-                      <td className="mono" style={{ color: '#fbbf24' }}>{row.damageText}</td>
-                      <td className="mono">{row.startup}</td>
-                      <td
-                        className="mono"
-                        style={{
-                          color: row.onBlock.startsWith('+')
-                            ? '#34d399'
-                            : Number.isFinite(blk) && blk <= -10
-                              ? '#fb7185'
-                              : '#e2e8f0',
-                        }}
-                      >
-                        {row.onBlock}
-                      </td>
-                      <td className="mono" style={{ color: '#38bdf8' }}>{row.onHit}</td>
-                      <td className="mono" style={{ color: '#c4a4ff' }}>{row.counterHit || '—'}</td>
-                    </tr>
-                  );
-                })}
+                {filteredOfficialMoves.slice(0, 120).map((row) => (
+                  <tr key={row.id}>
+                    <td className="mono strong">{row.command}</td>
+                    <td>{row.name || '—'}</td>
+                    <td className="mono">{row.hitLevel}</td>
+                    <td className="mono gold">{row.damageText}</td>
+                    <td className="mono">{row.startup}</td>
+                    <td className={'mono ' + blockTone(row.onBlock)}>{row.onBlock}</td>
+                    <td className="mono cyan">{row.onHit}</td>
+                    <td className="mono violet">{row.counterHit || '—'}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
-        </section>
+        ) : <p>Sincronizando el movelist oficial…</p>}
+        <p className="source">
+          {filteredOfficialMoves.length > 120 && `Mostrando 120 de ${filteredOfficialMoves.length}. Filtra o busca para ver el resto. `}
+          {character.guideSource ?? 'TekkenDocs API'}{character.guideAuthor ? ` · por ${character.guideAuthor}` : ''}
+        </p>
+      </Disclosure>
+
+      {history.length > 0 && (
+        <Disclosure icon={<History size={18} />} title="Historial de reps" count={history.length}>
+          {history.slice(0, 5).map((h, i) => (
+            <div key={`${h.timestamp}-${i}`} className={`diagnostic-box ${h.completed ? 'success' : 'missed'}`}>
+              <strong>{h.comboName}:</strong> {h.diagnostic}
+            </div>
+          ))}
+        </Disclosure>
       )}
     </div>
   );

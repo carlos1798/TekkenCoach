@@ -1,11 +1,7 @@
 import React from 'react';
 import {
-  AlertTriangle,
-  CheckCircle2,
-  ChevronRight,
-  RotateCcw,
-  Sparkles,
-  ListOrdered, Lightbulb, SlidersHorizontal, Crosshair, Zap,
+  AlertTriangle, BookOpen, CheckCircle2, ChevronDown, ChevronRight, Crosshair, Lightbulb, RotateCcw,
+  SlidersHorizontal, Sparkles, Zap,
 } from 'lucide-react';
 import type {
   CharacterGuide,
@@ -16,6 +12,7 @@ import type {
 
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import { CoachFeedback } from './CoachFeedback';
+import { Disclosure, RepLine, useSelectedInView } from './ui';
 
 const numberLabel = (n: number) => String(n).padStart(2, '0');
 const stepName = (title: string) => title.replace(/ \([^()]*\)$/, '');
@@ -46,6 +43,8 @@ export const TutorialView: React.FC<TutorialViewProps> = ({
   const activeIdx = character.tutorial.findIndex((s) => s.id === activeStep.id);
   const nextStep = character.tutorial[activeIdx + 1] ?? null;
 
+  const list = useSelectedInView(activeStep.id);
+
   const accuracy =
     stats.totalAttempts > 0
       ? Math.round((stats.totalSuccesses / stats.totalAttempts) * 100)
@@ -53,84 +52,77 @@ export const TutorialView: React.FC<TutorialViewProps> = ({
 
   const complete = drill.status === 'step_complete' || drill.status === 'rep_complete';
   return (
-    <div className="tutorial-grid">
-      <aside className="card curriculum">
+    <div className="split">
+      <aside className="card list-panel">
         <div className="card-header">
-          <h2><ListOrdered size={20} /> Curriculum</h2>
-          <span className="count">{stats.completedStepIds.length} / {character.tutorial.length}</span>
+          <h2>Curriculum</h2>
+          <span className="count">{stats.completedStepIds.length}/{character.tutorial.length}</span>
         </div>
-        <div className="step-list">
+        <div className="step-list" ref={list}>
           {character.tutorial.map((step, i) => {
             const done = stats.completedStepIds.includes(step.id);
             return (
               <button key={step.id} aria-current={activeIdx === i ? 'step' : undefined}
                 className="step-item" onClick={() => onSelectStep(step.id)}>
-                {done ? <CheckCircle2 className="ok" size={22} aria-label="Completed" /> : <b>{numberLabel(i + 1)}</b>}
+                {done ? <CheckCircle2 className="done" size={20} aria-label="Completado" /> : <b>{numberLabel(i + 1)}</b>}
                 <span className="step-meta"><small>{step.module}</small>{stepName(step.title)}</span>
-                <MoveNotation notation={step.notation} size="sm" />
+                <MoveNotation notation={step.notation.split('>')[0]} size="sm" />
               </button>
             );
           })}
         </div>
-        <div className="accuracy">Session accuracy <b>{accuracy === null ? 'N/A' : accuracy + '%'}</b></div>
+        {accuracy !== null && <div className="list-foot">Precisión de la sesión <b>{accuracy}%</b></div>}
       </aside>
 
       <div className="stack">
-        <section className="card active-drill">
-          <div className="card-header">
+        <section className="card stage">
+          <header className="stage-head">
             <div>
-              <div className="eyebrow"><i className="slashes" /> Drill {numberLabel(activeIdx + 1)} <span>/</span> {activeStep.module}</div>
               <h2>{stepName(activeStep.title)}</h2>
+              <p>Drill {activeIdx + 1} de {character.tutorial.length} · {activeStep.module}</p>
             </div>
             <div className="controls">
-              <button className="btn quiet" onClick={onResetDrill}><RotateCcw size={15} /> Reset reps</button>
+              <button className="btn quiet" onClick={onResetDrill}><RotateCcw size={14} /> Reiniciar</button>
+              <button className="btn ai" disabled={codexLoading}
+                onClick={() => onAskCodexReview(
+                  `Coach me on ${character.name}'s step "${activeStep.title}" (${activeStep.notation}). What am I doing well and what am I missing based on my recent inputs?`
+                )}>
+                <Sparkles size={15} /> {codexLoading ? 'Analizando…' : 'Revisar ejecución'}
+              </button>
               {nextStep && <button className="btn primary" onClick={() => onSelectStep(nextStep.id)}>
-                Next step <ChevronRight size={17} />
+                Siguiente <ChevronRight size={16} />
               </button>}
             </div>
-          </div>
-          <p><RichCoachText text={activeStep.explanation} /></p>
+          </header>
 
           <div className="command-deck" key={drill.drillId}>
-            <div className="deck-label"><Crosshair size={15} /> Target input</div>
-            {activeStep.expectedDamage != null && <span className="damage"><Zap size={14} />{activeStep.expectedDamage} DMG</span>}
+            <span className="deck-label"><Crosshair size={14} /> Input objetivo</span>
+            {activeStep.expectedDamage != null && <span className="deck-stat"><Zap size={14} /> {activeStep.expectedDamage} DMG</span>}
             <MoveNotation size="lg" notation={drill.tokens.map(t => t.raw).join(',')}
               matchedCount={complete ? drill.tokens.length : drill.matchedCount} />
             <code>{drill.notation}</code>
           </div>
-          <div className="rep-line">
-            <span>Clean reps</span>
-            <div className="rep-bar" role="progressbar" aria-label="Clean reps" aria-valuemin={0}
-              aria-valuenow={Math.min(drill.completedReps, drill.targetReps)} aria-valuemax={drill.targetReps}>
-              {Array.from({ length: drill.targetReps }, (_, i) =>
-                <i key={i} className={i < drill.completedReps ? 'filled' : ''} />)}
-            </div>
-            <span><b>{drill.completedReps}</b> / {drill.targetReps}</span>
-          </div>
+          <RepLine done={drill.completedReps} target={drill.targetReps} />
           {drill.lastDiagnostic && (
             <div role="status" className={'diagnostic-box ' + (drill.status === 'missed' ? 'missed' : 'success')}>
-              {drill.status === 'missed' ? <AlertTriangle size={17} /> : <CheckCircle2 size={17} />}
               <RichCoachText text={drill.lastDiagnostic} />
             </div>
           )}
+          <p><RichCoachText text={activeStep.explanation} /></p>
           <div className="info-grid">
-            <div><h3><Lightbulb size={17} /> Why it matters</h3><p><RichCoachText text={activeStep.whyItMatters} /></p></div>
-            <div><h3><SlidersHorizontal size={17} /> Practice setup</h3><p><RichCoachText text={activeStep.practiceSetup} /></p></div>
-            <div><h3><AlertTriangle size={17} /> Common mistake</h3><p><RichCoachText text={activeStep.commonMistake} /></p></div>
+            <div><h3><SlidersHorizontal size={16} /> Setup en práctica</h3><p><RichCoachText text={activeStep.practiceSetup} /></p></div>
+            <div><h3><AlertTriangle size={16} /> Error común</h3><p><RichCoachText text={activeStep.commonMistake} /></p></div>
           </div>
-          <button className="btn btn-codex" disabled={codexLoading}
-            onClick={() => onAskCodexReview(
-              `Coach me on ${character.name}'s step "${activeStep.title}" (${activeStep.notation}). What am I doing well and what am I missing based on my recent inputs?`
-            )}>
-            <Sparkles size={16} />{codexLoading ? 'Analyzing…' : 'Ask Codex about my execution'}
-          </button>
+          <details className="more">
+            <summary><Lightbulb size={16} /> Por qué importa <ChevronDown size={16} className="chevron" /></summary>
+            <p><RichCoachText text={activeStep.whyItMatters} /></p>
+          </details>
         </section>
         {latestFeedback && <CoachFeedback feedback={latestFeedback} />}
-        <details className="card summary">
-          <summary>{character.name} · Game plan</summary>
+        <Disclosure icon={<BookOpen size={18} />} title={`Game plan de ${character.name}`}>
           <p>{character.summary}</p>
           <ul>{character.gameplan.map(point => <li key={point}>{point}</li>)}</ul>
-        </details>
+        </Disclosure>
       </div>
     </div>
   );

@@ -1,22 +1,8 @@
 import React, { useState } from 'react';
-import {
-  Camera,
-  ChevronDown,
-  ChevronUp,
-  FastForward,
-  Loader2,
-  Radio,
-  Sparkles,
-  Volume2,
-  VolumeX,
-  Zap,
-} from 'lucide-react';
-import type {
-  CodexModelId,
-  LiveCoachConfig,
-  LiveComment,
-} from '../../shared/types';
+import { Camera, ChevronDown, Loader2, Settings2, Sparkles } from 'lucide-react';
+import type { CodexModelId, LiveCoachConfig, LiveComment } from '../../shared/types';
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import { Popover } from './ui';
 
 interface LiveCommentaryBarProps {
   comments: LiveComment[];
@@ -29,10 +15,27 @@ interface LiveCommentaryBarProps {
 }
 
 const SOURCE_LABELS: Record<LiveComment['source'], string> = {
-  instant: 'INSTANT',
-  codex: 'LUNA AI',
-  vision: 'VISION AI',
+  instant: 'Instant',
+  codex: 'Luna AI',
+  vision: 'Vision AI',
 };
+
+const SWITCHES = [
+  ['autoCodexComments', 'Comentarios automáticos', 'Luna comenta mientras practicas'],
+  ['voiceEnabled', 'Voz', 'Lee los comentarios en voz alta'],
+  ['autoAdvance', 'Auto-Next', 'Pasa de escenario al completar las reps'],
+] as const;
+
+function CommentText({ comment: { text, moveNotation } }: { comment: LiveComment }) {
+  return (
+    <>
+      <RichCoachText text={text} />
+      {moveNotation && !text.includes(moveNotation) && (
+        <span className="inline-move"><MoveNotation notation={moveNotation} size="sm" /></span>
+      )}
+    </>
+  );
+}
 
 export const LiveCommentaryBar: React.FC<LiveCommentaryBarProps> = ({
   comments,
@@ -44,160 +47,82 @@ export const LiveCommentaryBar: React.FC<LiveCommentaryBarProps> = ({
   onTriggerLiveComment,
 }) => {
   const [expanded, setExpanded] = useState(false);
+  const [showConfig, setShowConfig] = useState(false);
   const latest = comments[0] ?? null;
-  const history = comments.slice(1, 7);
+  const feed = comments.slice(0, 7);
 
   return (
-    <section className="console live-caster" aria-label="Live AI Coach Commentary">
-      <div className="caster-head">
-        <div className="caster-brand">
-          <span className={`live-dot ${config.autoCodexComments ? 'on' : ''}`} />
-          <h2>
-            <Radio size={17} />
-            Live Coach
-          </h2>
-          <span className="caster-model-pill">
-            {config.liveModel === 'gpt-6-luna'
-              ? 'LUNA ⚡'
-              : config.liveModel === 'gpt-6.3-astra'
-                ? 'ASTRA 🧠'
-                : 'LUNA 5.6'}
-          </span>
-          {thinking && (
-            <span className="caster-thinking">
-              <Loader2 size={14} className="spin" /> Analizando en vivo...
-            </span>
-          )}
-        </div>
-
-        <div className="controls">
-          <button
-            className="btn"
-            aria-pressed={config.autoCodexComments}
-            onClick={() =>
-              onUpdateConfig({ autoCodexComments: !config.autoCodexComments })
-            }
-            title="Dispara comentarios automáticos de Luna AI mientras practicas"
-          >
-            <Zap size={14} />
-            Auto AI {config.autoCodexComments ? 'ON' : 'OFF'}
-          </button>
-
-          <button
-            className="btn"
-            aria-pressed={config.voiceEnabled}
-            onClick={() => onUpdateConfig({ voiceEnabled: !config.voiceEnabled })}
-            title="El coach lee sus comentarios en voz alta mientras juegas"
-          >
-            {config.voiceEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
-            Voz
-          </button>
-
-          <button
-            className="btn"
-            aria-pressed={config.autoAdvance}
-            onClick={() => onUpdateConfig({ autoAdvance: !config.autoAdvance })}
-            title="Pasa automáticamente al siguiente escenario al completar las reps (sin hacer Alt-Tab)"
-          >
-            <FastForward size={14} />
-            Auto-Next
-          </button>
-
-          <button
-            className="btn"
-            onClick={() =>
-              onUpdateConfig({ language: config.language === 'es' ? 'en' : 'es' })
-            }
-            title="Idioma de los comentarios del coach"
-          >
-            {config.language.toUpperCase()}
-          </button>
-
-          <select
-            className="caster-select"
-            aria-label="Modelo IA de Codex"
-            value={config.liveModel}
-            onChange={(e) => {
-              const model = e.target.value as CodexModelId;
-              onUpdateConfig({ liveModel: model, deepModel: model });
-            }}
-          >
-            <option value="gpt-6-luna">Luna 6 (⚡ 3s)</option>
-            <option value="gpt-5.6-luna">Luna 5.6 (⚡)</option>
-            <option value="gpt-6.3-astra">Astra 6.3 (🧠)</option>
-          </select>
-
-          <button
-            className="btn btn-codex"
-            disabled={thinking || !codexLoggedIn}
-            onClick={() => onTriggerLiveComment(false)}
-          >
-            <Sparkles size={14} />
-            Comentar Ya
-          </button>
-
-          <button
-            className="btn primary caster-vision-btn"
-            disabled={thinking || !codexLoggedIn}
-            onClick={() => onTriggerLiveComment(true)}
-            title="Captura tu ventana de Tekken 8 y lanza un comentario live de Luna"
-          >
-            <Camera size={14} />
-            {tekkenDetected ? 'Mirar Tekken' : 'Mirar Pantalla'}
-          </button>
-        </div>
-      </div>
-
-      {/* Main Live Banner */}
-      <div className={`caster-spotlight tone-${latest?.tone ?? 'coach'}`}>
+    <>
+      <div className="dock-row coach-row" data-tone={latest?.tone ?? 'coach'} aria-label="Live Coach">
+        <span className="caster-tag" data-source={latest?.source ?? 'codex'}>
+          {thinking ? <><Loader2 size={13} className="spin" /> Analizando</> : latest ? SOURCE_LABELS[latest.source] : 'Live Coach'}
+        </span>
         {latest ? (
-          <>
-            <span className={`caster-tag src-${latest.source}`}>
-              {SOURCE_LABELS[latest.source]}
-              {latest.latencyMs ? ` · ${(latest.latencyMs / 1000).toFixed(1)}s` : ''}
-            </span>
-            <p className="caster-text">
-              <RichCoachText text={latest.text} />
-            </p>
-            {latest.moveNotation && (
-              <div className="caster-move">
-                <MoveNotation notation={latest.moveNotation} size="sm" />
-              </div>
-            )}
-          </>
+          <button className="caster-line" aria-expanded={expanded} title={latest.text}
+            onClick={() => setExpanded(v => !v)}>
+            <span role="status"><CommentText comment={latest} /></span>
+            <ChevronDown size={16} className="chevron" />
+          </button>
         ) : (
-          <p className="caster-text muted">
-            Empieza a tirar golpes con Paul en Practice Mode — verás comentarios instantáneos aquí y
-            análisis live de <strong>gpt-6-luna</strong> automáticamente.
-          </p>
+          <p className="caster-line">Empieza a practicar y verás aquí los comentarios en vivo.</p>
         )}
 
-        {history.length > 0 && (
-          <button
-            className="btn quiet caster-expand"
-            onClick={() => setExpanded((v) => !v)}
-            aria-expanded={expanded}
-          >
-            Historial ({history.length})
-            {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+        <div className="controls dock-tools">
+          <button className="btn small ai" disabled={thinking || !codexLoggedIn} onClick={() => onTriggerLiveComment(false)}
+            title="Pide un comentario sobre tus últimos inputs">
+            <Sparkles size={14} />Comentar
           </button>
-        )}
+          <button className="btn small ai" disabled={thinking || !codexLoggedIn} onClick={() => onTriggerLiveComment(true)}
+            title="Captura la ventana y pide un comentario a Luna">
+            <Camera size={14} />{tekkenDetected ? 'Mirar Tekken' : 'Mirar pantalla'}
+          </button>
+          <Popover label="Configurar Live AI, voz y modelo" open={showConfig} onOpenChange={setShowConfig}
+            trigger={<><Settings2 size={16} />Live AI</>}>
+            <h3>Live Coach</h3>
+            <div className="config-list">
+              {SWITCHES.map(([key, label, hint]) => (
+                <label key={key}>
+                  <span><strong>{label}</strong>{hint}</span>
+                  <input type="checkbox" role="switch" checked={config[key]}
+                    onChange={event => onUpdateConfig({ [key]: event.target.checked })} />
+                </label>
+              ))}
+              <label>
+                <span><strong>Modelo</strong>Respuesta rápida o análisis profundo</span>
+                <select className="select" value={config.liveModel} onChange={(e) => {
+                  const model = e.target.value as CodexModelId;
+                  onUpdateConfig({ liveModel: model, deepModel: model });
+                }}>
+                  <option value="gpt-6-luna">Luna 6 · rápido</option>
+                  <option value="gpt-5.6-luna">Luna 5.6 · rápido</option>
+                  <option value="gpt-6.3-astra">Astra 6.3 · profundo</option>
+                </select>
+              </label>
+              <label>
+                <span><strong>Idioma</strong>Comentarios y voz</span>
+                <select className="select" value={config.language}
+                  onChange={e => onUpdateConfig({ language: e.target.value as LiveCoachConfig['language'] })}>
+                  <option value="es">Español</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+            </div>
+          </Popover>
+        </div>
       </div>
 
-      {expanded && history.length > 0 && (
-        <div className="caster-feed">
-          {history.map((item) => (
-            <div key={item.id} className={`caster-row tone-${item.tone}`}>
-              <span className={`caster-tag src-${item.source}`}>
-                {SOURCE_LABELS[item.source]}
+      {expanded && latest && (
+        <ul className="caster-feed">
+          {feed.map((item) => (
+            <li key={item.id}>
+              <span className="caster-tag" data-source={item.source}>
+                {SOURCE_LABELS[item.source]}{item.latencyMs ? ` · ${(item.latencyMs / 1000).toFixed(1)}s` : ''}
               </span>
-              <span className="caster-row-text">
-                <RichCoachText text={item.text} />
-              </span>
-            </div>
+              <span><CommentText comment={item} /></span>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-    </section>
+    </>
   );
 };

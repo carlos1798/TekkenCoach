@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Award, ChevronDown, Crosshair, Flame, Gamepad2, Grid3x3, Monitor, Search, ShieldAlert, ShieldCheck, Sparkles, ScanLine, Target, X } from 'lucide-react';
+import { Award, ChevronDown, Crosshair, Flame, Gamepad2, Monitor, ScanLine, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X } from 'lucide-react';
 import { buttonStyles, keyBindings, NotationContext, type ButtonStyle } from './components/MoveNotation';
 import mark from './mark.svg';
 import type {
@@ -25,17 +25,20 @@ import type {
   TokenUsageRecord,
   TokenUsageSummary,
 } from '../shared/types';
+import { CharacterSelectModal } from './components/CharacterSelectModal';
 import { CoachChatSidebar, fmtTokens } from './components/CoachChatSidebar';
 import { CoachingSessionView } from './components/CoachingSessionView';
 import { ComboDojoView } from './components/ComboDojoView';
 import { ComboLabView } from './components/ComboLabView';
 import { CompactHudOverlay } from './components/CompactHudOverlay';
+import { FighterArt } from './components/FighterArt';
 import { InputHistoryStrip } from './components/InputHistoryStrip';
 import { LiveCommentaryBar } from './components/LiveCommentaryBar';
 import { LiveReviewView } from './components/LiveReviewView';
 import { MatchupView } from './components/MatchupView';
 import { TutorialView } from './components/TutorialView';
 import type { ComboStatsSummary } from './lib/comboAnalytics';
+import { readMenuKeys } from './lib/practiceMenu';
 
 type TabId = ActivePracticeMode | 'dojo' | 'matchup';
 
@@ -82,7 +85,7 @@ export default function App() {
     controller: {
       connected: false,
       controllerIndex: null,
-      deviceName: 'Connecting...',
+      deviceName: 'Conectando…',
       side: 'p1',
       direction: 'n',
       buttons: [],
@@ -216,8 +219,7 @@ export default function App() {
   const [promotionRank, setPromotionRank] = useState<TekkenRank | null>(null);
   const [unmappedKey, setUnmappedKey] = useState<string | null>(null);
   const [rosterOpen, setRosterOpen] = useState(false);
-  const [rosterQuery, setRosterQuery] = useState('');
-  const [bannerFallback, setBannerFallback] = useState<Record<string, boolean>>({});
+  const closeRoster = useCallback(() => setRosterOpen(false), []);
   const voiceConfigRef = useRef(liveConfig);
   voiceConfigRef.current = liveConfig;
 
@@ -417,7 +419,7 @@ export default function App() {
     ]);
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement | null)?.closest?.('.coach-dock, [contenteditable=true]')) return;
+      if ((e.target as HTMLElement | null)?.closest?.('.coach-dock, .fighter-select, [contenteditable=true]')) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.altKey || e.metaKey) return;
       if (e.repeat) return;
@@ -748,33 +750,33 @@ export default function App() {
     <NotationContext.Provider value={{ style: buttonStyle, side: telemetry.controller.side }}>
     <div className="app-shell" style={{ '--accent': character?.accentColor } as React.CSSProperties}>
       <header className="topbar">
-        <div className="wrap header-inner">
+        <div className="header-inner">
           <div className="brand"><img src={mark} alt="" /><span>Tekken<b>Coach</b></span></div>
-          <nav aria-label="Training modes">
+          <nav aria-label="Modos de entrenamiento">
             {([
-              ['session', Award, 'Coaching Session', 'Session'],
-              ['dojo', Target, 'Combo Dojo', 'Dojo'],
-              ['matchup', ShieldAlert, 'Anti-Matchup', 'Anti-Matchup'],
-              ['tutorial', Crosshair, 'Step-by-Step Tutor', 'Tutor'],
-              ['combos', Flame, 'Combos & Frame Data', 'Combo Lab'],
-              ['coach', ScanLine, 'Live Screen & Codex Coach', 'Live Coach'],
-            ] as const).map(([id, Icon, title, short]) => (
-              <button key={id} aria-label={title} aria-pressed={id === activeTab} onClick={() => setActiveTab(id)}>
-                <Icon size={18} /><span className="long">{title}</span><span className="short">{short}</span>
+              ['session', Award, 'Session'],
+              ['dojo', Target, 'Combo Dojo'],
+              ['matchup', ShieldAlert, 'Anti-Matchup'],
+              ['tutorial', Crosshair, 'Tutor'],
+              ['combos', Flame, 'Combo Lab'],
+              ['coach', ScanLine, 'Live Coach'],
+            ] as const).map(([id, Icon, label]) => (
+              <button key={id} aria-current={id === activeTab ? 'page' : undefined} onClick={() => setActiveTab(id)}>
+                <Icon size={17} />{label}
               </button>
             ))}
           </nav>
           <div className="topbar-tools">
-            <label className="style-switch">
-              <Gamepad2 size={20} />
-              <select aria-label="Button notation" value={buttonStyle} onChange={e => {
+            <label className="style-switch" title="Estilo de notación">
+              <Gamepad2 size={18} />
+              <select aria-label="Estilo de notación" value={buttonStyle} onChange={e => {
                 const style = e.target.value as ButtonStyle;
                 setButtonStyle(style);
                 try { localStorage.setItem('tekkencoach.buttonStyle.v2', style); } catch { /* Session only */ }
               }}>
                 {Object.entries(buttonStyles).map(([id, name]) => <option value={id} key={id}>{name}</option>)}
               </select>
-              <ChevronDown size={16} />
+              <ChevronDown size={15} />
             </label>
             <button type="button" ref={chatToggle} className="coach-toggle"
               aria-controls="luna-chat" aria-expanded={chatOpen} aria-keyshortcuts="Control+/"
@@ -793,238 +795,62 @@ export default function App() {
       <div className={chatOpen ? 'workspace-with-chat' : 'workspace-with-chat chat-collapsed'}>
       <div className="workspace-main-col">
 
-      {character && activeTab !== 'matchup' && <section className="banner">
-        <div className="wrap fighter">
-          {!bannerFallback[character.id] ? (
-            <img
-              key={character.id}
-              src={`/banners/${character.id}.webp`}
-              alt=""
-              aria-hidden
-              className="portrait portrait-img"
-              onError={() =>
-                setBannerFallback((prev) => ({ ...prev, [character.id]: true }))
-              }
-            />
-          ) : ['paul', 'jin', 'kazuya', 'reina', 'king'].includes(character.id) ? (
-            <div key={character.id} className={'portrait art ' + character.id} aria-hidden />
-          ) : (
-            <img
-              key={character.id}
-              src={character.portraitUrl ?? `/fighters/${character.id}.webp`}
-              alt=""
-              aria-hidden
-              className="portrait portrait-img portrait-square"
-            />
+      <section className="training-dock" aria-label="Luchador activo y telemetría en vivo">
+        <div className="wrap dock-layout">
+          {character && (
+            <button className="fighter-plate" aria-haspopup="dialog" onClick={() => setRosterOpen(true)}>
+              <FighterArt fighter={character} />
+              <span className="plate-text">
+                <strong>{character.name}</strong>
+                <span>{character.archetype}</span>
+                <em><Swords size={14} /> Cambiar luchador ({characters.length})</em>
+              </span>
+            </button>
           )}
-          <div className="bio">
-            <div className="eyebrow"><i className="slashes" /> Active fighter</div>
-            <h1>{character.name}</h1>
-            <div className="traits"><span>{character.archetype}</span><span>{character.difficulty}</span></div>
-          </div>
-          <div className="select-fighter">
-            <div className="eyebrow">
-              <span>Fighter select ({characters.length})</span>
-              <button
-                className="roster-open-btn"
-                onClick={() => setRosterOpen((v) => !v)}
-                aria-expanded={rosterOpen}
-              >
-                <Grid3x3 size={13} />
-                {rosterOpen ? 'Cerrar' : `Todos (${characters.length})`}
-              </button>
-            </div>
-            <div className="roster">
-              {(() => {
-                const featuredIds = ['paul', 'jin', 'kazuya', 'reina', 'king'];
-                const quickList = characters.filter((c) => featuredIds.includes(c.id));
-                if (!featuredIds.includes(character.id)) {
-                  quickList[quickList.length - 1] = character;
-                }
-                return quickList.map((c) => (
-                  <button
-                    key={c.id}
-                    aria-pressed={c.id === character.id}
-                    title={c.name + ' · ' + c.archetype}
-                    aria-label={c.name}
-                    onClick={() => c.id !== character.id && handleSelectCharacter(c.id)}
-                  >
-                    <span className="crop">
-                      {!bannerFallback[c.id] ? (
-                        <img
-                          src={`/banners/${c.id}.webp`}
-                          alt=""
-                          className="roster-thumb-img"
-                          onError={() =>
-                            setBannerFallback((prev) => ({ ...prev, [c.id]: true }))
-                          }
-                        />
-                      ) : ['paul', 'jin', 'kazuya', 'reina', 'king'].includes(c.id) ? (
-                        <span className={'art ' + c.id} />
-                      ) : (
-                        <img
-                          src={c.portraitUrl ?? `/fighters/${c.id}.webp`}
-                          alt=""
-                          className="roster-thumb-img"
-                        />
-                      )}
-                    </span>
-                    <span>{c.name.split(' ')[0]}</span>
-                  </button>
-                ));
-              })()}
-            </div>
+          <div className="dock-body">
+            <InputHistoryStrip
+              liveHud={telemetry.liveHud}
+              recentInputs={telemetry.recentInputs}
+              side={telemetry.controller.side}
+              keyboardMode={keyboardMode}
+              keybinds={keybinds}
+              unmappedKey={unmappedKey}
+              onDismissUnmapped={() => setUnmappedKey(null)}
+              onToggleKeyboardMode={() => setKeyboardMode((v) => !v)}
+              onChangeSide={handleChangeSide}
+              onSimulateInput={simulateInput}
+              onClearInputs={handleClearInputs}
+              onUpdateKeybinds={handleUpdateKeybinds}
+            />
+            <LiveCommentaryBar
+              comments={liveComments}
+              config={liveConfig}
+              thinking={liveThinking}
+              tekkenDetected={telemetry.window.detected}
+              codexLoggedIn={Boolean(codexStatus?.loggedIn)}
+              onUpdateConfig={handleUpdateLiveConfig}
+              onTriggerLiveComment={handleTriggerLiveComment}
+            />
           </div>
         </div>
-      </section>}
-
-      {rosterOpen && (
-        <section className="roster-drawer">
-          <div className="wrap">
-            <div className="roster-drawer-head">
-              <div className="eyebrow">
-                <i className="slashes" /> Tekken 8 Full Roster ({characters.length} Fighters · Live TekkenDocs Data)
-              </div>
-              <div className="controls">
-                <div className="movelist-search" style={{ minWidth: 240 }}>
-                  <Search size={14} />
-                  <input
-                    className="text-input"
-                    placeholder="Buscar luchador (Bryan, Dragunov, Clive…)"
-                    value={rosterQuery}
-                    onChange={(e) => setRosterQuery(e.target.value)}
-                    autoFocus
-                  />
-                </div>
-                <button className="btn quiet" onClick={() => setRosterOpen(false)}>
-                  <X size={16} /> Cerrar
-                </button>
-              </div>
-            </div>
-            <div className="full-roster-grid">
-              {characters
-                .filter((c) =>
-                  `${c.name} ${c.archetype} ${c.id}`
-                    .toLowerCase()
-                    .includes(rosterQuery.trim().toLowerCase())
-                )
-                .map((c) => (
-                  <button
-                    key={c.id}
-                    className="full-roster-card"
-                    aria-pressed={character?.id === c.id}
-                    style={{ '--card-accent': c.accentColor } as React.CSSProperties}
-                    onClick={() => {
-                      handleSelectCharacter(c.id);
-                      setRosterOpen(false);
-                      setRosterQuery('');
-                    }}
-                  >
-                    <img
-                      src={
-                        !bannerFallback[c.id]
-                          ? `/banners/${c.id}.webp`
-                          : (c.portraitUrl ?? `/fighters/${c.id}.webp`)
-                      }
-                      alt={c.name}
-                      loading="lazy"
-                      onError={() =>
-                        setBannerFallback((prev) => ({ ...prev, [c.id]: true }))
-                      }
-                    />
-                    <span className="full-roster-name">{c.name}</span>
-                  </button>
-                ))}
-            </div>
-          </div>
-        </section>
-      )}
+      </section>
 
       <main className="wrap main-content">
         {promotionRank && (
           <div
             className="card promotion-banner"
+            role="status"
             style={{ '--rank-color': promotionRank.color, '--rank-glow': promotionRank.glow } as React.CSSProperties}
           >
-            <img src={promotionRank.imageUrl} alt={promotionRank.name} className="rank-plate-img hero" />
-            <div>
-              <div className="eyebrow">RANK UP · PROMOTION</div>
-              <h2>¡Ascendiste a #{promotionRank.number} {promotionRank.name}!</h2>
-            </div>
+            <img src={promotionRank.imageUrl} alt="" className="rank-plate hero" />
+            <h2>¡Ascendiste a {promotionRank.name}!</h2>
           </div>
         )}
 
-        {activeTab !== 'matchup' && <InputHistoryStrip
-          recentInputs={telemetry.recentInputs}
-          side={telemetry.controller.side}
-          keyboardMode={keyboardMode}
-          keybinds={keybinds}
-          unmappedKey={unmappedKey}
-          onDismissUnmapped={() => setUnmappedKey(null)}
-          onToggleKeyboardMode={() => setKeyboardMode((v) => !v)}
-          onChangeSide={handleChangeSide}
-          onSimulateInput={simulateInput}
-          onClearInputs={handleClearInputs}
-          onUpdateKeybinds={handleUpdateKeybinds}
-        />}
-
-        {/* Real-Time Tekken 8 Practice Mode HUD Sync Strip (Direct OCR from Tekken 8!) */}
-        <section className={`console live-hud-strip ${telemetry.liveHud?.synced ? 'synced' : ''}`}>
-          <div className="hud-sync-badge">
-            <span className={`live-dot ${telemetry.liveHud?.synced ? 'on green' : ''}`} />
-            <strong>{telemetry.liveHud?.synced ? 'TEKKEN 8 HUD LIVE' : 'TEKKEN 8 HUD STANDBY'}</strong>
-          </div>
-          {telemetry.liveHud?.synced ? (
-            <div className="hud-metrics">
-              <span className={telemetry.liveHud.inCombo ? 'metric hot' : 'metric'}>
-                <small>{telemetry.liveHud.inCombo ? 'COMBO EN CURSO' : 'ÚLTIMO COMBO'}</small>
-                <b>
-                  {telemetry.liveHud.inCombo
-                    ? `${telemetry.liveHud.activeComboHits} HITS · ${telemetry.liveHud.activeComboDamage} DMG`
-                    : telemetry.liveHud.lastComboDamage > 0
-                      ? `${telemetry.liveHud.lastComboHits} HITS · ${telemetry.liveHud.lastComboDamage} DMG`
-                      : '—'}
-                </b>
-              </span>
-              <span className="metric">
-                <small>TOTAL DMG</small>
-                <b>{telemetry.liveHud.totalDamage ?? '—'}</b>
-              </span>
-              <span className="metric">
-                <small>MAX COMBO</small>
-                <b>{telemetry.liveHud.maxComboDamage ?? '—'}</b>
-              </span>
-              <span className="metric">
-                <small>PROPIEDAD / ESTADO</small>
-                <b>
-                  {telemetry.liveHud.hitProperty || '—'} · {telemetry.liveHud.status || '—'}
-                </b>
-              </span>
-              <span className="metric">
-                <small>DISTANCIA</small>
-                <b>{telemetry.liveHud.distance != null ? telemetry.liveHud.distance.toFixed(2) : '—'}</b>
-              </span>
-            </div>
-          ) : (
-            <span className="hud-standby-note">
-              Entra a Tekken 8 Practice Mode con <em>Attack Info / Display Settings</em> visible para verificar impactos y combos reales automáticamente.
-            </span>
-          )}
-        </section>
-
-        <LiveCommentaryBar
-          comments={liveComments}
-          config={liveConfig}
-          thinking={liveThinking}
-          tekkenDetected={telemetry.window.detected}
-          codexLoggedIn={Boolean(codexStatus?.loggedIn)}
-          onUpdateConfig={handleUpdateLiveConfig}
-          onTriggerLiveComment={handleTriggerLiveComment}
-        />
-
         {errorBanner && (
-          <div className="diagnostic-box missed" style={{ marginTop: 0 }}>
-            <span>Error: {errorBanner}</span>
+          <div role="alert" className="diagnostic-box missed error-banner">
+            {errorBanner}
+            <button className="icon-btn" aria-label="Descartar error" onClick={() => setErrorBanner(null)}><X size={16} /></button>
           </div>
         )}
 
@@ -1037,7 +863,7 @@ export default function App() {
                 characters={characters}
                 opponentId={opponentId}
                 onOpponent={setOpponentId}
-                onPickPlayer={() => setRosterOpen(open => !open)}
+                onPickPlayer={() => setRosterOpen(true)}
                 onSession={(state, list) => {
                   setSessionState(state);
                   setSessions(list);
@@ -1077,7 +903,6 @@ export default function App() {
                 preparingCombo={preparingDojoCombo}
                 compactMode={compactMode}
                 onToggleCompactMode={() => setCompactMode((v) => !v)}
-                latestComment={liveComments[0] ?? null}
                 onConsistencySummaryChange={setDojoConsistency}
                 onSelectDojoCombo={handleCreateClassFromCombo}
                 onSelectScenario={handleSelectScenario}
@@ -1161,19 +986,17 @@ export default function App() {
             )}
           </>
         ) : (
-          <div className="card" style={{ textAlign: 'center', padding: 40, color: '#94a3b8' }}>
-            Connecting to TekkenCoach local server...
-          </div>
+          <p className="card loading">Conectando con el servidor local de TekkenCoach…</p>
         )}
       </main>
       <footer className="wrap">
         <span className={telemetry.window.detected ? 'ok' : ''}><Monitor size={15} />
-          {telemetry.window.detected ? 'Tekken 8 detected' : 'Tekken 8 offline'}</span>
+          {telemetry.window.detected ? 'Tekken 8 detectado' : 'Tekken 8 cerrado'}</span>
         <span className={telemetry.controller.connected ? 'ok' : ''}><Gamepad2 size={16} />
-          {telemetry.controller.connected ? telemetry.controller.deviceName : 'Controller standby'}</span>
+          {telemetry.controller.connected ? telemetry.controller.deviceName : 'Mando en espera'}</span>
         <span className={codexStatus?.loggedIn ? 'ok' : ''} title={codexStatus?.version ?? ''}><Sparkles size={15} />
-          {codexStatus?.loggedIn ? 'Codex ready' : 'Codex signed out'}</span>
-        <span><ShieldCheck size={15} /> Fair play · Hotkeys in Tekken: F8 Reset · F9 Mirar · F10 Siguiente</span>
+          {codexStatus?.loggedIn ? 'Codex listo' : 'Codex sin sesión'}</span>
+        <span><ShieldCheck size={15} /> Fair play · En Tekken: F8 Reset · F9 Mirar · F10 Siguiente</span>
       </footer>
       </div>
 
@@ -1197,6 +1020,11 @@ export default function App() {
       />
       </div>
 
+      {rosterOpen && character && (
+        <CharacterSelectModal characters={characters} activeId={character.id}
+          onSelect={id => { if (id !== character.id) void handleSelectCharacter(id); }} onClose={closeRoster} />
+      )}
+
       {compactMode && character && (() => {
         const isSessionMode = activeTab === 'session' || activeTab === 'dojo';
         const activeScenario =
@@ -1209,17 +1037,6 @@ export default function App() {
             : null;
         const activeDrill = isSessionMode && sessionState ? sessionState.drill : drill;
         if (!activeDrill) return null;
-
-        const readMenuKeys = () => {
-          try {
-            const raw = localStorage.getItem('tekkencoach.menuKeys');
-            if (raw) return JSON.parse(raw) as Record<string, string>;
-          } catch { /* ignore */ }
-          return {
-            menu: 'KeyB', confirm: 'KeyJ', back: 'KeyK', restartMod: 'KeyV',
-            up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD',
-          };
-        };
 
         const handleCompactPrepare = activeScenario
           ? () => {

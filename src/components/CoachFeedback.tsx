@@ -9,9 +9,9 @@ export function CoachFeedback({ feedback }: { feedback: StructuredCoachFeedback 
       <h2><Sparkles size={20} /><RichCoachText text={feedback.headline} /></h2>
       <div className="coach-cards">
         {([
-          ['What went well', feedback.whatYouDidWell],
-          ['What you missed', feedback.whatYouAreMissing],
-          ['Execution fixes', feedback.comboAndExecutionFixes],
+          ['Lo que hiciste bien', feedback.whatYouDidWell],
+          ['Lo que te faltó', feedback.whatYouAreMissing],
+          ['Correcciones de ejecución', feedback.comboAndExecutionFixes],
         ] as const).map(([label, items]) => (
           <div key={label}>
             <h3>{label}</h3>
@@ -21,7 +21,7 @@ export function CoachFeedback({ feedback }: { feedback: StructuredCoachFeedback 
       </div>
       <div className="recommendation">
         <div>
-          <div className="eyebrow">Next drill</div>
+          <div className="eyebrow">Siguiente ejercicio</div>
           <h3><RichCoachText text={nextDrill.title} /></h3>
           <p><RichCoachText text={nextDrill.goal} /></p>
         </div>
