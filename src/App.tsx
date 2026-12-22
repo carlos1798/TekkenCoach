@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Award, ChevronDown, Crosshair, Flame, Gamepad2, Monitor, ScanLine, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X } from 'lucide-react';
 import { buttonStyles, keyBindings, NotationContext, type ButtonStyle } from './components/MoveNotation';
 import mark from './mark.svg';
@@ -17,6 +17,8 @@ import type {
   KeyboardBindingMap,
   LiveCoachConfig,
   LiveComment,
+  OverlayConfig,
+  OverlayStatus,
   PlayerSide,
   SessionStats,
   StructuredCoachFeedback,
@@ -36,6 +38,7 @@ import { InputHistoryStrip } from './components/InputHistoryStrip';
 import { LiveCommentaryBar } from './components/LiveCommentaryBar';
 import { LiveReviewView } from './components/LiveReviewView';
 import { MatchupView } from './components/MatchupView';
+import { OverlayContext, OverlayControls } from './components/OverlayControls';
 import { TutorialView } from './components/TutorialView';
 import type { ComboStatsSummary } from './lib/comboAnalytics';
 import { readMenuKeys } from './lib/practiceMenu';
@@ -68,6 +71,7 @@ export default function App() {
   const [generatingSession, setGeneratingSession] = useState(false);
   const [dojoComboId, setDojoComboId] = useState<string | null>(null);
   const [preparingDojoCombo, setPreparingDojoCombo] = useState(false);
+  const [overlay, setOverlay] = useState<OverlayStatus | null>(null);
   const [compactMode, setCompactMode] = useState(false);
   const [dojoConsistency, setDojoConsistency] = useState<ComboStatsSummary | null>(null);
   const [comboState, setComboState] = useState<ComboState>({
@@ -307,6 +311,9 @@ export default function App() {
             setTelemetry(msg.telemetry);
             if (Array.isArray(msg.liveComments)) setLiveComments(msg.liveComments);
             if (msg.liveConfig) setLiveConfig(msg.liveConfig);
+            if (msg.overlay) setOverlay(msg.overlay);
+          } else if (msg.type === 'overlay_status' && msg.overlay) {
+            setOverlay(msg.overlay);
           } else if (msg.type === 'unmapped_key' && msg.code) {
             setUnmappedKey(String(msg.code));
           } else if (msg.type === 'promotion' && msg.rank) {
@@ -548,6 +555,27 @@ export default function App() {
     }).catch(() => {});
   };
 
+  const updateOverlay = useCallback(async (patch: Partial<OverlayConfig>) => {
+    try {
+      const res = await fetch('/api/overlay/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch),
+      });
+      if (!res.ok) throw new Error();
+    } catch {
+      setErrorBanner('No se pudo cambiar el overlay. Comprueba que el servidor de TekkenCoach está abierto.');
+    }
+  }, []);
+
+  // The in-game card always uses the notation style picked here.
+  const overlayEnabled = overlay?.enabled ?? false;
+  useEffect(() => {
+    if (overlayEnabled) void updateOverlay({ buttonStyle });
+  }, [overlayEnabled, buttonStyle, updateOverlay]);
+
+  const overlayContext = useMemo(() => ({ overlay, update: updateOverlay }), [overlay, updateOverlay]);
+
   const handleTriggerLiveComment = async (captureScreen: boolean) => {
     setErrorBanner(null);
     try {
@@ -748,6 +776,7 @@ export default function App() {
 
   return (
     <NotationContext.Provider value={{ style: buttonStyle, side: telemetry.controller.side }}>
+    <OverlayContext.Provider value={overlayContext}>
     <div className="app-shell" style={{ '--accent': character?.accentColor } as React.CSSProperties}>
       <header className="topbar">
         <div className="header-inner">
@@ -830,6 +859,7 @@ export default function App() {
               codexLoggedIn={Boolean(codexStatus?.loggedIn)}
               onUpdateConfig={handleUpdateLiveConfig}
               onTriggerLiveComment={handleTriggerLiveComment}
+              extraTools={<OverlayControls />}
             />
           </div>
         </div>
@@ -996,7 +1026,7 @@ export default function App() {
           {telemetry.controller.connected ? telemetry.controller.deviceName : 'Mando en espera'}</span>
         <span className={codexStatus?.loggedIn ? 'ok' : ''} title={codexStatus?.version ?? ''}><Sparkles size={15} />
           {codexStatus?.loggedIn ? 'Codex listo' : 'Codex sin sesión'}</span>
-        <span><ShieldCheck size={15} /> Fair play · En Tekken: F8 Reset · F9 Mirar · F10 Siguiente</span>
+        <span><ShieldCheck size={15} /> Fair play · En Tekken: F7 Overlay · F8 Reset · F9 Mirar · F10 Siguiente</span>
       </footer>
       </div>
 
@@ -1086,6 +1116,7 @@ export default function App() {
         );
       })()}
     </div>
+    </OverlayContext.Provider>
     </NotationContext.Provider>
   );
 }

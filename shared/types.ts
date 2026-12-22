@@ -411,6 +411,44 @@ export interface LiveCoachConfig {
   deepModel: CodexModelId;
 }
 
+export interface OverlayConfig {
+  enabled: boolean; // The overlay process is running
+  visible: boolean; // F7 hides the card without closing the process
+  position: 'top-center' | 'top-right' | 'bottom-right' | 'bottom-center';
+  opacity: number; // 0.60..0.98
+  scale: 'sm' | 'md' | 'lg';
+  clickThrough: boolean;
+  buttonStyle: 'tekken' | 'playstation' | 'xbox' | 'keyboard';
+  autoHideOutsidePractice: boolean;
+  offset: { x: number; y: number } | null; // Pixels dragged away from the preset position
+}
+
+export interface OverlayStatus extends OverlayConfig {
+  running: boolean;
+  error: string | null;
+}
+
+export interface OverlaySegment {
+  notation: string;
+  state: 'matched' | 'current' | 'pending' | 'dropped';
+  done: number | null; // Inputs matched inside the current segment; null lights the whole segment
+}
+
+/** One stdin line for telemetry/overlay.py. */
+export interface OverlayPayload {
+  type: 'state';
+  config: OverlayConfig;
+  winRect: WindowTelemetry['rect'];
+  side: PlayerSide;
+  fighter: string;
+  title: string;
+  segments: OverlaySegment[];
+  progress: { done: number; total: number; label: 'REPS' | 'PASOS' };
+  hud: { synced: boolean; inCombo: boolean; hits: number; damage: number };
+  status: string;
+  tone: 'ok' | 'bad' | 'live' | 'info';
+}
+
 export type RankTierId =
   | 'beginner'
   | 'teal'

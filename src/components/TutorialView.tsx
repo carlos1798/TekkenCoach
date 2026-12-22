@@ -11,6 +11,7 @@ import type {
 } from '../../shared/types';
 
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import { OverlayButton } from './OverlayControls';
 import { CoachFeedback } from './CoachFeedback';
 import { Disclosure, RepLine, useSelectedInView } from './ui';
 
@@ -82,6 +83,7 @@ export const TutorialView: React.FC<TutorialViewProps> = ({
               <p>Drill {activeIdx + 1} de {character.tutorial.length} · {activeStep.module}</p>
             </div>
             <div className="controls">
+              <OverlayButton />
               <button className="btn quiet" onClick={onResetDrill}><RotateCcw size={14} /> Reiniciar</button>
               <button className="btn ai" disabled={codexLoading}
                 onClick={() => onAskCodexReview(

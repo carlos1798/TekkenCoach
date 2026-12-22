@@ -15,6 +15,7 @@ import type {
   KeyboardBindingMap,
   LiveCoachConfig,
   LiveGameHudState,
+  OverlayConfig,
   ParsedToken,
   SessionScenario,
   SessionStats,
@@ -76,6 +77,7 @@ interface PersistedRankProgress {
   customSessions?: CoachingSessionPlan[];
   keybinds?: KeyboardBindingMap;
   liveConfig?: Partial<LiveCoachConfig>;
+  overlay?: OverlayConfig;
 }
 
 export class CoachEngine {
@@ -172,6 +174,15 @@ export class CoachEngine {
 
   public saveLiveConfig(cfg: LiveCoachConfig) {
     this.progressStore.liveConfig = cfg;
+    this.saveProgressStore();
+  }
+
+  public getSavedOverlayConfig(): OverlayConfig | undefined {
+    return this.progressStore.overlay;
+  }
+
+  public saveOverlayConfig(cfg: OverlayConfig) {
+    this.progressStore.overlay = cfg;
     this.saveProgressStore();
   }
 

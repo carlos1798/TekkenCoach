@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, type ReactNode } from 'react';
 import { Camera, ChevronDown, Loader2, Settings2, Sparkles } from 'lucide-react';
 import type { CodexModelId, LiveCoachConfig, LiveComment } from '../../shared/types';
 import { MoveNotation, RichCoachText } from './MoveNotation';
@@ -12,6 +12,7 @@ interface LiveCommentaryBarProps {
   codexLoggedIn: boolean;
   onUpdateConfig: (patch: Partial<LiveCoachConfig>) => void;
   onTriggerLiveComment: (captureScreen: boolean) => void;
+  extraTools?: ReactNode;
 }
 
 const SOURCE_LABELS: Record<LiveComment['source'], string> = {
@@ -45,6 +46,7 @@ export const LiveCommentaryBar: React.FC<LiveCommentaryBarProps> = ({
   codexLoggedIn,
   onUpdateConfig,
   onTriggerLiveComment,
+  extraTools,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const [showConfig, setShowConfig] = useState(false);
@@ -108,6 +110,7 @@ export const LiveCommentaryBar: React.FC<LiveCommentaryBarProps> = ({
               </label>
             </div>
           </Popover>
+          {extraTools}
         </div>
       </div>
 

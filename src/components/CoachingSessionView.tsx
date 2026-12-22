@@ -6,6 +6,7 @@ import {
 import { getRankByNumber, RANK_TIERS, TEKKEN8_RANKS } from '../../data/ranks';
 import type { ActiveSessionState, CharacterGuide, CoachingSessionPlan, CodexStatus } from '../../shared/types';
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import { OverlayButton } from './OverlayControls';
 import { PracticeSetup } from './PracticeSetup';
 import { RepLine, ScenarioTabs, useSelectedInView } from './ui';
 
@@ -204,6 +205,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
                 </p>
               </div>
               <div className="controls">
+                <OverlayButton />
                 <button className="btn quiet" onClick={onResetScenario}><RotateCcw size={14} /> Reiniciar</button>
                 {scenarioIdx < activeSession.scenarios.length - 1 && (
                   <button className="btn primary" onClick={() => onSelectScenario(scenarioIdx + 1)}>

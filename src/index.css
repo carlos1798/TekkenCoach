@@ -567,7 +567,7 @@ footer span:last-child { margin-left: auto; }
   .hud-readout p { display: block; }
   .caster-line { flex-basis: 60%; }
   .caster-line > span { white-space: normal; }
-  .coach-row .dock-tools { flex-wrap: wrap; }
+  .coach-row .dock-tools { flex: 1 1 100%; flex-wrap: wrap; }
   .popover { position: static; }
   .popover-panel { inset: auto 0 auto 0; top: auto; width: auto; margin-top: 8px; }
   .scenario-tabs { grid-auto-flow: row; }

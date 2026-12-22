@@ -23,6 +23,7 @@ import {
 } from '../lib/comboAnalytics';
 import { CATEGORY_LABELS, ComboBreakdown } from './ComboBreakdown';
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import { OverlayButton } from './OverlayControls';
 import { PracticeSetup } from './PracticeSetup';
 import { Disclosure, RepLine, ScenarioTabs } from './ui';
 import './dojo-pro.css';
@@ -257,6 +258,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
             <button className="btn" aria-expanded={picking} onClick={() => setPicking(v => !v)}>
               <Flame size={15} /> Cambiar combo ({character.combos.length}) <ChevronDown size={15} className="chevron" />
             </button>
+            <OverlayButton />
             <button className="btn" aria-pressed={compactMode} disabled={!activeCombo} onClick={onToggleCompactMode}
               title="Vista grande para un segundo monitor">
               <Monitor size={15} /> Modo compacto

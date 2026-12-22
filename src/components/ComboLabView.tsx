@@ -10,6 +10,7 @@ import type {
 } from '../../shared/types';
 import { CATEGORY_LABELS, ComboBreakdown } from './ComboBreakdown';
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import { OverlayButton } from './OverlayControls';
 import { Disclosure, useSelectedInView } from './ui';
 
 interface ComboState {
@@ -177,6 +178,7 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
                 </p>
               </div>
               <div className="controls">
+                <OverlayButton />
                 <button className="btn quiet" onClick={onResetCombo}><RotateCcw size={14} /> Reiniciar</button>
                 <button className="btn ai" disabled={codexLoading}
                   onClick={() =>

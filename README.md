@@ -11,6 +11,9 @@ A **fair-play live Tekken 8 AI coach** powered by your local **OpenAI Codex subs
 - **Combo & Punisher Lab**: live combo segment tracking (`Launcher → Filler → Tornado → Ender`), missed damage logging, and standing/crouching punisher frame tables.
 - **Live Practice & Replay Screen Coach (Codex Multimodal)**: captures your Tekken 8 window (or uploaded replay screenshot) and uses your local `codex` CLI subscription to tell you what you did well, what you're missing, combo fixes, and your next drill.
 
+- **In-Game Overlay**: shows the active combo, drill or lesson on top of Tekken 8 with live progress. Turn it on with **Overlay Tekken** in the app or `F7` in game, and set Tekken 8 to **Borderless**. It is a normal always-on-top window, with no injection or DirectX hooks.
+- **In-game hotkeys**: `F7` overlay, `F8` reset, `F9` ask Luna, `F10` next step.
+
 ## Quick Start
 
 ```powershell

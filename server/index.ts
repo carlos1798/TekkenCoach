@@ -18,6 +18,7 @@ import type {
   GameModePolicy,
   KeyboardBindingMap,
   LiveCoachConfig,
+  OverlayStatus,
   PlayerSide,
   TelemetrySnapshot,
 } from '../shared/types.js';
@@ -32,6 +33,7 @@ import {
   runCodexStructuredCoach,
 } from './codexBridge.js';
 import { LiveCommentator } from './liveCommentator.js';
+import { buildOverlayPayload, DEFAULT_OVERLAY_CONFIG, mergeOverlayConfig } from './overlayPayload.js';
 import {
   addReplayFrame,
   analyzeReplayWithCodex,
@@ -391,6 +393,9 @@ function startTelemetryBridge() {
         } else if (msg.key === 'F10') {
           engine.advanceNext();
           broadcastState();
+        } else if (msg.key === 'F7') {
+          // Keep the process alive while hidden so the card comes back instantly.
+          updateOverlay({ enabled: true, visible: !(overlayConfig.enabled && overlayConfig.visible) });
         }
       } else if (msg.type === 'status') {
         telemetry.bridgeConnected = true;
@@ -441,6 +446,98 @@ function startTelemetryBridge() {
     telemetry.bridgeConnected = false;
     bridgeProc = null;
     broadcast({ type: 'telemetry', telemetry });
+  });
+}
+
+// --- In-game overlay (telemetry/overlay.py, a plain topmost window) ---
+let overlayConfig = mergeOverlayConfig(DEFAULT_OVERLAY_CONFIG, engine.getSavedOverlayConfig());
+let overlayProc: ChildProcessWithoutNullStreams | null = null;
+let overlayError: string | null = null;
+let overlayPushQueued = false;
+let lastOverlayLine = '';
+
+function getOverlayStatus(): OverlayStatus {
+  return { ...overlayConfig, running: overlayProc !== null, error: overlayError };
+}
+
+function broadcastOverlayStatus() {
+  broadcast({ type: 'overlay_status', overlay: getOverlayStatus() });
+}
+
+function updateOverlay(patch: unknown): OverlayStatus {
+  overlayConfig = mergeOverlayConfig(overlayConfig, patch);
+  engine.saveOverlayConfig(overlayConfig);
+  if (overlayConfig.enabled) startOverlay();
+  else stopOverlay();
+  broadcastOverlayStatus();
+  return getOverlayStatus();
+}
+
+function startOverlay() {
+  if (overlayProc) return;
+  overlayError = null;
+  lastOverlayLine = '';
+  const child = spawn(
+    process.platform === 'win32' ? 'python' : 'python3',
+    [path.join(ROOT_DIR, 'telemetry', 'overlay.py')],
+    { cwd: ROOT_DIR, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true }
+  );
+  overlayProc = child;
+  let stderr = '';
+
+  const onGone = (reason: string) => {
+    if (overlayProc !== child) return; // Stopped on purpose or already replaced
+    overlayProc = null;
+    overlayConfig = { ...overlayConfig, enabled: false };
+    overlayError = `El overlay se cerró: ${reason}`;
+    console.warn('[overlay]', stderr.trim() || reason);
+    broadcastOverlayStatus();
+  };
+  child.on('error', (err) => onGone(err.message));
+  child.on('exit', (code) => onGone(stderr.trim().split('\n').at(-1) || `código ${code}`));
+  child.stdin.on('error', () => {}); // The exit handler reports a closed pipe
+  child.stderr.on('data', (chunk) => {
+    stderr = (stderr + chunk).slice(-4000);
+  });
+  readline.createInterface({ input: child.stdout }).on('line', (line) => {
+    try {
+      const msg = JSON.parse(line);
+      if (msg.type === 'moved' && overlayProc === child) updateOverlay({ offset: msg.offset });
+    } catch {
+      // Ignore malformed lines
+    }
+  });
+}
+
+function stopOverlay() {
+  const child = overlayProc;
+  overlayProc = null;
+  child?.stdin.end(); // `python` can be a launcher stub: EOF also closes the real process
+  child?.kill();
+}
+
+/** Called for every broadcast; bursts collapse into one line and identical states are skipped. */
+function queueOverlayPush() {
+  if (!overlayProc || overlayPushQueued) return;
+  overlayPushQueued = true;
+  setImmediate(() => {
+    overlayPushQueued = false;
+    if (!overlayProc?.stdin.writable) return;
+    const line = JSON.stringify(buildOverlayPayload({
+      config: overlayConfig,
+      mode: engine.getMode(),
+      character: engine.getCharacter(),
+      side: telemetry.controller.side,
+      winRect: telemetry.window.detected ? telemetry.window.rect : null,
+      hud: engine.getLiveHud(),
+      drill: engine.getDrillProgress(),
+      session: engine.getSessionState(),
+      comboState: engine.getComboState(),
+      stats: engine.getStats(),
+    }));
+    if (line === lastOverlayLine) return;
+    lastOverlayLine = line;
+    overlayProc.stdin.write(line + '\n');
   });
 }
 
@@ -517,6 +614,7 @@ const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
 
 function broadcast(payload: Record<string, unknown>) {
+  queueOverlayPush();
   const data = JSON.stringify(payload);
   for (const client of wss.clients) {
     if (client.readyState === WebSocket.OPEN) {
@@ -560,6 +658,7 @@ function buildFullStatePayload() {
     stats: engine.getStats(),
     liveComments: commentator.getComments(),
     liveConfig: commentator.getConfig(),
+    overlay: getOverlayStatus(),
     telemetry: {
       ...telemetry,
       liveHud: engine.getLiveHud(),
@@ -902,6 +1001,14 @@ app.post('/api/input/simulate', (req, res) => {
     source,
   });
   res.json({ ok: true, ...result });
+});
+
+app.get('/api/overlay/status', (_req, res) => {
+  res.json({ ok: true, overlay: getOverlayStatus() });
+});
+
+app.post('/api/overlay/config', (req, res) => {
+  res.json({ ok: true, overlay: updateOverlay(req.body) });
 });
 
 app.get('/api/coach/live-config', (_req, res) => {
@@ -1270,10 +1377,13 @@ if (fs.existsSync(distDir)) {
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`[TekkenCoach] Server running at http://127.0.0.1:${PORT}`);
   startTelemetryBridge();
+  if (overlayConfig.enabled) startOverlay();
   void syncCharacterFrameData(engine.getCharacter().id, false);
 });
 
-process.on('SIGINT', () => {
+process.on('exit', () => {
   bridgeProc?.kill();
-  process.exit(0);
+  stopOverlay();
 });
+process.on('SIGINT', () => process.exit(0));
+process.on('SIGTERM', () => process.exit(0));

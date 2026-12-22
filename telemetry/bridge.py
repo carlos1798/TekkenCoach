@@ -846,6 +846,11 @@ def stdin_reader(cmd_queue: "queue.Queue[Dict[str, Any]]") -> None:
 
 
 def main() -> None:
+    # Report window rectangles in physical pixels, matching ImageGrab and the overlay on scaled displays.
+    try:
+        ctypes.windll.shcore.SetProcessDpiAwareness(2)
+    except (AttributeError, OSError):
+        pass
     xinput = load_xinput()
     cmd_queue: "queue.Queue[Dict[str, Any]]" = queue.Queue()
     t = threading.Thread(target=stdin_reader, args=(cmd_queue,), daemon=True)
@@ -853,7 +858,7 @@ def main() -> None:
 
     side = "p1"
     keybinds = dict(DEFAULT_KEYBINDS)
-    hotkey_prev = {"F8": False, "F9": False, "F10": False}
+    hotkey_prev = {"F7": False, "F8": False, "F9": False, "F10": False}
     last_unmapped = None
     last_unmapped_ts = 0.0
     last_dir = "n"
@@ -975,8 +980,8 @@ def main() -> None:
                 last_unmapped_ts = now
                 emit({"type": "unmapped_key", "code": unmapped, "timestamp": int(now * 1000)})
 
-        # Global non-invasive coach hotkeys (F8 = Reset, F9 = Capture & Luna Vision, F10 = Next)
-        for hk_name, hk_vk in (("F8", 0x77), ("F9", 0x78), ("F10", 0x79)):
+        # Global non-invasive coach hotkeys (F7 = Overlay, F8 = Reset, F9 = Capture & Luna Vision, F10 = Next)
+        for hk_name, hk_vk in (("F7", 0x76), ("F8", 0x77), ("F9", 0x78), ("F10", 0x79)):
             is_down = bool(user32.GetAsyncKeyState(hk_vk) & 0x8000)
             if is_down and not hotkey_prev[hk_name]:
                 emit({"type": "hotkey", "key": hk_name, "timestamp": int(now * 1000)})
