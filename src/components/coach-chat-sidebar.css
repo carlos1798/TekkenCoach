@@ -431,3 +431,84 @@
   .coach-usage { display: none; }
   .coach-dock .cs-message-input__content-editor-container { max-height: 3em; }
 }
+
+
+/* Luna AI Proposed Micro-Drill Card (1-click push straight to Tekken 8 Overlay) */
+.coach-drill-card {
+  margin-top: 10px;
+  padding: 11px 12px;
+  background: linear-gradient(145deg, #101727, #0b101b);
+  border: 1px solid #2b3c58;
+  border-left: 3px solid var(--cyan, #00d4ff);
+  display: grid;
+  gap: 7px;
+}
+.coach-drill-card.active {
+  border-color: #2ee6b688;
+  border-left-color: #43eabd;
+  background: linear-gradient(145deg, rgba(46, 230, 182, 0.12), #0b101b);
+}
+.coach-drill-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 700 11px/1 var(--hud, sans-serif);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cyan, #00d4ff);
+}
+.coach-drill-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.coach-drill-head b {
+  padding: 2px 6px;
+  background: #0a0f1a;
+  border: 1px solid #2c3b54;
+  color: #ffd369;
+}
+.coach-drill-title {
+  font: 700 14px/1.2 var(--hud, sans-serif);
+  color: #ffffff;
+}
+.coach-drill-notation {
+  padding: 7px 9px;
+  background: #070a12;
+  border: 1px solid #232f46;
+  overflow-x: auto;
+}
+.coach-drill-tip {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #a9b6cb;
+}
+.coach-drill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #0099cc, #006c99);
+  border: 1px solid #38bdf8;
+  color: #ffffff;
+  font: 700 12.5px/1.1 var(--hud, sans-serif);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.coach-drill-cta:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+.coach-drill-cta.active {
+  background: linear-gradient(135deg, #0f766e, #0d5c56);
+  border-color: #43eabd;
+  color: #e6fff8;
+}
+.coach-drill-cta:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

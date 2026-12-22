@@ -6,9 +6,10 @@ import {
   ArrowUpRight, Camera, Check, Copy, Crosshair, History, Plus, RotateCcw, Shield, Swords, Trash2, X, Zap,
 } from 'lucide-react';
 import type {
-  CharacterGuide, ChatConversation, CodexStatus, TokenUsageRecord, TokenUsageSummary,
+  CharacterGuide, ChatConversation, CodexStatus, ProposedMicroDrill, TokenUsageRecord, TokenUsageSummary,
 } from '../../shared/types';
 import { CoachMarkdown } from './CoachMarkdown';
+import { MoveNotation } from './MoveNotation';
 import './coach-chat-sidebar.css';
 
 interface CoachChatSidebarProps {
@@ -21,6 +22,8 @@ interface CoachChatSidebarProps {
   open: boolean;
   unreadChats?: string[];
   opponentName?: string;
+  activeDrillId?: string | null;
+  applyingDrillId?: string | null;
   error?: string | null;
   onToggleOpen: () => void;
   onNewConversation: () => void;
@@ -28,6 +31,7 @@ interface CoachChatSidebarProps {
   onDeleteConversation: (conversationId: string) => void;
   onResetTokenStats: () => void;
   onSendMessage: (message: string, attachLatestCapture: boolean) => void;
+  onApplyProposedDrill?: (drill: ProposedMicroDrill) => void;
 }
 
 export function fmtTokens(n: number): string {
@@ -166,7 +170,8 @@ function updatedAt(timestamp: number) {
 export function CoachChatSidebar({
   character, codexStatus, conversations, activeConversation, tokenStats, loading, open,
   onToggleOpen, onNewConversation, onSelectConversation, onDeleteConversation,
-  onResetTokenStats, onSendMessage, unreadChats = [], opponentName, error,
+  onResetTokenStats, onSendMessage, onApplyProposedDrill, activeDrillId, applyingDrillId,
+  unreadChats = [], opponentName, error,
 }: CoachChatSidebarProps) {
   const [attachCapture, setAttachCapture] = useState(false);
   const [showThreads, setShowThreads] = useState(false);
@@ -177,9 +182,9 @@ export function CoachChatSidebar({
   const fighter = character?.name ?? 'tu luchador';
   const opponent = opponentName ?? 'mi rival';
   const prompts = [
+    [Zap, 'Aislar enlace en Overlay', 'No me sale una parte de mi combo actual', `Oye Luna, no me sale bien el enlace clave de mi combo actual con ${fighter}. Aíslame solo la parte difícil para practicarla en el overlay de Tekken.`],
     [Shield, 'Castigos', 'Respuestas a −10, −12 y −15', `¿Cómo castigo a −10, −12 y −15 con ${fighter}?`],
     [Crosshair, 'Neutral', 'Distancia y control del espacio', `Dame un plan de neutral con ${fighter}. ¿Qué botones uso a cada distancia?`],
-    [Zap, 'Combos', 'Un combo fiable hasta la pared', `Dame un combo estable de ${fighter} con transporte a pared y un remate sencillo.`],
     [Swords, 'Matchup', `Cómo frenar a ${opponent}`, `¿Cómo juego con ${fighter} contra ${opponent}? Dame tres amenazas y sus respuestas.`],
   ] as const;
 
@@ -298,6 +303,37 @@ export function CoachChatSidebar({
                         {user ? <div className="coach-user-text">{msg.content}</div> : (
                           <>
                             <CoachMarkdown content={msg.content} />
+                            {msg.proposedDrill && onApplyProposedDrill && (() => {
+                              const pd = msg.proposedDrill;
+                              const isActive = activeDrillId === `${pd.id}-focus`;
+                              const isBusy = applyingDrillId === pd.id;
+                              return (
+                                <div className={`coach-drill-card ${isActive ? 'active' : ''}`}>
+                                  <div className="coach-drill-head">
+                                    <span><Zap size={13} /> Micro-drill para el overlay</span>
+                                    <b>×{pd.targetReps} reps</b>
+                                  </div>
+                                  <div className="coach-drill-title">{pd.title}</div>
+                                  <div className="coach-drill-notation">
+                                    <MoveNotation notation={pd.notation} size="sm" />
+                                  </div>
+                                  {pd.tip && <p className="coach-drill-tip">{pd.tip}</p>}
+                                  <button
+                                    type="button"
+                                    className={`coach-drill-cta ${isActive ? 'active' : ''}`}
+                                    disabled={isBusy}
+                                    onClick={() => onApplyProposedDrill(pd)}
+                                  >
+                                    {isActive ? <Check size={14} /> : <Zap size={14} />}
+                                    {isBusy
+                                      ? 'Cargando en Tekken…'
+                                      : isActive
+                                        ? 'Activo en el Overlay de Tekken 8'
+                                        : 'Poner esta parte en el Overlay'}
+                                  </button>
+                                </div>
+                              );
+                            })()}
                             {msg.usage && <MessageUsage usage={msg.usage} />}
                           </>
                         )}

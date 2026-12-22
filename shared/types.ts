@@ -351,6 +351,20 @@ export interface TokenUsageSummary {
   lastCall: TokenUsageRecord | null;
 }
 
+export interface ProposedMicroDrill {
+  id: string;
+  title: string;
+  notation: string;
+  targetReps: number;
+  tip: string;
+  dummySetup?: {
+    action: string;
+    guard: string;
+    position: string;
+    counterHit?: boolean;
+  };
+}
+
 export interface CoachChatMessage {
   id: string;
   role: 'user' | 'coach';
@@ -359,6 +373,7 @@ export interface CoachChatMessage {
   structured?: StructuredCoachFeedback;
   screenshotUrl?: string;
   usage?: TokenUsageRecord;
+  proposedDrill?: ProposedMicroDrill;
 }
 
 export interface ChatConversation {

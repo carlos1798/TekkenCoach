@@ -20,6 +20,7 @@ import type {
   OverlayConfig,
   OverlayStatus,
   PlayerSide,
+  ProposedMicroDrill,
   SessionStats,
   StructuredCoachFeedback,
   TekkenRank,
@@ -180,6 +181,7 @@ export default function App() {
     lastCall: null,
   });
   const [chatLoading, setChatLoading] = useState(false);
+  const [applyingDrillId, setApplyingDrillId] = useState<string | null>(null);
 
   const activeConversation =
     conversations.find((c) => c.id === activeConvId) ?? conversations[0];
@@ -695,6 +697,27 @@ export default function App() {
     } catch { /* ignore */ }
   };
 
+  const handleApplyProposedDrill = async (proposed: ProposedMicroDrill) => {
+    setApplyingDrillId(proposed.id);
+    setErrorBanner(null);
+    try {
+      const res = await fetch('/api/overlay/focus-drill', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...proposed, enableOverlay: true }),
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'No se pudo cargar el micro-drill en el overlay.');
+      if (data.sessions) setSessions(data.sessions);
+      if (data.sessionState) setSessionState(data.sessionState);
+      if (data.overlay) setOverlay(data.overlay);
+    } catch (err) {
+      setErrorBanner((err as Error).message);
+    } finally {
+      setApplyingDrillId(null);
+    }
+  };
+
   const handleSendChat = async (message: string, attachLatestCapture: boolean) => {
     const targetConvId = activeConversation.id;
     const priorHistory = activeConversation.messages.slice(-6).map((m) => ({
@@ -750,6 +773,7 @@ export default function App() {
         content: data.reply,
         timestamp: Date.now(),
         usage,
+        proposedDrill: data.proposedDrill ?? undefined,
       };
       setUnreadChats(ids => ids.includes(targetConvId) ? ids : [...ids, targetConvId]);
       setConversations((prev) =>
@@ -1047,6 +1071,9 @@ export default function App() {
         onDeleteConversation={handleDeleteConversation}
         onResetTokenStats={handleResetTokenStats}
         onSendMessage={handleSendChat}
+        onApplyProposedDrill={handleApplyProposedDrill}
+        activeDrillId={sessionState?.drill.drillId ?? null}
+        applyingDrillId={applyingDrillId}
       />
       </div>
 

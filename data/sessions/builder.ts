@@ -3,6 +3,7 @@ import type {
   CoachingSessionPlan,
   ComboRoute,
   MoveData,
+  ProposedMicroDrill,
   PunisherEntry,
   RankTierId,
   SessionScenario,
@@ -369,5 +370,61 @@ export function buildSessionFromCombo(
     briefing: `Clase progresiva creada desde ${combo.source ?? 'Combo Lab'} para dominar "${combo.name}" paso a paso (starter → conexión → combo completo) con ${guide.name}.`,
     winCondition: `Completa los ${scenarios.length} pasos y clava 3 repeticiones limpias del combo completo en Tekken 8.`,
     scenarios,
+  };
+}
+
+
+/**
+ * Builds a single focused micro-drill CoachingSessionPlan from a Luna AI proposal
+ * so the player can isolate a specific hard link/part directly in the Tekken 8 overlay.
+ */
+export function buildFocusedMicroDrillPlan(
+  guide: CharacterGuide,
+  drill: ProposedMicroDrill,
+  rankNumber = 1
+): CoachingSessionPlan {
+  const rank = getRankByNumber(rankNumber);
+  const notation = drill.notation.trim();
+  const isMulti = notation.includes('>');
+  const isWall = /wall|muro|pared/i.test(drill.dummySetup?.position ?? '') || /wall|muro/i.test(drill.title);
+  const setup: SessionScenario['dummySetup'] = drill.dummySetup ?? {
+    action: isWall ? 'Wall Splat State' : 'Stand',
+    guard: 'Off',
+    position: isWall ? 'At Wall' : 'Midscreen',
+    counterHit: /\bCH\b/i.test(notation),
+  };
+
+  // Populate real TekkenDocs damage when the isolated drill is a single move/string
+  const cleanKey = notation.toLowerCase().replace(/\s+/g, '');
+  const matchedMove = !isMulti
+    ? guide.keyMoves.find((m) => m.notation.toLowerCase().replace(/\s+/g, '') === cleanKey) ??
+      guide.punishers.find((p) => p.notation.toLowerCase().replace(/\s+/g, '') === cleanKey)
+    : undefined;
+
+  return {
+    id: `micro-drill-${guide.id}-${drill.id}`,
+    characterId: guide.id,
+    title: `Micro-Drill Luna: ${drill.title}`,
+    rankTier: rank.tier,
+    rankRangeLabel: `${rank.name} · Micro-Drill`,
+    minRankNumber: rank.number,
+    targetRankNumber: rank.number,
+    isAiGenerated: true,
+    focusTag: isWall ? 'Enlace en Muro' : isMulti ? 'Enlace Aislado' : 'Ejecución Aislada',
+    briefing: `Parte aislada propuesta por Luna AI para dominar "${drill.title}" con ${guide.name} directamente en el overlay.`,
+    winCondition: `Clava ${drill.targetReps} repeticiones limpias de ${notation}.`,
+    scenarios: [
+      {
+        id: `${drill.id}-focus`,
+        title: drill.title,
+        kind: isWall ? 'wall' : isMulti ? 'combo' : 'scenario',
+        notation,
+        targetReps: drill.targetReps,
+        expectedDamage: matchedMove && matchedMove.damage > 0 ? matchedMove.damage : undefined,
+        dummySetup: setup,
+        objective: `Aísla solo esta parte (${notation}) y clávala ${drill.targetReps} veces seguidas antes de volver al combo completo.`,
+        coachTip: drill.tip,
+      },
+    ],
   };
 }

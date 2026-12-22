@@ -8,7 +8,7 @@ import cors from 'cors';
 import express from 'express';
 import { WebSocket, WebSocketServer } from 'ws';
 import { CHARACTER_GUIDES, getCharacterById } from '../data/characters/index.js';
-import { buildSessionFromCombo } from '../data/sessions/builder.js';
+import { buildFocusedMicroDrillPlan, buildSessionFromCombo } from '../data/sessions/builder.js';
 import { getRankByNumber, RANK_TIERS, TEKKEN8_RANKS } from '../data/ranks.js';
 import type {
   ActivePracticeMode,
@@ -20,6 +20,7 @@ import type {
   LiveCoachConfig,
   OverlayStatus,
   PlayerSide,
+  ProposedMicroDrill,
   TelemetrySnapshot,
 } from '../shared/types.js';
 import { CoachEngine, type HudSample } from './coachEngine.js';
@@ -1000,6 +1001,61 @@ app.post('/api/overlay/config', (req, res) => {
   res.json({ ok: true, overlay: updateOverlay(req.body) });
 });
 
+app.post('/api/overlay/focus-drill', (req, res) => {
+  try {
+    const {
+      id,
+      title,
+      notation,
+      targetReps = 5,
+      tip = '',
+      dummySetup,
+      enableOverlay = true,
+    } = (req.body ?? {}) as Partial<ProposedMicroDrill> & { enableOverlay?: boolean };
+    if (!notation || !notation.trim()) {
+      res.status(400).json({ ok: false, error: 'Falta la notación del micro-drill.' });
+      return;
+    }
+    const character = engine.getCharacter();
+    const curRank = engine.getSessionState()?.currentRankNumber ?? 1;
+    const plan = buildFocusedMicroDrillPlan(
+      character,
+      {
+        id: id || `micro-${crypto.randomUUID().slice(0, 8)}`,
+        title: title?.trim() || `Enlace: ${notation.trim()}`,
+        notation: notation.trim(),
+        targetReps: Math.max(2, Math.min(8, Number(targetReps) || 5)),
+        tip: tip.trim() || 'Repite este enlace aislado hasta clavarlo seguido.',
+        dummySetup,
+      },
+      curRank
+    );
+    const sessionState = engine.addCustomSession(plan);
+    engine.setMode('session');
+
+    const overlay = enableOverlay
+      ? updateOverlay({ enabled: true, visible: true })
+      : getOverlayStatus();
+
+    const cfg = commentator.getConfig();
+    const comment = commentator.pushComment({
+      source: 'codex',
+      tone: 'combo',
+      speakable: true,
+      moveNotation: plan.scenarios[0]?.notation,
+      text:
+        cfg.language === 'es'
+          ? `Micro-drill cargado en el overlay: ${plan.scenarios[0]?.notation} (×${plan.scenarios[0]?.targetReps}).`
+          : `Micro-drill loaded in overlay: ${plan.scenarios[0]?.notation} (×${plan.scenarios[0]?.targetReps}).`,
+    });
+    broadcast({ type: 'live_comment', comment, liveComments: commentator.getComments() });
+    broadcastState();
+    res.json({ ok: true, plan, sessionState, sessions: engine.getAvailableSessions(), overlay });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: (err as Error).message });
+  }
+});
+
 app.get('/api/coach/live-config', (_req, res) => {
   res.json({
     ok: true,
@@ -1333,7 +1389,7 @@ app.post('/api/coach/chat', async (req, res) => {
         : null;
 
     const cfg = commentator.getConfig();
-    const { reply, usage, tokenStats } = await runCodexChat({
+    const { reply, proposedDrill, usage, tokenStats } = await runCodexChat({
       ...engine.getCoachContext(),
       userQuestion: message.trim(),
       screenshotPath,
@@ -1344,7 +1400,7 @@ app.post('/api/coach/chat', async (req, res) => {
     });
 
     broadcast({ type: 'token_usage', tokenStats });
-    res.json({ ok: true, reply, usage, tokenStats });
+    res.json({ ok: true, reply, proposedDrill, usage, tokenStats });
   } catch (err) {
     res.status(500).json({ ok: false, error: (err as Error).message });
   }

@@ -14,6 +14,7 @@ import type {
   InputFrame,
   LiveComment,
   LiveGameHudState,
+  ProposedMicroDrill,
   RankTierId,
   SessionScenario,
   SessionStats,
@@ -22,7 +23,7 @@ import type {
   TokenUsageSummary,
 } from '../shared/types.js';
 import { getRankByNumber } from '../data/ranks.js';
-import { formatInputFrame } from './notation.js';
+import { formatInputFrame, parseTekkenNotation } from './notation.js';
 import { parseComboSegments, type ComboEvaluation } from './comboVerifier.js';
 
 const execFileAsync = promisify(execFile);
@@ -447,13 +448,76 @@ export async function runCodexStructuredCoach(
   }
 }
 
+/**
+ * Extracts an optional fenced ```drill {...}``` proposal emitted by Luna AI so the user can
+ * send an isolated combo link or move straight into the Tekken 8 overlay with 1 click.
+ */
+export function extractProposedDrill(rawReply: string): {
+  reply: string;
+  proposedDrill: ProposedMicroDrill | null;
+} {
+  const match = rawReply.match(/```drill\s*([\s\S]*?)```/i);
+  if (!match) {
+    return { reply: rawReply.trim(), proposedDrill: null };
+  }
+
+  const cleanedReply = rawReply.replace(match[0], '').trim();
+  try {
+    const parsed = JSON.parse(match[1].trim()) as Partial<ProposedMicroDrill>;
+    const notation = typeof parsed.notation === 'string' ? parsed.notation.trim() : '';
+    if (!notation || parseTekkenNotation(notation).length === 0) {
+      return { reply: cleanedReply || rawReply.trim(), proposedDrill: null };
+    }
+    const title =
+      typeof parsed.title === 'string' && parsed.title.trim()
+        ? parsed.title.trim().slice(0, 72)
+        : `Aislar: ${notation}`;
+    const tip =
+      typeof parsed.tip === 'string' && parsed.tip.trim()
+        ? parsed.tip.trim().slice(0, 200)
+        : 'Repite este enlace aislado despacio hasta clavarlo seguido sin machacar.';
+    const rawReps = Number(parsed.targetReps);
+    const targetReps = Number.isFinite(rawReps) ? Math.max(2, Math.min(8, Math.round(rawReps))) : 5;
+    const ds = parsed.dummySetup;
+    const dummySetup =
+      ds && typeof ds === 'object'
+        ? {
+            action: typeof ds.action === 'string' && ds.action.trim() ? ds.action.trim() : 'Stand',
+            guard: typeof ds.guard === 'string' && ds.guard.trim() ? ds.guard.trim() : 'Off',
+            position: typeof ds.position === 'string' && ds.position.trim() ? ds.position.trim() : 'Midscreen',
+            counterHit: Boolean(ds.counterHit),
+          }
+        : undefined;
+
+    return {
+      reply: cleanedReply || `Te he preparado este micro-drill para el overlay: \`${notation}\`.`,
+      proposedDrill: {
+        id: `luna-drill-${crypto.randomUUID().slice(0, 8)}`,
+        title,
+        notation,
+        targetReps,
+        tip,
+        dummySetup,
+      },
+    };
+  } catch {
+    return { reply: cleanedReply || rawReply.trim(), proposedDrill: null };
+  }
+}
+
 export async function runCodexChat(
   ctx: CoachRequestContext
-): Promise<{ reply: string; usage: TokenUsageRecord | null; tokenStats: TokenUsageSummary }> {
+): Promise<{
+  reply: string;
+  proposedDrill: ProposedMicroDrill | null;
+  usage: TokenUsageRecord | null;
+  tokenStats: TokenUsageSummary;
+}> {
   if (ctx.userQuestion && isFairPlayViolation(ctx.userQuestion)) {
     return {
       reply:
         'TekkenCoach only supports fair-play Practice & Replay coaching (no live online hacks, memory reading, or automated reactions). Ask me about your character’s punishers, combos, matchups, or drop a Practice/Replay capture for real coaching!',
+      proposedDrill: null,
       usage: null,
       tokenStats: getTokenUsageSummary(),
     };
@@ -471,7 +535,15 @@ export async function runCodexChat(
             .map((m) => `${m.role === 'user' ? 'PLAYER' : 'COACH'}: ${m.content.slice(0, 420)}`)
             .join('\n')}\n`
         : '';
-    const prompt = `${historyBlock}\n${buildCoachingPrompt(ctx)}\nFormat cleanly in Markdown. Wrap move notations in inline backticks like \`df+2\`, \`ws+4,4\`, \`b+1,2\`.`;
+    const drillProposalRule = [
+      'Format cleanly in Markdown. Wrap move notations in inline backticks like `df+2`, `ws+4,4`, `b+1,2`, `3,2~b`, `SWA.1+2`, `DPD.1`.',
+      'OVERLAY MICRO-DRILL PROPOSAL: Whenever the player says something is not coming out ("no me sale", drops a link, struggles with a transition/cancel/input) OR asks to practice a specific part of a combo or move, isolate ONLY that exact 1-to-3-step link/part (e.g. `3,2~b > SWA.1+2 T!` or `DPD.1 > f,f,f+2` instead of the whole 6-step combo unless they explicitly asked for the full combo) and append ONE fenced ```drill JSON block at the VERY END of your reply with this exact schema:',
+      '```drill',
+      '{"title":"Enlace: 3,2~b → SWA.1+2","notation":"3,2~b > SWA.1+2 T!","targetReps":5,"tip":"Mantén atrás justo al pulsar 2 y suelta 1+2 sin esperar.","dummySetup":{"action":"Stand","guard":"Off","position":"Midscreen","counterHit":false}}',
+      '```',
+      'Use ONLY real Tekken notation supported by the active fighter. Omit the ```drill block for pure theory/general questions where no isolated practice drill is needed.',
+    ].join('\n');
+    const prompt = `${historyBlock}\n${buildCoachingPrompt(ctx)}\n${drillProposalRule}`;
     const chosenModel = ctx.model ?? 'gpt-6-luna';
     const args = [
       'exec',
@@ -538,7 +610,8 @@ export async function runCodexChat(
         }
       }
     }
-    return { reply, usage, tokenStats: getTokenUsageSummary() };
+    const { reply: cleanedReply, proposedDrill } = extractProposedDrill(reply);
+    return { reply: cleanedReply, proposedDrill, usage, tokenStats: getTokenUsageSummary() };
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
   }
