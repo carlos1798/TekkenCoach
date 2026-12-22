@@ -2,6 +2,7 @@
 TekkenCoach In-Game Overlay (fair play)
 - A standard Windows layered, topmost, no-activate window. It never opens, hooks or reads Tekken 8.
 - server/index.ts drives it with newline-delimited JSON on stdin, and it exits when stdin closes.
+- Every repaint or window change makes DWM recompose over the game, so an unchanged state touches nothing.
 - Run `python telemetry/overlay.py --self-test` for a headless check of the notation tokenizer.
 """
 
@@ -96,6 +97,30 @@ def mirror(angle: int, side: str) -> int:
     return (180 - angle) % 360 if side == "p2" else angle
 
 
+def visible_lines(lines: List[Tuple[list, float]]) -> List[Tuple[list, float]]:
+    """At most two lines of a long route, starting with the one being played."""
+    active = next((i for i, (line, _) in enumerate(lines) if any(e[3] != "matched" for e in line)), len(lines))
+    start = max(0, min(active, len(lines) - 2))
+    return lines[start:start + 2]
+
+
+def settled_rect(old: Optional[Dict[str, int]], new: Dict[str, int]) -> Dict[str, int]:
+    """Keeps the previous game rectangle until an edge really moves."""
+    if old and all(abs(old[k] - new[k]) < 4 for k in ("left", "top", "width", "height")):
+        return old
+    return new
+
+
+def content_signature(state: Dict[str, Any], rect: Dict[str, int]) -> str:
+    """Everything that changes the card's pixels. Position and opacity are not content."""
+    cfg = state["config"]
+    return json.dumps([
+        state["fighter"], state["title"], state["segments"], state["progress"], state["hud"]["synced"],
+        state["hud"]["inCombo"], state["status"], state["tone"], state["side"],
+        cfg["scale"], cfg["buttonStyle"], cfg["clickThrough"], rect["width"], rect["height"],
+    ])
+
+
 def self_test() -> None:
     def brief(text: str) -> List[Tuple[str, str, str, int]]:
         return [("".join(c["pre"]), c["buttons"], "".join(c["post"]), c["steps"]) for c in tokenize(text)]
@@ -125,19 +150,35 @@ def self_test() -> None:
         command_states(tokenize("qcf+2"), "current", 2) == ["current"],
         [mirror(a, "p2") for a in (0, 45, 90, 225)] == [180, 135, 90, 315],
     ]
+    rows = [([("command", 0, 1, state)], 1.0) for state in ("matched", "matched", "current", "pending", "pending")]
+    checks += [
+        visible_lines(rows) == rows[2:4],
+        visible_lines(rows[:2]) == rows[:2],
+        visible_lines(rows[:2] * 2) == rows[:2],
+    ]
+    rect = {"left": 0, "top": 0, "width": 1920, "height": 1080}
+    far = {**rect, "left": 4}
+    checks += [settled_rect(rect, {**rect, "left": 3}) is rect, settled_rect(rect, far) is far]
+    config = {"scale": "sm", "buttonStyle": "tekken", "clickThrough": True, "opacity": 0.9, "position": "top-center"}
+    state = {"fighter": "Paul", "title": "t", "segments": [], "progress": {}, "status": "", "tone": "info",
+             "side": "p1", "hud": {"synced": True, "inCombo": False, "hits": 0, "damage": 0}, "config": config}
+    signature = content_signature(state, rect)
+    checks += [
+        content_signature({**state, "config": {**config, "opacity": 1, "position": "top-right"}}, far) == signature,
+        content_signature({**state, "status": "2H 30DMG"}, rect) != signature,
+    ]
     if not all(checks):
         raise SystemExit(f"progress checks failed: {checks}")
     print("overlay self-test ok")
 
 
 # --- Look ---------------------------------------------------------------------
-KEY = "#010203"  # Painted outside the chamfered corners; Windows makes it transparent
 CARD = "#0b0e16"
 STATE_COLORS = {"matched": "#43eabd", "current": "#00d4ff", "pending": "#ffffff", "dropped": "#ff4d6d"}
 STATE_WELLS = {"matched": "#0d2520", "current": "#0a2836", "dropped": "#2c121b"}
 TONES = {"ok": "#43eabd", "bad": "#ff8ea1", "live": "#7fe7ff", "info": "#c3c9d6"}
 FONT = "Bahnschrift SemiBold Condensed"
-SCALES = {"sm": 0.8, "md": 1.0, "lg": 1.25}
+SCALES = {"sm": 1.0, "md": 1.2, "lg": 1.6}
 KEYCAPS = {"1": "U", "2": "I", "3": "J", "4": "K", "12": "O", "34": "L", "23": "H", "14": "P"}
 FACE_COLORS = {
     "playstation": {"1": "#ff84d2", "2": "#4fe0a8", "3": "#7cb8ff", "4": "#ff6b7a"},
@@ -207,6 +248,7 @@ class Glyphs:
 
 
 # --- Window -------------------------------------------------------------------
+POLL_MS = 60
 GWL_EXSTYLE = -20
 WS_EX_TRANSPARENT = 0x00000020
 WS_EX_TOOLWINDOW = 0x00000080
@@ -214,6 +256,9 @@ WS_EX_APPWINDOW = 0x00040000
 WS_EX_LAYERED = 0x00080000
 WS_EX_NOACTIVATE = 0x08000000
 HWND_TOPMOST = -1
+GW_HWNDPREV = 3
+LWA_ALPHA = 0x2
+RDW_REPAINT = 0x0001 | 0x0004 | 0x0080  # INVALIDATE | ERASE | ALLCHILDREN
 SW_HIDE, SW_SHOWNOACTIVATE = 0, 4
 SWP_ORDER_ONLY = 0x0001 | 0x0002 | 0x0010  # NOSIZE | NOMOVE | NOACTIVATE
 
@@ -237,6 +282,11 @@ class Overlay:
         u32.SetWindowLongPtrW.restype = ctypes.c_ssize_t
         u32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND] + [ctypes.c_int] * 4 + [wintypes.UINT]
         u32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
+        u32.SetLayeredWindowAttributes.argtypes = [wintypes.HWND, wintypes.DWORD, wintypes.BYTE, wintypes.DWORD]
+        u32.RedrawWindow.argtypes = [wintypes.HWND, ctypes.c_void_p, ctypes.c_void_p, wintypes.UINT]
+        u32.GetForegroundWindow.restype = wintypes.HWND
+        u32.GetWindow.argtypes = [wintypes.HWND, wintypes.UINT]
+        u32.GetWindow.restype = wintypes.HWND
         self.user32 = u32
 
         self.tkfont = tkfont
@@ -247,30 +297,33 @@ class Overlay:
         self.shown = False
         self.origin = (0, 0)  # Preset position, before the user's own offset
         self.drag: Optional[Tuple[int, int, int, int]] = None
-        self.bar = 0.0
-        self.bar_target = 0.0
-        self.bar_box = (0.0, 0.0, 0.0, 0.0)
+        # What is on screen now, so each update applies only its differences.
+        self.rect: Optional[Dict[str, int]] = None
+        self.size = (0, 0)
+        self.drawn: Optional[str] = None
+        self.surface: Optional[Tuple[bool, float]] = None
+        self.placed: Optional[Tuple[int, ...]] = None
 
         self.root = tk.Tk()
         self.root.withdraw()
         self.root.title("TekkenCoach Overlay")
         self.root.overrideredirect(True)
-        self.root.attributes("-toolwindow", True, "-topmost", True, "-transparentcolor", KEY, "-alpha", 0.0)
-        self.canvas = tk.Canvas(self.root, bg=KEY, highlightthickness=0, bd=0)
+        self.root.attributes("-toolwindow", True, "-topmost", True, "-alpha", 0.0)
+        self.canvas = tk.Canvas(self.root, bg=CARD, highlightthickness=0, bd=0)
         self.canvas.pack(fill="both", expand=True)
         self.canvas.bind("<Button-1>", self.on_press)
         self.canvas.bind("<B1-Motion>", self.on_drag)
         self.canvas.bind("<ButtonRelease-1>", self.on_release)
         self.root.update_idletasks()
         self.hwnd = u32.GetAncestor(self.root.winfo_id(), 2)  # GA_ROOT: Tk's wrapper window
-        self.apply_styles(True)
+        self.set_surface(True, 0.0)
         self.root.deiconify()  # Lets Tk map its window once, fully transparent and unable to take focus
         self.root.update_idletasks()
         u32.ShowWindow(self.hwnd, SW_HIDE)
 
         threading.Thread(target=self.read_stdin, daemon=True).start()
         self.root.after(0, self.tick)
-        self.root.after(1000, self.keep_on_top)
+        self.root.after(2000, self.keep_on_top)
 
     def read_stdin(self) -> None:
         for raw in sys.stdin.buffer:  # Bytes, so the console code page never mangles accents
@@ -282,21 +335,42 @@ class Overlay:
                 self.inbox.put(msg)
         self.inbox.put(None)
 
-    def apply_styles(self, click_through: bool) -> None:
+    def set_surface(self, click_through: bool, opacity: float) -> None:
+        """Opaque and draggable needs no layered window. Click-through does, so there 100% means alpha 255."""
+        if self.surface == (click_through, opacity):
+            return
+        self.surface = (click_through, opacity)
+        layered = click_through or opacity < 1
         style = self.user32.GetWindowLongPtrW(self.hwnd, GWL_EXSTYLE)
-        wanted = (style | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) & ~WS_EX_APPWINDOW
-        wanted = wanted | WS_EX_TRANSPARENT if click_through else wanted & ~WS_EX_TRANSPARENT
+        wanted = (style | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) & ~(WS_EX_APPWINDOW | WS_EX_TRANSPARENT | WS_EX_LAYERED)
+        if layered:
+            wanted |= WS_EX_LAYERED
+        if click_through:
+            wanted |= WS_EX_TRANSPARENT
         if wanted != style:
             self.user32.SetWindowLongPtrW(self.hwnd, GWL_EXSTYLE, wanted)
+        if layered:
+            self.user32.SetLayeredWindowAttributes(self.hwnd, 0, round(opacity * 255), LWA_ALPHA)
+        elif style & WS_EX_LAYERED:
+            self.user32.RedrawWindow(self.hwnd, None, None, RDW_REPAINT)
+        self.canvas.configure(cursor="" if click_through else "fleur")
 
     def raise_window(self) -> None:
         self.user32.SetWindowPos(self.hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_ORDER_ONLY)
 
     def keep_on_top(self) -> None:
-        # Tekken 8 can reorder windows when it changes display mode.
+        # Tekken 8 can reorder windows when it changes display mode. Raise only if it really is above.
         if self.shown:
-            self.raise_window()
-        self.root.after(1000, self.keep_on_top)
+            foreground = self.user32.GetForegroundWindow()
+            above = self.user32.GetWindow(self.hwnd, GW_HWNDPREV)
+            for _ in range(200):
+                if not above:
+                    break
+                if above == foreground:
+                    self.raise_window()
+                    break
+                above = self.user32.GetWindow(above, GW_HWNDPREV)
+        self.root.after(2000, self.keep_on_top)
 
     def tick(self) -> None:
         latest = None
@@ -308,25 +382,45 @@ class Overlay:
         if latest:
             self.state = latest
             self.refresh()
-        if self.shown and abs(self.bar - self.bar_target) > 0.001:
-            self.bar += (self.bar_target - self.bar) * 0.22
-            self.place_bar()
-        self.root.after(15, self.tick)
+        self.root.after(POLL_MS, self.tick)
 
     def refresh(self) -> None:
         cfg = self.state["config"]
         visible = cfg["visible"] and (not cfg["autoHideOutsidePractice"] or self.state["hud"]["synced"])
         if visible:
-            self.render()
-            self.root.attributes("-alpha", cfg["opacity"])
-            self.root.update_idletasks()
-            self.apply_styles(cfg["clickThrough"])  # Tk rewrites the extended style along with -alpha
-            self.canvas.configure(cursor="" if cfg["clickThrough"] else "fleur")
+            self.rect = settled_rect(self.rect, self.state["winRect"] or {
+                "left": 0, "top": 0,
+                "width": self.user32.GetSystemMetrics(0), "height": self.user32.GetSystemMetrics(1),
+            })
+            signature = content_signature(self.state, self.rect)
+            if signature != self.drawn:
+                self.drawn = signature
+                self.size = self.render(self.rect)
+            self.place(self.rect)
+            self.set_surface(cfg["clickThrough"], cfg["opacity"])
         if visible != self.shown:
             self.shown = visible
+            self.root.update_idletasks()  # Finish drawing before the card appears
             self.user32.ShowWindow(self.hwnd, SW_SHOWNOACTIVATE if visible else SW_HIDE)
             if visible:
                 self.raise_window()
+
+    def place(self, rect: Dict[str, int]) -> None:
+        """Below the health bars, or above the bottom edge and away from Attack Info."""
+        if self.drag:
+            return  # The state that follows the release catches up
+        cfg = self.state["config"]
+        width, height = self.size
+        vertical, horizontal = cfg["position"].split("-")
+        spare = rect["width"] - width
+        x = rect["left"] + (spare / 2 if horizontal == "center" else spare - rect["width"] * 0.02)
+        y = rect["top"] + (rect["height"] * 0.135 if vertical == "top" else rect["height"] * 0.96 - height)
+        self.origin = (round(x), round(y))
+        offset = cfg["offset"] or {"x": 0, "y": 0}
+        placed = (width, height, self.origin[0] + offset["x"], self.origin[1] + offset["y"])
+        if placed != self.placed:
+            self.placed = placed
+            self.root.geometry("{}x{}+{}+{}".format(*placed))
 
     # Dragging (Windows only delivers these clicks while click-through is off)
     def on_press(self, event) -> None:
@@ -344,6 +438,7 @@ class Overlay:
         self.root.update_idletasks()
         offset = {"x": self.root.winfo_x() - self.origin[0], "y": self.root.winfo_y() - self.origin[1]}
         self.state["config"]["offset"] = offset
+        self.placed = None
         sys.stdout.write(json.dumps({"type": "moved", "offset": offset}) + "\n")
         sys.stdout.flush()
 
@@ -361,16 +456,6 @@ class Overlay:
         while text and font.measure(text + "…") > width:
             text = text[:-1]
         return text.rstrip(" ·") + "…"
-
-    def chamfer(self, x1, y1, x2, y2, cut, **kw) -> None:
-        self.canvas.create_polygon(x1, y1, x2 - cut, y1, x2, y1 + cut, x2, y2, x1 + cut, y2, x1, y2 - cut, **kw)
-
-    def badge(self, right: float, y: float, h: float, text: str, color: str, fill: str) -> float:
-        font = self.font(h * 0.68)
-        left = right - font.measure(text) - h * 0.8
-        self.chamfer(left, y, right, y + h, h * 0.25, fill=fill, outline=color)
-        self.canvas.create_text((left + right) / 2, y + h / 2, text=text, font=font, fill=color)
-        return left
 
     def command_parts(self, cmd: Command, style: str, em: float) -> List[Tuple[str, Any, float]]:
         """(kind, value, width) for every glyph in a command."""
@@ -459,73 +544,66 @@ class Overlay:
                 c.create_text(mid, cy, text=value, font=self.font(em * (0.56 if key else 0.46)), fill=line)
             x += width
 
-    def place_bar(self) -> None:
-        x1, y1, x2, y2 = self.bar_box
-        self.canvas.coords("bar", x1, y1, x1 + (x2 - x1) * self.bar, y2)
-        self.canvas.itemconfigure("bar", state="normal" if self.bar > 0.002 else "hidden")
-
-    def render(self) -> None:
+    def render(self, rect: Dict[str, int]) -> Tuple[int, int]:
+        """Draws the strip and returns its size: one header line, the notation and a 3px bar."""
         state = self.state
         cfg = state["config"]
-        rect = state["winRect"] or {
-            "left": 0, "top": 0,
-            "width": self.user32.GetSystemMetrics(0), "height": self.user32.GetSystemMetrics(1),
-        }
-        u = max(0.45, rect["height"] / 1080) * SCALES[cfg["scale"]]
-        width = round(min(720 * u, rect["width"] * 0.94))
-        pad = 18 * u
-        inner = width - pad * 2
         style = cfg["buttonStyle"]
+        u = max(0.6, rect["height"] / 1080) * SCALES[cfg["scale"]]
+        pad = 10 * u
+        inner = min(480 * u, rect["width"] * 0.94) - pad * 2
         c = self.canvas
         c.delete("all")
         if len(self.glyphs.cache) > 300:
             self.glyphs.cache.clear()
 
-        # The biggest glyphs that fit in two lines. Imported prose routes are cut at three.
-        em = 50 * u
-        lines = self.layout(em, inner, style)
-        while len(lines) > 2 and em > 25 * u:
-            em *= 0.92
+        # The biggest glyphs that keep the route on one line, or two smaller lines.
+        for size in (34, 31, 28, 25, 21):
+            em = size * u
             lines = self.layout(em, inner, style)
-        lines = lines[:3]
-        line_h = em * 1.34
+            if len(lines) == 1:
+                break
+        lines = visible_lines(lines)
+        line_h = em * 1.28
+        width = round(max(340 * u, max((w for _, w in lines), default=0) + pad * 2))
+        inner = width - pad * 2
+        hero = 25 * u
+        strip = max(44 * u, len(lines) * line_h)
+        bar_h = max(2, round(3 * u))
+        height = round(hero + strip + 2 * u) + bar_h
 
-        top = 12 * u
-        strip = 26 * u
-        hero = top + strip + 14 * u
-        bar_y = hero + max(1, len(lines)) * line_h + 4 * u
-        text_y = bar_y + 24 * u
-        height = round(text_y + 17 * u)
+        accent = "#e11d48" if state["tone"] == "bad" else "#00d4ff"
+        c.create_rectangle(0, 0, max(2, round(3 * u)), height, fill=accent, width=0)
 
-        border = "#e11d48" if state["tone"] == "bad" else "#00d4ff"
-        edge = max(1, round(1.6 * u))
-        self.chamfer(0, 0, width - 1, height - 1, 16 * u, fill=border)
-        self.chamfer(edge, edge, width - 1 - edge, height - 1 - edge, 16 * u, fill=CARD)
-        c.create_rectangle(edge, edge, width * 0.24, edge + 3 * u, fill="#e11d48", width=0)
-
-        # Top strip
-        hud, progress = state["hud"], state["progress"]
+        # Header: PAUL · 2/3 on the left, 4H 72DMG on the right
+        progress, status, mid = state["progress"], state["status"], 13 * u
+        font = self.font(15 * u)
+        x = pad
+        for text, color in ((state["fighter"].upper(), "#ff5c7c"),
+                            (f" · {progress['done']}/{progress['total']}", "#7fe7ff")):
+            c.create_text(x, mid, text=text, anchor="w", font=font, fill=color)
+            x += font.measure(text)
+        dot = 2.5 * u
         right = width - pad
-        if hud["inCombo"]:
-            right = self.badge(right, top, strip, f"{hud['hits']} HITS · {hud['damage']} DMG", "#ffc53d", "#2a2110")
-        elif hud["synced"]:
-            right = self.badge(right, top, strip, "HUD LIVE", "#43eabd", "#0c241f")
+        c.create_oval(right - dot * 2, mid - dot, right, mid + dot, width=0,
+                      fill="#43eabd" if state["hud"]["synced"] else "#5a6275")
+        right -= dot * 2 + 6 * u
+        if status:
+            color = "#ffc53d" if state["hud"]["inCombo"] else TONES[state["tone"]]
+            c.create_text(right, mid, text=self.fit(status, font, right - x - 8 * u), anchor="e", font=font, fill=color)
         else:
-            right = self.badge(right, top, strip, "SIN HUD", "#8a93a6", "#151a25")
-        right = self.badge(right - 6 * u, top, strip, f"{progress['done']}/{progress['total']} {progress['label']}",
-                           "#7fe7ff", "#0a2230")
-        title = self.font(20 * u)
-        mid = top + strip / 2
-        name = state["fighter"].upper()
-        c.create_text(pad, mid, text=name, anchor="w", font=title, fill="#ff5c7c")
-        tx = pad + title.measure(name) + 6 * u
-        c.create_text(tx, mid, text=self.fit("· " + state["title"], title, right - tx - 10 * u), anchor="w",
-                      font=title, fill="#f7f8fb")
+            small = self.font(9 * u)
+            hint = "F7" if cfg["clickThrough"] else "ARRASTRA"
+            c.create_text(right, mid, text=hint, anchor="e", font=small, fill="#6d7690")
+            room = right - small.measure(hint) - x - 8 * u
+            c.create_text(x, mid, text=self.fit(" · " + state["title"], font, room), anchor="w", font=font,
+                          fill="#a4acbd")
 
         # Notation
+        top = hero + (strip - len(lines) * line_h) / 2 + em * 0.08
         for row, (line, line_w) in enumerate(lines):
             ox = pad + max(0.0, (inner - line_w) / 2)
-            y = hero + row * line_h
+            y = top + row * line_h
             for entry in line:
                 if entry[0] == "command":
                     _, x, size, cmd_state, parts = entry
@@ -536,39 +614,15 @@ class Overlay:
                 for shift in (0.17, 0.35):
                     a, h, cy = ox + x + em * shift, em * 0.17, y + em / 2
                     c.create_line(a, cy - h, a + h, cy, a, cy + h, fill=tint, joinstyle="miter",
-                                  width=max(2, round(em * 0.065)))
+                                  width=max(1, round(em * 0.065)))
 
-        # Progress
-        self.bar_target = min(1.0, progress["done"] / max(1, progress["total"]))
-        self.bar = min(self.bar, self.bar_target)  # Resets and new steps snap; only gains animate
-        self.bar_box = (pad, bar_y, width - pad, bar_y + 6 * u)
-        c.create_rectangle(*self.bar_box, fill="#232938", width=0)
-        c.create_rectangle(*self.bar_box, fill="#43eabd" if self.bar_target == 1 else "#00d4ff", width=0, tags="bar")
-        self.place_bar()
-        for i in range(1, progress["total"]):
-            x = pad + inner * i / progress["total"]
-            c.create_line(x, bar_y, x, bar_y + 6 * u, fill=CARD, width=max(1, round(2 * u)))
-
-        # Status and hotkeys
-        small = self.font(13 * u)
-        keys = "F7 Overlay · F8 Reset · F10 Siguiente" if cfg["clickThrough"] else "Arrastra para mover · F7 Ocultar"
-        c.create_text(width - pad, text_y, text=keys, anchor="e", font=small, fill="#858fa5")
-        status = self.font(16 * u)
-        room = inner - small.measure(keys) - 16 * u
-        c.create_text(pad, text_y, text=self.fit(state["status"], status, room), anchor="w", font=status,
-                      fill=TONES[state["tone"]])
-
-        # Position: below the health bars, or above the bottom edge and away from Attack Info
-        vertical, horizontal = cfg["position"].split("-")
-        spare = rect["width"] - width
-        x = rect["left"] + (spare / 2 if horizontal == "center" else spare - rect["width"] * 0.02)
-        y = rect["top"] + (rect["height"] * 0.135 if vertical == "top" else rect["height"] * 0.96 - height)
-        self.origin = (round(x), round(y))
-        geometry = f"{width}x{height}"
-        if not self.drag:
-            offset = cfg["offset"] or {"x": 0, "y": 0}
-            geometry += f"+{self.origin[0] + offset['x']}+{self.origin[1] + offset['y']}"
-        self.root.geometry(geometry)
+        # Progress along the bottom edge
+        done = min(1.0, progress["done"] / max(1, progress["total"]))
+        c.create_rectangle(0, height - bar_h, width, height, fill="#232938", width=0)
+        if done:
+            c.create_rectangle(0, height - bar_h, width * done, height, fill="#43eabd" if done == 1 else "#00d4ff",
+                               width=0)
+        return width, height
 
 
 if __name__ == "__main__":

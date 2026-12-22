@@ -91,7 +91,7 @@
       "description": "This is an important one, although it might look like a mix, but one can always backdash to avoid SS4 clean-hit launch after the general setups (e.g \"WS1\" > \"SS4\", \"D2\" > \"SS4\", \"D4\" > \"SS4\" etc)"
     },
     {
-      "command": "ff+4,3",
+      "command": "f,f+4,3",
       "description": "Feng users have a habit of throwing the first hit of the string. However, the first hit of the string is -15 itself. At least launch-punish it once during a set to establish a mind game."
     },
     {
@@ -214,6 +214,24 @@
       "verifiedSource": "tekkendocs"
     },
     {
+      "id": "feng-km-7",
+      "name": "Yan Wang's Wrath",
+      "notation": "CD.1+2",
+      "hitLevel": "m",
+      "startup": "i16~17",
+      "onBlock": "+0c",
+      "onHit": "+7c",
+      "counterHit": "+13",
+      "damage": 25,
+      "damageText": "25",
+      "properties": [
+        "Safe"
+      ],
+      "purpose": "Approaching tool from Feng's lingering shadow/Snakedash. 0 OB and gives a shoulder on CH. Can be used to enforce a different mind game, as it forces the opponent to stay in…",
+      "tip": "Approaching tool from Feng's lingering shadow/Snakedash. 0 OB and gives a shoulder on CH. Can be used to enforce a different mind game, as it forces the opponent to stay in crouch while Feng stays in neutral.",
+      "verifiedSource": "tekkendocs"
+    },
+    {
       "id": "feng-km-8",
       "name": "Chin Breaker",
       "notation": "b+3",
@@ -236,7 +254,7 @@
     },
     {
       "id": "feng-km-9",
-      "name": "ff+4",
+      "name": "f,f+4",
       "notation": "f,f+4",
       "hitLevel": "m",
       "startup": "i19~20",
@@ -341,24 +359,6 @@
       ],
       "purpose": "Feng's go-to high crush low, 16 dmg, -12 OB. Even though it is i20, some people may be able to react to its animation.",
       "tip": "Feng's go-to high crush low, 16 dmg, -12 OB. Even though it is i20, some people may be able to react to its animation.",
-      "verifiedSource": "tekkendocs"
-    },
-    {
-      "id": "feng-km-15",
-      "name": "Piercing Arrow",
-      "notation": "db+3",
-      "hitLevel": "l",
-      "startup": "i17",
-      "onBlock": "-15",
-      "onHit": "+4c",
-      "counterHit": "+0d",
-      "damage": 14,
-      "damageText": "14",
-      "properties": [
-        "High Crush"
-      ],
-      "purpose": "Feng's longest reaching, momentum building low. i17, -15 OB, +4 OH with high crushing starting at i6.",
-      "tip": "Feng's longest reaching, momentum building low. i17, -15 OB, +4 OH with high crushing starting at i6. This low is considered the make-or-break move for Feng players, as either it'll switch the tide of momentum or he simply dies.",
       "verifiedSource": "tekkendocs"
     }
   ],
@@ -487,18 +487,18 @@
   "combos": [
     {
       "id": "feng-beg-1",
-      "name": "Beginner Staple · Uf+4",
+      "name": "Beginner Staple · uf+4",
       "difficulty": "Beginner",
       "category": "beginner",
-      "starter": "Uf+4",
-      "fullNotation": "Uf+4 > df+1 > df+4,3 > df+4,2,1+2 T! uf+3 > 3,1+2",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > df+1 > df+4,3 > df+4,2,1+2 T! > uf+3 > 3,1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "Uf+4",
+          "notation": "uf+4",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -516,9 +516,15 @@
         },
         {
           "label": "Tornado (T!)",
-          "notation": "df+4,2,1+2 T! uf+3",
+          "notation": "df+4,2,1+2 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Ender",
@@ -528,10 +534,10 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde Uf+4 | Ws+3 | F3,4 .",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde uf+4.",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
     },
     {
@@ -577,87 +583,117 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde DF3.",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde df+3.",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
     },
     {
       "id": "feng-beg-3",
-      "name": "Beginner Staple · FC df+2",
-      "difficulty": "Beginner",
-      "category": "beginner",
-      "starter": "FC df+2",
-      "fullNotation": "FC df+2 > uf+3, b+3 DF > LS3 > b+4,2 DF > LS2 T! uf+3 > 3, 1+2",
+      "name": "Intermediate · FC.df+2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "FC.df+2",
+      "fullNotation": "FC.df+2 > uf+3 > b+3 > df > LS.3 > b+4,2 > df > LS.2 T! > uf+3 > 3 > 1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "FC df+2",
+          "notation": "FC.df+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "uf+3, b+3 DF",
+          "notation": "uf+3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "LS3",
+          "notation": "b+3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 4",
-          "notation": "b+4,2 DF",
+          "notation": "df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "LS.3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "b+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Tornado (T!)",
-          "notation": "LS2 T! uf+3",
+          "notation": "LS.2 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
+          "label": "Step 9",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Ender",
-          "notation": "3, 1+2",
+          "notation": "1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde FC DF2.",
+      "whyUseIt": "Practica la ejecución de esta ruta desde FC.df+2 por partes.",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
     },
     {
       "id": "feng-beg-4",
-      "name": "Beginner Staple · low parry",
+      "name": "Beginner Staple · df (Low Parry)",
       "difficulty": "Beginner",
       "category": "beginner",
-      "starter": "low parry",
-      "fullNotation": "low parry > ff+4~3 > 1 > ff+4,3 > b+1+2",
+      "starter": "df (Low Parry)",
+      "fullNotation": "df (Low Parry) > f,f+4~3 > 1 > f,f+4,3 > b+1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "low parry",
+          "notation": "df (Low Parry)",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "ff+4~3",
+          "notation": "f,f+4~3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -669,7 +705,7 @@
         },
         {
           "label": "Step 4",
-          "notation": "ff+4,3",
+          "notation": "f,f+4,3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -681,26 +717,26 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde low parry.",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde df (Low Parry).",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
     },
     {
       "id": "feng-opt-1",
-      "name": "Community BnB · Uf+4",
+      "name": "Community BnB · uf+4",
       "difficulty": "Advanced",
       "category": "optimal",
-      "starter": "Uf+4",
-      "fullNotation": "Uf+4 > df+1 > ff+4, 3 > 1 > B+3 DF > LS 2 T! uf+3 > 3, 1+2",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > df+1 > f,f+4 > 3 > 1 > b+3 > df > LS.2 T! > uf+3 > 3 > 1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "Uf+4",
+          "notation": "uf+4",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -712,38 +748,62 @@
         },
         {
           "label": "Step 3",
-          "notation": "ff+4, 3",
+          "notation": "f,f+4",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 4",
-          "notation": "1",
+          "notation": "3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 5",
-          "notation": "B+3 DF",
+          "notation": "1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "b+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Tornado (T!)",
-          "notation": "LS 2 T! uf+3",
+          "notation": "LS.2 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
+          "label": "Step 9",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Ender",
-          "notation": "3, 1+2",
+          "notation": "1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde Uf+4 | Ws+3 | F3,4 | FF4.",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
@@ -754,7 +814,7 @@
       "difficulty": "Advanced",
       "category": "optimal",
       "starter": "f+4~b",
-      "fullNotation": "f+4~b > ws+2 > df+1 > 1 > 1 > b+4,2 DF > LS 2 T! uf+3 > 3, 1+2",
+      "fullNotation": "f+4~b > ws+2 > df+1 > 1 > 1 > b+4,2 > df > LS.2 T! > uf+3 > 3 > 1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -791,26 +851,44 @@
         },
         {
           "label": "Step 6",
-          "notation": "b+4,2 DF",
+          "notation": "b+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Tornado (T!)",
-          "notation": "LS 2 T! uf+3",
+          "notation": "LS.2 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
+          "label": "Step 9",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 10",
+          "notation": "3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Ender",
-          "notation": "3, 1+2",
+          "notation": "1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde F4~b (to BT).",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
@@ -821,7 +899,7 @@
       "difficulty": "Advanced",
       "category": "optimal",
       "starter": "f+4",
-      "fullNotation": "f+4 > SSL 1+2 > b+4,2 DF > LS 3 > b+4,2 DF > LS2 T! uf+3 > 3, 1+2",
+      "fullNotation": "f+4 > ssl > 1+2 > b+4,2 > df > LS.3 > b+4,2 > df > LS.2 T! > uf+3 > 3 > 1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -834,99 +912,153 @@
         },
         {
           "label": "Step 2",
-          "notation": "SSL 1+2",
+          "notation": "ssl",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "b+4,2 DF",
+          "notation": "1+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 4",
-          "notation": "LS 3",
+          "notation": "b+4,2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 5",
-          "notation": "b+4,2 DF",
+          "notation": "df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "LS.3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "b+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 8",
+          "notation": "df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Tornado (T!)",
-          "notation": "LS2 T! uf+3",
+          "notation": "LS.2 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
+          "label": "Step 10",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 11",
+          "notation": "3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Ender",
-          "notation": "3, 1+2",
+          "notation": "1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde F4 .",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
     },
     {
       "id": "feng-opt-4",
-      "name": "Community BnB · ff+4,3",
+      "name": "Community BnB · f,f+4,3",
       "difficulty": "Advanced",
       "category": "optimal",
-      "starter": "ff+4,3",
-      "fullNotation": "ff+4,3 > b+3 DF > LS3 > b+4,2 DF > LS2 T! uf+3 > 3, 1+2",
+      "starter": "f,f+4,3",
+      "fullNotation": "f,f+4,3 > b+3 > df > LS.3 > b+4,2 > df > LS.2 T! > uf+3 > 3 > 1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "ff+4,3",
+          "notation": "f,f+4,3",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "b+3 DF",
+          "notation": "b+3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "LS3",
+          "notation": "df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 4",
-          "notation": "b+4,2 DF",
+          "notation": "LS.3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "b+4,2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Tornado (T!)",
-          "notation": "LS2 T! uf+3",
+          "notation": "LS.2 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
+          "label": "Step 8",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 9",
+          "notation": "3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Ender",
-          "notation": "3, 1+2",
+          "notation": "1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde FF4,3.",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
@@ -956,8 +1088,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
@@ -987,47 +1119,10 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
-      "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
-    },
-    {
-      "id": "feng-wall-3",
-      "name": "Wall Combo (Tornado)",
-      "difficulty": "Intermediate",
-      "category": "wall",
-      "starter": "df+3",
-      "fullNotation": "df+3 > b+1+2 > normal wall combo",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "Medium",
-      "segments": [
-        {
-          "label": "Wall 1",
-          "notation": "df+3",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 2",
-          "notation": "b+1+2",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 3",
-          "notation": "normal wall combo",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
     },
     {
@@ -1055,63 +1150,63 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar UF3.",
+      "whyUseIt": "Seguimiento tras conectar uf+3.",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
     },
     {
       "id": "feng-mini-2",
-      "name": "Mini-Combo · uf+2",
+      "name": "Mini-Combo · CH uf+2",
       "difficulty": "Beginner",
       "category": "mini",
-      "starter": "uf+2",
-      "fullNotation": "uf+2 > d+4 - > b+1+2 / b+1+2",
+      "starter": "CH uf+2",
+      "fullNotation": "CH uf+2 > d+4 > b+1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Medium",
       "segments": [
         {
           "label": "Starter",
-          "notation": "uf+2",
+          "notation": "CH uf+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "d+4 -",
+          "notation": "d+4",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Ender",
-          "notation": "b+1+2 / b+1+2",
+          "notation": "b+1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar CH UF+2.",
+      "whyUseIt": "Seguimiento tras conectar CH uf+2.",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
     },
     {
       "id": "feng-mini-3",
-      "name": "Mini-Combo · STC 1+2",
+      "name": "Mini-Combo · STC.1+2",
       "difficulty": "Beginner",
       "category": "mini",
-      "starter": "STC 1+2",
-      "fullNotation": "STC 1+2 > d+3+4",
+      "starter": "STC.1+2",
+      "fullNotation": "STC.1+2 > d+3+4",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Low",
       "segments": [
         {
           "label": "Starter",
-          "notation": "STC 1+2",
+          "notation": "STC.1+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -1123,11 +1218,140 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar STC 1+2.",
+      "whyUseIt": "Seguimiento tras conectar STC.1+2.",
       "source": "TekkenDocs Guide v3.02.01 (Weak Akuma)"
+    },
+    {
+      "id": "feng-wavu-1",
+      "name": "Bread n' butter · uf+4",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > f+4,2 T! > uf+3 > db+1,2,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "f+4,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "db+1,2,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de uf+4 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Feng combos"
+    },
+    {
+      "id": "feng-wavu-2",
+      "name": "Bread n' butter · ws+3",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "ws+3",
+      "fullNotation": "ws+3 > f+4,2 T! > uf+3 > db+1,2,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "f+4,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "db+1,2,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de ws+3 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Feng combos"
+    },
+    {
+      "id": "feng-wavu-3",
+      "name": "Bread n' butter · f+3,4",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "f+3,4",
+      "fullNotation": "f+3,4 > f+4,2 T! > uf+3 > db+1,2,4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f+3,4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "f+4,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 3",
+          "notation": "uf+3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "db+1,2,4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de f+3,4 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Feng combos"
     }
   ],
   "tutorial": [
@@ -1194,13 +1418,13 @@
     {
       "id": "feng-tut-combo",
       "module": "Staple Combos",
-      "title": "Beginner Staple · Uf+4",
-      "notation": "Uf+4 > df+1 > df+4,3 > df+4,2,1+2 T! uf+3 > 3,1+2",
+      "title": "Beginner Staple · uf+4",
+      "notation": "uf+4 > df+1 > df+4,3 > df+4,2,1+2 T! > uf+3 > 3,1+2",
       "targetReps": 2,
-      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.02.01 (Weak Akuma)): Uf+4 > df+1 > df+4,3 > df+4,2,1+2 T! uf+3 > 3,1+2.",
-      "whyItMatters": "Combo oficial recomendado para empezar desde Uf+4 | Ws+3 | F3,4 .",
-      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
-      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.02.01 (Weak Akuma)): uf+4 > df+1 > df+4,3 > df+4,2,1+2 T! > uf+3 > 3,1+2.",
+      "whyItMatters": "Ruta de iniciación de la comunidad desde uf+4.",
+      "practiceSetup": "Practica en el centro y comprueba el contador de golpes.",
+      "commonMistake": "Comprueba el ritmo de cada enlace."
     },
     {
       "id": "feng-tut-wall",

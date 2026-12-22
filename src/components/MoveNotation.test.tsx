@@ -61,6 +61,20 @@ describe('MoveNotation', () => {
     }
   });
 
+  it('renders dotted Wavu stance notation like SWA.1+2 and DPD.1 without dropping buttons', () => {
+    const html = render('df+2 > 3,2 > 3,2~b > SWA.1+2 T! > DPD.1 > f,f,f+2', 'tekken');
+    expect(html).toContain('>swa<');
+    expect(html).toContain('>dpd<');
+    expect(html).toContain('>t!<');
+    const swaHtml = render('SWA.1+2', 'playstation');
+    expect(swaHtml).toContain('>swa<');
+    expect(swaHtml).toContain('face playstation limb-1');
+    expect(swaHtml).toContain('face playstation limb-2');
+    const dpdHtml = render('DPD.1', 'playstation');
+    expect(dpdHtml).toContain('>dpd<');
+    expect(dpdHtml).toContain('face playstation limb-1');
+  });
+
   it('paints inline Tekken 8 buttons inside live coach commentary text', () => {
     const html = renderToStaticMarkup(
       <RichCoachText text="Aún no has tirado df+2 ni qcf+2; prueba d+4,2,1+2 en 3.6s." />

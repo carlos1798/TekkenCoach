@@ -133,7 +133,7 @@ export function MoveNotation({ notation, style, size = 'md', matchedCount, liveS
             ? <span className="sequence t8-gap" key={i} aria-hidden="true" />
             : <ChevronRight className="sequence" key={i} />;
         }
-        const pieces = part.replace(/[()]/g, ' ').trim().toLowerCase().split(/[+\s]+/);
+        const pieces = part.replace(/[()]/g, ' ').trim().toLowerCase().split(/[+.\s]+/).filter(Boolean);
         const buttons = pieces.filter(p => /^[1-4]+$/.test(p)).join('').split('').sort() as Button[];
         const commands = pieces.filter(p => !/^[1-4]+$/.test(p));
         const progress = liveSegmentIndex ?? matchedCount;

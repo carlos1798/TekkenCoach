@@ -33,7 +33,7 @@ import {
   runCodexStructuredCoach,
 } from './codexBridge.js';
 import { LiveCommentator } from './liveCommentator.js';
-import { buildOverlayPayload, DEFAULT_OVERLAY_CONFIG, mergeOverlayConfig } from './overlayPayload.js';
+import { buildOverlayPayload, createOverlayPusher, loadOverlayConfig, mergeOverlayConfig } from './overlayPayload.js';
 import {
   addReplayFrame,
   analyzeReplayWithCodex,
@@ -450,11 +450,9 @@ function startTelemetryBridge() {
 }
 
 // --- In-game overlay (telemetry/overlay.py, a plain topmost window) ---
-let overlayConfig = mergeOverlayConfig(DEFAULT_OVERLAY_CONFIG, engine.getSavedOverlayConfig());
+let overlayConfig = loadOverlayConfig(engine.getSavedOverlayConfig());
 let overlayProc: ChildProcessWithoutNullStreams | null = null;
 let overlayError: string | null = null;
-let overlayPushQueued = false;
-let lastOverlayLine = '';
 
 function getOverlayStatus(): OverlayStatus {
   return { ...overlayConfig, running: overlayProc !== null, error: overlayError };
@@ -476,7 +474,7 @@ function updateOverlay(patch: unknown): OverlayStatus {
 function startOverlay() {
   if (overlayProc) return;
   overlayError = null;
-  lastOverlayLine = '';
+  overlayPusher.reset();
   const child = spawn(
     process.platform === 'win32' ? 'python' : 'python3',
     [path.join(ROOT_DIR, 'telemetry', 'overlay.py')],
@@ -516,30 +514,21 @@ function stopOverlay() {
   child?.kill();
 }
 
-/** Called for every broadcast; bursts collapse into one line and identical states are skipped. */
-function queueOverlayPush() {
-  if (!overlayProc || overlayPushQueued) return;
-  overlayPushQueued = true;
-  setImmediate(() => {
-    overlayPushQueued = false;
-    if (!overlayProc?.stdin.writable) return;
-    const line = JSON.stringify(buildOverlayPayload({
-      config: overlayConfig,
-      mode: engine.getMode(),
-      character: engine.getCharacter(),
-      side: telemetry.controller.side,
-      winRect: telemetry.window.detected ? telemetry.window.rect : null,
-      hud: engine.getLiveHud(),
-      drill: engine.getDrillProgress(),
-      session: engine.getSessionState(),
-      comboState: engine.getComboState(),
-      stats: engine.getStats(),
-    }));
-    if (line === lastOverlayLine) return;
-    lastOverlayLine = line;
-    overlayProc.stdin.write(line + '\n');
-  });
-}
+const overlayPusher = createOverlayPusher(
+  () => overlayProc?.stdin.writable ? buildOverlayPayload({
+    config: overlayConfig,
+    mode: engine.getMode(),
+    character: engine.getCharacter(),
+    side: telemetry.controller.side,
+    winRect: telemetry.window.detected ? telemetry.window.rect : null,
+    hud: engine.getLiveHud(),
+    drill: engine.getDrillProgress(),
+    session: engine.getSessionState(),
+    comboState: engine.getComboState(),
+    stats: engine.getStats(),
+  }) : null,
+  (line) => overlayProc?.stdin.write(line + '\n'),
+);
 
 function runBridgePracticeCmd(
   cmd: 'practice_restart' | 'practice_setup' | 'practice_punishment',
@@ -614,7 +603,7 @@ const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
 
 function broadcast(payload: Record<string, unknown>) {
-  queueOverlayPush();
+  if (overlayProc) overlayPusher.queue();
   const data = JSON.stringify(payload);
   for (const client of wss.clients) {
     if (client.readyState === WebSocket.OPEN) {

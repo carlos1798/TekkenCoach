@@ -105,7 +105,7 @@
       "description": "Do not let him get away with this move. Even on hit, you can still duck the second hit and launch."
     },
     {
-      "command": "Db+2,1",
+      "command": "db+2,1",
       "description": "Duck second hit and launch."
     }
   ],
@@ -508,7 +508,7 @@
       "difficulty": "Beginner",
       "category": "beginner",
       "starter": "df+2",
-      "fullNotation": "df+2 > f+2,4,4 > ▶ > f+2,3 > T! > ▶ > db+2, > 1",
+      "fullNotation": "df+2 > f+2,4,4 > f+2,3 T! > db+2 > 1",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -526,32 +526,14 @@
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 3",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
-          "notation": "f+2,3",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
           "label": "Tornado (T!)",
-          "notation": "T!",
+          "notation": "f+2,3 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
-          "label": "Step 6",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 7",
-          "notation": "db+2,",
+          "label": "Step 4",
+          "notation": "db+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -563,10 +545,10 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde df2 | uf4 | ws2 | db4 .",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde df+2.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
     },
     {
@@ -575,7 +557,7 @@
       "difficulty": "Beginner",
       "category": "beginner",
       "starter": "uf+3",
-      "fullNotation": "uf+3 > df+1 > ▶ > 4,1 > ▶ > f+2,3 > T! > ▶ > f,f+3",
+      "fullNotation": "uf+3 > df+1 > 4,1 > f+2,3 T! > f,f+3",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -594,39 +576,15 @@
         },
         {
           "label": "Step 3",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
           "notation": "4,1",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 5",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 6",
-          "notation": "f+2,3",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
           "label": "Tornado (T!)",
-          "notation": "T!",
+          "notation": "f+2,3 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
-        },
-        {
-          "label": "Step 8",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Ender",
@@ -636,26 +594,26 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde uf+3.",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde uf+3.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
     },
     {
       "id": "shaheen-beg-3",
-      "name": "Beginner Staple · b+4",
+      "name": "Beginner Staple · CH b+4",
       "difficulty": "Beginner",
       "category": "beginner",
-      "starter": "b+4",
-      "fullNotation": "b+4 > d+2 > ▶ > f+2,4,4 > ▶ > f+2,3 > T! > ▶ > db+2,1",
+      "starter": "CH b+4",
+      "fullNotation": "CH b+4 > d+2 > f+2,4,4 > f+2,3 T! > db+2,1",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "b+4",
+          "notation": "CH b+4",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -667,39 +625,15 @@
         },
         {
           "label": "Step 3",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
           "notation": "f+2,4,4",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 5",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 6",
-          "notation": "f+2,3",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
           "label": "Tornado (T!)",
-          "notation": "T!",
+          "notation": "f+2,3 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
-        },
-        {
-          "label": "Step 8",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Ender",
@@ -709,10 +643,10 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde CH b+4.",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde CH b+4.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
     },
     {
@@ -721,7 +655,7 @@
       "difficulty": "Advanced",
       "category": "optimal",
       "starter": "df+2",
-      "fullNotation": "df+2 > 3df > ▶ > SNK > df+2 > ▶ > df+4,1df > ▶ > SNK > 1 > ▶ > f+2,3 > T! > ▶ > FC.df+2 > ▶ > f,f+3",
+      "fullNotation": "df+2 > 3~df > SNK.df+2 > df+4,1~df > SNK.1 > f+2,3 T! > FC.df+2 > f,f+3",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -734,91 +668,37 @@
         },
         {
           "label": "Step 2",
-          "notation": "3df",
+          "notation": "3~df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "▶",
+          "notation": "SNK.df+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 4",
-          "notation": "SNK",
+          "notation": "df+4,1~df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 5",
-          "notation": "df+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 6",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 7",
-          "notation": "df+4,1df",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 8",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 9",
-          "notation": "SNK",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 10",
-          "notation": "1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 11",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 12",
-          "notation": "f+2,3",
+          "notation": "SNK.1",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Tornado (T!)",
-          "notation": "T!",
+          "notation": "f+2,3 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
-          "label": "Step 14",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 15",
+          "label": "Step 7",
           "notation": "FC.df+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 16",
-          "notation": "▶",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -830,8 +710,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde df+2 | uf+4 .",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
@@ -842,7 +722,7 @@
       "difficulty": "Advanced",
       "category": "optimal",
       "starter": "uf+3",
-      "fullNotation": "uf+3 > D+2 > ▶ > db+2 > df > ▶ > SNK > 1 > ▶ > df+4,1 > SNK > ▶ > db, > ws+3,3 > T! > ▶ > FC.df+2 > ▶ > f,f+3",
+      "fullNotation": "uf+3 > d+2 > db+2 > df > SNK.1 > df+4,1 > SNK.db > ws+3,3 T! > FC.df+2 > f,f+3",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -855,103 +735,49 @@
         },
         {
           "label": "Step 2",
-          "notation": "D+2",
+          "notation": "d+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
           "notation": "db+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 5",
+          "label": "Step 4",
           "notation": "df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
+          "label": "Step 5",
+          "notation": "SNK.1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Step 6",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 7",
-          "notation": "SNK",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 8",
-          "notation": "1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 9",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 10",
           "notation": "df+4,1",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 11",
-          "notation": "SNK",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 12",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 13",
-          "notation": "db,",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 14",
-          "notation": "ws+3,3",
+          "label": "Step 7",
+          "notation": "SNK.db",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Tornado (T!)",
-          "notation": "T!",
+          "notation": "ws+3,3 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
-          "label": "Step 16",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 17",
+          "label": "Step 9",
           "notation": "FC.df+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 18",
-          "notation": "▶",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -963,8 +789,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde uf+3.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
@@ -975,7 +801,7 @@
       "difficulty": "Advanced",
       "category": "optimal",
       "starter": "f,f+3",
-      "fullNotation": "f,f+3 > fc > df+2 > ▶ > df+1 > ▶ > df+4,1df > ▶ > SNK > 1 > ▶ > db+2 > df > ▶ > SNK > 3",
+      "fullNotation": "f,f+3 > FC.df+2 > df+1 > df+4,1~df > SNK.1 > db+2 > df > SNK.3",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -988,116 +814,68 @@
         },
         {
           "label": "Step 2",
-          "notation": "fc",
+          "notation": "FC.df+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "df+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 5",
           "notation": "df+1",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
+          "label": "Step 4",
+          "notation": "df+4,1~df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "SNK.1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Step 6",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 7",
-          "notation": "df+4,1df",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 8",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 9",
-          "notation": "SNK",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 10",
-          "notation": "1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 11",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 12",
           "notation": "db+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 13",
+          "label": "Step 7",
           "notation": "df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 14",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 15",
-          "notation": "SNK",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
           "label": "Ender",
-          "notation": "3",
+          "notation": "SNK.3",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde f,F+3 | low parry.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
     },
     {
       "id": "shaheen-opt-4",
-      "name": "Community BnB · b+4",
+      "name": "Community BnB · CH b+4",
       "difficulty": "Advanced",
       "category": "optimal",
-      "starter": "b+4",
-      "fullNotation": "b+4 > d+2 > ▶ > db+2 > df > ▶ > snk1 > ▶ > df+4,1 > df > ▶ > SNK > 1 > ▶ > 3+4 > T! > ▶ > FC.df+2 > ▶ > f,f+3",
+      "starter": "CH b+4",
+      "fullNotation": "CH b+4 > d+2 > db+2 > df > SNK.1 > df+4,1 > df > SNK.1 > 3+4 T! > FC.df+2 > f,f+3",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "b+4",
+          "notation": "CH b+4",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -1109,103 +887,49 @@
         },
         {
           "label": "Step 3",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
           "notation": "db+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 5",
+          "label": "Step 4",
           "notation": "df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "SNK.1",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 6",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 7",
-          "notation": "snk1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 8",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 9",
           "notation": "df+4,1",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 10",
+          "label": "Step 7",
           "notation": "df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 11",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 12",
-          "notation": "SNK",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 13",
-          "notation": "1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 14",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 15",
-          "notation": "3+4",
+          "label": "Step 8",
+          "notation": "SNK.1",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Tornado (T!)",
-          "notation": "T!",
+          "notation": "3+4 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
-          "label": "Step 17",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 18",
+          "label": "Step 10",
           "notation": "FC.df+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 19",
-          "notation": "▶",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -1217,122 +941,68 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde CH b+4.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
     },
     {
       "id": "shaheen-opt-5",
-      "name": "Community BnB · 4,1",
+      "name": "Community BnB · CH 4,1",
       "difficulty": "Advanced",
       "category": "optimal",
-      "starter": "4,1",
-      "fullNotation": "4,1 > 3df > ▶ > SNK > 2 > ▶ > df+4,1df > ▶ > SNK > db > ▶ > n > ws+3,3 > T! > ▶ > FC.df+2 > ▶ > f,f+3",
+      "starter": "CH 4,1",
+      "fullNotation": "CH 4,1 > 3~df > SNK.2 > df+4,1~df > SNK.db > n > ws+3,3 T! > FC.df+2 > f,f+3",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "4,1",
+          "notation": "CH 4,1",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "3df",
+          "notation": "3~df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "▶",
+          "notation": "SNK.2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 4",
-          "notation": "SNK",
+          "notation": "df+4,1~df",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 5",
-          "notation": "2",
+          "notation": "SNK.db",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 6",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 7",
-          "notation": "df+4,1df",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 8",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 9",
-          "notation": "SNK",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 10",
-          "notation": "db",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 11",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 12",
           "notation": "n",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 13",
-          "notation": "ws+3,3",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
           "label": "Tornado (T!)",
-          "notation": "T!",
+          "notation": "ws+3,3 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
-          "label": "Step 15",
-          "notation": "▶",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 16",
+          "label": "Step 8",
           "notation": "FC.df+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 17",
-          "notation": "▶",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -1344,8 +1014,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde CH 4,1.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
@@ -1355,15 +1025,15 @@
       "name": "Wall Combo (Normal)",
       "difficulty": "Intermediate",
       "category": "wall",
-      "starter": "df+4,1,",
-      "fullNotation": "df+4,1, > delay > 3",
+      "starter": "df+4,1",
+      "fullNotation": "df+4,1 > delay > 3",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Medium",
       "segments": [
         {
           "label": "Wall 1",
-          "notation": "df+4,1,",
+          "notation": "df+4,1",
           "role": "wall",
           "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         },
@@ -1381,8 +1051,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
@@ -1392,52 +1062,34 @@
       "name": "Wall Combo (Tornado)",
       "difficulty": "Intermediate",
       "category": "wall",
-      "starter": "db+3,4",
-      "fullNotation": "db+3,4 > T! > ▶ > df+1 > ▶ > b+4",
+      "starter": "db+3,4 T!",
+      "fullNotation": "db+3,4 T! > df+1 > b+4",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "High",
+      "wallCarry": "Medium",
       "segments": [
         {
-          "label": "Wall 1",
-          "notation": "db+3,4",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
           "label": "Tornado (T!)",
-          "notation": "T!",
+          "notation": "db+3,4 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
-          "label": "Wall 3",
-          "notation": "▶",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 4",
+          "label": "Wall 2",
           "notation": "df+1",
           "role": "wall",
           "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         },
         {
-          "label": "Wall 5",
-          "notation": "▶",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 6",
+          "label": "Wall 3",
           "notation": "b+4",
           "role": "wall",
           "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
@@ -1448,10 +1100,10 @@
       "difficulty": "Intermediate",
       "category": "wall",
       "starter": "4,1",
-      "fullNotation": "4,1 > ▶ > b+4",
+      "fullNotation": "4,1 > b+4",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "Medium",
+      "wallCarry": "Low",
       "segments": [
         {
           "label": "Wall 1",
@@ -1461,38 +1113,32 @@
         },
         {
           "label": "Wall 2",
-          "notation": "▶",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 3",
           "notation": "b+4",
           "role": "wall",
           "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
     },
     {
       "id": "shaheen-mini-1",
-      "name": "Mini-Combo · SS.1+2",
+      "name": "Mini-Combo · CH SS.1+2",
       "difficulty": "Beginner",
       "category": "mini",
-      "starter": "SS.1+2",
-      "fullNotation": "SS.1+2 > b+4",
+      "starter": "CH SS.1+2",
+      "fullNotation": "CH SS.1+2 > b+4",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Low",
       "segments": [
         {
           "label": "Starter",
-          "notation": "SS.1+2",
+          "notation": "CH SS.1+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -1504,10 +1150,10 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar CH SS.1+2.",
+      "whyUseIt": "Seguimiento tras conectar CH SS.1+2.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
     },
     {
@@ -1535,42 +1181,121 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar uf+1.",
+      "whyUseIt": "Seguimiento tras conectar uf+1.",
       "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
     },
     {
-      "id": "shaheen-mini-3",
-      "name": "Mini-Combo · Slide",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "Slide",
-      "fullNotation": "Slide > SNK.2",
+      "id": "shaheen-wavu-1",
+      "name": "Bread n' butter · df+2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > 3~df > SNK.2 > df+4,1~df > SNK.df+1,2 T! > db+2,1",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "Low",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "Slide",
+          "notation": "df+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
-          "label": "Ender",
+          "label": "Step 2",
+          "notation": "3~df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
           "notation": "SNK.2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+4,1~df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SNK.df+1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Ender",
+          "notation": "db+2,1",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar Slide (FC.df,d,DF+3).",
-      "source": "TekkenDocs Guide v03.01.01 (alihandal21)"
+      "whyUseIt": "Practica la ruta de df+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Shaheen combos"
+    },
+    {
+      "id": "shaheen-wavu-2",
+      "name": "Bread n' butter · uf+3",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "uf+3",
+      "fullNotation": "uf+3 > d+2 > db+2~df > SNK.df+1,2 T! > df+4,1~df > SNK.3",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "d+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "db+2~df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SNK.df+1,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 5",
+          "notation": "df+4,1~df",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "SNK.3",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de uf+3 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Shaheen combos"
     }
   ],
   "tutorial": [
@@ -1637,20 +1362,20 @@
       "id": "shaheen-tut-combo",
       "module": "Staple Combos",
       "title": "Beginner Staple · df+2",
-      "notation": "df+2 > f+2,4,4 > ▶ > f+2,3 > T! > ▶ > db+2, > 1",
+      "notation": "df+2 > f+2,4,4 > f+2,3 T! > db+2 > 1",
       "targetReps": 2,
-      "explanation": "Combo real de la comunidad (TekkenDocs Guide v03.01.01 (alihandal21)): df+2 > f+2,4,4 > ▶ > f+2,3 > T! > ▶ > db+2, > 1.",
-      "whyItMatters": "Combo oficial recomendado para empezar desde df2 | uf4 | ws2 | db4 .",
-      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
-      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v03.01.01 (alihandal21)): df+2 > f+2,4,4 > f+2,3 T! > db+2 > 1.",
+      "whyItMatters": "Ruta de iniciación de la comunidad desde df+2.",
+      "practiceSetup": "Practica en el centro y comprueba el contador de golpes.",
+      "commonMistake": "Comprueba el ritmo de cada enlace."
     },
     {
       "id": "shaheen-tut-wall",
       "module": "Wall & Oki",
       "title": "Wall Combo (Normal)",
-      "notation": "df+4,1, > delay > 3",
+      "notation": "df+4,1 > delay > 3",
       "targetReps": 2,
-      "explanation": "Combo de muro real (TekkenDocs Guide v03.01.01 (alihandal21)): df+4,1, > delay > 3.",
+      "explanation": "Combo de muro real (TekkenDocs Guide v03.01.01 (alihandal21)): df+4,1 > delay > 3.",
       "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
       "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
       "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."

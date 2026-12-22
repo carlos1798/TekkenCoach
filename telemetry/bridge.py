@@ -18,7 +18,7 @@ import time
 from typing import Any, Dict, List, Optional, Tuple
 
 try:
-    from PIL import ImageGrab
+    from PIL import Image, ImageGrab
     import numpy as np
     HAS_CAPTURE = True
 except Exception:
@@ -685,9 +685,70 @@ def hud_box(rect, shifted=False, counter=False):
             int(rect["top"] + rect["height"] * y2))
 
 
+class BITMAPINFOHEADER(ctypes.Structure):
+    _fields_ = [
+        ("biSize", wintypes.DWORD), ("biWidth", wintypes.LONG), ("biHeight", wintypes.LONG),
+        ("biPlanes", wintypes.WORD), ("biBitCount", wintypes.WORD), ("biCompression", wintypes.DWORD),
+        ("biSizeImage", wintypes.DWORD), ("biXPelsPerMeter", wintypes.LONG), ("biYPelsPerMeter", wintypes.LONG),
+        ("biClrUsed", wintypes.DWORD), ("biClrImportant", wintypes.DWORD),
+    ]
+
+
+def make_region_grabber():
+    """
+    Returns grab(bbox), which copies only those screen pixels. ImageGrab.grab(bbox=...) reads back
+    the whole desktop and crops it afterwards, which stalls the GPU while Tekken 8 renders.
+    """
+    # Private DLL handles, so these prototypes do not affect other users of ctypes.windll.
+    u32, gdi = ctypes.WinDLL("user32"), ctypes.WinDLL("gdi32")
+    handle, integer = ctypes.c_void_p, ctypes.c_int
+    for fn, restype, argtypes in (
+        (u32.GetDC, handle, [handle]),
+        (u32.ReleaseDC, integer, [handle, handle]),
+        (gdi.CreateCompatibleDC, handle, [handle]),
+        (gdi.CreateDIBSection, handle, [handle, handle, wintypes.UINT, handle, handle, wintypes.DWORD]),
+        (gdi.SelectObject, handle, [handle, handle]),
+        (gdi.BitBlt, wintypes.BOOL, [handle] + [integer] * 4 + [handle, integer, integer, wintypes.DWORD]),
+        (gdi.DeleteObject, wintypes.BOOL, [handle]),
+        (gdi.DeleteDC, wintypes.BOOL, [handle]),
+    ):
+        fn.restype, fn.argtypes = restype, argtypes
+
+    def grab(bbox):
+        left, top, right, bottom = bbox
+        w, h = right - left, bottom - top
+        info = BITMAPINFOHEADER(ctypes.sizeof(BITMAPINFOHEADER), w, -h, 1, 32)  # Negative height: top row first
+        bits = ctypes.c_void_p()
+        pixels = b""
+        screen = u32.GetDC(None)
+        memory = gdi.CreateCompatibleDC(screen)
+        bitmap = gdi.CreateDIBSection(screen, ctypes.byref(info), 0, ctypes.byref(bits), None, 0)
+        try:
+            if bitmap:
+                previous = gdi.SelectObject(memory, bitmap)
+                if gdi.BitBlt(memory, 0, 0, w, h, screen, left, top, 0x00CC0020):  # SRCCOPY
+                    gdi.GdiFlush()
+                    pixels = ctypes.string_at(bits, w * h * 4)
+                gdi.SelectObject(memory, previous)
+        finally:
+            gdi.DeleteObject(bitmap)
+            gdi.DeleteDC(memory)
+            u32.ReleaseDC(None, screen)
+        if not pixels:
+            raise OSError("Screen region copy failed")
+        return Image.frombytes("RGB", (w, h), pixels, "raw", "BGRX")
+
+    return grab
+
+
+HUD_IDLE_POLL = 0.15
+HUD_COMBO_POLL = 0.12
+HUD_LOST_POLL = 0.5  # Menus and matches have no Attack Info panel to read
+
+
 def hud_ocr_worker_loop(get_window_fn) -> None:
     """
-    Polls up to 11 Hz in a background thread reading Tekken 8's Practice Mode Attack Info HUD
+    Polls ~6.5 Hz (8 Hz during a combo) in a background thread reading Tekken 8's Practice Mode Attack Info HUD
     using native Windows WinRT OCR (zero memory hacks, skips OCR when pixels haven't changed).
     """
     global ocr_proc_global
@@ -739,6 +800,14 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
     last_sync_lost_emitted = False
     shifted = False
     misses = 0
+    lost_reads = 0
+    grab = make_region_grabber()
+
+    def rest() -> None:
+        # Capture and OCR time count toward the interval.
+        interval = (HUD_LOST_POLL if lost_reads >= 6
+                    else HUD_COMBO_POLL if time.time() * 1000 < active_until else HUD_IDLE_POLL)
+        time.sleep(max(0.02, interval - (time.monotonic() - poll_started)))
 
     while True:
         poll_started = time.monotonic()
@@ -761,7 +830,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
 
             bbox = hud_box(r, shifted)
             captured_at = int(time.time() * 1000)
-            crop = ImageGrab.grab(bbox=bbox, all_screens=True)
+            crop = grab(bbox)
 
             # Fast pixel-change check on right value column so idle frames take ~0ms CPU
             values = crop.crop((crop.width // 2, 0, crop.width, crop.height))
@@ -769,7 +838,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
             if prev_thumb is not None:
                 diff = float(np.mean(np.abs(small - prev_thumb)))
                 if diff < 0.55:
-                    time.sleep(0.09)
+                    rest()
                     continue
             crop_path = crop_slots[slot_idx]
             slot_idx = 1 - slot_idx
@@ -779,15 +848,16 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
             if not hud or hud["totalDamage"] is None:
                 prev_thumb = None
                 misses += 1
+                lost_reads += 1
                 if misses >= 2:
                     shifted = not shifted
                     misses = 0
                     if last_emitted and not last_sync_lost_emitted:
                         last_sync_lost_emitted = True
                         emit({"type": "hud_state", "synced": False, "timestamp": captured_at})
-                time.sleep(0.09)
+                rest()
                 continue
-            misses = 0
+            misses = lost_reads = 0
             total = hud["totalDamage"]
             # WinRT can briefly drop a digit (8017 -> 8 -> 8017) or mistake
             # the last digit. Never turn a single suspect reading into a reset.
@@ -798,23 +868,25 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
                 if suspicious and pending_total != total:
                     pending_total = total
                     prev_thumb = None
+                    rest()
                     continue
             pending_total = None
             prev_thumb = small
             # Closing the practice menu can restore the exact same HUD values.
             if last_sync_lost_emitted or hud != last_emitted:
+                increased = last_total is not None and total > last_total
                 if last_total is not None and total != last_total:
-                    active_until = captured_at + 1750 if total > last_total else 0
+                    active_until = captured_at + 1750 if increased else 0
                 last_total = total
                 counter = {}
-                if captured_at < active_until:
+                if increased:
                     # Separate crop preserves Attack Info row coordinates. Counter failure
                     # must never discard a valid Total Damage sample.
                     try:
                         box = hud_box(r, shifted, counter=True)
                         combo_path = combo_slots[combo_slot]
                         combo_slot = 1 - combo_slot
-                        ImageGrab.grab(bbox=box, all_screens=True).save(combo_path, format="PNG")
+                        grab(box).save(combo_path, format="PNG", compress_level=1)
                         counter = parse_combo_counter_lines(run_shared_ocr(combo_path))
                     except OSError:
                         pass
@@ -824,9 +896,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
         except Exception:
             pass
 
-        # OCR work counts toward the interval. Avoid adding another full poll
-        # delay after the two crops on fast strings.
-        time.sleep(max(0.0, 0.09 - (time.monotonic() - poll_started)))
+        rest()
 
 
 def emit(payload: Dict[str, Any]) -> None:

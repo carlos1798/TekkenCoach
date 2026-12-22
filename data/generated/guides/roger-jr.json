@@ -311,48 +311,54 @@
   "combos": [
     {
       "id": "roger-jr-wavu-1",
-      "name": "Bread n' butter · Regular launch (e.g. d/f+2)",
-      "difficulty": "Beginner",
+      "name": "Bread n' butter · df+2",
+      "difficulty": "Advanced",
       "category": "optimal",
-      "starter": "Regular launch",
-      "fullNotation": "4, > df+4,3, > df+2, > RS.1+21+2T!, >  > uf+3, > f,f+2",
+      "starter": "df+2",
+      "fullNotation": "df+2 > 4 > df+4,3 > df+2 > ROC.1+2,1+2 T! > dash > uf+3 > f,f+2",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "4,",
+          "notation": "df+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "df+4,3,",
+          "notation": "4",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "df+2,",
+          "notation": "df+4,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Tornado (T!)",
-          "notation": "RS.1+21+2T!,",
+          "notation": "ROC.1+2,1+2 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
-          "label": "Step 5",
-          "notation": "",
+          "label": "Step 6",
+          "notation": "dash",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 6",
-          "notation": "uf+3,",
+          "label": "Step 7",
+          "notation": "uf+3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -364,131 +370,75 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Bread n' butter — Regular launch (e.g. d/f+2)).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de df+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Roger_Jr. combos"
     },
     {
       "id": "roger-jr-wavu-2",
-      "name": "Bread n' butter · Tornado launch (e.g. SS+4)",
-      "difficulty": "Beginner",
+      "name": "Bread n' butter · SS+4",
+      "difficulty": "Intermediate",
       "category": "optimal",
-      "starter": "Tornado launch",
-      "fullNotation": "uf+3, > df+4, > df+2, > RS.1+21+2",
+      "starter": "SS+4",
+      "fullNotation": "SS+4 > uf+3 > df+4 > df+2 > ROC.1+2,1+2",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Medium",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "uf+3,",
+          "notation": "SS+4",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "df+4,",
+          "notation": "uf+3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "df+2,",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Ender",
-          "notation": "RS.1+21+2",
+          "notation": "ROC.1+2,1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Bread n' butter — Tornado launch (e.g. SS+4)).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de SS+4 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Roger_Jr. combos"
     },
     {
       "id": "roger-jr-wavu-3",
-      "name": "Mini-combos · CH f+3",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "CH f+3",
-      "fullNotation": " > f+2,1,2",
-      "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Low",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Ender",
-          "notation": "f+2,1,2",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — CH f+3).",
-      "source": "Wavu Wiki Community"
-    },
-    {
-      "id": "roger-jr-wavu-4",
-      "name": "Mini-combos · CH f+3",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "CH f+3",
-      "fullNotation": "b+2,4 > ",
-      "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Low",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "b+2,4",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Ender",
-          "notation": "",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — CH f+3).",
-      "source": "Wavu Wiki Community"
-    },
-    {
-      "id": "roger-jr-wavu-7",
-      "name": "Wall · Regular carry (24% scaling)",
+      "name": "Wall · 2",
       "difficulty": "Intermediate",
       "category": "wall",
-      "starter": "Regular carry",
-      "fullNotation": "2, > b+2,1 >  > 1+2",
+      "starter": "2",
+      "fullNotation": "2 > b+2,1 > delay > 1+2",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Medium",
       "segments": [
         {
           "label": "Wall 1",
-          "notation": "2,",
+          "notation": "2",
           "role": "wall",
           "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         },
@@ -500,7 +450,7 @@
         },
         {
           "label": "Wall 3",
-          "notation": "",
+          "notation": "delay",
           "role": "wall",
           "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         },
@@ -512,11 +462,135 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Wall — Regular carry (24% scaling)).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de 2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Roger_Jr. combos"
+    },
+    {
+      "id": "roger-jr-wavu-4",
+      "name": "Mini-combos · fc+1+2",
+      "difficulty": "Intermediate",
+      "category": "mini",
+      "starter": "fc+1+2",
+      "fullNotation": "fc+1+2 > ROC.3+4",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "fc+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "ROC.3+4",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de fc+1+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Roger_Jr. combos"
+    },
+    {
+      "id": "roger-jr-wavu-5",
+      "name": "Mini-combos · fc+1+2",
+      "difficulty": "Intermediate",
+      "category": "mini",
+      "starter": "fc+1+2",
+      "fullNotation": "fc+1+2 > ROC.1+2,1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "fc+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "ROC.1+2,1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de fc+1+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Roger_Jr. combos"
+    },
+    {
+      "id": "roger-jr-wavu-6",
+      "name": "Mini-combos · CH f+3",
+      "difficulty": "Intermediate",
+      "category": "mini",
+      "starter": "CH f+3",
+      "fullNotation": "CH f+3 > f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "CH f+3",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de CH f+3 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Roger_Jr. combos"
+    },
+    {
+      "id": "roger-jr-wavu-7",
+      "name": "Mini-combos · CH b+1+2",
+      "difficulty": "Intermediate",
+      "category": "mini",
+      "starter": "CH b+1+2",
+      "fullNotation": "CH b+1+2 > f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "CH b+1+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "f+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de CH b+1+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Roger_Jr. combos"
     }
   ],
   "tutorial": [
@@ -583,21 +657,21 @@
     {
       "id": "roger-jr-tut-combo",
       "module": "Staple Combos",
-      "title": "Bread n' butter · Regular launch (e.g. d/f+2)",
-      "notation": "4, > df+4,3, > df+2, > RS.1+21+2T!, >  > uf+3, > f,f+2",
+      "title": "Bread n' butter · SS+4",
+      "notation": "SS+4 > uf+3 > df+4 > df+2 > ROC.1+2,1+2",
       "targetReps": 2,
-      "explanation": "Combo real de la comunidad (Wavu Wiki Community): 4, > df+4,3, > df+2, > RS.1+21+2T!, >  > uf+3, > f,f+2.",
-      "whyItMatters": "Combo de comunidad Wavu Wiki (Bread n' butter — Regular launch (e.g. d/f+2)).",
-      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
-      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+      "explanation": "Combo real de la comunidad (Wavu Wiki · Roger_Jr. combos): SS+4 > uf+3 > df+4 > df+2 > ROC.1+2,1+2.",
+      "whyItMatters": "Practica la ruta de SS+4 de frente y confirma cada enlace.",
+      "practiceSetup": "Practica en el centro y comprueba el contador de golpes.",
+      "commonMistake": "Comprueba el ritmo de cada enlace."
     },
     {
       "id": "roger-jr-tut-wall",
       "module": "Wall & Oki",
-      "title": "Wall · Regular carry (24% scaling)",
-      "notation": "2, > b+2,1 >  > 1+2",
+      "title": "Wall · 2",
+      "notation": "2 > b+2,1 > delay > 1+2",
       "targetReps": 2,
-      "explanation": "Combo de muro real (Wavu Wiki Community): 2, > b+2,1 >  > 1+2.",
+      "explanation": "Combo de muro real (Wavu Wiki · Roger_Jr. combos): 2 > b+2,1 > delay > 1+2.",
       "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
       "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
       "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."

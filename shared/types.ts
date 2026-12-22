@@ -415,7 +415,7 @@ export interface OverlayConfig {
   enabled: boolean; // The overlay process is running
   visible: boolean; // F7 hides the card without closing the process
   position: 'top-center' | 'top-right' | 'bottom-right' | 'bottom-center';
-  opacity: number; // 0.60..0.98
+  opacity: number; // 0.60..1.00 (1.00 = Max FPS opaque mode)
   scale: 'sm' | 'md' | 'lg';
   clickThrough: boolean;
   buttonStyle: 'tekken' | 'playstation' | 'xbox' | 'keyboard';

@@ -465,7 +465,7 @@
       "difficulty": "Beginner",
       "category": "beginner",
       "starter": "df+2",
-      "fullNotation": "df+2 > f+2,1 > 2,2,2 > PHX 2,2",
+      "fullNotation": "df+2 > f+2,1 > 2,2,2 > PHX.2,2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Medium",
@@ -490,16 +490,16 @@
         },
         {
           "label": "Ender",
-          "notation": "PHX 2,2",
+          "notation": "PHX.2,2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde df2\n.",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde df+2.",
       "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
     },
     {
@@ -508,7 +508,7 @@
       "difficulty": "Beginner",
       "category": "beginner",
       "starter": "ws+2",
-      "fullNotation": "ws+2 > b+2 > 2,2,2 > PHX 2,2",
+      "fullNotation": "ws+2 > b+2 > 2,2,2 > PHX.2,2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Medium",
@@ -533,16 +533,16 @@
         },
         {
           "label": "Ender",
-          "notation": "PHX 2,2",
+          "notation": "PHX.2,2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde ws2 | heatdash.",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde ws+2.",
       "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
     },
     {
@@ -551,7 +551,7 @@
       "difficulty": "Advanced",
       "category": "optimal",
       "starter": "df+2",
-      "fullNotation": "df+2 > d+1 > ws+4 > db+1+2,1+2 > GAR 2,2 > df+1,2~f > PHX 2,2",
+      "fullNotation": "df+2 > d+1 > ws+4 > db+1+2,1+2 > GAR.2,2 > df+1,2~f > PHX.2,2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -582,7 +582,7 @@
         },
         {
           "label": "Step 5",
-          "notation": "GAR 2,2",
+          "notation": "GAR.2,2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -594,87 +594,32 @@
         },
         {
           "label": "Ender",
-          "notation": "PHX 2,2",
+          "notation": "PHX.2,2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde df2 | f3 | counterhit launchers.",
       "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
     },
     {
-      "id": "clive-opt-2",
-      "name": "Community BnB · ws+2",
-      "difficulty": "Advanced",
-      "category": "optimal",
-      "starter": "ws+2",
-      "fullNotation": "ws+2 > b+2 > db+1+2,1+2 > GAR2,2 > df+1,2~f > PHX 2,2",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "High",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "ws+2",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Step 2",
-          "notation": "b+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 3",
-          "notation": "db+1+2,1+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
-          "notation": "GAR2,2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 5",
-          "notation": "df+1,2~f",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "PHX 2,2",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Ruta competitiva de comunidad desde ws2 | heatdash.",
-      "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
-    },
-    {
       "id": "clive-opt-3",
-      "name": "Community BnB · lowparry",
+      "name": "Community BnB · df (Low Parry)",
       "difficulty": "Intermediate",
       "category": "optimal",
-      "starter": "lowparry",
-      "fullNotation": "lowparry > b+2 > db+1+2,1+2 > GAR3 > db+2,1",
+      "starter": "df (Low Parry)",
+      "fullNotation": "df (Low Parry) > b+2 > db+1+2,1+2 > GAR.3 > db+2,1",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "lowparry",
+          "notation": "df (Low Parry)",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -692,7 +637,7 @@
         },
         {
           "label": "Step 4",
-          "notation": "GAR3",
+          "notation": "GAR.3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -704,8 +649,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde lowparry.",
       "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
@@ -735,8 +680,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
       "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
@@ -772,26 +717,26 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
       "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
     },
     {
       "id": "clive-mini-1",
-      "name": "Mini-Combo · PHX 2",
+      "name": "Mini-Combo · CH PHX.2",
       "difficulty": "Beginner",
       "category": "mini",
-      "starter": "PHX 2",
-      "fullNotation": "PHX 2 > d+1+2",
+      "starter": "CH PHX.2",
+      "fullNotation": "CH PHX.2 > d+1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Low",
       "segments": [
         {
           "label": "Starter",
-          "notation": "PHX 2",
+          "notation": "CH PHX.2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -803,91 +748,128 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar CH PHX 2.",
+      "whyUseIt": "Seguimiento tras conectar CH PHX.2.",
       "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
     },
     {
       "id": "clive-mini-2",
-      "name": "Mini-Combo · PHX 2",
+      "name": "Mini-Combo · CH PHX.2",
       "difficulty": "Beginner",
       "category": "mini",
-      "starter": "PHX 2",
-      "fullNotation": "PHX 2 > ws+1+2 > or > ws+1,2",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "High",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "PHX 2",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Step 2",
-          "notation": "ws+1+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 3",
-          "notation": "or",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
-          "notation": "ws+1,2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar CH PHX 2.",
-      "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
-    },
-    {
-      "id": "clive-mini-3",
-      "name": "Mini-Combo · wr+2",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "wr+2",
-      "fullNotation": "wr+2 > PHX2,1",
+      "starter": "CH PHX.2",
+      "fullNotation": "CH PHX.2 > ws+1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Low",
       "segments": [
         {
           "label": "Starter",
-          "notation": "wr+2",
+          "notation": "CH PHX.2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Ender",
-          "notation": "PHX2,1",
+          "notation": "ws+1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar WR2.",
+      "whyUseIt": "Seguimiento tras conectar CH PHX.2.",
       "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
+    },
+    {
+      "id": "clive-mini-3",
+      "name": "Mini-Combo · f,f,f+2",
+      "difficulty": "Beginner",
+      "category": "mini",
+      "starter": "f,f,f+2",
+      "fullNotation": "f,f,f+2 > PHX.2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,f,f+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Ender",
+          "notation": "PHX.2,1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Seguimiento tras conectar f,f,f+2.",
+      "source": "TekkenDocs Guide v03.02.01 (Kwstakys)"
+    },
+    {
+      "id": "clive-wavu-1",
+      "name": "Bread n' butter · df+2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > db+1+2,1 > GAR.2,2 T! > dash > b+2,F > PHX.2,2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "db+1+2,1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "GAR.2,2 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "b+2,F",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "PHX.2,2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de df+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Clive combos"
     }
   ],
   "tutorial": [
@@ -943,12 +925,12 @@
       "id": "clive-tut-combo",
       "module": "Staple Combos",
       "title": "Beginner Staple · df+2",
-      "notation": "df+2 > f+2,1 > 2,2,2 > PHX 2,2",
+      "notation": "df+2 > f+2,1 > 2,2,2 > PHX.2,2",
       "targetReps": 2,
-      "explanation": "Combo real de la comunidad (TekkenDocs Guide v03.02.01 (Kwstakys)): df+2 > f+2,1 > 2,2,2 > PHX 2,2.",
-      "whyItMatters": "Combo oficial recomendado para empezar desde df2\n.",
-      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
-      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v03.02.01 (Kwstakys)): df+2 > f+2,1 > 2,2,2 > PHX.2,2.",
+      "whyItMatters": "Ruta de iniciación de la comunidad desde df+2.",
+      "practiceSetup": "Practica en el centro y comprueba el contador de golpes.",
+      "commonMistake": "Comprueba el ritmo de cada enlace."
     },
     {
       "id": "clive-tut-wall",

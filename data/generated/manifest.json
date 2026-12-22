@@ -1,8 +1,8 @@
 {
-  "syncedAt": 1797873317761,
+  "syncedAt": 1797956760013,
   "totalCharacters": 43,
   "totalOfficialMoves": 6681,
-  "totalCommunityCombos": 519,
+  "totalCommunityCombos": 518,
   "totalVerifiedPunishers": 483,
   "characters": [
     {
@@ -14,7 +14,7 @@
       "moves": 143,
       "keyMoves": 14,
       "punishers": 13,
-      "combos": 14,
+      "combos": 16,
       "tutorialSteps": 7
     },
     {
@@ -26,7 +26,7 @@
       "moves": 128,
       "keyMoves": 14,
       "punishers": 9,
-      "combos": 14,
+      "combos": 13,
       "tutorialSteps": 6
     },
     {
@@ -74,7 +74,7 @@
       "moves": 188,
       "keyMoves": 14,
       "punishers": 12,
-      "combos": 13,
+      "combos": 14,
       "tutorialSteps": 7
     },
     {
@@ -86,7 +86,7 @@
       "moves": 165,
       "keyMoves": 14,
       "punishers": 12,
-      "combos": 14,
+      "combos": 15,
       "tutorialSteps": 7
     },
     {
@@ -98,7 +98,7 @@
       "moves": 173,
       "keyMoves": 14,
       "punishers": 11,
-      "combos": 15,
+      "combos": 13,
       "tutorialSteps": 7
     },
     {
@@ -122,7 +122,7 @@
       "moves": 149,
       "keyMoves": 14,
       "punishers": 11,
-      "combos": 10,
+      "combos": 12,
       "tutorialSteps": 7
     },
     {
@@ -134,8 +134,8 @@
       "moves": 161,
       "keyMoves": 10,
       "punishers": 7,
-      "combos": 9,
-      "tutorialSteps": 6
+      "combos": 7,
+      "tutorialSteps": 7
     },
     {
       "id": "bryan",
@@ -158,7 +158,7 @@
       "moves": 99,
       "keyMoves": 14,
       "punishers": 10,
-      "combos": 11,
+      "combos": 13,
       "tutorialSteps": 7
     },
     {
@@ -182,7 +182,7 @@
       "moves": 141,
       "keyMoves": 14,
       "punishers": 9,
-      "combos": 13,
+      "combos": 14,
       "tutorialSteps": 7
     },
     {
@@ -194,7 +194,7 @@
       "moves": 141,
       "keyMoves": 14,
       "punishers": 13,
-      "combos": 14,
+      "combos": 15,
       "tutorialSteps": 7
     },
     {
@@ -218,7 +218,7 @@
       "moves": 150,
       "keyMoves": 12,
       "punishers": 9,
-      "combos": 11,
+      "combos": 12,
       "tutorialSteps": 7
     },
     {
@@ -230,7 +230,7 @@
       "moves": 149,
       "keyMoves": 14,
       "punishers": 11,
-      "combos": 14,
+      "combos": 16,
       "tutorialSteps": 7
     },
     {
@@ -242,7 +242,7 @@
       "moves": 145,
       "keyMoves": 14,
       "punishers": 10,
-      "combos": 12,
+      "combos": 13,
       "tutorialSteps": 7
     },
     {
@@ -254,7 +254,7 @@
       "moves": 209,
       "keyMoves": 13,
       "punishers": 11,
-      "combos": 12,
+      "combos": 11,
       "tutorialSteps": 7
     },
     {
@@ -266,7 +266,7 @@
       "moves": 199,
       "keyMoves": 14,
       "punishers": 12,
-      "combos": 13,
+      "combos": 14,
       "tutorialSteps": 7
     },
     {
@@ -276,9 +276,9 @@
       "author": "Pagani",
       "version": "2.03.00",
       "moves": 149,
-      "keyMoves": 14,
+      "keyMoves": 13,
       "punishers": 14,
-      "combos": 15,
+      "combos": 14,
       "tutorialSteps": 7
     },
     {
@@ -290,7 +290,7 @@
       "moves": 142,
       "keyMoves": 11,
       "punishers": 8,
-      "combos": 9,
+      "combos": 12,
       "tutorialSteps": 7
     },
     {
@@ -302,7 +302,7 @@
       "moves": 167,
       "keyMoves": 14,
       "punishers": 14,
-      "combos": 13,
+      "combos": 14,
       "tutorialSteps": 7
     },
     {
@@ -314,7 +314,7 @@
       "moves": 121,
       "keyMoves": 14,
       "punishers": 13,
-      "combos": 15,
+      "combos": 14,
       "tutorialSteps": 7
     },
     {
@@ -338,7 +338,7 @@
       "moves": 156,
       "keyMoves": 13,
       "punishers": 13,
-      "combos": 11,
+      "combos": 13,
       "tutorialSteps": 7
     },
     {
@@ -350,7 +350,7 @@
       "moves": 142,
       "keyMoves": 14,
       "punishers": 14,
-      "combos": 15,
+      "combos": 12,
       "tutorialSteps": 7
     },
     {
@@ -362,7 +362,7 @@
       "moves": 130,
       "keyMoves": 14,
       "punishers": 13,
-      "combos": 15,
+      "combos": 14,
       "tutorialSteps": 7
     },
     {
@@ -374,7 +374,7 @@
       "moves": 167,
       "keyMoves": 12,
       "punishers": 13,
-      "combos": 11,
+      "combos": 10,
       "tutorialSteps": 6
     },
     {
@@ -386,7 +386,7 @@
       "moves": 148,
       "keyMoves": 14,
       "punishers": 10,
-      "combos": 14,
+      "combos": 10,
       "tutorialSteps": 7
     },
     {
@@ -398,7 +398,7 @@
       "moves": 122,
       "keyMoves": 14,
       "punishers": 12,
-      "combos": 10,
+      "combos": 11,
       "tutorialSteps": 7
     },
     {
@@ -410,7 +410,7 @@
       "moves": 191,
       "keyMoves": 14,
       "punishers": 13,
-      "combos": 15,
+      "combos": 8,
       "tutorialSteps": 7
     },
     {
@@ -422,7 +422,7 @@
       "moves": 132,
       "keyMoves": 10,
       "punishers": 7,
-      "combos": 6,
+      "combos": 5,
       "tutorialSteps": 7
     },
     {
@@ -434,7 +434,7 @@
       "moves": 177,
       "keyMoves": 14,
       "punishers": 13,
-      "combos": 12,
+      "combos": 15,
       "tutorialSteps": 6
     },
     {
@@ -446,7 +446,7 @@
       "moves": 131,
       "keyMoves": 10,
       "punishers": 7,
-      "combos": 5,
+      "combos": 7,
       "tutorialSteps": 7
     },
     {
@@ -458,7 +458,7 @@
       "moves": 90,
       "keyMoves": 14,
       "punishers": 11,
-      "combos": 14,
+      "combos": 15,
       "tutorialSteps": 7
     },
     {
@@ -470,7 +470,7 @@
       "moves": 171,
       "keyMoves": 14,
       "punishers": 12,
-      "combos": 15,
+      "combos": 8,
       "tutorialSteps": 7
     },
     {
@@ -482,7 +482,7 @@
       "moves": 122,
       "keyMoves": 14,
       "punishers": 14,
-      "combos": 14,
+      "combos": 15,
       "tutorialSteps": 6
     },
     {
@@ -494,7 +494,7 @@
       "moves": 175,
       "keyMoves": 14,
       "punishers": 14,
-      "combos": 15,
+      "combos": 14,
       "tutorialSteps": 7
     },
     {
@@ -504,9 +504,9 @@
       "author": "TrizzyTheRapper",
       "version": "3.01.01",
       "moves": 312,
-      "keyMoves": 13,
+      "keyMoves": 14,
       "punishers": 8,
-      "combos": 11,
+      "combos": 12,
       "tutorialSteps": 6
     },
     {
@@ -518,7 +518,7 @@
       "moves": 146,
       "keyMoves": 12,
       "punishers": 6,
-      "combos": 8,
+      "combos": 10,
       "tutorialSteps": 6
     }
   ]

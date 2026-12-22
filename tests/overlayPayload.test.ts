@@ -1,8 +1,10 @@
 import { spawnSync } from 'node:child_process';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildSessionFromCombo } from '../data/sessions/builder.js';
 import { CoachEngine } from '../server/coachEngine.js';
-import { buildOverlayPayload, DEFAULT_OVERLAY_CONFIG, mergeOverlayConfig } from '../server/overlayPayload.js';
+import {
+  buildOverlayPayload, createOverlayPusher, DEFAULT_OVERLAY_CONFIG, loadOverlayConfig, mergeOverlayConfig, OVERLAY_PUSH_MS,
+} from '../server/overlayPayload.js';
 import type { ActivePracticeMode, ComboVerification, LiveGameHudState, OverlayConfig, PlayerSide } from '../shared/types.js';
 
 const route = 'qcb+1+2 > qcf+1 > df+4 > df+1~b df ws+1,2';
@@ -30,7 +32,14 @@ function setup(mode: ActivePracticeMode) {
 function setupDojo() {
   const run = setup('session');
   const guide = run.engine.getCharacter();
-  const combo = guide.combos.find(c => c.fullNotation.startsWith(route))!;
+  const combo = {
+    ...guide.combos[0],
+    id: 'paul-overlay-qcb12-fixture',
+    name: 'qcb+1+2 Pickup Fixture',
+    starter: 'qcb+1+2',
+    fullNotation: route + ' > ~b~df 2,1 > DPD.1 > f,f,f+2',
+    segments: [],
+  };
   run.engine.loadSessionPlan(buildSessionFromCombo(guide, combo), 1);
   return run;
 }
@@ -47,7 +56,7 @@ describe('overlay payload', () => {
     expect(result).toMatchObject({
       type: 'state',
       title: `1/${session.scenarios.length} · ${session.scenarios[0].title}`,
-      status: session.scenarios[0].objective,
+      status: '',
       tone: 'info',
       progress: { done: 0, total: drill.targetReps, label: 'REPS' },
     });
@@ -62,7 +71,7 @@ describe('overlay payload', () => {
     expect(states(result)).toEqual(['matched', 'matched', 'current', 'pending']);
     expect(result.segments[2].done).toBeNull();
     expect(result.hud).toEqual({ synced: true, inCombo: true, hits: 3, damage: 41 });
-    expect(result).toMatchObject({ tone: 'live', status: 'En combo · sigue con df+4' });
+    expect(result).toMatchObject({ tone: 'live', status: '3H 41DMG' });
   });
 
   it('reports confirmed and dropped dojo combos, and ignores verdicts for another target', () => {
@@ -75,11 +84,11 @@ describe('overlay payload', () => {
     };
     const dropped = payload({ hud: { lastComboVerification: verdict } });
     expect(states(dropped)).toEqual(['matched', 'matched', 'dropped', 'pending']);
-    expect(dropped).toMatchObject({ tone: 'bad', status: 'Se cayó antes de df+4 · 3 hits · 40 DMG' });
+    expect(dropped).toMatchObject({ tone: 'bad', status: '✗ df+4 · 3H 40DMG' });
 
     const landed = payload({ hud: { lastComboVerification: { ...verdict, outcome: 'landed', hudHits: 5, hudDamage: 74 } } });
     expect(new Set(states(landed))).toEqual(new Set(['matched']));
-    expect(landed).toMatchObject({ tone: 'ok', status: '✓ COMBO CONFIRMADO: 5 hits · 74 DMG' });
+    expect(landed).toMatchObject({ tone: 'ok', status: '✓ 5H 74DMG' });
 
     const other = payload({ hud: { lastComboVerification: { ...verdict, targetId: 'other' } } });
     expect(states(other)).toEqual(['current', 'pending', 'pending', 'pending']);
@@ -89,7 +98,7 @@ describe('overlay payload', () => {
     const { engine, payload } = setup('tutorial');
     const step = engine.getCharacter().tutorial.find(s => s.notation === '1,2')!;
     engine.selectStep(step.id);
-    expect(payload()).toMatchObject({ title: step.title, status: step.explanation });
+    expect(payload()).toMatchObject({ title: step.title, status: '' });
 
     engine.processInput({ timestamp: 1000, direction: 'n', buttons: ['1'], source: 'keyboard' });
     expect(payload().segments).toEqual([{ notation: '1,2', state: 'current', done: 1 }]);
@@ -97,7 +106,7 @@ describe('overlay payload', () => {
     const rep = payload();
     expect(states(rep)).toEqual(['matched']);
     expect(rep.progress).toEqual({ done: 1, total: step.targetReps, label: 'REPS' });
-    expect(rep.tone).toBe('ok');
+    expect(rep).toMatchObject({ tone: 'ok', status: '✓ BIEN' });
   });
 
   it('maps flat input progress onto route segments', () => {
@@ -113,7 +122,7 @@ describe('overlay payload', () => {
 
   it('uses route steps as progress in Combo Lab', () => {
     const { engine, payload } = setup('combos');
-    const combo = engine.getCharacter().combos.find(c => c.fullNotation.startsWith(route))!;
+    const combo = engine.getCharacter().combos.find(c => c.fullNotation.split('>').length >= 4)!;
     engine.selectCombo(combo.id);
     const total = combo.fullNotation.split('>').length;
     expect(payload()).toMatchObject({ title: combo.name, progress: { done: 0, total, label: 'PASOS' } });
@@ -134,9 +143,17 @@ describe('overlay config', () => {
     const merged = mergeOverlayConfig(DEFAULT_OVERLAY_CONFIG, {
       opacity: 5, scale: 'huge', position: 'center', visible: 'yes', buttonStyle: 'xbox', offset: { x: 'a', y: 1 }, extra: 1,
     });
-    expect(merged).toEqual({ ...DEFAULT_OVERLAY_CONFIG, opacity: 0.98, buttonStyle: 'xbox' });
+    expect(merged).toEqual({ ...DEFAULT_OVERLAY_CONFIG, opacity: 1, buttonStyle: 'xbox' });
     expect(mergeOverlayConfig(DEFAULT_OVERLAY_CONFIG, { opacity: 0 }).opacity).toBe(0.6);
     expect(mergeOverlayConfig(DEFAULT_OVERLAY_CONFIG, null)).toEqual(DEFAULT_OVERLAY_CONFIG);
+  });
+
+  it('moves installs with the old defaults to the compact strip and respects any other choice', () => {
+    const old = { ...DEFAULT_OVERLAY_CONFIG, enabled: true, scale: 'md' as const, opacity: 0.88 };
+    expect(loadOverlayConfig(undefined)).toEqual(DEFAULT_OVERLAY_CONFIG);
+    expect(loadOverlayConfig(old)).toEqual({ ...old, scale: 'sm', opacity: 0.92 });
+    expect(loadOverlayConfig({ ...old, scale: 'lg' })).toMatchObject({ scale: 'lg', opacity: 0.88 });
+    expect(loadOverlayConfig({ ...old, opacity: 0.92 })).toMatchObject({ scale: 'md', opacity: 0.92 });
   });
 
   it('keeps a dragged position until a preset is chosen', () => {
@@ -144,6 +161,40 @@ describe('overlay config', () => {
     expect(moved.offset).toEqual({ x: 12, y: -30 });
     expect(mergeOverlayConfig(moved, { opacity: 0.7 }).offset).toEqual({ x: 12, y: -30 });
     expect(mergeOverlayConfig(moved, { position: 'top-center' }).offset).toBeNull();
+  });
+});
+
+describe('overlay pushes', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('coalesces a 60Hz burst, ends on the latest state and skips identical ones', () => {
+    vi.useFakeTimers();
+    const { payload } = setup('session');
+    let hits = 0;
+    const sent: string[] = [];
+    const pusher = createOverlayPusher(
+      () => payload({ hud: { inCombo: true, activeComboHits: hits } }), line => sent.push(line));
+    for (let i = 0; i < 60; i++) {
+      hits++;
+      pusher.queue();
+      vi.advanceTimersByTime(16);
+    }
+    vi.advanceTimersByTime(OVERLAY_PUSH_MS);
+    expect(sent.length).toBeGreaterThan(1);
+    expect(sent.length).toBeLessThanOrEqual(Math.ceil(60 * 16 / OVERLAY_PUSH_MS) + 1);
+    expect(JSON.parse(sent.at(-1)!).hud.hits).toBe(60);
+
+    const count = sent.length;
+    pusher.queue();
+    vi.advanceTimersByTime(1000);
+    expect(sent).toHaveLength(count);
+
+    pusher.reset();
+    pusher.queue();
+    vi.advanceTimersByTime(OVERLAY_PUSH_MS);
+    expect(sent).toHaveLength(count + 1);
   });
 });
 

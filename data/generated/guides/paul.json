@@ -116,7 +116,7 @@
       "description": "This will give a wall splat or a launch to the wall if he has heat. Breaking it is important."
     },
     {
-      "command": "ub+2* | H.ff+2,1+2",
+      "command": "ub+2* | H.f,f+2,1+2",
       "description": "Both of these moves only give +1 on block. Challenge to interrupt the moves after."
     }
   ],
@@ -539,12 +539,12 @@
   ],
   "combos": [
     {
-      "id": "paul-beg-1",
-      "name": "Beginner Staple · df+2",
+      "id": "paul-df2",
+      "name": "Backsway sin cancelar · df+2",
       "difficulty": "Beginner",
       "category": "beginner",
       "starter": "df+2",
-      "fullNotation": "df+2 > df+4 > df+1~b ws+1,2 > ~b~df 2,1 > DPD 1 > wr+2",
+      "fullNotation": "df+2 > 3,2 > 3,2~b > SWA.1+2 T! > DPD.1 > f,f,f+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -553,53 +553,53 @@
           "label": "Starter",
           "notation": "df+2",
           "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
+          "tip": "Empieza cerca, de frente y con el rival de pie. Si está agachado, df+2 no lo lanza en golpe normal."
         },
         {
           "label": "Step 2",
-          "notation": "df+4",
+          "notation": "3,2",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Pulsa 3 y luego 2 en neutro. No mantengas atrás en esta serie."
         },
         {
           "label": "Step 3",
-          "notation": "df+1~b ws+1,2",
+          "notation": "3,2~b",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Pulsa 3 y luego 2. Mantén atrás (~b) al dar el 2 para entrar en Backsway."
         },
         {
-          "label": "Step 4",
-          "notation": "~b~df 2,1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "label": "Tornado (T!)",
+          "notation": "SWA.1+2 T!",
+          "role": "tornado",
+          "tip": "Desde Backsway pulsa 1 y 2 a la vez. El rival gira en el aire (Tornado, T!)."
         },
         {
           "label": "Step 5",
-          "notation": "DPD 1",
+          "notation": "DPD.1",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
         },
         {
           "label": "Ender",
-          "notation": "wr+2",
+          "notation": "f,f,f+2",
           "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
+          "tip": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde Df2 | Qcf1 | uf4 | CH f1+2*.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+      "whyUseIt": "Mantén atrás en el 2 del último 3,2. Pulsa 1+2 en Backsway. Tras el giro usa df+3+4, mantén df y pulsa 1. Termina con f,f,f+2.",
+      "source": "Wavu Wiki · Paul combos"
     },
     {
-      "id": "paul-beg-2",
-      "name": "Beginner Staple · b+3",
+      "id": "paul-b3",
+      "name": "Backsway sin cancelar · b+3",
       "difficulty": "Beginner",
       "category": "beginner",
       "starter": "b+3",
-      "fullNotation": "b+3 > 3,2 > 3,2~b~df 2,1 > DPD 1 > wr+2",
+      "fullNotation": "b+3 > 3,2 > 3,2~b > SWA.1+2 T! > DPD.1 > f,f,f+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -608,139 +608,163 @@
           "label": "Starter",
           "notation": "b+3",
           "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
+          "tip": "Castiga de cerca con atrás y 3 a la vez. Prepara el primer 3,2 en neutro."
         },
         {
           "label": "Step 2",
           "notation": "3,2",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Pulsa 3 y luego 2 en neutro. No mantengas atrás en esta serie."
         },
         {
           "label": "Step 3",
-          "notation": "3,2~b~df 2,1",
+          "notation": "3,2~b",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Pulsa 3 y luego 2. Mantén atrás (~b) al dar el 2 para entrar en Backsway."
         },
         {
-          "label": "Step 4",
-          "notation": "DPD 1",
+          "label": "Tornado (T!)",
+          "notation": "SWA.1+2 T!",
+          "role": "tornado",
+          "tip": "Desde Backsway pulsa 1 y 2 a la vez. El rival gira en el aire (Tornado, T!)."
+        },
+        {
+          "label": "Step 5",
+          "notation": "DPD.1",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
         },
         {
           "label": "Ender",
-          "notation": "wr+2",
+          "notation": "f,f,f+2",
           "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
+          "tip": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde B3.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+      "whyUseIt": "Mantén atrás en el 2 del último 3,2. Pulsa 1+2 en Backsway. Tras el giro usa df+3+4, mantén df y pulsa 1. Termina con f,f,f+2.",
+      "source": "Wavu Wiki · Paul combos"
     },
     {
-      "id": "paul-beg-3",
-      "name": "Beginner Staple · uf+3,4",
+      "id": "paul-ws2",
+      "name": "Backsway sin cancelar · ws+2",
       "difficulty": "Beginner",
       "category": "beginner",
-      "starter": "uf+3,4",
-      "fullNotation": "uf+3,4 > 3,2~b~df 2,1 > DPD 1 > wr+2",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "Medium",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "uf+3,4",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Step 2",
-          "notation": "3,2~b~df 2,1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 3",
-          "notation": "DPD 1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "wr+2",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde uf3,4 | ff3,4.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
-    },
-    {
-      "id": "paul-beg-4",
-      "name": "Beginner Staple · qcb+1+2",
-      "difficulty": "Beginner",
-      "category": "beginner",
-      "starter": "qcb+1+2",
-      "fullNotation": "qcb+1+2 > df+4 > 3,2~b~df 2,1 > DPD 1 > wr+2",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > 3,2 > 3,2~b > SWA.1+2 T! > DPD.1 > f,f,f+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "qcb+1+2",
+          "notation": "ws+2",
           "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
+          "tip": "Bloquea un bajo de -15 o peor, suelta abajo y pulsa 2 al levantarte."
         },
         {
           "label": "Step 2",
-          "notation": "df+4",
+          "notation": "3,2",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Pulsa 3 y luego 2 en neutro. No mantengas atrás en esta serie."
         },
         {
           "label": "Step 3",
-          "notation": "3,2~b~df 2,1",
+          "notation": "3,2~b",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Pulsa 3 y luego 2. Mantén atrás (~b) al dar el 2 para entrar en Backsway."
         },
         {
-          "label": "Step 4",
-          "notation": "DPD 1",
+          "label": "Tornado (T!)",
+          "notation": "SWA.1+2 T!",
+          "role": "tornado",
+          "tip": "Desde Backsway pulsa 1 y 2 a la vez. El rival gira en el aire (Tornado, T!)."
+        },
+        {
+          "label": "Step 5",
+          "notation": "DPD.1",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
         },
         {
           "label": "Ender",
-          "notation": "wr+2",
+          "notation": "f,f,f+2",
           "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
+          "tip": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde Qcb1+2.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+      "whyUseIt": "Mantén atrás en el 2 del último 3,2. Pulsa 1+2 en Backsway. Tras el giro usa df+3+4, mantén df y pulsa 1. Termina con f,f,f+2.",
+      "source": "Wavu Wiki · Paul combos"
     },
     {
-      "id": "paul-opt-1",
-      "name": "Community BnB · df+2",
-      "difficulty": "Advanced",
-      "category": "optimal",
+      "id": "paul-ff4",
+      "name": "Backsway sin cancelar · f,f+4",
+      "difficulty": "Beginner",
+      "category": "beginner",
+      "starter": "f,f+4",
+      "fullNotation": "f,f+4 > ws+3 > 3,2~b > SWA.1+2 T! > DPD.1 > f,f,f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "f,f+4",
+          "role": "launcher",
+          "tip": "Pulsa adelante dos veces y añade 4 en la segunda. Terminas agachado."
+        },
+        {
+          "label": "Step 2",
+          "notation": "ws+3",
+          "role": "filler",
+          "tip": "Tras f,f+4 vuelve a neutro y pulsa 3 mientras Paul se levanta."
+        },
+        {
+          "label": "Step 3",
+          "notation": "3,2~b",
+          "role": "filler",
+          "tip": "Pulsa 3 y luego 2. Mantén atrás (~b) al dar el 2 para entrar en Backsway."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SWA.1+2 T!",
+          "role": "tornado",
+          "tip": "Desde Backsway pulsa 1 y 2 a la vez. El rival gira en el aire (Tornado, T!)."
+        },
+        {
+          "label": "Step 5",
+          "notation": "DPD.1",
+          "role": "filler",
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+2",
+          "role": "ender",
+          "tip": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Mantén atrás en el 2 del último 3,2. Pulsa 1+2 en Backsway. Tras el giro usa df+3+4, mantén df y pulsa 1. Termina con f,f,f+2.",
+      "source": "Wavu Wiki · Paul combos"
+    },
+    {
+      "id": "paul-kick",
+      "name": "Backsway sin cancelar · df+2",
+      "difficulty": "Beginner",
+      "category": "beginner",
       "starter": "df+2",
-      "fullNotation": "df+2 > qcf+1 > df+4 > df+1~b df ws+1,2 > ~b~df 2,1 > DPD 1 > wr+2",
+      "fullNotation": "df+2 > 4 > df+4 > 3,2~b > SWA.1+2 T! > DPD.1 > f,f,f+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -749,480 +773,704 @@
           "label": "Starter",
           "notation": "df+2",
           "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
+          "tip": "Empieza cerca, de frente y con el rival de pie. Si está agachado, df+2 no lo lanza en golpe normal."
         },
         {
           "label": "Step 2",
-          "notation": "qcf+1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 3",
-          "notation": "df+4",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
-          "notation": "df+1~b df ws+1,2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 5",
-          "notation": "~b~df 2,1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 6",
-          "notation": "DPD 1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "wr+2",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Ruta competitiva de comunidad desde Df2 | Qcf1 | uf4 | CH f1+2*.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
-    },
-    {
-      "id": "paul-opt-2",
-      "name": "Community BnB · b+3",
-      "difficulty": "Advanced",
-      "category": "optimal",
-      "starter": "b+3",
-      "fullNotation": "b+3 > 3 > df+4 > 3,2~b~df 2,1 > DPD 1 > wr+2",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "High",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "b+3",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Step 2",
-          "notation": "3",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 3",
-          "notation": "df+4",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
-          "notation": "3,2~b~df 2,1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 5",
-          "notation": "DPD 1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "wr+2",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Ruta competitiva de comunidad desde B3.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
-    },
-    {
-      "id": "paul-opt-3",
-      "name": "Community BnB · uf+3,4",
-      "difficulty": "Intermediate",
-      "category": "optimal",
-      "starter": "uf+3,4",
-      "fullNotation": "uf+3,4 > df+4, 3,2~b~df 1+2 > DPD 1 > wr+2",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "Medium",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "uf+3,4",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Step 2",
-          "notation": "df+4, 3,2~b~df 1+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 3",
-          "notation": "DPD 1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "wr+2",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Ruta competitiva de comunidad desde uf3,4 | ff3,4.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
-    },
-    {
-      "id": "paul-opt-4",
-      "name": "Community BnB · qcb+1+2",
-      "difficulty": "Advanced",
-      "category": "optimal",
-      "starter": "qcb+1+2",
-      "fullNotation": "qcb+1+2 > qcf+1 > df+4 > df+1~b df ws+1,2 > ~b~df 2,1 > DPD 1 > wr+2",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "High",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "qcb+1+2",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Step 2",
-          "notation": "qcf+1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 3",
-          "notation": "df+4",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
-          "notation": "df+1~b df ws+1,2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 5",
-          "notation": "~b~df 2,1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 6",
-          "notation": "DPD 1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "wr+2",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Ruta competitiva de comunidad desde Qcb1+2.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
-    },
-    {
-      "id": "paul-opt-5",
-      "name": "Community BnB · Low parry",
-      "difficulty": "Intermediate",
-      "category": "optimal",
-      "starter": "Low parry",
-      "fullNotation": "Low parry > qcf+1 > df+1~b df ws+1,2 > ~b~df 2,1",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "Medium",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "Low parry",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Step 2",
-          "notation": "qcf+1",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 3",
-          "notation": "df+1~b df ws+1,2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "~b~df 2,1",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Ruta competitiva de comunidad desde Low parry | qcf1+2.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
-    },
-    {
-      "id": "paul-wall-1",
-      "name": "Wall Combo (Normal)",
-      "difficulty": "Intermediate",
-      "category": "wall",
-      "starter": "3,2",
-      "fullNotation": "3,2 > ~b > 2",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "Medium",
-      "segments": [
-        {
-          "label": "Wall 1",
-          "notation": "3,2",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 2",
-          "notation": "~b",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 3",
-          "notation": "2",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
-    },
-    {
-      "id": "paul-wall-2",
-      "name": "Wall Combo (Normal)",
-      "difficulty": "Intermediate",
-      "category": "wall",
-      "starter": "3,2",
-      "fullNotation": "3,2 > d+1+2 > or > 3,2 > ~b > up > cancel > qcf > 2",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "High",
-      "segments": [
-        {
-          "label": "Wall 1",
-          "notation": "3,2",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 2",
-          "notation": "d+1+2",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 3",
-          "notation": "or",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 4",
-          "notation": "3,2",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 5",
-          "notation": "~b",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 6",
-          "notation": "up",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 7",
-          "notation": "cancel",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 8",
-          "notation": "qcf",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 9",
-          "notation": "2",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
-    },
-    {
-      "id": "paul-wall-3",
-      "name": "Wall Combo (Tornado)",
-      "difficulty": "Intermediate",
-      "category": "wall",
-      "starter": "qcb+3,2,1",
-      "fullNotation": "qcb+3,2,1 > low splat qcf+2",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "Low",
-      "segments": [
-        {
-          "label": "Wall 1",
-          "notation": "qcb+3,2,1",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 2",
-          "notation": "low splat qcf+2",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Remate de muro real (Tornado) tras Wall Splat.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
-    },
-    {
-      "id": "paul-mini-1",
-      "name": "Mini-Combo · 4",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "4",
-      "fullNotation": "4 > db+2 > or > dash > up > d+1+2",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "High",
-      "segments": [
-        {
-          "label": "Starter",
           "notation": "4",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Step 2",
-          "notation": "db+2",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Suelta la diagonal del lanzamiento y pulsa 4 en neutro."
         },
         {
           "label": "Step 3",
-          "notation": "or",
+          "notation": "df+4",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Marca abajo-adelante y pulsa 4. Mantén el eje para que alcance al rival."
         },
         {
           "label": "Step 4",
-          "notation": "dash",
+          "notation": "3,2~b",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Pulsa 3 y luego 2. Mantén atrás (~b) al dar el 2 para entrar en Backsway."
         },
         {
-          "label": "Step 5",
-          "notation": "up",
+          "label": "Tornado (T!)",
+          "notation": "SWA.1+2 T!",
+          "role": "tornado",
+          "tip": "Desde Backsway pulsa 1 y 2 a la vez. El rival gira en el aire (Tornado, T!)."
+        },
+        {
+          "label": "Step 6",
+          "notation": "DPD.1",
           "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
         },
         {
           "label": "Ender",
-          "notation": "d+1+2",
+          "notation": "f,f,f+2",
           "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
+          "tip": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar 4.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+      "whyUseIt": "Mantén atrás en el 2 del último 3,2. Pulsa 1+2 en Backsway. Tras el giro usa df+3+4, mantén df y pulsa 1. Termina con f,f,f+2.",
+      "source": "Wavu Wiki · Paul combos"
     },
     {
-      "id": "paul-mini-3",
-      "name": "Mini-Combo · db+1+2",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "db+1+2",
-      "fullNotation": "db+1+2 > qcf+2",
+      "id": "paul-dive",
+      "name": "Deep Dive · df+2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > 4 > df+4 > 3,2~b~df > DPD.2,1 T! > DPD.1 > f,f,f+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "Low",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "db+1+2",
+          "notation": "df+2",
           "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
+          "tip": "Empieza cerca, de frente y con el rival de pie. Si está agachado, df+2 no lo lanza en golpe normal."
+        },
+        {
+          "label": "Step 2",
+          "notation": "4",
+          "role": "filler",
+          "tip": "Suelta la diagonal del lanzamiento y pulsa 4 en neutro."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Marca abajo-adelante y pulsa 4. Mantén el eje para que alcance al rival."
+        },
+        {
+          "label": "Step 4",
+          "notation": "3,2~b~df",
+          "role": "filler",
+          "tip": "Mantén atrás al pulsar el 2 de 3,2. Durante Backsway pasa a abajo-adelante (df) y mantenlo para entrar en Deep Dive."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "DPD.2,1 T!",
+          "role": "tornado",
+          "tip": "Desde Deep Dive mantén df y pulsa 2 y luego 1. Comprueba que el rival gira (Tornado)."
+        },
+        {
+          "label": "Step 6",
+          "notation": "DPD.1",
+          "role": "filler",
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+2",
+          "role": "ender",
+          "tip": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Pasa de atrás a df durante Backsway y mantén df para 2,1. Tras el Tornado entra de nuevo con df+3+4 para el 1.",
+      "source": "Wavu Wiki · Paul combos"
+    },
+    {
+      "id": "paul-deathfist",
+      "name": "Deathfist · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > 3,2 > 3,2~b > SWA.1+2 T! > DPD.1 > microdash > qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Empieza cerca, de frente y con el rival de pie. Si está agachado, df+2 no lo lanza en golpe normal."
+        },
+        {
+          "label": "Step 2",
+          "notation": "3,2",
+          "role": "filler",
+          "tip": "Pulsa 3 y luego 2 en neutro. No mantengas atrás en esta serie."
+        },
+        {
+          "label": "Step 3",
+          "notation": "3,2~b",
+          "role": "filler",
+          "tip": "Pulsa 3 y luego 2. Mantén atrás (~b) al dar el 2 para entrar en Backsway."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SWA.1+2 T!",
+          "role": "tornado",
+          "tip": "Desde Backsway pulsa 1 y 2 a la vez. El rival gira en el aire (Tornado, T!)."
+        },
+        {
+          "label": "Step 5",
+          "notation": "DPD.1",
+          "role": "filler",
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
+        },
+        {
+          "label": "Step 6",
+          "notation": "microdash",
+          "role": "filler",
+          "tip": "Haz un avance muy corto con f,f y empieza enseguida el giro de Deathfist."
         },
         {
           "label": "Ender",
           "notation": "qcf+2",
           "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
+          "tip": "Gira d, df, f y pulsa 2 al llegar adelante para hacer Deathfist."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar db1+2 | ss1.",
-      "source": "TekkenDocs Guide v3.02.02 (Romanjelly)"
+      "whyUseIt": "Tras DPD.1 haz un miniavance con f,f y gira d, df, f+2 para que Deathfist conecte de cerca.",
+      "source": "Wavu Wiki · Paul combos"
+    },
+    {
+      "id": "paul-pickup",
+      "name": "Recogida con qcf+1 · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > qcf+1 > df+4 > 2 > dash > 3,2~b~df > DPD.2,1 T! > DPD.1 > f,f,f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Empieza cerca, de frente y con el rival de pie. Si está agachado, df+2 no lo lanza en golpe normal."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Al terminar la recuperación del lanzamiento, gira d, df, f y pulsa 1 con adelante. El giro no se puede anticipar entero."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Marca abajo-adelante y pulsa 4. Mantén el eje para que alcance al rival."
+        },
+        {
+          "label": "Step 4",
+          "notation": "2",
+          "role": "filler",
+          "tip": "Da un puñetazo derecho en neutro y prepara el avance."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Avanza con f,f y suelta la dirección antes del siguiente ataque."
+        },
+        {
+          "label": "Step 6",
+          "notation": "3,2~b~df",
+          "role": "filler",
+          "tip": "Mantén atrás al pulsar el 2 de 3,2. Durante Backsway pasa a abajo-adelante (df) y mantenlo para entrar en Deep Dive."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "DPD.2,1 T!",
+          "role": "tornado",
+          "tip": "Desde Deep Dive mantén df y pulsa 2 y luego 1. Comprueba que el rival gira (Tornado)."
+        },
+        {
+          "label": "Step 8",
+          "notation": "DPD.1",
+          "role": "filler",
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+2",
+          "role": "ender",
+          "tip": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica primero df+2 y qcf+1. Después del 2 en neutro avanza con f,f antes de 3,2.",
+      "source": "Wavu Wiki · Paul combos"
+    },
+    {
+      "id": "paul-sway-pickup",
+      "name": "Lanzamiento desde Backsway · qcb+1+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "qcb+1+2",
+      "fullNotation": "qcb+1+2 > qcf+1 > df+4 > 2 > dash > 3,2~b~df > DPD.2,1 T! > DPD.1 > f,f,f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "qcb+1+2",
+          "role": "launcher",
+          "tip": "Gira d, db, b y pulsa ambos puños a la vez. Prepara la recogida con qcf+1."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Al terminar la recuperación del lanzamiento, gira d, df, f y pulsa 1 con adelante. El giro no se puede anticipar entero."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Marca abajo-adelante y pulsa 4. Mantén el eje para que alcance al rival."
+        },
+        {
+          "label": "Step 4",
+          "notation": "2",
+          "role": "filler",
+          "tip": "Da un puñetazo derecho en neutro y prepara el avance."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Avanza con f,f y suelta la dirección antes del siguiente ataque."
+        },
+        {
+          "label": "Step 6",
+          "notation": "3,2~b~df",
+          "role": "filler",
+          "tip": "Mantén atrás al pulsar el 2 de 3,2. Durante Backsway pasa a abajo-adelante (df) y mantenlo para entrar en Deep Dive."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "DPD.2,1 T!",
+          "role": "tornado",
+          "tip": "Desde Deep Dive mantén df y pulsa 2 y luego 1. Comprueba que el rival gira (Tornado)."
+        },
+        {
+          "label": "Step 8",
+          "notation": "DPD.1",
+          "role": "filler",
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+2",
+          "role": "ender",
+          "tip": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Gira hacia atrás con ambos puños y recoge con qcf+1. Tras df+4 y 2 avanza para enlazar 3,2.",
+      "source": "Wavu Wiki · Paul combos"
+    },
+    {
+      "id": "paul-ch",
+      "name": "Contraataque · CH qcb+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "CH qcb+4",
+      "fullNotation": "CH qcb+4 > qcf+1 > df+4 > 2 > dash > 3,2~b~df > DPD.2,1 T! > DPD.1 > f,f,f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "CH qcb+4",
+          "role": "launcher",
+          "tip": "Activa contraataque. Gira d, db, b y pulsa 4 al llegar atrás. Solo lanza en CH."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Al terminar la recuperación del lanzamiento, gira d, df, f y pulsa 1 con adelante. El giro no se puede anticipar entero."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Marca abajo-adelante y pulsa 4. Mantén el eje para que alcance al rival."
+        },
+        {
+          "label": "Step 4",
+          "notation": "2",
+          "role": "filler",
+          "tip": "Da un puñetazo derecho en neutro y prepara el avance."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Avanza con f,f y suelta la dirección antes del siguiente ataque."
+        },
+        {
+          "label": "Step 6",
+          "notation": "3,2~b~df",
+          "role": "filler",
+          "tip": "Mantén atrás al pulsar el 2 de 3,2. Durante Backsway pasa a abajo-adelante (df) y mantenlo para entrar en Deep Dive."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "DPD.2,1 T!",
+          "role": "tornado",
+          "tip": "Desde Deep Dive mantén df y pulsa 2 y luego 1. Comprueba que el rival gira (Tornado)."
+        },
+        {
+          "label": "Step 8",
+          "notation": "DPD.1",
+          "role": "filler",
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+2",
+          "role": "ender",
+          "tip": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Activa CH para lanzar con qcb+4. Enlaza qcf+1 al terminar la recuperación.",
+      "source": "Wavu Wiki · Paul combos"
+    },
+    {
+      "id": "paul-parry",
+      "name": "Desvío de bajo · df (Low Parry)",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df (Low Parry)",
+      "fullNotation": "df (Low Parry) > qcf+1 > df+4 > 2 > dash > 3,2~b~df > DPD.2,1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df (Low Parry)",
+          "role": "launcher",
+          "tip": "Desvía el bajo con df justo antes del impacto. Ya has gastado el Tornado."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Al terminar la recuperación del lanzamiento, gira d, df, f y pulsa 1 con adelante. El giro no se puede anticipar entero."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Marca abajo-adelante y pulsa 4. Mantén el eje para que alcance al rival."
+        },
+        {
+          "label": "Step 4",
+          "notation": "2",
+          "role": "filler",
+          "tip": "Da un puñetazo derecho en neutro y prepara el avance."
+        },
+        {
+          "label": "Step 5",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Avanza con f,f y suelta la dirección antes del siguiente ataque."
+        },
+        {
+          "label": "Step 6",
+          "notation": "3,2~b~df",
+          "role": "filler",
+          "tip": "Mantén atrás al pulsar el 2 de 3,2. Durante Backsway pasa a abajo-adelante (df) y mantenlo para entrar en Deep Dive."
+        },
+        {
+          "label": "Ender",
+          "notation": "DPD.2,1",
+          "role": "ender",
+          "tip": "Mantén df en Deep Dive y pulsa 2,1 para cerrar la ruta tras el desvío."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Desvía un bajo con df y recoge con qcf+1. El desvío ya consume el Tornado.",
+      "source": "Wavu Wiki · Paul combos"
+    },
+    {
+      "id": "paul-cancel",
+      "name": "Cancelación situacional · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > qcf+1 > df+4 > df+1~b > df > ws+1,2~b~df > DPD.2,1 T! > DPD.1 > f,f,f+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Empieza cerca, de frente y con el rival de pie. Si está agachado, df+2 no lo lanza en golpe normal."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Al terminar la recuperación del lanzamiento, gira d, df, f y pulsa 1 con adelante. El giro no se puede anticipar entero."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Marca abajo-adelante y pulsa 4. Mantén el eje para que alcance al rival."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+1~b",
+          "role": "filler",
+          "tip": "Pulsa df+1 y mantén atrás para entrar en Backsway."
+        },
+        {
+          "label": "Step 5",
+          "notation": "df",
+          "role": "filler",
+          "tip": "Desde Backsway toca abajo-adelante para pasar a Deep Dive y suéltalo para levantarte."
+        },
+        {
+          "label": "Step 6",
+          "notation": "ws+1,2~b~df",
+          "role": "filler",
+          "tip": "Al levantarte pulsa 1,2. Mantén atrás en el 2 y vuelve a df durante Backsway para entrar en Deep Dive."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "DPD.2,1 T!",
+          "role": "tornado",
+          "tip": "Desde Deep Dive mantén df y pulsa 2 y luego 1. Comprueba que el rival gira (Tornado)."
+        },
+        {
+          "label": "Step 8",
+          "notation": "DPD.1",
+          "role": "filler",
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
+        },
+        {
+          "label": "Ender",
+          "notation": "f,f,f+2",
+          "role": "ender",
+          "tip": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Puede fallar según el rival y el momento de qcf+1. Tras df+1 mantén atrás, toca df y suelta para ws+1,2. Repite atrás y df para DPD.2,1.",
+      "source": "Wavu Wiki · Paul combos"
+    },
+    {
+      "id": "paul-heat",
+      "name": "Heat situacional · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > qcf+1 > df+4 > df+1~b > df > ws+1,2~b~df > DPD.2,1 T! > DPD.1 > 2+3 > H.qcf+2~f > qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "df+2",
+          "role": "launcher",
+          "tip": "Empieza cerca, de frente y con el rival de pie. Si está agachado, df+2 no lo lanza en golpe normal."
+        },
+        {
+          "label": "Step 2",
+          "notation": "qcf+1",
+          "role": "filler",
+          "tip": "Al terminar la recuperación del lanzamiento, gira d, df, f y pulsa 1 con adelante. El giro no se puede anticipar entero."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+4",
+          "role": "filler",
+          "tip": "Marca abajo-adelante y pulsa 4. Mantén el eje para que alcance al rival."
+        },
+        {
+          "label": "Step 4",
+          "notation": "df+1~b",
+          "role": "filler",
+          "tip": "Pulsa df+1 y mantén atrás para entrar en Backsway."
+        },
+        {
+          "label": "Step 5",
+          "notation": "df",
+          "role": "filler",
+          "tip": "Desde Backsway toca abajo-adelante para pasar a Deep Dive y suéltalo para levantarte."
+        },
+        {
+          "label": "Step 6",
+          "notation": "ws+1,2~b~df",
+          "role": "filler",
+          "tip": "Al levantarte pulsa 1,2. Mantén atrás en el 2 y vuelve a df durante Backsway para entrar en Deep Dive."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "DPD.2,1 T!",
+          "role": "tornado",
+          "tip": "Desde Deep Dive mantén df y pulsa 2 y luego 1. Comprueba que el rival gira (Tornado)."
+        },
+        {
+          "label": "Step 8",
+          "notation": "DPD.1",
+          "role": "filler",
+          "tip": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival."
+        },
+        {
+          "label": "Step 9",
+          "notation": "2+3",
+          "role": "filler",
+          "tip": "Con Heat disponible pulsa 2+3 para Heat Burst."
+        },
+        {
+          "label": "Step 10",
+          "notation": "H.qcf+2~f",
+          "role": "filler",
+          "tip": "En Heat haz d, df, f+2 y mantén adelante para gastar Heat Dash."
+        },
+        {
+          "label": "Ender",
+          "notation": "qcf+2",
+          "role": "ender",
+          "tip": "Gira d, df, f y pulsa 2 al llegar adelante para hacer Deathfist."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "La recogida con df+1 depende del rival y del momento de qcf+1. Usa Heat Burst tras DPD.1 y mantén adelante en el primer Deathfist.",
+      "source": "Wavu Wiki · Paul combos"
+    },
+    {
+      "id": "paul-wall-swa",
+      "name": "Pared con Backsway · 3,2~b",
+      "difficulty": "Beginner",
+      "category": "wall",
+      "starter": "3,2~b",
+      "fullNotation": "3,2~b > SWA.2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "3,2~b",
+          "role": "wall",
+          "tip": "Pulsa 3 y luego 2. Mantén atrás (~b) al dar el 2 para entrar en Backsway."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "SWA.2",
+          "role": "wall",
+          "tip": "Pulsa 2 desde Backsway mientras el rival sigue en la pared. No repitas el giro."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
+      ],
+      "whyUseIt": "Empieza con el rival pegado a la pared. Mantén atrás en el 2 de 3,2 y pulsa 2 desde Backsway.",
+      "source": "TekkenDocs · Romanjelly v3.02.02"
+    },
+    {
+      "id": "paul-wall-shoulder",
+      "name": "Pared con hombro · 3,2",
+      "difficulty": "Beginner",
+      "category": "wall",
+      "starter": "3,2",
+      "fullNotation": "3,2 > d+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "3,2",
+          "role": "wall",
+          "tip": "Pulsa 3 y luego 2 en neutro. No mantengas atrás en esta serie."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "d+1+2",
+          "role": "wall",
+          "tip": "Tras el 3,2 en pared pulsa abajo y los dos puños a la vez."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
+      ],
+      "whyUseIt": "Tras el impacto en la pared pulsa 3,2 sin mantener atrás y termina con d+1+2.",
+      "source": "TekkenDocs · Romanjelly v3.02.02"
+    },
+    {
+      "id": "paul-wall-cancel",
+      "name": "Deathfist en pared · 3,2~b~u",
+      "difficulty": "Advanced",
+      "category": "wall",
+      "starter": "3,2~b~u",
+      "fullNotation": "3,2~b~u > qcf+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Low",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "3,2~b~u",
+          "role": "wall",
+          "tip": "Mantén atrás al pulsar el 2 y toca arriba para cancelar Backsway. Vuelve a neutro antes del giro."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "qcf+2",
+          "role": "wall",
+          "tip": "Gira d, df, f y pulsa 2 al llegar adelante para hacer Deathfist."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
+      ],
+      "whyUseIt": "Requiere suficiente altura en pared y varía según el rival. Mantén atrás en el 2, toca arriba para cancelar y gira d, df, f+2.",
+      "source": "TekkenDocs · Romanjelly v3.02.02"
     }
   ],
   "tutorial": [
@@ -1289,21 +1537,21 @@
     {
       "id": "paul-tut-combo",
       "module": "Staple Combos",
-      "title": "Beginner Staple · df+2",
-      "notation": "df+2 > df+4 > df+1~b ws+1,2 > ~b~df 2,1 > DPD 1 > wr+2",
+      "title": "Backsway sin cancelar · df+2",
+      "notation": "df+2 > 3,2 > 3,2~b > SWA.1+2 T! > DPD.1 > f,f,f+2",
       "targetReps": 2,
-      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.02.02 (Romanjelly)): df+2 > df+4 > df+1~b ws+1,2 > ~b~df 2,1 > DPD 1 > wr+2.",
-      "whyItMatters": "Combo oficial recomendado para empezar desde Df2 | Qcf1 | uf4 | CH f1+2*.",
-      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
-      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+      "explanation": "Combo real de la comunidad (Wavu Wiki · Paul combos): df+2 > 3,2 > 3,2~b > SWA.1+2 T! > DPD.1 > f,f,f+2.",
+      "whyItMatters": "Mantén atrás en el 2 del último 3,2. Pulsa 1+2 en Backsway. Tras el giro usa df+3+4, mantén df y pulsa 1. Termina con f,f,f+2.",
+      "practiceSetup": "Practica en el centro y comprueba el contador de golpes.",
+      "commonMistake": "Mantén atrás en el 2 del último 3,2. Pulsa 1+2 en Backsway. Tras el giro usa df+3+4, mantén df y pulsa 1. Termina con f,f,f+2."
     },
     {
       "id": "paul-tut-wall",
       "module": "Wall & Oki",
-      "title": "Wall Combo (Normal)",
-      "notation": "3,2 > ~b > 2",
+      "title": "Pared con Backsway · 3,2~b",
+      "notation": "3,2~b > SWA.2",
       "targetReps": 2,
-      "explanation": "Combo de muro real (TekkenDocs Guide v3.02.02 (Romanjelly)): 3,2 > ~b > 2.",
+      "explanation": "Combo de muro real (TekkenDocs · Romanjelly v3.02.02): 3,2~b > SWA.2.",
       "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
       "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
       "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."

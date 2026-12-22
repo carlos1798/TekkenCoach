@@ -8,8 +8,8 @@ export const DEFAULT_OVERLAY_CONFIG: OverlayConfig = {
   enabled: false,
   visible: true,
   position: 'top-center',
-  opacity: 0.88,
-  scale: 'md',
+  opacity: 0.92,
+  scale: 'sm',
   clickThrough: true,
   buttonStyle: 'tekken',
   autoHideOutsidePractice: false,
@@ -34,7 +34,7 @@ export function mergeOverlayConfig(base: OverlayConfig, patch: unknown): Overlay
     if ((allowed as readonly unknown[]).includes(input[key])) Object.assign(next, { [key]: input[key] });
   }
   if (typeof input.opacity === 'number' && Number.isFinite(input.opacity)) {
-    next.opacity = Math.min(0.98, Math.max(0.6, input.opacity));
+    next.opacity = Math.min(1, Math.max(0.6, input.opacity));
   }
   const offset = input.offset as OverlayConfig['offset'] | undefined;
   if (offset && Number.isFinite(offset.x) && Number.isFinite(offset.y)) {
@@ -43,6 +43,42 @@ export function mergeOverlayConfig(base: OverlayConfig, patch: unknown): Overlay
     next.offset = null; // Choosing a preset undoes manual dragging
   }
   return next;
+}
+
+/** The first release saved its md / 88% defaults for everyone; those installs move to the compact ones. */
+export function loadOverlayConfig(saved: OverlayConfig | undefined): OverlayConfig {
+  const config = mergeOverlayConfig(DEFAULT_OVERLAY_CONFIG, saved);
+  if (saved?.scale !== 'md' || saved.opacity !== 0.88) return config;
+  return { ...config, scale: DEFAULT_OVERLAY_CONFIG.scale, opacity: DEFAULT_OVERLAY_CONFIG.opacity };
+}
+
+export const OVERLAY_PUSH_MS = 120;
+
+/**
+ * Call queue() whenever something may have changed. It sends at most one line per interval, always
+ * ends on the latest state, and skips lines identical to the last one sent (payloads carry no timestamps).
+ */
+export function createOverlayPusher(build: () => OverlayPayload | null, send: (line: string) => void) {
+  let timer: NodeJS.Timeout | null = null;
+  let lastRun = -Infinity;
+  let lastLine = '';
+  return {
+    queue() {
+      timer ??= setTimeout(() => {
+        timer = null;
+        lastRun = performance.now();
+        const payload = build();
+        const line = payload && JSON.stringify(payload);
+        if (!line || line === lastLine) return;
+        lastLine = line;
+        send(line);
+      }, Math.max(0, lastRun + OVERLAY_PUSH_MS - performance.now()));
+    },
+    /** A new overlay process has not received anything yet. */
+    reset() {
+      lastLine = '';
+    },
+  };
 }
 
 export interface OverlaySource {
@@ -108,23 +144,21 @@ export function buildOverlayPayload(source: OverlaySource): OverlayPayload {
     done: i === cursor.index ? cursor.done : null,
   })).filter(segment => segment.notation);
 
-  let status: string;
-  let tone: OverlayPayload['tone'];
+  // The strip is read in peripheral vision, so results are counters; the app shows the full diagnostic.
+  let status = '';
+  let tone: OverlayPayload['tone'] = 'info';
   const attempt = combo && stats.comboPracticeHistory[0]?.comboId === combo.id
     ? stats.comboPracticeHistory[0] : undefined;
-  if (live != null) {
-    [status, tone] = [parts[live] ? `En combo · sigue con ${parts[live]}` : 'Ruta completa, espera la verificación', 'live'];
+  const failed = drill?.lastDiagnostic ? drill.status === 'missed' : attempt ? !attempt.completed : null;
+  if (hud.inCombo) {
+    [status, tone] = [`${hud.activeComboHits}H ${hud.activeComboDamage}DMG`, 'live'];
   } else if (verdict) {
-    const result = `${verdict.hudHits} hits · ${verdict.hudDamage} DMG`;
+    const result = `${verdict.hudHits}H ${verdict.hudDamage}DMG`;
     tone = verdict.outcome === 'landed' ? 'ok' : 'bad';
-    status = verdict.outcome === 'landed' ? `✓ COMBO CONFIRMADO: ${result}`
-      : verdict.outcome === 'dropped' ? `Se cayó antes de ${verdict.droppedBefore} · ${result}` : verdict.summary;
-  } else if (drill?.lastDiagnostic) {
-    [status, tone] = [drill.lastDiagnostic, drill.status === 'missed' ? 'bad' : 'ok'];
-  } else if (attempt) {
-    [status, tone] = [attempt.diagnostic, attempt.completed ? 'ok' : 'bad'];
-  } else {
-    [status, tone] = [scenario?.objective ?? combo?.whyUseIt ?? step?.explanation ?? '', 'info'];
+    status = verdict.outcome === 'landed' ? `✓ ${result}`
+      : verdict.outcome === 'dropped' ? `✗ ${verdict.droppedBefore} · ${result}` : '✗ OTRO GOLPE';
+  } else if (failed !== null) {
+    [status, tone] = failed ? ['✗ FALLO', 'bad'] : ['✓ BIEN', 'ok'];
   }
 
   return {

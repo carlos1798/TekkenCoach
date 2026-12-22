@@ -22,7 +22,15 @@ const demoman = [press(820, 'd', '4'), press(970, 'n', '2'), press(1200, 'n', '1
 function setup(phase = 1) {
   const engine = new CoachEngine('paul');
   const guide = engine.getCharacter();
-  const combo = guide.combos.find(c => c.fullNotation.startsWith(route))!;
+  const combo = {
+    ...guide.combos[0],
+    id: 'paul-legacy-qcb12-fixture',
+    name: 'Legacy qcb+1+2 Pickup Fixture',
+    starter: 'qcb+1+2',
+    fullNotation: route + ' > ~b~df 2,1 > DPD 1 > wr+2',
+    segments: [],
+  };
+  Object.assign(engine, { character: { ...guide, combos: [...guide.combos, combo] } });
   const plan = buildSessionFromCombo(guide, combo);
   engine.loadSessionPlan(plan, phase);
   const sample = (timestamp: number, totalDamage: number, lastHitScaling = '', counter: Partial<HudSample> = {}) =>

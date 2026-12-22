@@ -323,18 +323,18 @@
   "combos": [
     {
       "id": "zafina-wavu-1",
-      "name": "Bread n' butter · Regular Launch (e.g. df+2, ws1,2)",
-      "difficulty": "Beginner",
+      "name": "Bread n' butter · df+2",
+      "difficulty": "Advanced",
       "category": "optimal",
-      "starter": "Regular Launch",
-      "fullNotation": "[+53] > f,f+2 > df+1 > f+2,3 > SCR.4 > T! > dash > uf+1 > b+1&#58;1+2",
+      "starter": "df+2",
+      "fullNotation": "df+2 > f,f+2 > df+1 > f+2,3 > SCR.4 T! > dash > uf+1 > b+1:1+2",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "[+53]",
+          "notation": "df+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -357,277 +357,627 @@
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 5",
-          "notation": "SCR.4",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
           "label": "Tornado (T!)",
-          "notation": "T!",
+          "notation": "SCR.4 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
-          "label": "Step 7",
+          "label": "Step 6",
           "notation": "dash",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
-          "label": "Step 8",
+          "label": "Step 7",
           "notation": "uf+1",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Ender",
-          "notation": "b+1&#58;1+2",
+          "notation": "b+1:1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Bread n' butter — Regular Launch (e.g. df+2, ws1,2)).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de df+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Zafina combos"
     },
     {
       "id": "zafina-wavu-2",
-      "name": "Mini-combos · [13] f+4",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "[13] f+4",
-      "fullNotation": "[+28] > b+3,ORB1:2",
+      "name": "Bread n' butter · ws+1,2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+1,2",
+      "fullNotation": "ws+1,2 > f,f+2 > df+1 > f+2,3 > SCR.4 T! > dash > uf+1 > b+1:1+2",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Low",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "[+28]",
+          "notation": "ws+1,2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
+          "label": "Step 2",
+          "notation": "f,f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SCR.4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "uf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Ender",
-          "notation": "b+3,ORB1:2",
+          "notation": "b+1:1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [13] f+4).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de ws+1,2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Zafina combos"
     },
     {
       "id": "zafina-wavu-3",
-      "name": "Mini-combos · [13] f+4",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "[13] f+4",
-      "fullNotation": "[+18] > b+3",
+      "name": "Staples · df+2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > f,f+2 > df+1 > f+2,3 > SCR.df+1 T! > f,f,f+1+2 > TRT.df+1",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Low",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "[+18]",
+          "notation": "df+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
+          "label": "Step 2",
+          "notation": "f,f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SCR.df+1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "f,f,f+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Ender",
-          "notation": "b+3",
+          "notation": "TRT.df+1",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [13] f+4).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de df+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Zafina combos"
     },
     {
       "id": "zafina-wavu-4",
-      "name": "Mini-combos · [13] f+4",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "[13] f+4",
-      "fullNotation": "[+17] > db+4,2",
+      "name": "Staples · df+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "df+2",
+      "fullNotation": "df+2 > f,f+2 > df+1 > dash > df+1 > f+2,3 > SCR.df+1 T! > f,f,f+1+2 > TRT.df+1",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Low",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "[+17]",
+          "notation": "df+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
+          "label": "Step 2",
+          "notation": "f,f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SCR.df+1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 8",
+          "notation": "f,f,f+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Ender",
-          "notation": "db+4,2",
+          "notation": "TRT.df+1",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [13] f+4).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de df+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Zafina combos"
     },
     {
       "id": "zafina-wavu-5",
-      "name": "Mini-combos · [13] f+4",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "[13] f+4",
-      "fullNotation": "[+16] > dash > iWS2",
+      "name": "Staples · ws+1,2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "ws+1,2",
+      "fullNotation": "ws+1,2 > f,f+2 > df+1 > f+2,3 > SCR.df+1 T! > f,f,f+1+2 > TRT.df+1",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Medium",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "[+16]",
+          "notation": "ws+1,2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "dash",
+          "notation": "f,f+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SCR.df+1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "f,f,f+1+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Ender",
-          "notation": "iWS2",
+          "notation": "TRT.df+1",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [13] f+4).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de ws+1,2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Zafina combos"
     },
     {
       "id": "zafina-wavu-6",
-      "name": "Mini-combos · [13] f+4",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "[13] f+4",
-      "fullNotation": "[+11] > d+2",
+      "name": "Staples · uf+4",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > df+2 > df+1 > f+2,3 > SCR.df+1 T! > f,f,f+1+2 > TRT.df+1",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Low",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "[+11]",
+          "notation": "uf+4",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
+          "label": "Step 2",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SCR.df+1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "f,f,f+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Ender",
-          "notation": "d+2",
+          "notation": "TRT.df+1",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [13] f+4).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de uf+4 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Zafina combos"
     },
     {
       "id": "zafina-wavu-7",
-      "name": "Mini-combos · [24] TRT.2",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "[24] TRT.2",
-      "fullNotation": "[+28] > dash > b+3,ORB1:2",
+      "name": "Staples · ws+2",
+      "difficulty": "Intermediate",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > df+2 > df+1 > f+2,3 > SCR.df+1 T! > f,f,f+1+2 > TRT.df+1",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Medium",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "[+28]",
+          "notation": "ws+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "dash",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SCR.df+1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "f,f,f+1+2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Ender",
-          "notation": "b+3,ORB1:2",
+          "notation": "TRT.df+1",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [24] TRT.2).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de ws+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Zafina combos"
     },
     {
       "id": "zafina-wavu-8",
-      "name": "Mini-combos · [24] TRT.2",
-      "difficulty": "Beginner",
-      "category": "mini",
-      "starter": "[24] TRT.2",
-      "fullNotation": "[+18] > dash > b+3",
+      "name": "Staples · uf+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > df+2 > df+1 > f+2,3 > SCR.4 T! > dash > uf+1 > b+1:1+2",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Medium",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "[+18]",
+          "notation": "uf+4",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SCR.4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
           "notation": "dash",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
+          "label": "Step 7",
+          "notation": "uf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
           "label": "Ender",
-          "notation": "b+3",
+          "notation": "b+1:1+2",
           "role": "ender",
           "tip": "Remate final para daño o carry a pared."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Mini-combos — [24] TRT.2).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de uf+4 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Zafina combos"
+    },
+    {
+      "id": "zafina-wavu-9",
+      "name": "Staples · ws+2",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "ws+2",
+      "fullNotation": "ws+2 > df+2 > df+1 > f+2,3 > SCR.4 T! > dash > uf+1 > b+1:1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "ws+2",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SCR.4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 6",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 7",
+          "notation": "uf+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "b+1:1+2",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de ws+2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Zafina combos"
+    },
+    {
+      "id": "zafina-wavu-10",
+      "name": "Staples · uf+4",
+      "difficulty": "Advanced",
+      "category": "optimal",
+      "starter": "uf+4",
+      "fullNotation": "uf+4 > df+2 > df+1 > dash > df+1 > f+2,3 > SCR.df+1 T! > f,f,f+1+2 > TRT.df+1",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "High",
+      "segments": [
+        {
+          "label": "Starter",
+          "notation": "uf+4",
+          "role": "launcher",
+          "tip": "Inicia el combo limpio tras confirmar el impacto."
+        },
+        {
+          "label": "Step 2",
+          "notation": "df+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 3",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "dash",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 5",
+          "notation": "df+1",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 6",
+          "notation": "f+2,3",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Tornado (T!)",
+          "notation": "SCR.df+1 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
+        },
+        {
+          "label": "Step 8",
+          "notation": "f,f,f+1+2",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Ender",
+          "notation": "TRT.df+1",
+          "role": "ender",
+          "tip": "Remate final para daño o carry a pared."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
+      ],
+      "whyUseIt": "Practica la ruta de uf+4 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Zafina combos"
     }
   ],
   "tutorial": [
@@ -694,13 +1044,13 @@
     {
       "id": "zafina-tut-combo",
       "module": "Staple Combos",
-      "title": "Bread n' butter · Regular Launch (e.g. df+2, ws1,2)",
-      "notation": "[+53] > f,f+2 > df+1 > f+2,3 > SCR.4 > T! > dash > uf+1 > b+1&#58;1+2",
+      "title": "Staples · df+2",
+      "notation": "df+2 > f,f+2 > df+1 > f+2,3 > SCR.df+1 T! > f,f,f+1+2 > TRT.df+1",
       "targetReps": 2,
-      "explanation": "Combo real de la comunidad (Wavu Wiki Community): [+53] > f,f+2 > df+1 > f+2,3 > SCR.4 > T! > dash > uf+1 > b+1&#58;1+2.",
-      "whyItMatters": "Combo de comunidad Wavu Wiki (Bread n' butter — Regular Launch (e.g. df+2, ws1,2)).",
-      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
-      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+      "explanation": "Combo real de la comunidad (Wavu Wiki · Zafina combos): df+2 > f,f+2 > df+1 > f+2,3 > SCR.df+1 T! > f,f,f+1+2 > TRT.df+1.",
+      "whyItMatters": "Practica la ruta de df+2 de frente y confirma cada enlace.",
+      "practiceSetup": "Practica en el centro y comprueba el contador de golpes.",
+      "commonMistake": "Comprueba el ritmo de cada enlace."
     }
   ],
   "isAutoHydrated": false

@@ -219,29 +219,37 @@ describe('Tekken 8 30-rank ladder & Paul ranked coaching sessions', () => {
   it('verifies a multi-hit route with matching inputs and real HUD damage despite extra movement', () => {
     const engine = new CoachEngine('paul');
     engine.setMode('session');
-    engine.selectSessionById('paul-class-beginner', 2); // paul-beg-3: df+2 > df+4 > b+1,2 > qcf+2
+    engine.selectSessionById('paul-class-beginner', 2);
+    const combo = engine.getCharacter().combos.find(c => c.id === 'paul-df2')!;
+    expect(combo.fullNotation).toBe('df+2 > 3,2 > 3,2~b > SWA.1+2 T! > DPD.1 > f,f,f+2');
+    expect(engine.getSessionState()?.drill.notation).toBe(combo.fullNotation);
 
-    // Baseline Tekken 8 HUD reading
+    // Synthetic input and HUD samples test the matcher, not the game's damage scaling.
     engine.processHudState({ synced: true, timestamp: 1000, totalDamage: 1000, status: 'Standing' });
-    engine.processInput({ timestamp: 1100, direction: 'df', buttons: ['2'], source: 'keyboard' });
-    engine.processInput({ timestamp: 1400, direction: 'f', buttons: [], source: 'keyboard' });
-    engine.processInput({ timestamp: 1600, direction: 'df', buttons: ['4'], source: 'keyboard' });
-    engine.processInput({ timestamp: 2000, direction: 'b', buttons: ['1'], source: 'keyboard' });
-    engine.processInput({ timestamp: 2100, direction: 'n', buttons: ['2'], source: 'keyboard' });
-    engine.processInput({ timestamp: 2700, direction: 'd', buttons: [], source: 'keyboard' });
-    engine.processInput({ timestamp: 2800, direction: 'f', buttons: ['2'], source: 'keyboard' });
-    // Real Tekken 8 hits connect (df+2 +13, df+4 +12, b+1,2 +21, qcf+2 +22 = 68 real dmg!)
-    engine.processHudState({ synced: true, timestamp: 1300, totalDamage: 1013, status: 'Airborne' });
-    engine.processHudState({ synced: true, timestamp: 1800, totalDamage: 1025, status: 'Airborne' });
-    engine.processHudState({ synced: true, timestamp: 2300, totalDamage: 1046, status: 'Airborne' });
-    engine.processHudState({ synced: true, timestamp: 3000, totalDamage: 1068, status: 'Airborne' });
-    const standing = engine.processHudState({ synced: true, timestamp: 4100, totalDamage: 1068, status: 'Standing' });
+    const presses = [
+      [1100, 'df', ['2']], [1400, 'f', []], [1600, 'n', ['3']], [1720, 'n', ['2']],
+      [2100, 'n', ['3']], [2220, 'b', ['2']], [2300, 'b', []], [2560, 'b', ['1', '2']],
+      [2990, 'df', ['3', '4']], [3140, 'df', ['1']], [3400, 'f', []], [3440, 'n', []],
+      [3490, 'f', []], [3530, 'n', []], [3600, 'f', ['2']],
+    ] as const;
+    let next = 0;
+    for (const [timestamp, totalDamage] of [
+      [1300, 1013], [1700, 1022], [1900, 1030], [2200, 1035],
+      [2400, 1040], [2800, 1046], [3350, 1054], [3900, 1064],
+    ]) {
+      while (next < presses.length && presses[next][0] <= timestamp) {
+        const [at, direction, buttons] = presses[next++];
+        engine.processInput({ timestamp: at, direction, buttons: [...buttons], source: 'keyboard' });
+      }
+      engine.processHudState({ synced: true, timestamp, totalDamage, status: 'Airborne' });
+    }
+    const standing = engine.processHudState({ synced: true, timestamp: 5000, totalDamage: 1064, status: 'Standing' });
     expect(standing.verifiedEvent).toBeNull();
-    const fin = engine.finalizeIdleHudCombo(4750);
+    const fin = engine.finalizeIdleHudCombo(5650);
 
     expect(fin.verifiedEvent?.kind).toBe('combo_landed');
-    expect(fin.verifiedEvent?.damage).toBe(68);
-    expect(fin.verifiedEvent?.hits).toBe(4);
+    expect(fin.verifiedEvent?.damage).toBe(64);
+    expect(fin.verifiedEvent?.hits).toBe(8);
     expect(fin.sessionState?.drill.completedReps).toBe(1);
   });
 });

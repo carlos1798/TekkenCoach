@@ -256,7 +256,7 @@
     },
     {
       "id": "leroy-km-11",
-      "name": "D+2",
+      "name": "d+2",
       "notation": "d+2",
       "hitLevel": "L",
       "startup": "i15~16",
@@ -274,7 +274,7 @@
     },
     {
       "id": "leroy-km-12",
-      "name": "D+4",
+      "name": "d+4",
       "notation": "d+4",
       "hitLevel": "L",
       "startup": "i14~15",
@@ -514,7 +514,7 @@
       "difficulty": "Beginner",
       "category": "beginner",
       "starter": "df+2,1+2",
-      "fullNotation": "df+2,1+2 > f+2,3,4 > hrm 2,3 > dash > hrm 1,2 > b+3+4",
+      "fullNotation": "df+2,1+2 > f+2,3,4 > HRM.2,3 > dash > HRM.1,2 > b+3+4",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -533,7 +533,7 @@
         },
         {
           "label": "Step 3",
-          "notation": "hrm 2,3",
+          "notation": "HRM.2,3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -545,7 +545,7 @@
         },
         {
           "label": "Step 5",
-          "notation": "hrm 1,2",
+          "notation": "HRM.1,2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -557,22 +557,22 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde Df2,1+2 | WS+2 | CH b1+2 | Qcf2.",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde df+2,1+2.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
     },
     {
       "id": "leroy-beg-2",
-      "name": "Beginner Staple · df+3+4",
-      "difficulty": "Beginner",
-      "category": "beginner",
+      "name": "Intermediate · df+3+4",
+      "difficulty": "Intermediate",
+      "category": "optimal",
       "starter": "df+3+4",
-      "fullNotation": "df+3+4 > SSR f+2,3,4 > hrm 2,3 > uf+3+4,1+2",
+      "fullNotation": "df+3+4 > ssr > f+2,3,4 > HRM.2,3 > uf+3+4,1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "Medium",
+      "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
@@ -582,13 +582,19 @@
         },
         {
           "label": "Step 2",
-          "notation": "SSR f+2,3,4",
+          "notation": "ssr",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "hrm 2,3",
+          "notation": "f+2,3,4",
+          "role": "filler",
+          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+        },
+        {
+          "label": "Step 4",
+          "notation": "HRM.2,3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -600,26 +606,26 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde Df3+4.",
+      "whyUseIt": "Practica la ejecución de esta ruta desde df+3+4 por partes.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
     },
     {
       "id": "leroy-beg-3",
-      "name": "Beginner Staple · (ff+4),2",
+      "name": "Beginner Staple · CH (f,f+4),2",
       "difficulty": "Beginner",
       "category": "beginner",
-      "starter": "(ff+4),2",
-      "fullNotation": "(ff+4),2 > b+3 > hrm 2 > f+3,1+2,4 > dash > hrm 1,2 > b+3+4",
+      "starter": "CH (f,f+4),2",
+      "fullNotation": "CH (f,f+4),2 > b+3 > HRM.2 > f+3,1+2,4 > dash > HRM.1,2 > b+3+4",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "(ff+4),2",
+          "notation": "CH (f,f+4),2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -631,7 +637,7 @@
         },
         {
           "label": "Step 3",
-          "notation": "hrm 2",
+          "notation": "HRM.2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -649,7 +655,7 @@
         },
         {
           "label": "Step 6",
-          "notation": "hrm 1,2",
+          "notation": "HRM.1,2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -661,26 +667,26 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde CH (ff4),2.",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde CH (f,f+4),2.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
     },
     {
       "id": "leroy-beg-4",
-      "name": "Beginner Staple · (db+1),1+2",
+      "name": "Beginner Staple · CH (db+1),1+2",
       "difficulty": "Beginner",
       "category": "beginner",
-      "starter": "(db+1),1+2",
-      "fullNotation": "(db+1),1+2 > (db+1),2 > db+1,3 > uf+3+4,1+2",
+      "starter": "CH (db+1),1+2",
+      "fullNotation": "CH (db+1),1+2 > (db+1),2 > db+1,3 > uf+3+4,1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Medium",
       "segments": [
         {
           "label": "Starter",
-          "notation": "(db+1),1+2",
+          "notation": "CH (db+1),1+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -704,10 +710,10 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo oficial recomendado para empezar desde CH (Db1),1+2.",
+      "whyUseIt": "Ruta de iniciación de la comunidad desde CH (db+1),1+2.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
     },
     {
@@ -716,7 +722,7 @@
       "difficulty": "Advanced",
       "category": "optimal",
       "starter": "df+2,1+2",
-      "fullNotation": "df+2,1+2 > qcf+2 > 2,2 > f+3,1+2,4 > dash > hrm 1,2 > b+3+4",
+      "fullNotation": "df+2,1+2 > qcf+2 > 2,2 > f+3,1+2,4 > dash > HRM.1,2 > b+3+4",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -753,7 +759,7 @@
         },
         {
           "label": "Step 6",
-          "notation": "hrm 1,2",
+          "notation": "HRM.1,2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -765,8 +771,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde Df2,1+2 | WS+2.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
@@ -820,8 +826,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde Df3+4.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
@@ -832,7 +838,7 @@
       "difficulty": "Advanced",
       "category": "optimal",
       "starter": "d,df,f+2",
-      "fullNotation": "d,df,f+2 > 2,2 > f+3,1+2,4 > dash > hrm 1,2 > ff+3 > b+3+4",
+      "fullNotation": "d,df,f+2 > 2,2 > f+3,1+2,4 > dash > HRM.1,2 > f,f+3 > b+3+4",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
@@ -863,13 +869,13 @@
         },
         {
           "label": "Step 5",
-          "notation": "hrm 1,2",
+          "notation": "HRM.1,2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 6",
-          "notation": "ff+3",
+          "notation": "f,f+3",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -881,26 +887,26 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde d,df,f+2.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
     },
     {
       "id": "leroy-opt-4",
-      "name": "Community BnB · (ff+4),2",
+      "name": "Community BnB · CH (f,f+4),2",
       "difficulty": "Advanced",
       "category": "optimal",
-      "starter": "(ff+4),2",
-      "fullNotation": "(ff+4),2 > uf+3 > 2,2 > f+3,1+2,4 > dash > hrm 1,2 > b+3+4",
+      "starter": "CH (f,f+4),2",
+      "fullNotation": "CH (f,f+4),2 > uf+3 > 2,2 > f+3,1+2,4 > dash > HRM.1,2 > b+3+4",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "(ff+4),2",
+          "notation": "CH (f,f+4),2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -930,7 +936,7 @@
         },
         {
           "label": "Step 6",
-          "notation": "hrm 1,2",
+          "notation": "HRM.1,2",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -942,26 +948,26 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde CH (ff4),2.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
     },
     {
       "id": "leroy-opt-5",
-      "name": "Community BnB · (db+1),1+2",
+      "name": "Community BnB · CH (db+1),1+2",
       "difficulty": "Advanced",
       "category": "optimal",
-      "starter": "(db+1),1+2",
-      "fullNotation": "(db+1),1+2 > (db+1),2 > dash > ssr > qcf+2 > 2 > df+3,1 > dash > uf+3+4,1+2",
+      "starter": "CH (db+1),1+2",
+      "fullNotation": "CH (db+1),1+2 > (db+1),2 > dash > ssr > qcf+2 > 2 > df+3,1 > dash > uf+3+4,1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "(db+1),1+2",
+          "notation": "CH (db+1),1+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -1015,8 +1021,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
       "whyUseIt": "Ruta competitiva de comunidad desde CH (Db1),1+2.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
@@ -1026,15 +1032,15 @@
       "name": "Wall Combo (Normal)",
       "difficulty": "Intermediate",
       "category": "wall",
-      "starter": "Hrm f+4",
-      "fullNotation": "Hrm f+4 > db+2,1+2",
+      "starter": "HRM.f+4",
+      "fullNotation": "HRM.f+4 > db+2,1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Low",
       "segments": [
         {
           "label": "Wall 1",
-          "notation": "Hrm f+4",
+          "notation": "HRM.f+4",
           "role": "wall",
           "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         },
@@ -1046,117 +1052,8 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
-      "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
-    },
-    {
-      "id": "leroy-wall-2",
-      "name": "Wall Combo (Normal)",
-      "difficulty": "Intermediate",
-      "category": "wall",
-      "starter": "1+2,",
-      "fullNotation": "1+2, > 1+2, > 1 > (delay > the > \"1\" > by > about > a > frame > for > max > damage > and > oki).",
-      "damage": null,
-      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
-      "wallCarry": "High",
-      "segments": [
-        {
-          "label": "Wall 1",
-          "notation": "1+2,",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 2",
-          "notation": "1+2,",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 3",
-          "notation": "1",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 4",
-          "notation": "(delay",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 5",
-          "notation": "the",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 6",
-          "notation": "\"1\"",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 7",
-          "notation": "by",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 8",
-          "notation": "about",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 9",
-          "notation": "a",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 10",
-          "notation": "frame",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 11",
-          "notation": "for",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 12",
-          "notation": "max",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 13",
-          "notation": "damage",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 14",
-          "notation": "and",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        },
-        {
-          "label": "Wall 15",
-          "notation": "oki).",
-          "role": "wall",
-          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
@@ -1186,26 +1083,26 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Remate de muro real (Normal) tras Wall Splat.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
     },
     {
       "id": "leroy-mini-1",
-      "name": "Mini-Combo · b+1+2",
+      "name": "Mini-Combo · CH b+1+2",
       "difficulty": "Beginner",
       "category": "mini",
-      "starter": "b+1+2",
-      "fullNotation": "b+1+2 > 1+2,1+2,1",
+      "starter": "CH b+1+2",
+      "fullNotation": "CH b+1+2 > 1+2,1+2,1",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Low",
       "segments": [
         {
           "label": "Starter",
-          "notation": "b+1+2",
+          "notation": "CH b+1+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
@@ -1217,32 +1114,32 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar CH b1+2.",
+      "whyUseIt": "Seguimiento tras conectar CH b+1+2.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
     },
     {
       "id": "leroy-mini-2",
-      "name": "Mini-Combo · ub+2",
+      "name": "Mini-Combo · CH ub+2",
       "difficulty": "Beginner",
       "category": "mini",
-      "starter": "ub+2",
-      "fullNotation": "ub+2 > Dash > uf+3+4,1+2",
+      "starter": "CH ub+2",
+      "fullNotation": "CH ub+2 > dash > uf+3+4,1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Medium",
       "segments": [
         {
           "label": "Starter",
-          "notation": "ub+2",
+          "notation": "CH ub+2",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "Dash",
+          "notation": "dash",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -1254,32 +1151,32 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar CH ub+2 | CH (df4),3.",
+      "whyUseIt": "Seguimiento tras conectar CH ub+2.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
     },
     {
       "id": "leroy-mini-3",
-      "name": "Mini-Combo · (f+2,3),4",
+      "name": "Mini-Combo · CH (f+2,3),4",
       "difficulty": "Beginner",
       "category": "mini",
-      "starter": "(f+2,3),4",
-      "fullNotation": "(f+2,3),4 > Hrm f+4 > db+2,1+2",
+      "starter": "CH (f+2,3),4",
+      "fullNotation": "CH (f+2,3),4 > HRM.f+4 > db+2,1+2",
       "damage": null,
       "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Medium",
       "segments": [
         {
           "label": "Starter",
-          "notation": "(f+2,3),4",
+          "notation": "CH (f+2,3),4",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "Hrm f+4",
+          "notation": "HRM.f+4",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
@@ -1291,10 +1188,10 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Seguimiento garantizado real tras conectar CH (f2,3),4.",
+      "whyUseIt": "Seguimiento tras conectar CH (f+2,3),4.",
       "source": "TekkenDocs Guide v3.03.1 (SYRAXSLAYER)"
     }
   ],
@@ -1363,20 +1260,20 @@
       "id": "leroy-tut-combo",
       "module": "Staple Combos",
       "title": "Beginner Staple · df+2,1+2",
-      "notation": "df+2,1+2 > f+2,3,4 > hrm 2,3 > dash > hrm 1,2 > b+3+4",
+      "notation": "df+2,1+2 > f+2,3,4 > HRM.2,3 > dash > HRM.1,2 > b+3+4",
       "targetReps": 2,
-      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.03.1 (SYRAXSLAYER)): df+2,1+2 > f+2,3,4 > hrm 2,3 > dash > hrm 1,2 > b+3+4.",
-      "whyItMatters": "Combo oficial recomendado para empezar desde Df2,1+2 | WS+2 | CH b1+2 | Qcf2.",
-      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
-      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+      "explanation": "Combo real de la comunidad (TekkenDocs Guide v3.03.1 (SYRAXSLAYER)): df+2,1+2 > f+2,3,4 > HRM.2,3 > dash > HRM.1,2 > b+3+4.",
+      "whyItMatters": "Ruta de iniciación de la comunidad desde df+2,1+2.",
+      "practiceSetup": "Practica en el centro y comprueba el contador de golpes.",
+      "commonMistake": "Comprueba el ritmo de cada enlace."
     },
     {
       "id": "leroy-tut-wall",
       "module": "Wall & Oki",
       "title": "Wall Combo (Normal)",
-      "notation": "Hrm f+4 > db+2,1+2",
+      "notation": "HRM.f+4 > db+2,1+2",
       "targetReps": 2,
-      "explanation": "Combo de muro real (TekkenDocs Guide v3.03.1 (SYRAXSLAYER)): Hrm f+4 > db+2,1+2.",
+      "explanation": "Combo de muro real (TekkenDocs Guide v3.03.1 (SYRAXSLAYER)): HRM.f+4 > db+2,1+2.",
       "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
       "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
       "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."

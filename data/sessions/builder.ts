@@ -84,13 +84,26 @@ function punishScenario(
   };
 }
 
+function comboSetup(combo: ComboRoute): SessionScenario['dummySetup'] {
+  if (combo.category === 'wall' || /wall/i.test(combo.name)) {
+    return { action: 'Wall Splat State', guard: 'Off', position: 'At Wall' };
+  }
+  const starter = combo.starter || combo.segments[0]?.notation || '';
+  const lowParry = /low parry/i.test(starter);
+  return {
+    action: lowParry ? 'Repeat Low Poke' : 'Stand',
+    guard: 'Off',
+    position: 'Midscreen',
+    counterHit: /\bCH\b/i.test(starter) || /\bCH\b/i.test(combo.name),
+  };
+}
+
 function comboScenario(
   id: string,
   title: string,
   combo: ComboRoute,
   reps: number,
-  isWall = false,
-  isCh = false
+  isWall = combo.category === 'wall'
 ): SessionScenario {
   return {
     id,
@@ -99,11 +112,9 @@ function comboScenario(
     notation: combo.fullNotation,
     targetReps: reps,
     expectedDamage: undefined, // Live Tekken 8 HUD OCR measures exact real damage
-    dummySetup: isWall
-      ? { action: 'Wall Splat State', guard: 'Off', position: 'At Wall' }
-      : { action: 'Stand', guard: 'Off', position: 'Midscreen', counterHit: isCh },
+    dummySetup: comboSetup(combo),
     objective: `${combo.whyUseIt} (${combo.source ?? 'Comunidad Tekken 8'}).`,
-    coachTip: 'Respeta el ritmo entre cada segmento; TekkenCoach confirmará el daño real directo del HUD.',
+    coachTip: combo.segments.find(s => s.role === 'tornado')?.tip ?? combo.whyUseIt,
   };
 }
 
@@ -113,13 +124,7 @@ function comboScenario(
  */
 export function buildRankedSessionsForCharacter(guide: CharacterGuide): CoachingSessionPlan[] {
   if (guide.id === 'paul') {
-    // Keep Paul's handcrafted Spanish coaching briefings, with exact real combos & no invented combo damage
-    return PAUL_RANKED_SESSIONS.map((plan) => ({
-      ...plan,
-      scenarios: plan.scenarios.map((sc) =>
-        sc.notation.includes('>') ? { ...sc, expectedDamage: undefined } : sc
-      ),
-    }));
+    return PAUL_RANKED_SESSIONS;
   }
 
   const standingPuns = [...guide.punishers]
@@ -163,11 +168,11 @@ export function buildRankedSessionsForCharacter(guide: CharacterGuide): Coaching
   const wsFast = crouchPuns.find((p) => p.frames <= 13) ?? crouchPuns[0];
   const wsLaunch = crouchPuns.find((p) => p.frames >= 14) ?? crouchPuns[crouchPuns.length - 1] ?? wsFast;
 
-  const cBeg1 = begCombos[0] ?? allCombos[0];
-  const cBeg2 = begCombos[1] ?? optCombos[0] ?? cBeg1;
+  const cBeg1 = begCombos[0] ?? miniCombos.find(c => c.difficulty === 'Beginner');
+  const cBeg2 = begCombos[1] ?? cBeg1;
   const cOpt1 = optCombos[0] ?? allCombos[1] ?? cBeg1;
   const cOpt2 = optCombos[1] ?? optCombos[0] ?? cOpt1;
-  const cWall1 = wallCombos[0] ?? cOpt1;
+  const cWall1 = wallCombos[0];
   const cWall2 = wallCombos[1] ?? cWall1;
   const cMini1 = miniCombos[0] ?? cBeg1;
 
@@ -293,18 +298,15 @@ export function buildSessionFromCombo(
 ): CoachingSessionPlan {
   const rank = getRankByNumber(rankNumber);
   const isWall = combo.category === 'wall' || /wall/i.test(combo.name);
-  const isCh = /\bCH\b/i.test(combo.starter) || /\bCH\b/i.test(combo.name);
-  const baseSetup: SessionScenario['dummySetup'] = isWall
-    ? { action: 'Wall Splat State', guard: 'Off', position: 'At Wall' }
-    : { action: 'Stand', guard: 'Off', position: 'Midscreen', counterHit: isCh };
+  const baseSetup = comboSetup(combo);
 
   const scenarios: SessionScenario[] = [];
-  const segs = combo.segments.length > 0
-    ? combo.segments.map((s) => s.notation)
-    : combo.fullNotation.split('>').map((s) => s.trim()).filter(Boolean);
+  const segs = (combo.segments.length ? combo.segments.map(s => s.notation) : [combo.fullNotation])
+    .flatMap(part => part.split('>')).map(part => part.trim()).filter(Boolean);
+  const isAttack = (part: string) => /[1-4]|WGF|TJU/i.test(part);
 
   // Step 1: Starter / Entry clean execution (for non-wall combos with >= 2 segments)
-  if (segs.length >= 2 && !isWall) {
+  if (segs.length >= 2 && !isWall && isAttack(segs[0])) {
     const normalize = (s: string) => s.toLowerCase().replace(/\bch\b|[()\s/]/g, '');
     const starter = [...guide.keyMoves, ...guide.punishers].find(
       move => move.damage > 0 && normalize(move.notation) === normalize(segs[0])
@@ -318,15 +320,17 @@ export function buildSessionFromCombo(
       targetReps: 3,
       dummySetup: baseSetup,
       objective: `Clava el inicio (${segs[0]}) 3 veces limpias para asegurar la entrada del combo.`,
-      coachTip: isCh
-        ? 'Activa Counter Hit con Auto-Configurar en Tekken 8 para confirmar el chispa CH.'
-        : 'Marca limpio el primer golpe antes de acelerar al relleno.',
+      coachTip: baseSetup.counterHit
+        ? 'Activa contraataque (CH) en el modo de práctica.'
+        : combo.segments[0]?.tip ?? combo.whyUseIt,
     });
   }
 
   // Step 2: First half / Pickup & Tornado transition (if combo has >= 4 segments)
-  if (segs.length >= 4) {
-    const midCount = Math.ceil(segs.length / 2);
+  const tornado = segs.findIndex(s => s.includes('T!'));
+  let midCount = tornado >= 2 && tornado < segs.length - 1 ? tornado + 1 : Math.ceil(segs.length / 2);
+  while (midCount < segs.length && !isAttack(segs[midCount - 1])) midCount++;
+  if (segs.length >= 4 && midCount < segs.length && segs.slice(0, midCount).filter(isAttack).length >= 2) {
     const partialNotation = segs.slice(0, midCount).join(' > ');
     scenarios.push({
       id: `${combo.id}-step-pickup`,
@@ -336,7 +340,7 @@ export function buildSessionFromCombo(
       targetReps: 2,
       dummySetup: baseSetup,
       objective: `Domina la transición crítica (${partialNotation}) sin aporrear entre pasos.`,
-      coachTip: 'Deja caer la animación del golpe anterior antes de pulsar el siguiente segmento.',
+      coachTip: combo.segments.slice(1, midCount).slice(-2).map(s => s.tip).join(' ') || combo.whyUseIt,
     });
   }
 
@@ -345,10 +349,10 @@ export function buildSessionFromCombo(
     id: `${combo.id}-step-full`,
     title: `Paso Final · ${combo.name}`,
     kind: isWall ? 'wall' : 'combo',
-    notation: combo.fullNotation,
+    notation: segs.join(' > '),
     targetReps: 3,
     dummySetup: baseSetup,
-    objective: `Completa la ruta oficial de comunidad (${combo.source ?? 'Tekken 8'}) 3 veces limpias verificadas por el HUD de Tekken 8.`,
+    objective: `Completa la ruta de ${combo.source ?? 'la comunidad'} tres veces y comprueba el contador de golpes.`,
     coachTip: combo.whyUseIt,
   });
 
@@ -361,7 +365,7 @@ export function buildSessionFromCombo(
     minRankNumber: rank.number,
     targetRankNumber: rank.number,
     isAiGenerated: true,
-    focusTag: isWall ? 'Wall Combo Drill' : combo.category ? `${combo.category.toUpperCase()} Combo` : 'Combo Mastery',
+    focusTag: isWall ? `Pared · ${combo.difficulty}` : `Combo · ${combo.difficulty}`,
     briefing: `Clase progresiva creada desde ${combo.source ?? 'Combo Lab'} para dominar "${combo.name}" paso a paso (starter → conexión → combo completo) con ${guide.name}.`,
     winCondition: `Completa los ${scenarios.length} pasos y clava 3 repeticiones limpias del combo completo en Tekken 8.`,
     scenarios,

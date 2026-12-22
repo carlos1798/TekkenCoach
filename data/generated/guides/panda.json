@@ -306,36 +306,36 @@
   "combos": [
     {
       "id": "panda-wavu-1",
-      "name": "Bread n' butter · Regular launch (e.g. df+2,1)",
-      "difficulty": "Beginner",
+      "name": "Bread n' butter · df+2,1",
+      "difficulty": "Intermediate",
       "category": "optimal",
-      "starter": "Regular launch",
-      "fullNotation": "u+1+2,3+4 > HBS.1 > b+2,2,1 > T! > uf+2 > b+1",
+      "starter": "df+2,1",
+      "fullNotation": "df+2,1 > u+1+2,3+4 > HBS.1 > b+2,2,1 T! > uf+2 > b+1",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "High",
       "segments": [
         {
           "label": "Starter",
-          "notation": "u+1+2,3+4",
+          "notation": "df+2,1",
           "role": "launcher",
           "tip": "Inicia el combo limpio tras confirmar el impacto."
         },
         {
           "label": "Step 2",
-          "notation": "HBS.1",
+          "notation": "u+1+2,3+4",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Step 3",
-          "notation": "b+2,2,1",
+          "notation": "HBS.1",
           "role": "filler",
           "tip": "Conecta el relleno sin aporrear para respetar el timing."
         },
         {
           "label": "Tornado (T!)",
-          "notation": "T!",
+          "notation": "b+2,2,1 T!",
           "role": "tornado",
           "tip": "Aplica Tornado (T!) para extender el juggle."
         },
@@ -353,280 +353,159 @@
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Repite de frente y comprueba la distancia al iniciar el combo."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Bread n' butter — Regular launch (e.g. df+2,1)).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de df+2,1 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Panda combos"
     },
     {
       "id": "panda-wavu-2",
-      "name": "Staples · df+2",
-      "difficulty": "Beginner",
-      "category": "optimal",
-      "starter": "df+2",
-      "fullNotation": "combo > for > df+2 > here",
-      "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "Medium",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "combo",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Step 2",
-          "notation": "for",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 3",
-          "notation": "df+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "here",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Staples — df+2).",
-      "source": "Wavu Wiki Community"
-    },
-    {
-      "id": "panda-wavu-3",
-      "name": "Wall · Regular carry (30% scaling)",
+      "name": "Wall · b+2,1",
       "difficulty": "Intermediate",
       "category": "wall",
-      "starter": "Regular carry",
-      "fullNotation": "combo > here",
+      "starter": "b+2,1",
+      "fullNotation": "b+2,1 > d+1+2",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
       "wallCarry": "Low",
       "segments": [
         {
           "label": "Wall 1",
-          "notation": "combo",
+          "notation": "b+2,1",
           "role": "wall",
           "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         },
         {
           "label": "Wall 2",
-          "notation": "here",
+          "notation": "d+1+2",
           "role": "wall",
           "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Wall — Regular carry (30% scaling)).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de b+2,1 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Kuma (pared compartida)"
+    },
+    {
+      "id": "panda-wavu-3",
+      "name": "Wall · df+1,2",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "df+1,2",
+      "fullNotation": "df+1,2 > 1+2 > d+1+2",
+      "damage": null,
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
+      "segments": [
+        {
+          "label": "Wall 1",
+          "notation": "df+1,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 2",
+          "notation": "1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        },
+        {
+          "label": "Wall 3",
+          "notation": "d+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
+        }
+      ],
+      "commonMistakes": [
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
+      ],
+      "whyUseIt": "Practica la ruta de df+1,2 de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Kuma (pared compartida)"
     },
     {
       "id": "panda-wavu-4",
-      "name": "Float · 1",
-      "difficulty": "Advanced",
-      "category": "optimal",
-      "starter": "1",
-      "fullNotation": "combo > when > you > anti-air > with > jab > here",
+      "name": "Wall · b+3+4 T!",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "b+3+4 T!",
+      "fullNotation": "b+3+4 T! > b+2,1 > d+1+2",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "High",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
       "segments": [
         {
-          "label": "Starter",
-          "notation": "combo",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
+          "label": "Tornado (T!)",
+          "notation": "b+3+4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
-          "label": "Step 2",
-          "notation": "when",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "label": "Wall 2",
+          "notation": "b+2,1",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         },
         {
-          "label": "Step 3",
-          "notation": "you",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
-          "notation": "anti-air",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 5",
-          "notation": "with",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 6",
-          "notation": "jab",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "here",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
+          "label": "Wall 3",
+          "notation": "d+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Float — 1).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de b+3+4 T! de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Kuma (pared compartida)"
     },
     {
       "id": "panda-wavu-5",
-      "name": "Back-turned opponent · df+2",
-      "difficulty": "Advanced",
-      "category": "optimal",
-      "starter": "df+2",
-      "fullNotation": "combo > when > you > hit > df+2 > in > the > back",
+      "name": "Wall · b+3+4 T!",
+      "difficulty": "Intermediate",
+      "category": "wall",
+      "starter": "b+3+4 T!",
+      "fullNotation": "b+3+4 T! > df+1,2 > 1+2 > d+1+2",
       "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "High",
+      "damageNote": "Daño real medido en vivo desde el HUD de Tekken 8",
+      "wallCarry": "Medium",
       "segments": [
         {
-          "label": "Starter",
-          "notation": "combo",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
+          "label": "Tornado (T!)",
+          "notation": "b+3+4 T!",
+          "role": "tornado",
+          "tip": "Aplica Tornado (T!) para extender el juggle."
         },
         {
-          "label": "Step 2",
-          "notation": "when",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "label": "Wall 2",
+          "notation": "df+1,2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         },
         {
-          "label": "Step 3",
-          "notation": "you",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
+          "label": "Wall 3",
+          "notation": "1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         },
         {
-          "label": "Step 4",
-          "notation": "hit",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 5",
-          "notation": "df+2",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 6",
-          "notation": "in",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 7",
-          "notation": "the",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "back",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
+          "label": "Wall 4",
+          "notation": "d+1+2",
+          "role": "wall",
+          "tip": "Mantén el ritmo del muro antes de que caiga el rival."
         }
       ],
       "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
+        "Practica cada enlace por separado antes de intentar la ruta completa.",
+        "Comprueba la altura del rival en la pared."
       ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Back-turned opponent — df+2).",
-      "source": "Wavu Wiki Community"
-    },
-    {
-      "id": "panda-wavu-6",
-      "name": "Stage hazard · Secluded Training Ground",
-      "difficulty": "Advanced",
-      "category": "optimal",
-      "starter": "Secluded Training Ground",
-      "fullNotation": "big > boy > break > all > the > walls > combo > here",
-      "damage": null,
-      "damageNote": "Ruta real de comunidad Wavu Wiki",
-      "wallCarry": "High",
-      "segments": [
-        {
-          "label": "Starter",
-          "notation": "big",
-          "role": "launcher",
-          "tip": "Inicia el combo limpio tras confirmar el impacto."
-        },
-        {
-          "label": "Step 2",
-          "notation": "boy",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 3",
-          "notation": "break",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 4",
-          "notation": "all",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 5",
-          "notation": "the",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 6",
-          "notation": "walls",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Step 7",
-          "notation": "combo",
-          "role": "filler",
-          "tip": "Conecta el relleno sin aporrear para respetar el timing."
-        },
-        {
-          "label": "Ender",
-          "notation": "here",
-          "role": "ender",
-          "tip": "Remate final para daño o carry a pared."
-        }
-      ],
-      "commonMistakes": [
-        "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-        "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender."
-      ],
-      "whyUseIt": "Combo de comunidad Wavu Wiki (Stage hazard — Secluded Training Ground).",
-      "source": "Wavu Wiki Community"
+      "whyUseIt": "Practica la ruta de b+3+4 T! de frente y confirma cada enlace.",
+      "source": "Wavu Wiki · Kuma (pared compartida)"
     }
   ],
   "tutorial": [
@@ -693,21 +572,21 @@
     {
       "id": "panda-tut-combo",
       "module": "Staple Combos",
-      "title": "Bread n' butter · Regular launch (e.g. df+2,1)",
-      "notation": "u+1+2,3+4 > HBS.1 > b+2,2,1 > T! > uf+2 > b+1",
+      "title": "Bread n' butter · df+2,1",
+      "notation": "df+2,1 > u+1+2,3+4 > HBS.1 > b+2,2,1 T! > uf+2 > b+1",
       "targetReps": 2,
-      "explanation": "Combo real de la comunidad (Wavu Wiki Community): u+1+2,3+4 > HBS.1 > b+2,2,1 > T! > uf+2 > b+1.",
-      "whyItMatters": "Combo de comunidad Wavu Wiki (Bread n' butter — Regular launch (e.g. df+2,1)).",
-      "practiceSetup": "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
-      "commonMistake": "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo."
+      "explanation": "Combo real de la comunidad (Wavu Wiki · Panda combos): df+2,1 > u+1+2,3+4 > HBS.1 > b+2,2,1 T! > uf+2 > b+1.",
+      "whyItMatters": "Practica la ruta de df+2,1 de frente y confirma cada enlace.",
+      "practiceSetup": "Practica en el centro y comprueba el contador de golpes.",
+      "commonMistake": "Comprueba el ritmo de cada enlace."
     },
     {
       "id": "panda-tut-wall",
       "module": "Wall & Oki",
-      "title": "Wall · Regular carry (30% scaling)",
-      "notation": "combo > here",
+      "title": "Wall · b+2,1",
+      "notation": "b+2,1 > d+1+2",
       "targetReps": 2,
-      "explanation": "Combo de muro real (Wavu Wiki Community): combo > here.",
+      "explanation": "Combo de muro real (Wavu Wiki · Kuma (pared compartida)): b+2,1 > d+1+2.",
       "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
       "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
       "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."

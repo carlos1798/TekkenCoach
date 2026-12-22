@@ -3,7 +3,9 @@ TekkenCoach Real Community Data Sync (All 43 Tekken 8 Characters)
 Sources:
   1. Official Latest-Patch Frame Data: https://tekkendocs.com/api/t8/<char>/framedata (43/43 fighters)
   2. Competitive Community Guides:     https://tekkendocs.com/t8/<char>/guide.data  (38/43 fighters)
-  3. Wavu Wiki Community Combos/Strat: https://wavu.wiki/w/api.php                  (5/43 remaining + enrichment)
+  3. Wavu Wiki Community Combos/Strat: https://wavu.wiki/w/api.php (all characters)
+
+Pass --guides-only to refresh guides and manifest without replacing frame data files.
 
 Outputs:
   - data/generated/framedata/<char>.json   (Official latest-patch move tables)
@@ -12,6 +14,8 @@ Outputs:
 """
 
 import concurrent.futures
+import html
+import sys
 import json
 import os
 import re
@@ -155,27 +159,27 @@ def clean_prose(text: str, max_len: int = 260) -> str:
 
 
 def clean_notation(cmd: str) -> str:
-    """Normalizes community shorthand (DF1, ws3,2, qcf2, backsway, deep dive) into crisp Tekken 8 notation."""
-    s = cmd.strip()
-    # Remove trailing annotations like "(and extensions)", "(CH)", "(Sabaki)"
-    s = re.sub(r"\s*\([^)]*\)\s*$", "", s).strip()
-    s = re.sub(r"\s+or\s+.*$", "", s, flags=re.I).strip()
-    # Convert TekkenDocs prose stance words to concise Tekken 8 notation
+    """Normalize one command without discarding hit conditions or stance inputs."""
+    s = re.sub(r"([du])/([fb])", r"\1\2", cmd.strip(), flags=re.I)
+    s = re.sub(r"\s*\(T!\)", " T!", s, flags=re.I)
+    s = re.sub(r"\s*\((?!low parry)[a-z][^)]*\)\s*$", "", s, flags=re.I)
+    s = re.split(r"\s+or\s+", s, flags=re.I)[0]
     s = re.sub(r"\bbacksway\s+up\s+cancel\b", "~b~u", s, flags=re.I)
-    s = re.sub(r"\bbacksway\s+deep\s+dive\b", "~b~df", s, flags=re.I)
+    s = re.sub(r"\bbacksway\s+deep\s+dive\b", "~b~df DPD", s, flags=re.I)
+    s = re.sub(r"^backsway(?=\s+[1-4])", "SWA", s, flags=re.I)
+    s = re.sub(r"\bbacksway(?=\s+[1-4])", "~b SWA", s, flags=re.I)
     s = re.sub(r"\bbacksway\b", "~b", s, flags=re.I)
     s = re.sub(r"\bdeep\s+dive\b", "DPD", s, flags=re.I)
     s = re.sub(r"\bcrouch\s+dash\b", "CD", s, flags=re.I)
-    s = re.sub(r"\b(qcf|qcb|ws|fc|wr|ff)\s+([1-4])", lambda m: f"{m.group(1).lower()}+{m.group(2)}", s, flags=re.I)
-    s = s.replace("d/f", "df").replace("d/b", "db").replace("u/f", "uf").replace("u/b", "ub")
-    s = s.replace("D/F", "df").replace("D/B", "db").replace("U/F", "uf").replace("U/B", "ub")
-    # Standardize direction+button spacing: DF1 -> df+1, ws3,2 -> ws+3,2, qcf2 -> qcf+2
-    s = re.sub(r"\b(qcf|qcb|hcf|hcb|fff|ff|wr|ws|fc|df|db|uf|ub|f|b|d|u)\.?([1-4])", lambda m: f"{m.group(1).lower()}+{m.group(2)}", s, flags=re.I)
-    s = re.sub(r"\b(f,f,f|f,f)\+?([1-4])", lambda m: f"{m.group(1).lower()}+{m.group(2)}", s, flags=re.I)
-    s = re.sub(r"\b(DF|DB|UF|UB|WS|FC|QCF|QCB|WR|FF)\+", lambda m: m.group(1).lower() + "+", s)
+    s = re.sub(r"\b(DPD|SWA|CD)\s+(?=[1-4])", lambda m: m[1].upper() + ".", s, flags=re.I)
+    s = re.sub(r"\s*\+\s*", "+", s)
+    s = re.sub(r"\b(qcf|qcb|hcf|hcb|fff|ff|wr|i?ws|fc|df|db|uf|ub|f|b|d|u)[.+]?(?=[1-4])",
+               lambda m: m[1].lower() + "+", s, flags=re.I)
+    s = re.sub(r"\b(qcf|qcb|i?ws|wr|ff)\s+(?=[1-4])", lambda m: m[1].lower() + "+", s, flags=re.I)
+    s = re.sub(r"\b(?:wr|fff)\+", "f,f,f+", s, flags=re.I)
+    s = re.sub(r"\bff\+", "f,f+", s, flags=re.I)
     s = re.sub(r"\s+~", "~", s)
-    s = re.sub(r"\s+", " ", s).strip()
-    return s
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def norm_lookup_key(cmd: str) -> str:
@@ -270,55 +274,50 @@ def fetch_wavu_page(page: str) -> str:
 
 
 def parse_wavu_combos(wikitext: str) -> List[Dict[str, Any]]:
-    """Extracts real community combos from Wavu Wiki Combolist sections."""
-    if not wikitext:
-        return []
-    # Strip refs and comments
-    txt = re.sub(r"<!--.*?-->", "", wikitext, flags=re.S)
-    txt = re.sub(r"<ref[^>]*>.*?</ref>", "", txt, flags=re.S)
-    txt = re.sub(r"<ref[^>]*/>", "", txt)
-    combos: List[Dict[str, Any]] = []
-    section = "Bread n' Butter"
-    starter = "Standard Launch"
-
-    for raw_line in txt.splitlines():
-        line = raw_line.strip()
-        if not line:
+    """Read Combolist launch headings and their follow-ups, never template examples."""
+    combos = []
+    section = category = ""
+    starters: List[str] = []
+    previous_heading = False
+    for line in re.sub(r"<!--.*?-->", "", wikitext, flags=re.S).splitlines():
+        line = line.strip()
+        if line.startswith("=="):
+            section = line.strip("= ")
+            title = section.lower()
+            category = ("optimal" if title.startswith("bread") or title == "staples"
+                        else "mini" if title == "mini-combos" else "wall" if title == "wall" else "")
+            starters = []
+            previous_heading = False
             continue
-        m_sec = re.match(r"^==+\s*([^=]+?)\s*==+$", line)
-        if m_sec:
-            section = m_sec.group(1).strip()
+        if not category or not line.startswith((";", ":")):
             continue
+        body = re.sub(r"^\s*\[[+\d; ]+\]\s*", "", line[1:].strip())
+        body = re.sub(r"\[\[(?:[^]|]*\|)?([^]]+)\]\]", r"\1", body)
         if line.startswith(";"):
-            starter = re.sub(r"\[\[[^|\]]*\|([^\]]+)\]\]|\[\[([^\]]+)\]\]", lambda m: m.group(1) or m.group(2), line[1:]).strip()
+            if not previous_heading:
+                starters = []
+            previous_heading = True
+            examples = re.search(r"\(e\.g\.?\s+([^)]*)\)", body, flags=re.I)
+            if examples:
+                starters.extend(re.split(r",\s+(?:or )?|\s+or\s+", examples[1]))
+            elif body.lower().endswith("launch example") or category == "wall":
+                starters.append("")
+            elif "<" not in body and "(" not in body:
+                starters.append(body)
             continue
-        if line.startswith(":"):
-            body = line[1:].strip()
-            if not body or body.startswith("{") or body.startswith("}"):
-                continue
-            # Extract optional [dmg] tag (kept only as community reference note)
-            ref_dmg = None
-            m_dmg = re.match(r"^\[(\d+)\]\s*(.+)$", body)
-            if m_dmg:
-                ref_dmg = m_dmg.group(1)
-                body = m_dmg.group(2).strip()
-            body = re.sub(r"\[\[[^|\]]*\|([^\]]+)\]\]|\[\[([^\]]+)\]\]", lambda m: m.group(1) or m.group(2), body)
-            body = body.replace("'''", "").replace("''", "").strip()
-            if len(body) < 4 or len(body) > 130:
-                continue
-            # Convert space-separated Wavu tokens into ' > ' segments
-            parts = [p for p in re.split(r"\s+", body) if p and p.upper() not in ("CL",)]
-            if len(parts) < 2:
-                continue
-            sec_low = section.lower()
-            cat = "wall" if "wall" in sec_low else "mini" if "mini" in sec_low or "small" in sec_low else "optimal"
-            combos.append({
-                "section": section,
-                "category": cat,
-                "starter": starter,
-                "parts": parts,
-                "refDmg": ref_dmg,
-            })
+        previous_heading = False
+        # Conditions in footnotes (size, trades, axis, resources) cannot be
+        # dropped without changing the route. Skip them unless purely editorial.
+        body = re.sub(r'<ref name="(?:HBS|b\+1:1\+2)"\s*(?:/>|>.*?</ref>)', "", body)
+        if "<" in body or "(heat)" in body or "here" in body:
+            continue
+        for starter in starters:
+            if body.startswith("T!") and starter:
+                st, parts = split_td_combo_string("", starter + " " + body, category)
+            else:
+                st, parts = split_td_combo_string(starter, body, category)
+            if len(parts) >= 2:
+                combos.append({"section": section, "category": category, "starter": st, "parts": parts})
     return combos
 
 
@@ -333,11 +332,83 @@ def parse_wavu_keymoves(wikitext: str) -> List[str]:
     return found
 
 
-def build_combo_segments(parts: List[str], category: str) -> List[Dict[str, str]]:
+# Curated from https://wavu.wiki/t/Paul_combos (Bread n' butter, Staples,
+# Notes and Heat) and https://tekkendocs.com/t8/paul/guide (Romanjelly, 3.02.02).
+# Wavu's Notes warn that the df+1~b~df WS route is character/timing dependent.
+# Keep it separate from the consistent qcf+1 pickup and out of ranked drills.
+PAUL_TIPS = {
+    "df+2": "Empieza cerca, de frente y con el rival de pie. Si está agachado, df+2 no lo lanza en golpe normal.",
+    "3,2": "Pulsa 3 y luego 2 en neutro. No mantengas atrás en esta serie.",
+    "qcb+1+2": "Gira d, db, b y pulsa ambos puños a la vez. Prepara la recogida con qcf+1.",
+    "3,2~b": "Pulsa 3 y luego 2. Mantén atrás (~b) al dar el 2 para entrar en Backsway.",
+    "3,2~b~df": "Mantén atrás al pulsar el 2 de 3,2. Durante Backsway pasa a abajo-adelante (df) y mantenlo para entrar en Deep Dive.",
+    "3,2~b~u": "Mantén atrás al pulsar el 2 y toca arriba para cancelar Backsway. Vuelve a neutro antes del giro.",
+    "SWA.1+2 T!": "Desde Backsway pulsa 1 y 2 a la vez. El rival gira en el aire (Tornado, T!).",
+    "SWA.2": "Pulsa 2 desde Backsway mientras el rival sigue en la pared. No repitas el giro.",
+    "DPD.2,1 T!": "Desde Deep Dive mantén df y pulsa 2 y luego 1. Comprueba que el rival gira (Tornado).",
+    "DPD.1": "Tras el Tornado entra de nuevo en Deep Dive con df+3+4. Mantén df y pulsa 1 para relanzar al rival.",
+    "f,f,f+2": "Pulsa adelante tres veces. Mantén la tercera y pulsa 2 para atrapar al rival en el aire.",
+    "ws+2": "Bloquea un bajo de -15 o peor, suelta abajo y pulsa 2 al levantarte.",
+    "f,f+4": "Pulsa adelante dos veces y añade 4 en la segunda. Terminas agachado.",
+    "ws+3": "Tras f,f+4 vuelve a neutro y pulsa 3 mientras Paul se levanta.",
+    "b+3": "Castiga de cerca con atrás y 3 a la vez. Prepara el primer 3,2 en neutro.",
+    "4": "Suelta la diagonal del lanzamiento y pulsa 4 en neutro.",
+    "df+4": "Marca abajo-adelante y pulsa 4. Mantén el eje para que alcance al rival.",
+    "qcf+1": "Al terminar la recuperación del lanzamiento, gira d, df, f y pulsa 1 con adelante. El giro no se puede anticipar entero.",
+    "df+1~b": "Pulsa df+1 y mantén atrás para entrar en Backsway.",
+    "df": "Desde Backsway toca abajo-adelante para pasar a Deep Dive y suéltalo para levantarte.",
+    "ws+1,2~b~df": "Al levantarte pulsa 1,2. Mantén atrás en el 2 y vuelve a df durante Backsway para entrar en Deep Dive.",
+    "CH qcb+4": "Activa contraataque. Gira d, db, b y pulsa 4 al llegar atrás. Solo lanza en CH.",
+    "2": "Da un puñetazo derecho en neutro y prepara el avance.",
+    "dash": "Avanza con f,f y suelta la dirección antes del siguiente ataque.",
+    "microdash": "Haz un avance muy corto con f,f y empieza enseguida el giro de Deathfist.",
+    "qcf+2": "Gira d, df, f y pulsa 2 al llegar adelante para hacer Deathfist.",
+    "2+3": "Con Heat disponible pulsa 2+3 para Heat Burst.",
+    "H.qcf+2~f": "En Heat haz d, df, f+2 y mantén adelante para gastar Heat Dash.",
+    "df (Low Parry)": "Desvía el bajo con df justo antes del impacto. Ya has gastado el Tornado.",
+    "DPD.2,1": "Mantén df en Deep Dive y pulsa 2,1 para cerrar la ruta tras el desvío.",
+    "d+1+2": "Tras el 3,2 en pared pulsa abajo y los dos puños a la vez.",
+}
+
+
+def paul_routes():
+    easy = "3,2~b SWA.1+2 T! DPD.1 wr2"
+    dive = "3,2~b~df DPD.2,1 T! DPD.1 wr2"
+    pickup = "qcf+1 df+4 2 dash " + dive
+    cancel = "df+2 qcf+1 df+4 df+1~b df ws1,2~b~df DPD.2,1 T! DPD.1"
+    for slug, starter in [("df2", "df+2 3,2"), ("b3", "b+3 3,2"), ("ws2", "ws2 3,2"),
+                          ("ff4", "ff+4 ws3"), ("kick", "df+2 4 df+4")]:
+        yield slug, "beginner", "Beginner", starter + " " + easy, "Backsway sin cancelar", (
+            "Mantén atrás en el 2 del último 3,2. Pulsa 1+2 en Backsway. Tras el giro usa df+3+4, mantén df y pulsa 1. Termina con f,f,f+2.")
+    yield "dive", "optimal", "Intermediate", "df+2 4 df+4 " + dive, "Deep Dive", (
+        "Pasa de atrás a df durante Backsway y mantén df para 2,1. Tras el Tornado entra de nuevo con df+3+4 para el 1.")
+    yield "deathfist", "optimal", "Advanced", "df+2 3,2 " + easy.replace("wr2", "microdash qcf+2"), "Deathfist", (
+        "Tras DPD.1 haz un miniavance con f,f y gira d, df, f+2 para que Deathfist conecte de cerca.")
+    yield "pickup", "optimal", "Advanced", "df+2 " + pickup, "Recogida con qcf+1", (
+        "Practica primero df+2 y qcf+1. Después del 2 en neutro avanza con f,f antes de 3,2.")
+    yield "sway-pickup", "optimal", "Advanced", "qcb+1+2 " + pickup, "Lanzamiento desde Backsway", (
+        "Gira hacia atrás con ambos puños y recoge con qcf+1. Tras df+4 y 2 avanza para enlazar 3,2.")
+    yield "ch", "optimal", "Advanced", "CH qcb+4 " + pickup, "Contraataque", (
+        "Activa CH para lanzar con qcb+4. Enlaza qcf+1 al terminar la recuperación.")
+    yield "parry", "optimal", "Advanced", "Low Parry qcf+1 df+4 2 dash 3,2~b~df DPD.2,1", "Desvío de bajo", (
+        "Desvía un bajo con df y recoge con qcf+1. El desvío ya consume el Tornado.")
+    yield "cancel", "optimal", "Advanced", cancel + " wr2", "Cancelación situacional", (
+        "Puede fallar según el rival y el momento de qcf+1. Tras df+1 mantén atrás, toca df y suelta para ws+1,2. Repite atrás y df para DPD.2,1.")
+    yield "heat", "optimal", "Advanced", cancel + " 2+3 H.qcf+2~f qcf+2", "Heat situacional", (
+        "La recogida con df+1 depende del rival y del momento de qcf+1. Usa Heat Burst tras DPD.1 y mantén adelante en el primer Deathfist.")
+    yield "wall-swa", "wall", "Beginner", "3,2 backsway 2", "Pared con Backsway", (
+        "Empieza con el rival pegado a la pared. Mantén atrás en el 2 de 3,2 y pulsa 2 desde Backsway.")
+    yield "wall-shoulder", "wall", "Beginner", "3,2 d+1+2", "Pared con hombro", (
+        "Tras el impacto en la pared pulsa 3,2 sin mantener atrás y termina con d+1+2.")
+    yield "wall-cancel", "wall", "Advanced", "3,2 backsway up cancel qcf2", "Deathfist en pared", (
+        "Requiere suficiente altura en pared y varía según el rival. Mantén atrás en el 2, toca arriba para cancelar y gira d, df, f+2.")
+
+
+def build_combo_segments(parts: List[str], category: str, cid: str = "") -> List[Dict[str, str]]:
     segs = []
     n = len(parts)
     for i, raw in enumerate(parts):
-        tok = clean_notation(raw)
+        tok = raw
         is_tornado = "t!" in raw.lower() or "tornado" in raw.lower()
         if i == 0 and category != "wall":
             role, label, tip = "launcher", "Starter", "Inicia el combo limpio tras confirmar el impacto."
@@ -349,24 +420,137 @@ def build_combo_segments(parts: List[str], category: str) -> List[Dict[str, str]
             role, label, tip = "ender", "Ender", "Remate final para daño o carry a pared."
         else:
             role, label, tip = "filler", f"Step {i + 1}", "Conecta el relleno sin aporrear para respetar el timing."
+        if cid == "paul":
+            tip = PAUL_TIPS.get(tok, tip)
         segs.append({"label": label, "notation": tok, "role": role, "tip": tip})
     return segs
 
 
+# Stance names can precede a button or a direction. A whitelist prevents English
+# from becoming a drill when a community page includes a note or placeholder.
+STANCES = set("""
+    ALB AOP BAD BAL BAO BDS BOK BT CD CJM DBT DCK DEN DES DPD DSS EXD FC FLK FLY
+    FUJ GAR GEN GMC GMH HAM HBS HMS HRS HRM HSP HYP IAI IZU JGR JGS KIN KNK LFS
+    KAT SET LIB LNH LS MCR MIA MNT MOR NSS NWG PAB PGN PHX PRF RAI RFF RFS RLX ROC ROL
+    ROLL SCR SEN SIT SNK SBT SS STB STC SWA SZN TOM TRT UNS WLF WRA ZEN
+""".split())
+MOVEMENT = {"dash", "microdash", "shortdash", "deepdash", "ss", "ssl", "ssr", "mssl",
+            "delay", "f", "b", "u", "d", "df", "db", "uf", "ub", "n", "cc"}
+ATTACK = re.compile(r"(?:[a-z][a-z.]*\.)?(?:[fbdun,+~.*:1-4]|i?ws|qc[fb]|ss|fc)+$", re.I)
+
+
 def split_td_combo_string(starter: str, combo_str: str, category: str) -> Tuple[str, List[str]]:
-    # Clean TekkenDocs combo string (uses ' > ' or ',')
-    primary_starter = clean_notation(starter.split("|")[0].split("/")[0].strip()) if starter else ""
-    primary_starter = re.sub(r"^CH\s+", "", primary_starter, flags=re.I).strip()
-    raw_parts = [p.strip() for p in re.split(r"\s*>\s*", combo_str.strip()) if p.strip()]
-    if len(raw_parts) == 1 and " " in raw_parts[0] and len(raw_parts[0].split()) >= 3:
-        raw_parts = [p.strip() for p in raw_parts[0].split() if p.strip()]
-    cleaned_parts = [clean_notation(p) for p in raw_parts if p]
-    if primary_starter and category != "wall" and cleaned_parts:
-        first_norm = norm_lookup_key(cleaned_parts[0])
-        st_norm = norm_lookup_key(primary_starter)
-        if st_norm and first_norm != st_norm and not first_norm.startswith(st_norm):
-            cleaned_parts = [primary_starter] + cleaned_parts
-    return primary_starter or (cleaned_parts[0] if cleaned_parts else ""), cleaned_parts
+    """Read notation before splitting. A comma in 3,2 is not a route boundary."""
+    primary = re.split(r"\||\s+/\s+|\s+or\s+", starter, flags=re.I)[0].strip()
+    if primary and category != "wall":
+        st, opening = split_td_combo_string("", primary, "starter")
+        if not opening:
+            return "", []
+    else:
+        st, opening = "", []
+
+    s = html.unescape(combo_str).strip().replace('"', "")
+    s = re.split(r"\||\s+or\s+|\s+/\s+|,\s*however\b|\.If\b", s, flags=re.I)[0]
+    s = re.sub(r"\b(?:for wallcarry|on the ground)\s*$", "", s, flags=re.I)
+    s = re.sub(r"\((?:dash|dash, SSL|delay)\)", lambda m: m[0][1:-1], s, flags=re.I)
+    s = re.sub(r"\(ZEN\)", " ZEN.", s, flags=re.I)
+    s = re.sub(r"\s*\([^()]*[a-z]{3,}[^()]*\)\s*$", "", s, flags=re.I)
+    s = re.sub(r"\b(?:forward dash|dash in|dash up|ff\b(?!\+))", "dash", s, flags=re.I)
+    s = re.sub(r"\b(micro|short|deep)[ -]+dash\b", r"\1dash", s, flags=re.I)
+    s = re.sub(r"\bside step\b", "ss", s, flags=re.I)
+    s = re.sub(r"\b(?:heat burst|HB)\b", "2+3", s, flags=re.I)
+    s = re.sub(r"\blow\s*parry\b", "LP", s, flags=re.I)
+    s = re.sub(r"\bDUx2\b", "DU DU", s, flags=re.I)
+    s = re.sub(r"\bDU\b", "f,n,d,df+2", s, flags=re.I)
+    s = re.sub(r"\b(?:hold b to cancel stance|cancel stance holding b)\b", "~b", s, flags=re.I)
+    s = re.sub(r"\bhold f\b", "~f", s, flags=re.I)
+    s = re.sub(r",?\s*DF\(hold\)\s*>?\s*3\b", "~df~3", s, flags=re.I)
+    s = re.sub(r"\bjab\b", "1", s, flags=re.I)
+    s = re.sub(r"~b~df\s+(?=2,1)", "~b~df DPD.", s, flags=re.I)
+    s = re.sub(r"(?<!\S)\(([a-z.]*\+?[1-4][+1-4,]*)\)(?=\s|$)", r"\1", s, flags=re.I)
+    s = re.sub(r"\b(f|b|u|d|df|db|uf|ub|fc)\s+(?=[1-4])", r"\1+", s, flags=re.I)
+    s = re.sub(r"\b(CH)[.]", "CH ", s, flags=re.I)
+    s = re.sub(r"(?<![a-z])(?:tornado|T!|SAT!|B!)", lambda m: " " + ("T!" if m[0].lower() == "tornado" else m[0].upper()), s, flags=re.I)
+    s = re.sub(r"\s*(?:->|[>▶→]|\s+-\s+)\s*", " ", s)
+    s = re.sub(r"~\s*(?=DEN|SEN)", " ", s, flags=re.I)
+    s = re.sub(r"(?<=\d)\.(?=\d)", ",", s)
+    s = re.sub(r"(?<=\d)(df|db|[fbud])\b", r"~\1", s, flags=re.I)
+    s = re.sub(r"(?<=\d),?-([bf])\b", r"~\1", s, flags=re.I)
+    s = re.sub(r"\b(?:bf)(?=\+?\d)", "b,f", s, flags=re.I)
+    s = re.sub(r"\bRS\.1\+21\+2", "ROC.1+2,1+2", s)
+    s = s.replace("RS.", "ROC.")
+    s = clean_notation(s)
+    if "LP" not in s:
+        s = re.sub(r"DPD\.2,1(?! T!)", "DPD.2,1 T!", s)
+    s = re.sub(r"~(DF|DB|UF|UB|[FBUD])\b", lambda m: m[0].lower(), s)
+    s = re.sub(r"(?<=\d)(?=\d)", ",", s)
+    s = re.sub(r"(?<=\d)~b(?= ws\+)", "~b df", s)
+    s = re.sub(r"(?<=\d)~b(?= DPD\.)", "~b~df", s)
+    s = re.sub(r"\b([fbdun]),", lambda m: m[0].lower(), s, flags=re.I)
+    s = re.sub(r"\b(ss)(?=\d)", "SS.", s, flags=re.I)
+    s = re.sub(r"\b([A-Za-z]{2,})[. ]?(?=[1-4]|[udfb]+\+)",
+               lambda m: m[1].upper() + "." if m[1].upper() in STANCES else m[0], s)
+    parts: List[str] = []
+    ch = False
+    for raw in s.split():
+        tok = raw.strip(",.")
+        if not tok:
+            continue
+        if tok.upper() == "CH":
+            ch = True
+            continue
+        if tok in ("T!", "B!", "SAT!"):
+            if not parts or not re.search(r"\d|WGF", parts[-1]):
+                return "", []
+            if not parts[-1].endswith(tok):
+                parts[-1] += " " + tok
+            continue
+        if tok.startswith("~") and parts:
+            parts[-1] += tok
+            continue
+        if tok == "LP":
+            tok = "df (Low Parry)"
+        elif tok.upper() in ("EWGF", "PEWGF", "WGF", "TJU"):
+            tok = tok.upper()
+        elif tok.lower() in MOVEMENT:
+            tok = tok.lower()
+        elif tok.upper() in STANCES or tok.upper() == "H":
+            parts.append(tok.upper())
+            continue
+        else:
+            token = tok.replace("(", "").replace(")", "")
+            if not ATTACK.fullmatch(token) or not re.search(r"[1-4]", token):
+                return "", []
+            if "." in token and token.split(".")[0].upper() not in STANCES | {"H", "HFC"}:
+                return "", []
+        if parts and parts[-1] in STANCES | {"H"}:
+            tok = parts.pop() + "." + tok
+        parts.append(("CH " if ch else "") + tok)
+        ch = False
+    if not parts or ch or parts[-1] in STANCES | {"H"}:
+        return "", []
+
+    if opening:
+        # Some authors repeat the launch, others start directly at the pickup.
+        first = re.sub(r"^CH | (T|B)!$", "", parts[0])
+        if norm_lookup_key(first) == norm_lookup_key(opening[0].removeprefix("CH ")):
+            if st.startswith("CH ") and not parts[0].startswith("CH "):
+                parts[0] = "CH " + parts[0]
+        else:
+            parts = opening + parts
+    return st or parts[0], parts
+
+
+def combo_difficulty(parts: List[str], proposed: str) -> str:
+    route = " ".join(parts)
+    if re.search(r"~b~u|~b (?:df )?i?ws|~b~df i?ws|pewgf|tju|iws|microdash|dss[ .~-]*cancel|:\d", route, re.I):
+        return "Advanced"
+    if any(re.match(r"qcf\+1(?![+,])", part, re.I) for part in parts[1:]):
+        return "Advanced"
+    if proposed == "Beginner" and (len(parts) > 7 or re.search(
+            r"~b~df|~b df|dss|ewgf|f,n,d,df|shortdash|deepdash|~ss|~ws|~db|~u|~f\+|~df|\b(?:ssl|ssr|cc)\b", route, re.I)):
+        return "Intermediate"
+    return proposed
 
 
 def lookup_move(fd_lookup: Dict[str, Dict[str, Any]], cmd: str) -> Optional[Dict[str, Any]]:
@@ -476,12 +660,9 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
             fd_lookup[k] = row
 
     td_guide = fetch_tekkendocs_guide(cid)
-    wavu_combos_txt = ""
-    wavu_strat_txt = ""
-    if not td_guide:
-        wavu_name = meta["wavu"].replace(" ", "_")
-        wavu_combos_txt = fetch_wavu_page(f"{wavu_name}_combos")
-        wavu_strat_txt = fetch_wavu_page(f"{wavu_name}_strategy")
+    wavu_name = meta["wavu"].replace(" ", "_")
+    wavu_combos_txt = fetch_wavu_page(f"{wavu_name}_combos")
+    wavu_strat_txt = "" if td_guide else fetch_wavu_page(f"{wavu_name}_strategy")
 
     # 1. Source metadata
     if td_guide:
@@ -672,7 +853,7 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
     if not punishers:
         punishers = auto_pick_punishers(pack)
 
-    # 5. Real Community Combos (Beginner, Optimal BnB, Wall, Mini-Combos — ZERO invented combos!)
+    # 5. Community combos. Keep the source and execution difficulty separate.
     combos: List[Dict[str, Any]] = []
     seen_combo = set()
 
@@ -687,9 +868,14 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
         source_lbl: str,
         dmg_note: Optional[str] = None,
     ):
-        if len(parts) < 2:
+        if len(parts) < 2 or any(not p for p in parts) or parts[-1] in MOVEMENT:
             return
-        full_not = " > ".join(clean_notation(p) for p in parts if p)
+        full_not = " > ".join(parts)
+        diff = combo_difficulty(parts, diff)
+        if category == "beginner" and diff != "Beginner":
+            category = "optimal"
+            name = f"{diff} · {starter}"
+            why = f"Practica la ejecución de esta ruta desde {starter} por partes."
         sig = full_not.lower()
         if sig in seen_combo:
             return
@@ -699,21 +885,32 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
             "name": name,
             "difficulty": diff,
             "category": category,
-            "starter": clean_notation(starter) if starter else clean_notation(parts[0]),
+            "starter": starter or parts[0],
             "fullNotation": full_not,
             "damage": None,  # Never fabricate combo damage; live HUD OCR measures exact real damage in-game!
             "damageNote": dmg_note or "Daño real medido en vivo desde el HUD de Tekken 8",
             "wallCarry": "High" if len(parts) >= 5 else "Medium" if len(parts) >= 3 else "Low",
-            "segments": build_combo_segments(parts, category),
+            "segments": build_combo_segments(parts, category, cid),
             "commonMistakes": [
-                "No aporrees el siguiente paso antes de que termine la recuperación del golpe anterior.",
-                "Asegúrate de confirmar el Tornado (T!) y el dash antes del ender.",
+                "Practica cada enlace por separado antes de intentar la ruta completa.",
+                "Comprueba la altura del rival en la pared." if category == "wall" else
+                "Repite de frente y comprueba la distancia al iniciar el combo.",
             ],
             "whyUseIt": why,
             "source": source_lbl,
         })
 
-    if td_guide:
+    parsed_wavu = parse_wavu_combos(wavu_combos_txt)
+    if cid == "paul":
+        documented = [wc["parts"] for wc in parsed_wavu]
+        for slug, cat, diff, notation, title, why in paul_routes():
+            st, parts = split_td_combo_string("", notation, cat)
+            if not parts or (cat == "beginner" and parts not in documented):
+                raise ValueError(f"Check Paul route against Wavu before importing: {slug}")
+            source = ("TekkenDocs · Romanjelly v3.02.02" if cat == "wall"
+                      else "Wavu Wiki · Paul combos")
+            add_combo(slug, f"{title} · {st}", diff, cat, st, parts, why, source)
+    elif td_guide:
         src_lbl = f"TekkenDocs Guide v{ver} ({author_str})"
         for i, c in enumerate((td_guide.get("combosBeginner") or [])[:4]):
             if not isinstance(c, dict) or not c.get("combo"):
@@ -726,7 +923,7 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
                 "beginner",
                 st,
                 parts,
-                f"Combo oficial recomendado para empezar desde {c.get('starter') or st}.",
+                f"Ruta de iniciación de la comunidad desde {st}.",
                 src_lbl,
             )
         for i, c in enumerate((td_guide.get("combos") or [])[:5]):
@@ -769,26 +966,26 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
                 "mini",
                 st,
                 parts,
-                f"Seguimiento garantizado real tras conectar {c.get('starter') or st}.",
+                f"Seguimiento tras conectar {st}.",
                 src_lbl,
             )
-    else:
-        parsed_wavu = parse_wavu_combos(wavu_combos_txt)
+    if cid != "paul":
+        # Panda's page contains template placeholders after its BnB. The two
+        # bears share the wall strings below (same commands and hit states).
+        if cid == "panda":
+            for wc in parse_wavu_combos(fetch_wavu_page("Kuma_combos")):
+                if wc["category"] == "wall" and wc["parts"][-1] == "d+1+2":
+                    parsed_wavu.append({**wc, "shared": True})
+        if td_guide:
+            parsed_wavu = [wc for wc in parsed_wavu if wc["section"].lower().startswith("bread")][:3]
+        else:
+            parsed_wavu.sort(key=lambda c: {"optimal": 0, "wall": 1, "mini": 2}[c["category"]])
         for i, wc in enumerate(parsed_wavu[:10]):
-            cat = wc["category"]
-            diff = "Beginner" if i < 2 or cat == "mini" else "Intermediate" if len(wc["parts"]) <= 5 else "Advanced"
-            note = f"Ref. comunidad Wavu Wiki (~{wc['refDmg']} dmg aprox.; mide exacto en HUD)" if wc.get("refDmg") else "Ruta real de comunidad Wavu Wiki"
-            add_combo(
-                f"wavu-{i + 1}",
-                f"{wc['section']} · {wc['starter'][:34]}",
-                diff,
-                cat,
-                wc["starter"],
-                wc["parts"],
-                f"Combo de comunidad Wavu Wiki ({wc['section']} — {wc['starter']}).",
-                "Wavu Wiki Community",
-                note,
-            )
+            cat, st, parts = wc["category"], wc["starter"], wc["parts"]
+            diff = "Advanced" if len(parts) > 7 else "Intermediate"
+            add_combo(f"wavu-{i+1}", f"{wc['section']} · {st}", diff, cat, st, parts,
+                      f"Practica la ruta de {st} de frente y confirma cada enlace.",
+                      "Wavu Wiki · Kuma (pared compartida)" if wc.get("shared") else f"Wavu Wiki · {wavu_name} combos")
 
     # 6. Frame Traps
     frame_traps = []
@@ -897,15 +1094,19 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
             km_he["damage"] or None,
         )
 
-    # Step 6: Beginner / Main Community Staple Combo
-    main_combo = next((c for c in combos if c["category"] in ("beginner", "optimal")), combos[0] if combos else None)
+    # Prefer a neutral, accessible starter over an advanced or conditional pickup.
+    main_combo = min((c for c in combos if c["category"] in ("beginner", "optimal")),
+                     key=lambda c: ({"Beginner": 0, "Intermediate": 1, "Advanced": 2}[c["difficulty"]],
+                                    c["starter"].startswith("CH ")),
+                     default=combos[0] if combos else None)
     if main_combo:
         add_tut(
             "combo", "Staple Combos", f"{main_combo['name']}", main_combo["fullNotation"], 2,
             f"Combo real de la comunidad ({main_combo['source']}): {main_combo['fullNotation']}.",
             main_combo["whyUseIt"],
-            "Dummy en Stand, Midscreen. Completa 2 combos limpios verificados por el HUD de Tekken 8.",
-            "Respeta la cadencia entre segmentos; no machaques el siguiente botón antes de tiempo.",
+            ("Activa contraataque. " if main_combo["starter"].startswith("CH ") else "") +
+            "Practica en el centro y comprueba el contador de golpes.",
+            main_combo["whyUseIt"] if cid == "paul" else "Comprueba el ritmo de cada enlace.",
             None,
         )
 
@@ -962,9 +1163,11 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
 
 
 def main() -> None:
-    os.makedirs(OUT_FD, exist_ok=True)
+    guides_only = "--guides-only" in sys.argv
     os.makedirs(OUT_GUIDES, exist_ok=True)
-    os.makedirs(CACHE_FD, exist_ok=True)
+    if not guides_only:
+        os.makedirs(OUT_FD, exist_ok=True)
+        os.makedirs(CACHE_FD, exist_ok=True)
 
     manifest: List[Dict[str, Any]] = []
     t0 = time.time()
@@ -979,15 +1182,15 @@ def main() -> None:
             except Exception as exc:
                 print(f"[ERR] {cid}: {exc}")
 
+    if len(results) != len(ROSTER_META):
+        raise SystemExit("Incomplete sync. Existing guides and manifest are unchanged.")
     for meta in ROSTER_META:
         cid = meta["id"]
-        if cid not in results:
-            continue
         pack, guide, entry = results[cid]
-        with open(os.path.join(OUT_FD, f"{cid}.json"), "w", encoding="utf-8") as f:
-            json.dump(pack, f, ensure_ascii=False, separators=(",", ":"))
-        with open(os.path.join(CACHE_FD, f"{cid}.json"), "w", encoding="utf-8") as f:
-            json.dump(pack, f, ensure_ascii=False, separators=(",", ":"))
+        if not guides_only:
+            for folder in (OUT_FD, CACHE_FD):
+                with open(os.path.join(folder, f"{cid}.json"), "w", encoding="utf-8") as f:
+                    json.dump(pack, f, ensure_ascii=False, separators=(",", ":"))
         with open(os.path.join(OUT_GUIDES, f"{cid}.json"), "w", encoding="utf-8") as f:
             json.dump(guide, f, ensure_ascii=False, indent=2)
         manifest.append(entry)

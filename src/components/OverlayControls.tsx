@@ -14,7 +14,9 @@ const POSITIONS: Array<[OverlayConfig['position'], string]> = [
   ['bottom-right', 'Abajo, derecha'],
   ['bottom-center', 'Abajo, centro'],
 ];
-const SCALES: Array<[OverlayConfig['scale'], string]> = [['sm', 'Pequeño'], ['md', 'Medio'], ['lg', 'Grande']];
+const SCALES: Array<[OverlayConfig['scale'], string]> = [
+  ['sm', 'Compacto'], ['md', 'Medio'], ['lg', 'Grande (sofá / TV)'],
+];
 
 /** One click shows or hides the card on top of Tekken 8. */
 export function OverlayButton({ label = 'Overlay en Tekken', small = false }: { label?: string; small?: boolean }) {
@@ -33,7 +35,7 @@ export function OverlayControls() {
   const { overlay, update } = useContext(OverlayContext);
   const [open, setOpen] = useState(false);
   const [draftOpacity, setDraftOpacity] = useState<number | null>(null);
-  const opacity = draftOpacity ?? overlay?.opacity ?? 0.88;
+  const opacity = draftOpacity ?? overlay?.opacity ?? 0.92;
   return (
     <>
       <OverlayButton label="Overlay Tekken" small />
@@ -62,13 +64,18 @@ export function OverlayControls() {
               </select>
             </label>
             <label>
-              <span><strong>Opacidad</strong>{Math.round(opacity * 100)}%</span>
-              <input type="range" min={0.6} max={0.98} step={0.02} value={opacity}
+              <span><strong>Opacidad</strong>{opacity === 1 ? '100% (Max FPS)' : `${Math.round(opacity * 100)}%`}</span>
+              <input type="range" min={0.6} max={1} step={0.02} value={opacity}
                 onChange={e => {
                   setDraftOpacity(Number(e.target.value));
                   void update({ opacity: Number(e.target.value) });
                 }}
                 onPointerUp={() => setDraftOpacity(null)} onBlur={() => setDraftOpacity(null)} />
+            </label>
+            <label>
+              <span><strong>Modo Max FPS (opaco)</strong>Sin transparencia, menos trabajo para la GPU</span>
+              <input type="checkbox" role="switch" checked={opacity === 1}
+                onChange={e => void update({ opacity: e.target.checked ? 1 : 0.92 })} />
             </label>
             <label>
               <span><strong>Click-through</strong>Los clics pasan al juego. Apágalo para arrastrar el overlay</span>
