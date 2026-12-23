@@ -111,6 +111,40 @@ def settled_rect(old: Optional[Dict[str, int]], new: Dict[str, int]) -> Dict[str
     return new
 
 
+KEYCAPS = {"1": "U", "2": "I", "3": "J", "4": "K", "12": "O", "34": "L", "23": "H", "14": "P"}
+KEY_NAMES = {
+    "ArrowUp": "↑", "ArrowDown": "↓", "ArrowLeft": "←", "ArrowRight": "→",
+    "NumpadAdd": "N+", "NumpadSubtract": "N-", "NumpadMultiply": "N*", "NumpadDivide": "N/",
+    "NumpadDecimal": "N.", "NumpadEnter": "NENT", "Space": "SPC", "Enter": "ENT", "Tab": "TAB", "Backspace": "BKSP",
+    "ShiftLeft": "LSH", "ShiftRight": "RSH", "ControlLeft": "LCTL", "ControlRight": "RCTL",
+    "AltLeft": "LALT", "AltRight": "RALT", "Semicolon": ";", "Comma": ",", "Period": ".", "Slash": "/",
+    "BracketLeft": "[", "BracketRight": "]", "Minus": "-", "Equal": "=", "Quote": "'", "Backquote": "`",
+    "Backslash": "\\", "IntlBackslash": "<",
+}
+
+
+def key_label(code: Any) -> str:
+    """Short keycap text for a DOM KeyboardEvent.code: KeyU -> U, Digit1 -> 1, Numpad4 -> N4."""
+    if not isinstance(code, str):
+        return ""
+    match = re.fullmatch(r"(Key|Digit|Numpad)([A-Z0-9])", code)
+    if match:
+        return ("N" if match[1] == "Numpad" else "") + match[2]
+    return KEY_NAMES.get(code, code[:4].upper())
+
+
+def button_keycaps(buttons: str, keybinds: Any) -> List[str]:
+    """The keys to press for "1".."1234". One cap when a single key does it, otherwise one per button."""
+    binds = keybinds if isinstance(keybinds, dict) else {}
+    caps = [key_label(binds.get("b" + b)) or KEYCAPS[b] for b in buttons]
+    if len(caps) == 1:
+        return caps
+    chord = key_label(binds.get("b" + buttons))
+    if not chord and caps == [KEYCAPS[b] for b in buttons]:
+        chord = KEYCAPS.get(buttons, "")  # The default chord keys only belong to the default layout
+    return [chord] if chord else caps
+
+
 def content_signature(state: Dict[str, Any], rect: Dict[str, int]) -> str:
     """Everything that changes the card's pixels. Position and opacity are not content."""
     cfg = state["config"]
@@ -118,6 +152,7 @@ def content_signature(state: Dict[str, Any], rect: Dict[str, int]) -> str:
         state["fighter"], state["title"], state["segments"], state["progress"], state["hud"]["synced"],
         state["hud"]["inCombo"], state["status"], state["tone"], state["side"],
         cfg["scale"], cfg["buttonStyle"], cfg["clickThrough"], rect["width"], rect["height"],
+        state.get("keybinds") if cfg["buttonStyle"] == "keyboard" else None,
     ])
 
 
@@ -179,7 +214,6 @@ STATE_WELLS = {"matched": "#0d2520", "current": "#0a2836", "dropped": "#2c121b"}
 TONES = {"ok": "#43eabd", "bad": "#ff8ea1", "live": "#7fe7ff", "info": "#c3c9d6"}
 FONT = "Bahnschrift SemiBold Condensed"
 SCALES = {"sm": 1.0, "md": 1.2, "lg": 1.6}
-KEYCAPS = {"1": "U", "2": "I", "3": "J", "4": "K", "12": "O", "34": "L", "23": "H", "14": "P"}
 FACE_COLORS = {
     "playstation": {"1": "#ff84d2", "2": "#4fe0a8", "3": "#7cb8ff", "4": "#ff6b7a"},
     "xbox": {"1": "#4aa8ff", "2": "#ffd23f", "3": "#5fdc6a", "4": "#ff5a55"},
@@ -472,11 +506,15 @@ class Overlay:
         if buttons and style == "tekken":
             parts.append(("cluster", buttons, em))
         elif buttons:
-            chord = [buttons] if style == "keyboard" and buttons in KEYCAPS else list(buttons)
-            for i, b in enumerate(chord):
+            keyboard = style == "keyboard"
+            caps = self.font(em * 0.56)
+            for i, value in enumerate(button_keycaps(buttons, self.state.get("keybinds")) if keyboard else buttons):
                 if parts or i:
                     parts.append(("plus", "+", em * 0.34))
-                parts.append(("key", KEYCAPS[b], em * 0.88) if style == "keyboard" else ("face", b, em * 0.94))
+                if keyboard:
+                    parts.append(("key", value, max(em * 0.88, caps.measure(value) + em * 0.4)))
+                else:
+                    parts.append(("face", value, em * 0.94))
         for p in cmd["post"]:
             parts.append(("prop", p.upper(), pill.measure(p.upper()) + em * 0.42))
         return parts

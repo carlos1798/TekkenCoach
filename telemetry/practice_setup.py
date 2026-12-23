@@ -4,10 +4,12 @@ TekkenCoach Offline Practice-Mode-Only Vision-Guided Menu Auto-Setup.
 - Detects Tekken 8's exact magenta highlight bar in <2ms (left sidebar, right settings pane,
   and open dropdowns) + WinRT OCR verification — zero blind navigation!
 - STRICT SAFETY POLICY: Only runs when Practice Mode Attack Info HUD is verified live (NEVER online).
+- Every key press first checks that Tekken 8 is still the foreground window, and aborts if it is not.
 """
 
 import ctypes
 import ctypes.wintypes as wintypes
+import functools
 import os
 import time
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -95,7 +97,38 @@ class INPUT(ctypes.Structure):
     _fields_ = [("type", wintypes.DWORD), ("u", _INPUT_UNION)]
 
 
+class FocusLostError(RuntimeError):
+    """The player left Tekken 8 while Auto-Setup was driving its menu."""
+
+
+# The window that may receive keys. The bridge runs one practice operation at a time.
+_target_hwnd = 0
+
+
+def _require_focus() -> None:
+    if not _target_hwnd or user32.GetForegroundWindow() != _target_hwnd:
+        raise FocusLostError(
+            "Tekken 8 dejó de estar en primer plano. Se canceló la operación sin enviar más teclas.")
+
+
+def _focus_guarded(operation: Callable[..., Dict[str, Any]]) -> Callable[..., Dict[str, Any]]:
+    """Ties an operation to its `hwnd` and turns a focus loss into a normal error result."""
+    @functools.wraps(operation)
+    def run(hwnd: int, *args: Any, **kwargs: Any) -> Dict[str, Any]:
+        global _target_hwnd
+        _target_hwnd = hwnd
+        try:
+            return operation(hwnd, *args, **kwargs)
+        except FocusLostError as exc:
+            return {"ok": False, "error": str(exc), "errorCode": "focus_lost", "steps": []}
+        finally:
+            _target_hwnd = 0
+    return run
+
+
 def _send_scan(code: str, key_up: bool = False) -> int:
+    if not key_up:
+        _require_focus()  # A release is always sent, so no key stays held down
     sc = SCAN_CODES.get(code)
     vk = VK_CODES.get(code, 0)
     if sc is None and vk == 0:
@@ -111,20 +144,21 @@ def _send_scan(code: str, key_up: bool = False) -> int:
 
 def tap_key(code: str, hold_s: float = 0.07, after_s: float = 0.14) -> int:
     sent = _send_scan(code, key_up=False)
-    time.sleep(hold_s)
-    _send_scan(code, key_up=True)
+    try:
+        time.sleep(hold_s)
+    finally:
+        _send_scan(code, key_up=True)
     time.sleep(after_s)
     return sent
 
 
 def chord_keys(mod_code: str, key_code: str, hold_s: float = 0.09, after_s: float = 0.25) -> None:
     _send_scan(mod_code, key_up=False)
-    time.sleep(0.05)
-    _send_scan(key_code, key_up=False)
-    time.sleep(hold_s)
-    _send_scan(key_code, key_up=True)
-    time.sleep(0.04)
-    _send_scan(mod_code, key_up=True)
+    try:
+        time.sleep(0.05)
+        tap_key(key_code, hold_s=hold_s, after_s=0.04)
+    finally:
+        _send_scan(mod_code, key_up=True)
     time.sleep(after_s)
 
 
@@ -169,6 +203,7 @@ _menu_seq = 0
 
 
 def _grab_window(win_rect: Dict[str, int]):
+    _require_focus()  # Otherwise these pixels may belong to another app
     bbox = (
         int(win_rect["left"]),
         int(win_rect["top"]),
@@ -436,6 +471,7 @@ def _select_dropdown_option(
     return (True, chosen_label)
 
 
+@_focus_guarded
 def run_practice_quick_restart(hwnd: int, menu_keys: Dict[str, str]) -> Dict[str, Any]:
     if not focus_tekken(hwnd):
         return {"ok": False, "error": "No se pudo enfocar la ventana de Tekken 8."}
@@ -473,6 +509,7 @@ def _ensure_left_sidebar(hwnd: int, win_rect: Dict[str, int], menu_keys: Dict[st
     return None
 
 
+@_focus_guarded
 def run_practice_punishment_training(
     hwnd: int,
     win_rect: Dict[str, int],
@@ -502,6 +539,7 @@ def run_practice_punishment_training(
     return {"ok": True, "steps": steps}
 
 
+@_focus_guarded
 def run_practice_auto_setup(
     hwnd: int,
     win_rect: Dict[str, int],

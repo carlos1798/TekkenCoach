@@ -30,7 +30,7 @@ A **fair-play live Tekken 8 AI coach** powered by your local **OpenAI Codex subs
 
 ## What It Does
 
-- **Full 43-Fighter Roster & Real Community Data**: real Tekken 8 Season 3 frame data, punishers, and 518 verified community combos synced from [TekkenDocs](https://tekkendocs.com/) and [Wavu Wiki](https://wavu.wiki/).
+- **Full 43-Fighter Roster & Real Community Data**: real Tekken 8 frame data, punishers, and 518 community combos synced from [TekkenDocs](https://tekkendocs.com/) and [Wavu Wiki](https://wavu.wiki/). The community guides include both Season 2 and Season 3 routes, so some predate the latest balance patches.
 - **Ranked Coaching Sessions (Beginner → God of Destruction)**: structured classes across all 30 Tekken 8 ranks, plus AI-generated custom sessions and live Practice Mode auto-setup.
 - **Combo Dojo & Live Consistency Tracking**: dedicated step-by-step combo learning with rolling consistency %, streak tracking, compact 2nd-monitor HUD, and hybrid HUD + input combo verification.
 - **Link Timing in Frames**: once you land a combo, Luna compares every later drop with your own clean run, link by link: "`SWA.1+2` ~5f early (19f vs 24f)".
@@ -38,7 +38,7 @@ A **fair-play live Tekken 8 AI coach** powered by your local **OpenAI Codex subs
 - **Luna AI Live Coach & Micro-Drill Overlay**: persistent right-hand AI coach drawer with token telemetry, Replay Analyzer, live voice/text commentary, and 1-click isolated micro-drills pushed straight to your in-game overlay.
 - **Global Real-Time Input Tracking (60Hz)**: reads Xbox / PlayStation (XInput) / Arcade Stick / PC Keyboard inputs even while Tekken 8 is focused, with selectable PlayStation, Xbox, Tekken `1-4`, and Keyboard button art.
 - **In-Game Overlay**: compact always-on-top window showing your active combo, micro-drill or lesson over Tekken 8 (Borderless). Toggle anytime with **Overlay Tekken** or `F7` — no injection or DirectX hooks.
-- **In-game hotkeys**: `F7` overlay, `F8` reset, `F9` ask Luna, `F10` next step.
+- **Hotkeys**: `F7` overlay, `F8` reset, `F9` capture + ask Luna, `F10` next step. They only work while Tekken 8 or TekkenCoach is the active window, and `F9` needs Tekken 8 to be open: it never captures the rest of your desktop.
 
 ## ☕ Support TekkenCoach
 
@@ -50,7 +50,10 @@ A **fair-play live Tekken 8 AI coach** powered by your local **OpenAI Codex subs
 
 ## Quick Start
 
+You need **Node 20+** and, for live telemetry, screen reading and the overlay on Windows, **Python 3**.
+
 ```powershell
+pip install pillow numpy
 npm install
 npm run build
 npm start
@@ -76,9 +79,10 @@ npm run desktop       # Opens the built app (or dev mode if there is no build ye
 
 - Needs Rust with the MSVC build tools to compile. At runtime it needs **Node 20+** and **Python 3** (`pip install pillow numpy`), like browser mode.
 - Output: `src-tauri/target/release/tekkencoach.exe` and `src-tauri/target/release/bundle/nsis/TekkenCoach_*-setup.exe`.
+- Releases also include `TekkenCoach-<tag>-windows-x64-portable.zip`, which needs no installation. Extract all of it and run `tekkencoach.exe` from that folder: the app needs the `dist/`, `dist-server/`, `data/` and `telemetry/` folders next to it.
 - **Closing the window quits everything**: server, telemetry bridge and overlay. To play with the window out of the way, use **Ocultar a bandeja** in the tray menu.
 - If `npm start` is already running on port 4780, the app uses it and leaves it running on exit. If another program holds the port, it moves to the next free one.
-- The `.exe` inside this repo runs `dist/` and `dist-server/` from the repo and shares its `.cache/` (progress, captures). After changing web or server code, run `npm run build:desktop`. The installed app keeps its own data in `%LOCALAPPDATA%\com.tekkencoach.desktop`.
+- The `.exe` inside this repo runs `dist/` and `dist-server/` from the repo and shares its `.cache/` (progress, captures). After changing web or server code, run `npm run build:desktop`. The installed and portable apps keep their data in `%LOCALAPPDATA%\com.tekkencoach.desktop`.
 - **Updates**: a few seconds after startup the app asks GitHub for the latest release and offers it in a banner. **Buscar actualizaciones** in the tray menu checks on demand. Installers are only downloaded from this repository's releases, and are checked against the size and SHA-256 that GitHub publishes.
 - Server log: `desktop-server.log` in that same data folder. Overrides: `PORT`, `TEKKENCOACH_ROOT`, `TEKKENCOACH_DATA_DIR`, `TEKKENCOACH_NODE`.
 - Icons come from `python scripts/generate-icons.py`. `cargo check` needs one `npm run build:desktop` first, because Tauri verifies the bundled files.

@@ -15,6 +15,7 @@ import subprocess
 import sys
 import threading
 import time
+import unicodedata
 from typing import Any, Dict, List, Optional, Tuple
 
 try:
@@ -38,27 +39,100 @@ except Exception:
 CACHE_DIR = os.environ.get("TEKKENCOACH_DATA_DIR") or os.path.abspath(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".cache"))
 
-ocr_lock = threading.Lock()
-ocr_proc_global: Optional[subprocess.Popen] = None
+class OcrWorker:
+    """
+    Owns the WinRT OCR process: one image path in, one JSON line out. Every wait is bounded. A worker that
+    died or hung is killed and replaced on a later request, waiting longer after each failure in a row.
+    """
+    START_TIMEOUT = 20.0  # A cold PowerShell start on a busy PC
+    READ_TIMEOUT = 6.0
+    MAX_BACKOFF = 30.0
+
+    def __init__(self, command: List[str]) -> None:
+        self.command = command
+        self.lock = threading.Lock()
+        self.proc: Optional[subprocess.Popen] = None
+        self.replies: "queue.Queue[Optional[str]]" = queue.Queue()
+        self.failures = 0
+        self.retry_at = 0.0
+
+    def warm_up(self) -> None:
+        with self.lock:
+            self._ensure()
+
+    def read(self, img_path: str) -> List[Dict[str, Any]]:
+        """OCR lines of an image, or none when the worker cannot answer now."""
+        with self.lock:
+            if not self._ensure():
+                return []
+            try:
+                self.proc.stdin.write(img_path + "\n")
+                self.proc.stdin.flush()
+                reply = json.loads(self._next_line(self.READ_TIMEOUT))
+            except (OSError, ValueError, queue.Empty):
+                self._fail()  # Also drops a late answer, which would belong to the wrong image
+                return []
+            self.failures = 0
+            return (reply.get("lines") or []) if reply.get("ok") else []
+
+    def _ensure(self) -> bool:
+        if self.proc and self.proc.poll() is None:
+            return True
+        if self.proc:
+            self._fail()  # It died while idle
+        if time.monotonic() < self.retry_at:
+            return False
+        try:
+            self.proc = subprocess.Popen(
+                self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                text=True, encoding="utf-8", creationflags=0x08000000,  # CREATE_NO_WINDOW
+            )
+            self.replies = queue.Queue()
+            threading.Thread(target=self._pump, args=(self.proc, self.replies), daemon=True).start()
+            if "ready" in self._next_line(self.START_TIMEOUT):
+                return True
+        except (OSError, queue.Empty):
+            pass
+        self._fail()
+        return False
+
+    @staticmethod
+    def _pump(proc: subprocess.Popen, replies: "queue.Queue[Optional[str]]") -> None:
+        try:
+            with proc.stdout:
+                for line in proc.stdout:
+                    replies.put(line)
+        except (OSError, ValueError):
+            pass
+        replies.put(None)
+
+    def _next_line(self, timeout: float) -> str:
+        line = self.replies.get(timeout=timeout)
+        if line is None:
+            raise OSError("OCR worker exited")
+        return line
+
+    def _fail(self) -> None:
+        if self.proc:
+            try:
+                self.proc.kill()
+                self.proc.wait(2)
+                self.proc.stdin.close()
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+            self.proc = None
+        self.failures += 1
+        self.retry_at = time.monotonic() + min(self.MAX_BACKOFF, 2.0 ** min(self.failures - 1, 10))
+
+
+ocr_worker = OcrWorker([
+    "powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "ocr_worker.ps1"),
+])
 
 
 def run_shared_ocr(img_path: str) -> List[Dict[str, Any]]:
-    global ocr_proc_global
-    with ocr_lock:
-        if ocr_proc_global is None or ocr_proc_global.poll() is not None:
-            return []
-        try:
-            if ocr_proc_global.stdin and ocr_proc_global.stdout:
-                ocr_proc_global.stdin.write(img_path + "\n")
-                ocr_proc_global.stdin.flush()
-                raw_out = ocr_proc_global.stdout.readline().strip()
-                if raw_out:
-                    parsed = json.loads(raw_out)
-                    if parsed.get("ok"):
-                        return parsed.get("lines", [])
-        except Exception:
-            pass
-    return []
+    return ocr_worker.read(img_path)
 
 
 # --- XInput structs ---
@@ -171,6 +245,39 @@ def is_tekken8_window(hwnd, title: str) -> bool:
         return True
     normalized = title.replace("\u2122", "").replace(" ", "").strip().upper()
     return normalized == "TEKKEN8"
+
+
+BROWSERS = {"chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe", "vivaldi.exe", "zen.exe",
+            "arc.exe", "chromium.exe", "librewolf.exe", "waterfox.exe"}
+
+
+def is_coach_window(process: str, title: str) -> bool:
+    """The desktop app, or a browser showing the TekkenCoach page (its <title> starts with the app's name)."""
+    return process == "tekkencoach.exe" or (
+        process in BROWSERS and re.match(r"TekkenCoach\s+[\u2014\u2013-]", title) is not None)
+
+
+def is_hotkey_context() -> bool:
+    """Hotkeys only belong to us while Tekken 8 or TekkenCoach is in the foreground."""
+    hwnd = user32.GetForegroundWindow()
+    if not hwnd:
+        return False
+    buff = ctypes.create_unicode_buffer(512)
+    user32.GetWindowTextW(hwnd, buff, 512)
+    title = buff.value.strip()
+    return is_tekken8_window(hwnd, title) or is_coach_window(get_window_process_name(hwnd), title)
+
+
+NO_TEKKEN = {"ok": False, "error": "Tekken 8 no detectado.", "errorCode": "tekken_not_detected"}
+
+
+def hotkey_message(name: str) -> Optional[Dict[str, Any]]:
+    """What a fresh press of F7-F10 means now: nothing in other apps, and no F9 without a game to capture."""
+    if not is_hotkey_context():
+        return None
+    if name == "F9" and not find_tekken_window()["detected"]:
+        return {"type": "hotkey_rejected", "key": name, **NO_TEKKEN}
+    return {"type": "hotkey", "key": name}
 
 
 def find_tekken_window() -> Dict[str, Any]:
@@ -471,6 +578,32 @@ def poll_winmm_joystick(side: str) -> Tuple[bool, Optional[int], str, List[str]]
     return (False, None, "n", [])
 
 
+Reading = Tuple[str, Tuple[str, ...]]
+NEUTRAL: Reading = ("n", ())
+
+
+class InputArbiter:
+    """
+    Follows the device the player is using: the last one with a new press. A pad lying on the desk, or a
+    device merely returning to neutral, never takes over.
+    """
+
+    def __init__(self) -> None:
+        self.active: Optional[str] = None
+        self.last: Dict[str, Reading] = {}
+
+    def update(self, readings: Dict[str, Reading]) -> Optional[str]:
+        """`readings` holds every device available now. Returns the one to follow."""
+        pressed = [source for source, reading in readings.items()
+                   if reading != NEUTRAL and reading != self.last.get(source, NEUTRAL)]
+        self.last = dict(readings)
+        if self.active not in readings:
+            self.active = next(iter(readings), None)
+        if pressed and self.active not in pressed:
+            self.active = pressed[0]
+        return self.active
+
+
 def decode_direction(gp: XINPUT_GAMEPAD, side: str) -> str:
     btns = gp.wButtons
     up = bool(btns & DPAD_UP)
@@ -574,12 +707,12 @@ def analyze_practice_hud_cue(img) -> Tuple[str, str]:
 def capture_screen(out_path: str, win_info: Dict[str, Any]) -> Dict[str, Any]:
     if not HAS_CAPTURE:
         return {"ok": False, "error": "PIL/numpy unavailable for screen capture"}
+    if not win_info.get("detected") or not win_info.get("rect"):
+        return dict(NO_TEKKEN)  # Never fall back to the desktop: this image goes to an AI service
     try:
         os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-        bbox = None
-        if win_info.get("detected") and win_info.get("rect"):
-            r = win_info["rect"]
-            bbox = (r["left"], r["top"], r["left"] + r["width"], r["top"] + r["height"])
+        r = win_info["rect"]
+        bbox = (r["left"], r["top"], r["left"] + r["width"], r["top"] + r["height"])
         img = ImageGrab.grab(bbox=bbox, all_screens=True)
         # Downscale gently if > 1600px wide so Codex vision runs fast & sharp
         if img.width > 1600:
@@ -592,7 +725,7 @@ def capture_screen(out_path: str, win_info: Dict[str, Any]) -> Dict[str, Any]:
             "path": out_path,
             "width": img.width,
             "height": img.height,
-            "capturedWindow": win_info.get("title") if bbox else "Primary Monitor",
+            "capturedWindow": win_info.get("title"),
             "hudCue": hud_cue,
             "practiceBarColor": color,
         }
@@ -600,23 +733,48 @@ def capture_screen(out_path: str, win_info: Dict[str, Any]) -> Dict[str, Any]:
         return {"ok": False, "error": str(exc)}
 
 
+# Word stems of the Attack Info labels, compared without spaces because WinRT OCR puts one between
+# every Japanese character. A missing or misread label is not fatal: see looks_like_attack_info.
+HUD_LABEL_STEMS = (
+    "damage", "hitpropert", "startup", "advantage", "frame", "status", "distance",  # English
+    "daño", "dano", "propiedad", "ventaja", "estado", "distancia",  # Spanish
+    "propriedade", "vantagem", "quadro", "distância",  # Portuguese (dano, estado and status as above)
+    "ダメージ", "判定", "属性", "発生", "硬直", "フレーム", "状態", "距離",  # Japanese
+    "대미지", "데미지", "판정", "속성", "발생", "프레임", "상태", "거리",  # Korean
+    "урон", "свойств", "кадр", "преимуществ", "статус", "состояни", "дистанци", "расстояни",  # Russian
+)
+
+
+def normalize_ocr(text: str) -> str:
+    """Full-width digits and signs become ASCII, and every kind of minus becomes '-'."""
+    return re.sub("[\u2010-\u2015\u2212]", "-", unicodedata.normalize("NFKC", text)).strip()
+
+
+def looks_like_attack_info(total: str, best: str, damage: str, startup: str, advantage: str, distance: str) -> bool:
+    """
+    Recognizes the panel from its values alone, for labels the OCR language pack cannot read. The rows are fixed:
+    both totals must be plain integers, and two more rows must hold the kind of number that belongs there.
+    """
+    if not all(re.fullmatch(r"\d{1,5}", value) for value in (total, best)):
+        return False
+    shapes = (
+        (damage, r"\d{1,3}(\s*\(?\s*\d{1,3}\s*%\s*\)?)?"),
+        (startup, r"i?\d{1,3}(\s*[~-]\s*\d{1,3})?\s*F?"),
+        (advantage, r"[+-]?\s*\d{1,3}\s*F?"),
+        (distance, r"\d{1,2}[.,]\d{1,2}\s*m?"),
+    )
+    return sum(re.fullmatch(shape, value, re.I) is not None for value, shape in shapes) >= 2
+
+
 def parse_practice_hud_lines(lines: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """
     Parses Tekken 8 Practice Mode Attack Info HUD lines (x/y normalized 0..1) into structured real telemetry.
-    Works across 1080p, 1440p, 4K and any Tekken 8 UI language because it uses row Y-bands!
+    Works across 1080p, 1440p and 4K. Values come from fixed row Y-bands, so the UI language only matters for
+    confirming that the panel is there: by a known label, or else by the shape of its numbers.
     """
     if not lines or len(lines) < 4:
         return None
-
-    # Confirm the Practice Mode Attack Info box is actually visible on screen (left column labels present)
-    left_texts = [l.get("text", "").lower() for l in lines if l.get("x", 1.0) < 0.45]
-    has_hud = any(
-        kw in t
-        for t in left_texts
-        for kw in ("damage", "daño", "status", "estado", "distance", "distancia", "frame", "startup", "advantage")
-    )
-    if not has_hud:
-        return None
+    lines = [{**l, "text": normalize_ocr(l.get("text", ""))} for l in lines]
 
     # Collect right-column values (x >= 0.50) grouped by row Y-band
     right_vals = [l for l in lines if l.get("x", 0.0) >= 0.50]
@@ -641,6 +799,11 @@ def parse_practice_hud_lines(lines: List[Dict[str, Any]]) -> Optional[Dict[str, 
     adv_str = val_in_band(0.69, 0.78)
     status_str = val_in_band(0.78, 0.87)
     dist_str = val_in_band(0.87, 0.98)
+
+    labels = ["".join(l["text"].lower().split()) for l in lines if l.get("x", 1.0) < 0.45]
+    if not any(stem in label for label in labels for stem in HUD_LABEL_STEMS) and not looks_like_attack_info(
+            total_str, max_str, dmg_str, start_str, adv_str, dist_str):
+        return None
 
     total_dmg = parse_int(total_str)
     max_combo = parse_int(max_str)
@@ -667,9 +830,10 @@ def parse_practice_hud_lines(lines: List[Dict[str, Any]]) -> Optional[Dict[str, 
 
 
 def parse_combo_counter_lines(lines: List[Dict[str, Any]]) -> Dict[str, int]:
-    text = " ".join(line.get("text", "") for line in lines)
-    hits = re.search(r"\b(\d+)\s*(?:HITS?|GOLPES?)\b", text, re.I)
-    damage = re.search(r"\b(\d+)\s*(?:DAMAGE|DA[ÑN]O)\b", text, re.I)
+    text = " ".join(normalize_ocr(line.get("text", "")) for line in lines)
+    hits = re.search(r"\b(\d+)\s*(?:(?:HITS?|GOLPES?|ACERTOS?|УДАР\w*)\b|ヒ\s*ッ\s*ト|히\s*트)", text, re.I)
+    damage = re.search(
+        r"\b(\d+)\s*(?:(?:DAMAGE|DA[ÑN]O|УРОН\w*)\b|ダ\s*メ\s*ー\s*ジ|[대데]\s*미\s*지)", text, re.I)
     result = {}
     if hits and 1 <= int(hits[1]) <= 99:
         result["comboHits"] = int(hits[1])
@@ -755,12 +919,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
     Polls ~6.5 Hz (8 Hz during a combo) in a background thread reading Tekken 8's Practice Mode Attack Info HUD
     using native Windows WinRT OCR (zero memory hacks, skips OCR when pixels haven't changed).
     """
-    global ocr_proc_global
     if not HAS_CAPTURE:
-        return
-
-    ps_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ocr_worker.ps1")
-    if not os.path.exists(ps_script):
         return
 
     cache_dir = CACHE_DIR
@@ -776,29 +935,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
     pending_total = None
     active_until = 0
 
-    try:
-        proc = subprocess.Popen(
-            ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            text=True,
-            encoding="utf-8",
-            creationflags=0x08000000,  # CREATE_NO_WINDOW
-        )
-    except Exception:
-        return
-
-    # Wait for {"ready":true}
-    try:
-        ready_line = proc.stdout.readline() if proc.stdout else ""
-        if "ready" not in ready_line:
-            proc.kill()
-            return
-    except Exception:
-        return
-
-    ocr_proc_global = proc
+    ocr_worker.warm_up()
     prev_thumb = None
     last_emitted: Optional[Dict[str, Any]] = None
     last_sync_lost_emitted = False
@@ -909,19 +1046,19 @@ def emit(payload: Dict[str, Any]) -> None:
 
 
 def stdin_reader(cmd_queue: "queue.Queue[Dict[str, Any]]") -> None:
-    for raw in sys.stdin:
-        line = raw.strip()
-        if not line:
-            continue
+    for raw in sys.stdin.buffer:  # Bytes, so the console code page never mangles an accented Windows username
         try:
-            cmd_queue.put(json.loads(line))
-        except Exception:
-            pass
+            cmd = json.loads(raw.decode("utf-8"))
+        except ValueError:  # Not UTF-8, or not JSON
+            continue
+        if isinstance(cmd, dict):
+            cmd_queue.put(cmd)
     # EOF: the server is gone, so never outlive it.
     os._exit(0)
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
     # Report window rectangles in physical pixels, matching ImageGrab and the overlay on scaled displays.
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(2)
@@ -940,7 +1077,9 @@ def main() -> None:
     last_dir = "n"
     last_btns: List[str] = []
     last_connected = False
-    active_idx: Optional[int] = None
+    last_label = ""
+    arbiter = InputArbiter()
+    xinput_idx: Optional[int] = None
     last_status_ts = 0.0
     last_win = find_tekken_window()
     practice_lock = threading.Lock()
@@ -995,7 +1134,7 @@ def main() -> None:
                 req_id = cmd.get("requestId")
                 last_win = find_tekken_window()
                 if not HAS_PRACTICE_SETUP or not last_win.get("detected") or not last_win.get("rect"):
-                    emit({"type": "practice_result", "requestId": req_id, "ok": False, "error": "Tekken 8 no detectado."})
+                    emit({"type": "practice_result", "requestId": req_id, **NO_TEKKEN})
                 elif not practice_lock.acquire(blocking=False):
                     emit({"type": "practice_result", "requestId": req_id, "ok": False, "error": "Ya hay una operación de práctica en curso."})
                 else:
@@ -1009,58 +1148,53 @@ def main() -> None:
             elif action == "ping":
                 emit({"type": "pong", "ts": int(now * 1000)})
 
-        # Poll XInput (0..3), DirectInput/DualSense fallback, or Keyboard while Tekken 8 is focused (~60Hz)
-        connected = False
-        device_label = "Standby (Controller or Tekken 8 Keyboard)"
-        cur_dir = "n"
-        cur_btns: List[str] = []
-        input_source = "xinput"
+        # Poll the pad (XInput, or DirectInput/DualSense as a fallback) and, while Tekken 8 is focused, the keyboard
+        readings: Dict[str, Reading] = {}
+        pad_idx: Optional[int] = None
+        pad_label = ""
 
         if xinput is not None:
-            indices = [active_idx] if active_idx is not None else [0, 1, 2, 3]
-            for idx in indices:
-                if idx is None:
-                    continue
-                res = xinput.XInputGetState(idx, ctypes.byref(state))
-                if res == ERROR_SUCCESS:
-                    connected = True
-                    active_idx = idx
-                    device_label = f"XInput Controller #{idx + 1}"
-                    cur_dir = decode_direction(state.Gamepad, side)
-                    cur_btns = decode_buttons(state.Gamepad)
+            for idx in [xinput_idx] if xinput_idx is not None else range(4):
+                if xinput.XInputGetState(idx, ctypes.byref(state)) == ERROR_SUCCESS:
+                    pad_idx = idx
+                    pad_label = f"XInput Controller #{idx + 1}"
+                    readings["pad"] = (decode_direction(state.Gamepad, side), tuple(decode_buttons(state.Gamepad)))
                     break
-            if not connected and active_idx is not None:
-                active_idx = None
+            xinput_idx = pad_idx
 
-        if not connected:
-            d_ok, d_idx, d_dir, d_btns = poll_winmm_joystick(side)
+        if pad_idx is None:
+            d_ok, pad_idx, d_dir, d_btns = poll_winmm_joystick(side)
             if d_ok:
-                connected = True
-                active_idx = d_idx
-                device_label = f"DirectInput Pad #{(d_idx or 0) + 1}"
-                cur_dir = d_dir
-                cur_btns = d_btns
+                pad_label = f"DirectInput Pad #{(pad_idx or 0) + 1}"
+                readings["pad"] = (d_dir, tuple(d_btns))
 
         # Instant 0ms foreground check for Tekken 8 window
         tekken_hwnd = last_win.get("hwnd", 0)
         tekken_focused = bool(tekken_hwnd and user32.GetForegroundWindow() == tekken_hwnd)
         last_win["focused"] = tekken_focused
 
-        if not connected and last_win.get("detected") and tekken_focused:
-            connected = True
-            device_label = "Tekken 8 Keyboard (Live 120Hz)"
-            cur_dir, cur_btns, unmapped = poll_keyboard_in_tekken(side, keybinds)
-            input_source = "keyboard"
+        if last_win.get("detected") and tekken_focused:
+            key_dir, key_btns, unmapped = poll_keyboard_in_tekken(side, keybinds)
+            readings["keyboard"] = (key_dir, tuple(key_btns))
             if unmapped and (unmapped != last_unmapped or now - last_unmapped_ts > 2.0):
                 last_unmapped = unmapped
                 last_unmapped_ts = now
                 emit({"type": "unmapped_key", "code": unmapped, "timestamp": int(now * 1000)})
 
-        # Global non-invasive coach hotkeys (F7 = Overlay, F8 = Reset, F9 = Capture & Luna Vision, F10 = Next)
+        source = arbiter.update(readings)
+        connected = source is not None
+        cur_dir, pressed = readings[source] if source else NEUTRAL
+        cur_btns = list(pressed)
+        device_label = (pad_label if source == "pad" else "Tekken 8 Keyboard (Live 120Hz)" if source
+                        else "Standby (Controller or Tekken 8 Keyboard)")
+
+        # Coach hotkeys (F7 = Overlay, F8 = Reset, F9 = Capture & Luna Vision, F10 = Next)
         for hk_name, hk_vk in (("F7", 0x76), ("F8", 0x77), ("F9", 0x78), ("F10", 0x79)):
             is_down = bool(user32.GetAsyncKeyState(hk_vk) & 0x8000)
             if is_down and not hotkey_prev[hk_name]:
-                emit({"type": "hotkey", "key": hk_name, "timestamp": int(now * 1000)})
+                message = hotkey_message(hk_name)
+                if message:
+                    emit({**message, "timestamp": int(now * 1000)})
             hotkey_prev[hk_name] = is_down
 
         if connected and (cur_dir != last_dir or cur_btns != last_btns):
@@ -1071,7 +1205,7 @@ def main() -> None:
                     "timestamp": int(now * 1000),
                     "direction": cur_dir,
                     "buttons": cur_btns,
-                    "source": input_source,
+                    "source": "keyboard" if source == "keyboard" else "xinput",
                 })
             last_dir = cur_dir
             last_btns = cur_btns
@@ -1080,8 +1214,9 @@ def main() -> None:
             last_btns = []
 
         # Periodically refresh Tekken 8 window geometry & controller status (~0.8s)
-        if now - last_status_ts >= 0.8 or connected != last_connected:
+        if now - last_status_ts >= 0.8 or connected != last_connected or device_label != last_label:
             last_connected = connected
+            last_label = device_label
             last_status_ts = now
             last_win = find_tekken_window()
             emit({
@@ -1089,7 +1224,7 @@ def main() -> None:
                 "window": {k: v for k, v in last_win.items() if k != "hwnd"},
                 "controller": {
                     "connected": connected,
-                    "controllerIndex": active_idx,
+                    "controllerIndex": pad_idx if source == "pad" else None,
                     "deviceName": device_label,
                     "side": side,
                     "direction": cur_dir,

@@ -42,7 +42,7 @@ jobs:
           VITE_BASE_PATH: /TekkenCoach/
 
       - name: Verify Python telemetry scripts syntax
-        run: python3 -m py_compile telemetry/bridge.py telemetry/overlay.py telemetry/practice_setup.py scripts/generate-icons.py scripts/sync-community-data.py
+        run: python3 -m py_compile telemetry/bridge.py telemetry/overlay.py telemetry/practice_setup.py telemetry/test_telemetry.py scripts/generate-icons.py scripts/sync-community-data.py
 
   desktop-rust-check:
     name: Windows Tauri v2 Rust Check & Tests
@@ -67,6 +67,11 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Telemetry tests
+        run: |
+          python -m pip install pillow numpy
+          python telemetry/test_telemetry.py
 
       - name: Build bundled web & server assets for Tauri resource checks
         run: npm run build:desktop

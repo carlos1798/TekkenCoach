@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { classifyPracticeSetup } from '../src/components/PracticeSetupChecklist';
 
@@ -71,3 +72,17 @@ describe('classifyPracticeSetup', () => {
     },
   );
 });
+
+// The scripts load user32, so these only run on Windows. They send no keys and read no screen.
+const hasPython = process.platform === 'win32' && spawnSync('python', ['-c', 'import PIL, numpy']).status === 0;
+it.skipIf(!hasPython).each([
+  ['aborts Auto-Setup as soon as Tekken 8 loses the focus', 'PracticeFocusTests'],
+  ['reads the Attack Info HUD in every supported language', 'HudOcrTests'],
+  ['keeps accented Windows usernames in commands', 'PipeTests'],
+  ['ignores hotkeys in other apps and never captures the desktop', 'HotkeyTests'],
+  ['follows the input device in use', 'InputArbiterTests'],
+  ['replaces a dead or hung OCR worker', 'OcrWorkerTests'],
+])('telemetry %s', (_name, suite) => {
+  const run = spawnSync('python', ['telemetry/test_telemetry.py', suite], { encoding: 'utf8' });
+  expect(run.status, run.stderr).toBe(0);
+}, 60_000);
