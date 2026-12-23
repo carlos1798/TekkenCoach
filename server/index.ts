@@ -1432,6 +1432,7 @@ app.use('/assets', express.static(path.join(ROOT_DIR, 'assets')));
 app.use('/ranks', express.static(path.join(ROOT_DIR, 'public', 'ranks')));
 app.use('/fighters', express.static(path.join(ROOT_DIR, 'public', 'fighters')));
 app.use('/banners', express.static(path.join(ROOT_DIR, 'public', 'banners')));
+app.use('/i18n', express.static(path.join(ROOT_DIR, 'public', 'i18n')));
 const distDir = path.join(ROOT_DIR, 'dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));

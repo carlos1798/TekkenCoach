@@ -2,7 +2,13 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppWindow, Award, ChevronDown, Coffee, Crosshair, Download, Flame, Gamepad2, Globe, Monitor, ScanLine, Settings, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X } from 'lucide-react';
 import { buttonStyles, keyBindings, NotationContext, type ButtonStyle } from './components/MoveNotation';
 import mark from './mark.svg';
-import { useI18n } from './i18n';
+import {
+  localizeActiveSessionState,
+  localizeCharacterGuide,
+  localizeComboRoute,
+  localizeSessionPlan,
+  useI18n,
+} from './i18n';
 import type {
   ActivePracticeMode,
   ActiveSessionState,
@@ -64,7 +70,7 @@ interface ComboState {
 }
 
 export default function App() {
-  const { t, locale, localeMeta } = useI18n();
+  const { t, locale, localeMeta, guideDict } = useI18n();
   const topbar = useRef<HTMLElement>(null);
   useTopbarFit(topbar, locale);
   const [buttonStyle, setButtonStyle] = useState<ButtonStyle>(() => {
@@ -94,6 +100,30 @@ export default function App() {
     tokenIndex: 0,
     totalSegments: 0,
   });
+
+  const viewCharacters = useMemo(
+    () => characters.map((c) => localizeCharacterGuide(c, guideDict, locale)),
+    [characters, guideDict, locale]
+  );
+  const viewCharacter = useMemo(
+    () => (character ? localizeCharacterGuide(character, guideDict, locale) : null),
+    [character, guideDict, locale]
+  );
+  const viewSessions = useMemo(
+    () => sessions.map((s) => localizeSessionPlan(s, locale, guideDict)),
+    [sessions, locale, guideDict]
+  );
+  const viewSessionState = useMemo(
+    () => localizeActiveSessionState(sessionState, locale, guideDict),
+    [sessionState, locale, guideDict]
+  );
+  const viewComboState = useMemo(
+    () => ({
+      ...comboState,
+      combo: comboState.combo ? localizeComboRoute(comboState.combo, guideDict, locale) : null,
+    }),
+    [comboState, guideDict, locale]
+  );
   const [stats, setStats] = useState<SessionStats | null>(null);
   const [telemetry, setTelemetry] = useState<TelemetrySnapshot>({
     bridgeConnected: false,
@@ -884,13 +914,13 @@ export default function App() {
 
       <section className="training-dock" aria-label={t('app.dock')}>
         <div className="wrap dock-layout">
-          {character && (
+          {viewCharacter && (
             <button className="fighter-plate" aria-haspopup="dialog" onClick={() => setRosterOpen(true)}>
-              <FighterArt fighter={character} />
+              <FighterArt fighter={viewCharacter} />
               <span className="plate-text">
-                <strong>{character.name}</strong>
-                <span><bdi>{character.archetype}</bdi></span>
-                <em><Swords size={14} /> {t('app.changeFighter', { count: characters.length })}</em>
+                <strong>{viewCharacter.name}</strong>
+                <span><bdi>{viewCharacter.archetype}</bdi></span>
+                <em><Swords size={14} /> {t('app.changeFighter', { count: viewCharacters.length })}</em>
               </span>
             </button>
           )}
@@ -942,13 +972,13 @@ export default function App() {
           </div>
         )}
 
-        {character && drill && stats ? (
+        {viewCharacter && drill && stats ? (
           <>
             {activeTab === 'matchup' && (
               <MatchupView
-                key={character.id}
-                player={character}
-                characters={characters}
+                key={viewCharacter.id}
+                player={viewCharacter}
+                characters={viewCharacters}
                 opponentId={opponentId}
                 onOpponent={setOpponentId}
                 onPickPlayer={() => setRosterOpen(true)}
@@ -966,9 +996,9 @@ export default function App() {
 
             {activeTab === 'session' && (
               <CoachingSessionView
-                character={character}
-                sessions={sessions}
-                sessionState={sessionState}
+                character={viewCharacter}
+                sessions={viewSessions}
+                sessionState={viewSessionState}
                 codexStatus={codexStatus}
                 hudSynced={Boolean(telemetry.liveHud?.synced)}
                 generating={generatingSession}
@@ -984,9 +1014,9 @@ export default function App() {
             {activeTab === 'dojo' && (
               <ComboDojoView
                 key={dojoResets}
-                character={character}
+                character={viewCharacter}
                 selectedComboId={dojoComboId}
-                sessionState={sessionState}
+                sessionState={viewSessionState}
                 liveHud={telemetry.liveHud}
                 codexLoading={codexLoading}
                 preparingCombo={preparingDojoCombo}
@@ -1005,7 +1035,7 @@ export default function App() {
 
             {activeTab === 'tutorial' && (
               <TutorialView
-                character={character}
+                character={viewCharacter}
                 drill={drill}
                 stats={stats}
                 codexLoading={codexLoading}
@@ -1020,8 +1050,8 @@ export default function App() {
 
             {activeTab === 'combos' && (
               <ComboLabView
-                character={character}
-                comboState={comboState}
+                character={viewCharacter}
+                comboState={viewComboState}
                 stats={stats}
                 codexLoading={codexLoading}
                 onSelectCombo={handleSelectCombo}
@@ -1036,8 +1066,8 @@ export default function App() {
 
             {activeTab === 'coach' && (
               <LiveReviewView
-                character={character}
-                allCharacters={characters}
+                character={viewCharacter}
+                allCharacters={viewCharacters}
                 telemetry={telemetry}
                 codexStatus={codexStatus}
                 codexLoading={codexLoading}
@@ -1111,7 +1141,7 @@ export default function App() {
       </div>
 
       <CoachChatSidebar
-        character={character}
+        character={viewCharacter}
         codexStatus={codexStatus}
         conversations={conversations}
         activeConversation={activeConversation}
@@ -1133,9 +1163,9 @@ export default function App() {
       />
       </div>
 
-      {rosterOpen && character && (
-        <CharacterSelectModal characters={characters} activeId={character.id}
-          onSelect={id => { if (id !== character.id) void handleSelectCharacter(id); }} onClose={closeRoster} />
+      {rosterOpen && viewCharacter && (
+        <CharacterSelectModal characters={viewCharacters} activeId={viewCharacter.id}
+          onSelect={id => { if (id !== viewCharacter.id) void handleSelectCharacter(id); }} onClose={closeRoster} />
       )}
 
       {optionsOpen && (
@@ -1156,17 +1186,17 @@ export default function App() {
         />
       )}
 
-      {compactMode && character && (() => {
+      {compactMode && viewCharacter && (() => {
         const isSessionMode = activeTab === 'session' || activeTab === 'dojo';
         const activeScenario =
-          isSessionMode && sessionState
-            ? sessionState.session.scenarios[sessionState.scenarioIndex] ?? null
+          isSessionMode && viewSessionState
+            ? viewSessionState.session.scenarios[viewSessionState.scenarioIndex] ?? null
             : null;
         const activeStep =
           !isSessionMode && drill
-            ? character.tutorial.find((s) => s.id === drill.drillId) ?? character.tutorial[0] ?? null
+            ? viewCharacter.tutorial.find((s) => s.id === drill.drillId) ?? viewCharacter.tutorial[0] ?? null
             : null;
-        const activeDrill = isSessionMode && sessionState ? sessionState.drill : drill;
+        const activeDrill = isSessionMode && viewSessionState ? viewSessionState.drill : drill;
         if (!activeDrill) return null;
 
         const handleCompactPrepare = activeScenario
@@ -1197,8 +1227,8 @@ export default function App() {
 
         return (
           <CompactHudOverlay
-            character={character}
-            activeTitle={activeScenario?.title ?? activeStep?.title ?? character.name}
+            character={viewCharacter}
+            activeTitle={activeScenario?.title ?? activeStep?.title ?? viewCharacter.name}
             activeNotation={activeScenario?.notation ?? activeDrill.notation}
             matchedCount={activeDrill.matchedCount}
             completedReps={activeDrill.completedReps}

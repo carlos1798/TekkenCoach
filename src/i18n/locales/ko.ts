@@ -504,7 +504,7 @@ export const ko: Dictionary = {
   'opt.about': '정보',
   'opt.language': '언어',
   'opt.languageHint': '앱, Luna AI 답변, 음성이 바로 바뀝니다.',
-  'opt.languageNote': '커뮤니티 가이드, 콤보 이름, 레슨 본문은 원래 언어로 표시됩니다.',
+  'opt.languageNote': '커뮤니티 가이드, 콤보 설명, 레슨은 철권 커맨드 표기를 유지한 채 선택한 언어로 번역됩니다.',
   'opt.side': '플레이어 위치',
   'opt.sideHint': '앞 방향이 항상 상대를 향하도록 좌우를 반전합니다.',
   'opt.p1': '1P · 왼쪽',

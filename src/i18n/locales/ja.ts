@@ -504,7 +504,7 @@ export const ja: Dictionary = {
   'opt.about': 'このアプリについて',
   'opt.language': '言語',
   'opt.languageHint': 'アプリ、Luna AIの返答、音声がすぐに切り替わります。',
-  'opt.languageNote': 'コミュニティガイド、コンボ名、レッスン本文は元の言語のまま表示されます。',
+  'opt.languageNote': 'コミュニティガイド、コンボ解説、レッスンは鉄拳のコマンド表記を保ったまま自動翻訳されます。',
   'opt.side': 'プレイヤー側',
   'opt.sideHint': '前方向が常に相手を向くように、方向を左右反転します。',
   'opt.p1': '1P · 左',

@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ChevronDown, Footprints, Grid3x3, Sparkles, Zap } from 'lucide-react';
 import type {
   ActiveSessionState, CharacterGuide, CoachingSessionPlan, MatchupCheck, MatchupReport,
 } from '../../shared/types';
-import { useI18n } from '../i18n';
+import { localizeMatchupReport, useI18n } from '../i18n';
 import { CharacterSelectModal } from './CharacterSelectModal';
 import { FighterArt, rosterName } from './FighterArt';
 import { MoveNotation, RichCoachText } from './MoveNotation';
@@ -133,13 +133,16 @@ function Defense({ report }: { report: MatchupReport }) {
 }
 
 export function MatchupView({ player, characters, opponentId, onOpponent, onPickPlayer, onSession, onAsk }: Props) {
-  const { t } = useI18n();
+  const { t, guideDict } = useI18n();
   const [picking, setPicking] = useState(false);
   const [data, setData] = useState<MatchupReport | null>(null);
   const [error, setError] = useState('');
   const [creating, setCreating] = useState(false);
   const opponent = characters.find(c => c.id === opponentId);
-  const report = data?.opponentId === opponentId ? data : null;
+  const report = useMemo(
+    () => (data?.opponentId === opponentId ? localizeMatchupReport(data, guideDict) : null),
+    [data, opponentId, guideDict]
+  );
   const favorites = quickPicks.flatMap(id => characters.find(c => c.id === id) ?? []);
 
   useEffect(() => {

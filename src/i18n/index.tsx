@@ -3,9 +3,19 @@ import {
 } from 'react';
 import { isLanguageId } from '../../shared/languages';
 import { DICTIONARIES, isolateLtr, LOCALE_META, LOCALES, translatorFor } from './translate';
+import { getCachedGuideDict, loadGuideDict, type GuideDict } from './guideI18n';
 import type { LocaleId, LocaleMeta, Translate, TranslationKey } from './types';
 
 export { isolateLtr, LOCALE_META, LOCALES, textDir, translate, translatorFor } from './translate';
+export {
+  localizeActiveSessionState,
+  localizeCharacterGuide,
+  localizeComboRoute,
+  localizeMatchupReport,
+  localizeSessionPlan,
+  trContent,
+  type GuideDict,
+} from './guideI18n';
 export type { LocaleId, LocaleMeta, Translate, TranslationKey } from './types';
 
 export const LOCALE_STORAGE_KEY = 'tekkencoach.locale.v1';
@@ -29,13 +39,14 @@ export interface I18n {
   dir: 'ltr' | 'rtl';
   localeMeta: LocaleMeta;
   LOCALES: LocaleMeta[];
+  guideDict: GuideDict;
   t: Translate;
   /** Like `t`, for sentences with an element inside: `rich('sess.login', { cmd: <code>codex login</code> })`. */
   rich: (key: TranslationKey, nodes: Record<string, ReactNode>) => ReactNode;
   setLocale: (locale: LocaleId) => void;
 }
 
-function createI18n(locale: LocaleId, setLocale: (locale: LocaleId) => void): I18n {
+function createI18n(locale: LocaleId, setLocale: (locale: LocaleId) => void, guideDict: GuideDict = {}): I18n {
   const localeMeta = LOCALE_META[locale];
   const rtl = localeMeta.dir === 'rtl';
   return {
@@ -43,6 +54,7 @@ function createI18n(locale: LocaleId, setLocale: (locale: LocaleId) => void): I1
     dir: localeMeta.dir,
     localeMeta,
     LOCALES,
+    guideDict,
     t: translatorFor(locale),
     rich: (key, nodes) => DICTIONARIES[locale][key].split(/\{(\w+)\}/).map((part, index) => (
       <Fragment key={index}>{index % 2 ? nodes[part] : rtl && part.trim() ? isolateLtr(part) : part}</Fragment>
@@ -58,11 +70,23 @@ export const useI18n = () => useContext(I18nContext);
 
 export function I18nProvider({ children, initialLocale }: { children: ReactNode; initialLocale?: LocaleId }) {
   const [locale, setLocaleState] = useState<LocaleId>(() => initialLocale ?? readLocale());
+  const [guideDict, setGuideDict] = useState<GuideDict>(() => getCachedGuideDict(initialLocale ?? readLocale()));
 
   const setLocale = useCallback((next: LocaleId) => {
     setLocaleState(next);
     try { localStorage.setItem(LOCALE_STORAGE_KEY, next); } catch { /* Session only. */ }
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    setGuideDict(getCachedGuideDict(locale));
+    void loadGuideDict(locale).then((loaded) => {
+      if (!cancelled) setGuideDict(loaded);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
 
   useLayoutEffect(() => {
     document.documentElement.lang = LOCALE_META[locale].speech;
@@ -87,6 +111,6 @@ export function I18nProvider({ children, initialLocale }: { children: ReactNode;
     return () => window.removeEventListener('storage', sync);
   }, []);
 
-  const value = useMemo(() => createI18n(locale, setLocale), [locale, setLocale]);
+  const value = useMemo(() => createI18n(locale, setLocale, guideDict), [locale, setLocale, guideDict]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

@@ -503,7 +503,7 @@ export const en = {
   'opt.about': 'About',
   'opt.language': 'Language',
   'opt.languageHint': 'Changes the app, Luna AI replies and the voice right away.',
-  'opt.languageNote': 'Community guides, combo names and lesson text stay in the language they were written in.',
+  'opt.languageNote': 'Community guides, combo notes, and lessons translate automatically while keeping universal Tekken notation intact.',
   'opt.side': 'Player side',
   'opt.sideHint': 'Mirrors directions so forward always points at your opponent.',
   'opt.p1': 'P1 · Left',

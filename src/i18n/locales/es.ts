@@ -504,7 +504,7 @@ export const es: Dictionary = {
   'opt.about': 'Acerca de',
   'opt.language': 'Idioma',
   'opt.languageHint': 'Cambia la app, las respuestas de Luna AI y la voz al momento.',
-  'opt.languageNote': 'Las guías de la comunidad, los nombres de combos y el texto de las lecciones siguen en su idioma original.',
+  'opt.languageNote': 'Las guías de comunidad, combos y lecciones se traducen automáticamente manteniendo la notación universal de Tekken.',
   'opt.side': 'Lado del jugador',
   'opt.sideHint': 'Refleja las direcciones para que adelante siempre apunte al rival.',
   'opt.p1': 'P1 · Izquierda',
