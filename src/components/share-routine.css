@@ -1,0 +1,141 @@
+/* The dialog covers the window so the desktop caption buttons can sit on top. The frame is the visible panel. */
+.share-modal {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(0px, 3dvh, 40px) clamp(0px, 2vw, 32px);
+  border: 0;
+  overflow: hidden;
+  background: #04060bcc;
+  color: var(--text);
+}
+.share-modal[open] { display: grid; place-items: center; }
+.share-modal::backdrop { background: transparent; }
+html[data-desktop] .share-modal { padding-top: 44px; }
+.share-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  width: min(1120px, 100%);
+  height: min(860px, 100%);
+  overflow: hidden;
+  background: linear-gradient(125deg, #171b26, #0d1017 58%);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--red);
+  box-shadow: 0 30px 90px #000d;
+  animation: share-in .2s cubic-bezier(.2, .75, .2, 1);
+}
+@keyframes share-in { from { opacity: 0; transform: translateY(14px); } }
+
+.share-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+  padding-inline: 22px 14px;
+  background: repeating-linear-gradient(115deg, transparent 0 12px, #ffffff05 12px 14px);
+}
+.share-head > svg { color: var(--red); }
+.share-head h1 { margin-inline-end: auto; font-size: 27px; }
+.share-close { display: grid; flex: none; place-items: center; width: 38px; height: 38px; border: 1px solid #ffffff30; }
+.share-close:hover { background: var(--red); border-color: var(--red); }
+
+.share-tabs { display: flex; border-block: 1px solid var(--line); background: #0a0c12a6; }
+.share-tabs button { flex: 1; min-height: 46px; padding: 8px 14px; font: 700 17px/1.2 var(--hud); color: var(--muted); }
+.share-tabs button:hover { color: #fff; background: #ffffff08; }
+.share-tabs [aria-selected=true] { color: #fff; background: linear-gradient(transparent, #ff174426); box-shadow: inset 0 -3px var(--red); }
+
+.share-body { padding: 20px 22px 26px; overflow-y: auto; overscroll-behavior: contain; }
+.share-body p { font-size: 14px; }
+.share-create { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 24px; align-items: start; }
+.share-form, .share-import { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.share-form > h2 { display: flex; align-items: baseline; gap: 10px; }
+.share-grid, .share-step { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.share-grid > .share-field { grid-column: span 3; }
+.share-grid > .wide, .share-step > .wide { grid-column: 1 / -1; }
+
+.share-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 5px; }
+.share-field > span, .share-copy > label { font: 700 14px/1.3 var(--hud); color: var(--soft); }
+.share-field small { font-size: 13px; color: var(--muted); }
+.share-field > em { font-size: 13px; font-style: normal; color: var(--rose); }
+.share-field > :is(input, select, textarea), .share-copy input {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 11px;
+  background: var(--well);
+  border: 1px solid var(--line-strong);
+}
+.share-field > textarea { resize: vertical; font: inherit; color: inherit; }
+.share-field > textarea.mono { font: 13px/1.45 Consolas, var(--ui); overflow-wrap: anywhere; }
+.share-field > textarea::placeholder { color: var(--muted); }
+.share-field > :is(input, select, textarea):focus { border-color: var(--cyan); }
+.share-field[data-invalid] > :is(input, textarea) { border-color: #c93552; }
+
+.share-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.share-steps > li { margin: 0; }
+.share-step { padding: 10px 14px 14px; background: #0d1119; border: 1px solid var(--line); border-inline-start: 3px solid var(--red); }
+.share-step > header { grid-column: 1 / -1; display: flex; align-items: center; gap: 2px; }
+.share-step > header h3 { margin-inline-end: auto; }
+.share-step .icon-btn:disabled { opacity: .3; background: none; }
+.share-step > .share-field:not(.wide) { grid-column: span 2; }
+.share-notation { padding: 9px 12px; overflow-x: auto; background: radial-gradient(ellipse at 50% 110%, #00d4ff1f, transparent 72%), var(--well); border: 1px solid #2c3b49; }
+.share-check { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; width: fit-content; font: 700 15px/1.3 var(--hud); cursor: pointer; }
+.share-check input { width: 17px; height: 17px; margin: 0; accent-color: var(--red); }
+.share-add { justify-self: start; }
+
+.share-output { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; background: #0d1a22; border: 1px solid #1b8099; }
+.share-output > [role=status]:empty { display: none; }
+.share-copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.share-copy > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.share-copy input { font-size: 13px; text-overflow: ellipsis; }
+.share-copy > p { color: #ffe299; }
+.share-copy > p:empty { display: none; }
+.share-output .share-length { font: 700 13px/1.3 var(--hud); color: var(--muted); }
+.share-missing { padding: 9px 12px; color: #ffe299; background: #2a2110; }
+.share-modal .btn { white-space: normal; text-align: center; }
+.share-train { min-height: 44px; font-size: 17px; }
+
+.share-warning { display: flex; align-items: flex-start; gap: 9px; padding: 9px 12px; color: #ffe299; background: #2a2110; }
+.share-warning svg { margin-top: 2px; }
+.share-switch { color: #9cecff; }
+/* Always in reach: a five-step routine is taller than the dialog. */
+.share-actions { position: sticky; bottom: -26px; margin-bottom: -26px; padding-block: 12px 14px; background: #0f121a; border-top: 1px solid var(--line); }
+.share-actions > [role=status]:empty { display: none; }
+
+.share-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--fighter, var(--red)) 20%, #0d1119), #0d1119 46%);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.share-preview > header { display: flex; align-items: center; gap: 16px; }
+.share-preview > header > div:last-child { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.share-portrait { flex: none; width: 92px; height: 104px; overflow: hidden; background: #10131b; border: 2px solid var(--fighter, var(--line-strong)); }
+/* "df+2" in a title is notation: capitals would make it another input. */
+.share-preview :is(h2, h3) { text-transform: none; }
+.share-preview .share-fighter { font: 700 15px/1.2 var(--hud); color: #fff; }
+.share-preview a { display: inline-flex; align-items: center; gap: 6px; font: 700 15px/1.3 var(--hud); color: #7fe7ff; }
+.share-preview ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.share-preview li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 9px; margin: 0; padding: 12px 14px; background: #090c13cc; border: 1px solid var(--line); }
+.share-preview li h3 b { color: var(--red); }
+.share-preview li code { font-size: 13px; color: #a9bccf; }
+.share-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.share-unverified { --kind: #ffd875; }
+
+@media (max-width: 860px) {
+  .share-head { padding-block: 9px; padding-inline: 16px 10px; }
+  .share-head h1 { font-size: 23px; }
+  .share-body { padding: 16px 16px 26px; }
+  .share-create { grid-template-columns: minmax(0, 1fr); }
+  .share-output { position: static; }
+}
+@media (max-width: 520px) {
+  .share-tabs button { font-size: 15px; }
+  .share-grid > .share-field, .share-step > .share-field:not(.wide) { grid-column: 1 / -1; }
+}
