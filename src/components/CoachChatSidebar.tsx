@@ -44,7 +44,7 @@ export function fmtTokens(n: number): string {
 }
 
 /** A URL inside a custom property resolves against the stylesheet, so it has to be absolute. */
-const artUrl = (id: string) => new URL(assetUrl(`/banners/${id}.webp`), document.baseURI).href;
+const artUrl = (id: string) => new URL(assetUrl(`/busts/${id}.webp`), document.baseURI).href;
 
 const widthKey = 'tekkencoach.chatDockWidth.v1';
 const clampWidth = (width: number) => Math.min(640, Math.max(360, Math.round(width)));
@@ -265,7 +265,7 @@ export function CoachChatSidebar({
                 <div key={c.id} className="coach-thread" data-active={c.id === activeConversation.id}>
                   <button type="button" className="coach-thread-select" aria-current={c.id === activeConversation.id}
                     onClick={() => { onSelectConversation(c.id); setShowThreads(false); threadsButton.current?.focus(); }}>
-                    <img alt={c.characterId} src={assetUrl(`/banners/${c.characterId}.webp`)} />
+                    <img alt={c.characterId} src={assetUrl(`/fighters/${c.characterId}.webp`)} />
                     <span>
                       <strong>{unreadChats.includes(c.id) && <i className="coach-light" data-online="true" />}<bdi>{titleOf(c)}</bdi></strong>
                       <small>{updatedAt(c.updatedAt, localeMeta.speech, t)} · {t('chat.messages', { count: c.messages.length })} <b>{fmtTokens(c.totalTokens)} tok</b></small>

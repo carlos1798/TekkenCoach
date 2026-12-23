@@ -97,8 +97,9 @@ input::placeholder { color: var(--muted); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .chevron { transition: transform .18s; }
 [aria-expanded=true] > .chevron, details[open] > summary > .chevron { transform: rotate(180deg); }
-.fighter-art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 20%; }
-.fighter-art[data-portrait] { object-position: 50% 15%; }
+.fighter-art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+/* Cutouts of the official render: no backdrop, so the surface behind them supplies the light. */
+.fighter-art:is([data-variant=bust], [data-variant=render]) { object-fit: contain; }
 
 /* --------------------------------------------------------------- Surfaces
    Border and fill are two stacked chamfers, so the cut corners keep their line. */
@@ -314,7 +315,8 @@ nav [aria-current] svg { color: var(--red); }
   position: relative;
   z-index: 5;
   border-bottom: 1px solid color-mix(in srgb, var(--accent, var(--red)) 45%, var(--line));
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent, var(--red)) 12%, #0e1017), #0e1017 46%);
+  --glow: var(--accent, var(--red));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--glow) 16%, #0b0d13), #0e1017 46%);
 }
 .dock-layout { display: grid; grid-template-columns: clamp(290px, 25%, 400px) minmax(0, 1fr); }
 .fighter-plate {
@@ -324,20 +326,43 @@ nav [aria-current] svg { color: var(--red); }
   min-height: 98px;
   text-align: start;
   clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+  /* Spotlight behind the head, diagonal slashes, then a wash that starts at the dock colour. */
+  background:
+    radial-gradient(84px 78px at calc(100% - 68px) 42%, color-mix(in srgb, var(--glow) 82%, #fff), transparent),
+    radial-gradient(210px 130px at calc(100% - 68px) 46%, color-mix(in srgb, var(--glow) 72%, transparent), transparent),
+    repeating-linear-gradient(103deg, transparent 0 15px, #ffffff0a 15px 17px),
+    linear-gradient(90deg, transparent 22%, color-mix(in srgb, var(--glow) 34%, #0b0d13));
 }
 .fighter-plate .fighter-art {
   position: absolute;
   z-index: -1;
-  inset-block: 0;
-  inset-inline: auto 0;
-  width: 76%;
-  object-position: 50% 24%;
-  mask-image: linear-gradient(90deg, transparent 12%, #000 68%);
+  top: -9px;
+  right: -92px;
+  width: 320px;
+  height: 240px;
+  mask-image: linear-gradient(90deg, transparent 6%, #000 38%);
+  transform-origin: 50% 25%;
   transition: transform .35s cubic-bezier(.2, .75, .2, 1);
+}
+/* Obsidian floor and name scrim over the art, plus the lit diagonal rim. */
+.fighter-plate::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(transparent 52%, #0b0d13c4), linear-gradient(90deg, #0b0d13b0 30%, transparent 66%);
+  mask-image: linear-gradient(90deg, transparent, #000 90px);
+}
+.fighter-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(calc(100% - 3px) 0, 100% 0, calc(100% - 22px) 100%, calc(100% - 25px) 100%);
+  background: linear-gradient(color-mix(in srgb, var(--glow) 45%, #fff), var(--glow));
 }
 .plate-text { display: flex; flex-direction: column; justify-content: center; height: 100%; padding-block: 9px; text-shadow: 0 1px 6px #000, 0 0 2px #000; }
 .plate-text strong { font: italic 800 28px/1.1 var(--display); text-transform: uppercase; letter-spacing: -.02em; }
-.plate-text > span { max-width: 78%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 14px/1.4 var(--hud); color: #dce1ea; }
+.plate-text > span { max-width: 68%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 14px/1.4 var(--hud); color: #dce1ea; }
 .plate-text em { display: flex; align-items: center; gap: 6px; margin-top: 7px; font: 700 14px/1.2 var(--hud); color: #7fe7ff; }
 .fighter-plate:hover .fighter-art { transform: scale(1.05); }
 .fighter-plate:hover em { color: #fff; }
@@ -630,6 +655,7 @@ footer .footer-support svg { color: #ffdd00; }
   .wrap { width: calc(100% - 28px); }
   .dock-layout { grid-template-columns: minmax(0, 1fr); }
   .fighter-plate { min-height: 82px; margin-inline: -14px; padding-inline-start: 14px; clip-path: none; }
+  .fighter-plate::before { display: none; }
   .dock-body { padding-inline-start: 0; }
   .split { grid-template-columns: minmax(0, 1fr); }
   .split > .list-panel { order: 2; }
@@ -705,8 +731,17 @@ footer .footer-support svg { color: #ffdd00; }
    Layout mirrors through logical properties. Only pictures and arrows need help here. */
 [dir=rtl] .flip { transform: scaleX(-1); }
 [dir=rtl] .fighter-plate { clip-path: polygon(0 0, 100% 0, 100% 100%, 22px 100%); }
-[dir=rtl] .fighter-plate .fighter-art { mask-image: linear-gradient(270deg, transparent 12%, #000 68%); }
-[dir=rtl] .training-dock { background: linear-gradient(270deg, color-mix(in srgb, var(--accent, var(--red)) 12%, #0e1017), #0e1017 46%); }
+[dir=rtl] .fighter-plate {
+  background:
+    radial-gradient(84px 78px at 68px 42%, color-mix(in srgb, var(--glow) 82%, #fff), transparent),
+    radial-gradient(210px 130px at 68px 46%, color-mix(in srgb, var(--glow) 72%, transparent), transparent),
+    repeating-linear-gradient(77deg, transparent 0 15px, #ffffff0a 15px 17px),
+    linear-gradient(270deg, transparent 22%, color-mix(in srgb, var(--glow) 34%, #0b0d13));
+}
+[dir=rtl] .fighter-plate .fighter-art { right: auto; left: -92px; mask-image: linear-gradient(270deg, transparent 6%, #000 38%); }
+[dir=rtl] .fighter-plate::after { background: linear-gradient(transparent 52%, #0b0d13c4), linear-gradient(270deg, #0b0d13b0 30%, transparent 66%); mask-image: linear-gradient(270deg, transparent, #000 90px); }
+[dir=rtl] .fighter-plate::before { clip-path: polygon(0 0, 3px 0, 25px 100%, 22px 100%); }
+[dir=rtl] .training-dock { background: linear-gradient(270deg, color-mix(in srgb, var(--glow) 16%, #0b0d13), #0e1017 46%); }
 [dir=rtl] .rank-strip { --fill: radial-gradient(ellipse at 100% 50%, var(--rank-glow), transparent 34%), #12151d; }
 [dir=rtl] .step-item[aria-current] { background: linear-gradient(255deg, #ff174438, #ff17440a); box-shadow: inset -3px 0 var(--red); }
 [dir=rtl] :is(.data-table td.mono, .fs-summary) { text-align: right; }

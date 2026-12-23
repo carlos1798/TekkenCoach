@@ -34,4 +34,4 @@ if (fs.existsSync(indexHtml)) {
   fs.copyFileSync(indexHtml, path.join(outDir, '404.html'));
 }
 
-console.log('[build:web] Ready: dist-web/ (all 43 fighters, banners, ranks, and frame data included).');
+console.log('[build:web] Ready: dist-web/ (all 43 fighters, ranks, and frame data included).');

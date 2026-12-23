@@ -916,7 +916,7 @@ export default function App() {
         <div className="wrap dock-layout">
           {viewCharacter && (
             <button className="fighter-plate" aria-haspopup="dialog" onClick={() => setRosterOpen(true)}>
-              <FighterArt fighter={viewCharacter} />
+              <FighterArt fighter={viewCharacter} variant="bust" />
               <span className="plate-text">
                 <strong>{viewCharacter.name}</strong>
                 <span><bdi>{viewCharacter.archetype}</bdi></span>

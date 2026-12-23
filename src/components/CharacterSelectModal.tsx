@@ -97,7 +97,10 @@ export function CharacterSelectModal({ characters, activeId, side = 'player', on
       onCancel={event => { event.preventDefault(); onClose(); }}>
       <div className="fs-layout">
         <section className="fs-stage">
-          <div className="fs-art" key={hero.id}><FighterArt fighter={hero} /></div>
+          <div className="fs-art" key={hero.id} aria-hidden="true">
+            <FighterArt fighter={hero} variant="render" />
+            <FighterArt fighter={hero} variant="bust" />
+          </div>
           <div className="fs-info">
             <div className="fs-tags">
               <span data-difficulty={hero.difficulty}>{t(DIFFICULTY_KEYS[hero.difficulty])}</span>
@@ -160,6 +163,7 @@ export function CharacterSelectModal({ characters, activeId, side = 'player', on
             <button key={c.id} className="fs-tile" aria-label={c.name} title={c.name}
               aria-pressed={c.id === activeId} data-preview={c.id === hero.id}
               tabIndex={c.id === hero.id ? 0 : -1}
+              style={{ '--fighter': c.accentColor } as CSSProperties}
               onPointerMove={() => { if (previewId !== c.id) setPreviewId(c.id); }}
               onFocus={() => setPreviewId(c.id)}
               onClick={() => choose(c.id)}>

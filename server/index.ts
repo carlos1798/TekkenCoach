@@ -1427,11 +1427,12 @@ app.post('/api/coach/chat', async (req, res) => {
   }
 });
 
-// Serve static assets, live rank/fighter/banner art & built UI when available
+// Serve static assets, live rank/fighter art & built UI when available
 app.use('/assets', express.static(path.join(ROOT_DIR, 'assets')));
 app.use('/ranks', express.static(path.join(ROOT_DIR, 'public', 'ranks')));
 app.use('/fighters', express.static(path.join(ROOT_DIR, 'public', 'fighters')));
-app.use('/banners', express.static(path.join(ROOT_DIR, 'public', 'banners')));
+app.use('/renders', express.static(path.join(ROOT_DIR, 'public', 'renders')));
+app.use('/busts', express.static(path.join(ROOT_DIR, 'public', 'busts')));
 app.use('/i18n', express.static(path.join(ROOT_DIR, 'public', 'i18n')));
 const distDir = path.join(ROOT_DIR, 'dist');
 if (fs.existsSync(distDir)) {

@@ -190,12 +190,12 @@ export function MatchupView({ player, characters, opponentId, onOpponent, onPick
       <section className="card mu-top">
         <div className="mu-vs" dir="ltr">
           <button onClick={onPickPlayer} disabled={creating}>
-            <FighterArt fighter={player} />
+            <FighterArt fighter={player} variant="bust" />
             <span><small><bdi>{t('mu.yourFighter')}</bdi> <ChevronDown size={15} /></small>{player.name}</span>
           </button>
           <em>VS</em>
           <button onClick={() => setPicking(true)} disabled={creating}>
-            <FighterArt fighter={opponent ?? { id: opponentId }} />
+            <FighterArt fighter={opponent ?? { id: opponentId }} variant="bust" />
             <span><small><bdi>{t('mu.rival')}</bdi> <ChevronDown size={15} /></small>{opponent?.name ?? opponentId}</span>
           </button>
         </div>

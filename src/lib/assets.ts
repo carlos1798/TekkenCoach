@@ -5,7 +5,7 @@ export const SUPPORT_URL = 'https://buymeacoffee.com/maxpower69';
 export const REPOSITORY_URL = 'https://github.com/carlos1798/TekkenCoach';
 
 /**
- * Resolves root-relative public asset paths (`/banners/...`, `/ranks/...`, `/data/...`)
+ * Resolves root-relative public asset paths (`/fighters/...`, `/ranks/...`, `/data/...`)
  * against Vite's `BASE_URL`, so both local `/` and GitHub Pages `/TekkenCoach/` work seamlessly.
  */
 export function assetUrl(inputPath: string): string {

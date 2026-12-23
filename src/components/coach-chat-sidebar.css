@@ -118,11 +118,16 @@
 .coach-dock button:enabled:active, .coach-toggle:active { transform: translateY(1px); }
 .coach-dock .cs-conversation-header {
   padding: 14px 16px;
-  background: linear-gradient(100deg, #0b0d13 28%, #0b0d1377 72%, #0b0d13dc),
-    var(--fighter-art) right 36% / 80% auto no-repeat, #131621;
+  background:
+    linear-gradient(transparent 50%, #0b0d13b3),
+    var(--header-art, var(--fighter-art)) right 14px top -8px / auto 200px no-repeat,
+    radial-gradient(190px 110px at calc(100% - 146px) 45%, color-mix(in srgb, var(--accent, var(--red)) 72%, transparent), transparent),
+    linear-gradient(90deg, #0b0d13 30%, color-mix(in srgb, var(--accent, var(--red)) 26%, #0b0d13));
   border-bottom: 1px solid var(--edge);
   box-shadow: inset 3px 0 var(--red);
 }
+/* An empty chat already opens with the large fighter panel right below. */
+.coach-dock:has(.coach-hero) { --header-art: none; }
 .coach-dock .cs-conversation-header__user-name, .coach-dock .cs-conversation-header__info {
   color: white;
   background: transparent;
@@ -241,8 +246,14 @@
   min-height: clamp(106px, 33cqw, 190px);
   padding: 15px;
   clip-path: var(--cut);
-  background: linear-gradient(70deg, #080a10ef 4%, #080a1066 48%, transparent 76%),
-    linear-gradient(transparent 62%, #080a10a6), var(--fighter-art) center 35% / cover, #171b26;
+  background:
+    linear-gradient(90deg, #080a10e6 8%, #080a1080 42%, transparent 64%),
+    linear-gradient(transparent 58%, #080a10d9),
+    var(--fighter-art) right -12cqw top 0 / 76cqw auto no-repeat,
+    radial-gradient(22cqw 20cqw at calc(100% - 26cqw) 40%, color-mix(in srgb, var(--accent, var(--red)) 84%, #fff), transparent),
+    radial-gradient(60cqw 46cqw at calc(100% - 26cqw) 45%, color-mix(in srgb, var(--accent, var(--red)) 74%, transparent), transparent),
+    repeating-linear-gradient(105deg, transparent 0 14px, #ffffff0a 14px 16px),
+    linear-gradient(90deg, #0b0d13, color-mix(in srgb, var(--accent, var(--red)) 34%, #0b0d13));
   border-bottom: 2px solid var(--red);
   text-transform: uppercase;
 }
@@ -515,13 +526,22 @@
 
 /* Urdu: the drawer keeps its side, the key art and its shade swap ends. */
 [dir=rtl] .coach-dock .cs-conversation-header {
-  background: linear-gradient(260deg, #0b0d13 28%, #0b0d1377 72%, #0b0d13dc),
-    var(--fighter-art) left 36% / 80% auto no-repeat, #131621;
+  background:
+    linear-gradient(transparent 50%, #0b0d13b3),
+    var(--header-art, var(--fighter-art)) left 14px top -8px / auto 200px no-repeat,
+    radial-gradient(190px 110px at 146px 45%, color-mix(in srgb, var(--accent, var(--red)) 72%, transparent), transparent),
+    linear-gradient(270deg, #0b0d13 30%, color-mix(in srgb, var(--accent, var(--red)) 26%, #0b0d13));
   box-shadow: inset -3px 0 var(--red);
 }
 [dir=rtl] .coach-hero {
-  background: linear-gradient(290deg, #080a10ef 4%, #080a1066 48%, transparent 76%),
-    linear-gradient(transparent 62%, #080a10a6), var(--fighter-art) center 35% / cover, #171b26;
+  background:
+    linear-gradient(270deg, #080a10e6 8%, #080a1080 42%, transparent 64%),
+    linear-gradient(transparent 58%, #080a10d9),
+    var(--fighter-art) left -12cqw top 0 / 76cqw auto no-repeat,
+    radial-gradient(22cqw 20cqw at 26cqw 40%, color-mix(in srgb, var(--accent, var(--red)) 84%, #fff), transparent),
+    radial-gradient(60cqw 46cqw at 26cqw 45%, color-mix(in srgb, var(--accent, var(--red)) 74%, transparent), transparent),
+    repeating-linear-gradient(75deg, transparent 0 14px, #ffffff0a 14px 16px),
+    linear-gradient(270deg, #0b0d13, color-mix(in srgb, var(--accent, var(--red)) 34%, #0b0d13));
 }
 [dir=rtl] .coach-empty button svg:last-child { transform: scaleX(-1); }
 [dir=rtl] .coach-thread[data-active=true] { background: linear-gradient(270deg, #00d4ff20, #00d4ff05); }

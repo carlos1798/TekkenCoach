@@ -5,41 +5,72 @@
   overflow: hidden;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: linear-gradient(110deg, #8a0725, #1e0a13 44%, #071722 56%, #00647d);
+  --p1: #e8113b;
+  --p2: #00d4ff;
+  /* The clash: a white-hot seam with each side's light burning into it. */
+  background:
+    linear-gradient(105deg, transparent calc(50% - 1.5px), #fff calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1.5px)),
+    linear-gradient(105deg, transparent 38%, #ff1f49bf calc(50% - 1px), #00d4ffbf calc(50% + 1px), transparent 62%),
+    radial-gradient(11% 80% at 13.5% 42%, #ff5470b3, transparent),
+    radial-gradient(11% 80% at 86.5% 42%, #6fe6ffa6, transparent),
+    radial-gradient(27% 125% at 13.5% 46%, #e8113be6, transparent),
+    radial-gradient(27% 125% at 86.5% 46%, #00b4dbe6, transparent),
+    repeating-linear-gradient(105deg, transparent 0 16px, #ffffff0a 16px 18px),
+    linear-gradient(105deg, #5c0719, #24050d 50%, #041620 50%, #004a5e);
+}
+/* Obsidian floor under both fighters, ending in the two player colours. */
+.mu-vs::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--p1) 50%, var(--p2) 50%) bottom / 100% 2px no-repeat,
+    linear-gradient(transparent 55%, #07080dcc);
 }
 .mu-vs button {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  min-height: clamp(104px, 9cqi, 150px);
+  --band: clamp(120px, 12cqi, 176px);
+  min-height: var(--band);
   padding: 14px 11%;
   text-align: end;
   text-transform: uppercase;
   font: italic 800 clamp(23px, 2.9cqi, 46px)/1 var(--display);
   text-shadow: 0 2px 8px #000, 0 0 3px #000;
-  border-bottom: 2px solid var(--red);
 }
-.mu-vs button:last-child { justify-content: flex-start; text-align: start; border-color: var(--cyan); }
-.mu-vs span { position: relative; max-width: 72%; }
-.mu-vs small { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-bottom: 5px; font: 700 15px/1.2 var(--hud); text-transform: none; color: #ff9dad; }
-.mu-vs button:last-child small { justify-content: flex-start; color: #7fe7ff; }
+.mu-vs button:last-child { justify-content: flex-start; text-align: start; }
+.mu-vs span { position: relative; z-index: 1; max-width: 62%; }
+.mu-vs small { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-bottom: 5px; font: 700 15px/1.2 var(--hud); text-transform: none; color: #ffc4cd; }
+.mu-vs button:last-child small { justify-content: flex-start; color: #b5f1ff; }
 .mu-vs .fighter-art {
   position: absolute;
-  inset: 0;
-  object-position: 50% 24%;
-  opacity: .85;
-  mask-image: linear-gradient(90deg, #000 45%, transparent 94%);
-  transition: opacity .18s;
+  top: -5%;
+  left: 27%;
+  width: calc(var(--band) * 3.2);
+  height: calc(var(--band) * 2.4);
+  transform: translateX(-50%);
+  mask-image: linear-gradient(90deg, #000 62%, transparent 94%);
+  filter: drop-shadow(0 0 16px #000a);
+  transition: filter .18s;
 }
-.mu-vs button:last-child .fighter-art { transform: scaleX(-1); }
-.mu-vs button:hover .fighter-art { opacity: 1; }
-.mu-vs em { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); font: italic 800 clamp(30px, 4cqi, 64px)/1 var(--display); text-shadow: -2px 0 #ff1744, 2px 0 #00d4ff; pointer-events: none; }
+/* The rival turns to face the player. Bob stays put: his shirt has writing on it. */
+.mu-vs button:last-child .fighter-art { left: 73%; transform: translateX(-50%) scaleX(-1); }
+.mu-vs button:last-child .fighter-art[src*='/bob.'] { transform: translateX(-50%); mask-image: linear-gradient(270deg, #000 62%, transparent 94%); }
+.mu-vs button:enabled:hover .fighter-art { filter: drop-shadow(0 0 16px #000a) brightness(1.12); }
+.mu-vs em { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); font: italic 800 clamp(38px, 5.6cqi, 84px)/1 var(--display); letter-spacing: -.04em; text-shadow: -3px 0 var(--p1), 3px 0 var(--p2), 0 0 26px #000, 0 0 10px #000; pointer-events: none; }
 
 .mu-picks { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)) minmax(96px, auto); gap: 5px; padding: 12px var(--pad); }
-.mu-picks button { display: grid; grid-template-rows: 44px auto; overflow: hidden; background: var(--raised); border: 1px solid var(--line); font: 700 14px/1.6 var(--hud); text-transform: capitalize; color: var(--soft); }
+.mu-picks button { position: relative; height: 72px; overflow: hidden; background: var(--raised); border: 1px solid var(--line); font: 700 14px/1.2 var(--hud); text-transform: capitalize; color: #e6eaf2; }
+.mu-picks .fighter-art { object-position: 50% 8%; filter: saturate(.85) brightness(.92); }
+.mu-picks span { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; text-shadow: 0 1px 3px #000; background: linear-gradient(#0b0d1366, transparent 30%, #0b0d1380 58%, #0b0d13f5); }
 .mu-picks button:hover { border-color: #7a8398; color: #fff; }
-.mu-picks button[aria-pressed=true] { border-color: var(--cyan); background: #0b3442; color: #fff; }
+.mu-picks button[aria-pressed=true] { border-color: var(--cyan); box-shadow: 0 0 14px #00d4ff59; color: #fff; }
+.mu-picks button[aria-pressed=true] span { background: linear-gradient(transparent 46%, #00566bd9 82%, #007a96); }
+.mu-picks button:is(:hover, [aria-pressed=true]) .fighter-art { filter: none; }
 .mu-picks .mu-all { display: flex; align-items: center; justify-content: center; gap: 7px; padding-inline: 12px; color: #9cecff; }
 .mu-top > .diagnostic-box { margin: 0 var(--pad) 12px; }
 
@@ -82,7 +113,8 @@
   .mu-vs span { max-width: 88%; }
   .mu-vs button:first-child small { justify-content: flex-start; }
   .mu-vs button:last-child small { justify-content: flex-end; }
-  .mu-vs .fighter-art { mask-image: linear-gradient(#000 30%, #0005); }
+  .mu-vs button .fighter-art, .mu-vs button:last-child .fighter-art { left: 50%; mask-image: none; }
+  .mu-vs::after { background: linear-gradient(90deg, var(--p1) 50%, var(--p2) 50%) bottom / 100% 2px no-repeat, linear-gradient(transparent 40%, #07080dee); }
   .mu-picks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mu-picks .mu-all { grid-column: 3 / -1; }
   .mu-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }

@@ -11,7 +11,8 @@ describe('Web edition shared helpers', () => {
   });
 
   it('resolves relative asset URLs safely without mangling absolute URLs', () => {
-    expect(assetUrl('/banners/paul.webp')).toMatch(/\/banners\/paul\.webp$/);
+    expect(assetUrl('/fighters/paul.webp')).toMatch(/\/fighters\/paul\.webp$/);
+    expect(assetUrl('/renders/paul.webp')).toMatch(/\/renders\/paul\.webp$/);
     expect(assetUrl('/ranks/god-of-destruction.png')).toMatch(/\/ranks\/god-of-destruction\.png$/);
     expect(assetUrl('https://buymeacoffee.com/maxpower69')).toBe('https://buymeacoffee.com/maxpower69');
   });
