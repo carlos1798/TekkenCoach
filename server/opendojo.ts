@@ -100,10 +100,10 @@ let checkedDll: { key: string; found: boolean } | null = null;
 async function hasOpenDojoDll(win64: string): Promise<boolean> {
   const file = path.join(win64, 'dinput8.dll');
   try {
-    const { size, mtimeMs } = await fs.stat(file);
-    const key = [file, size, mtimeMs].join('|');
+    const { size, mtimeNs, ctimeNs } = await fs.stat(file, { bigint: true });
+    const key = [file, size, mtimeNs, ctimeNs].join('|');
     if (checkedDll?.key !== key) {
-      checkedDll = { key, found: size <= MAX_DLL_BYTES && (await fs.readFile(file)).includes(DLL_MARKER) };
+      checkedDll = { key, found: size <= BigInt(MAX_DLL_BYTES) && (await fs.readFile(file)).includes(DLL_MARKER) };
     }
     return checkedDll.found;
   } catch {

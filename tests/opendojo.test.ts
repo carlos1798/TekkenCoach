@@ -346,7 +346,7 @@ describe('file bridge', () => {
     expect(await bridge.status()).toEqual({
       installed: false, dllDetected: false, tekkenWin64Dir: win64, drillsDir: drillsDir(), customDir: null, drillCount: 0,
     });
-    fs.writeFileSync(path.join(win64, 'dinput8.dll'), 'MZ Ultimate ASI Loader');
+    fs.writeFileSync(path.join(win64, 'dinput8.dll'), 'MZ Ultimate ASI Loader (other mod)');
     expect(await bridge.status()).toMatchObject({ installed: false, dllDetected: false });
     fs.writeFileSync(path.join(win64, 'dinput8.dll'), 'MZ\0\0# OpenDojo drill\n\0');
     expect(await bridge.status()).toMatchObject({ installed: true, dllDetected: true });
