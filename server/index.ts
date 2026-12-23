@@ -660,6 +660,7 @@ function buildFullStatePayload() {
     liveComments: commentator.getComments(),
     liveConfig: commentator.getConfig(),
     overlay: getOverlayStatus(),
+    lastTimingReport: engine.getLastTimingReport(),
     telemetry: {
       ...telemetry,
       liveHud: engine.getLiveHud(),

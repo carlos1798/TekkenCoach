@@ -9,6 +9,7 @@ import type {
   CharacterGuide,
   CoachingSessionPlan,
   ComboRoute,
+  ComboVerification,
   Direction,
   DrillMatchProgress,
   InputFrame,
@@ -22,8 +23,14 @@ import type {
   TutorialStep,
 } from '../shared/types.js';
 import { formatInputFrame, matchesToken, parseTekkenNotation } from './notation.js';
-import { attackPressIndices, evaluateComboAttempt, matchComboInputs, type ComboEvaluation } from './comboVerifier.js';
+import {
+  attackPressIndices, evaluateComboAttempt, matchComboInputs, type ComboEvaluation, type ComboHudResult,
+} from './comboVerifier.js';
 import { DATA_DIR } from './paths.js';
+import {
+  analyzeComboTiming, readTimingBaselines, timingRouteKey, withTimingBaseline,
+  type ComboTimingBaseline, type ComboTimingReport,
+} from './timingAnalyzer.js';
 import { hydrateCharacterGuide, hydrateSessionPlans } from './tekkendocsSync.js';
 
 const MAX_RECENT_INPUTS = 36;
@@ -79,6 +86,7 @@ interface PersistedRankProgress {
   keybinds?: KeyboardBindingMap;
   liveConfig?: Partial<LiveCoachConfig>;
   overlay?: OverlayConfig;
+  comboTimingBaselines?: Record<string, ComboTimingBaseline>;
 }
 
 export class CoachEngine {
@@ -143,12 +151,15 @@ export class CoachEngine {
   private inputHistory: InputFrame[] = [];
   private hudUpdates: HudSample[] = [];
   private evaluations: ComboEvaluation[] = [];
+  private timingBaselines: Record<string, ComboTimingBaseline> = {};
+  private lastTimingReport: ComboTimingReport | null = null;
 
   constructor(initialCharacterId = 'paul') {
     this.progressStore = this.loadProgressStore();
     if (Array.isArray(this.progressStore.customSessions)) {
       this.customSessions = this.progressStore.customSessions;
     }
+    this.timingBaselines = readTimingBaselines(this.progressStore.comboTimingBaselines);
     this.character = getCharacterById(initialCharacterId) ?? CHARACTER_GUIDES[0];
     this.stats = this.createEmptyStats(this.character.id);
     this.stats.completedStepIds = [...(this.getCharProgress(this.character.id).completedStepIds ?? [])];
@@ -575,7 +586,31 @@ export class CoachEngine {
       hudUpdates: this.hudUpdates.slice(),
       inputs: this.inputHistory.slice(-40),
       evaluations: this.evaluations.slice(),
+      lastTimingReport: this.lastTimingReport,
     };
+  }
+
+  /** Link timing of the latest attempt at the active target, or null when practicing something else. */
+  public getLastTimingReport(): ComboTimingReport | null {
+    const report = this.lastTimingReport;
+    return report && report.characterId === this.character.id && report.notation === this.hudTarget()?.notation
+      ? report : null;
+  }
+
+  private recordTiming(
+    verification: ComboVerification, notation: string, inputs: InputFrame[], hud: ComboHudResult
+  ) {
+    const characterId = this.character.id;
+    const key = timingRouteKey(characterId, notation);
+    const timing = analyzeComboTiming({
+      characterId, notation, verification, inputs, hud, baseline: this.timingBaselines[key],
+    });
+    if (!timing) return;
+    this.lastTimingReport = timing.report;
+    if (!timing.nextBaseline) return;
+    this.timingBaselines = withTimingBaseline(this.timingBaselines, key, timing.nextBaseline);
+    this.progressStore.comboTimingBaselines = this.timingBaselines;
+    this.saveProgressStore();
   }
 
   public getCoachContext() {
@@ -598,6 +633,7 @@ export class CoachEngine {
       activeComboRoute: combo?.fullNotation,
       activeScenario: scenario,
       comboAttempts: attempts,
+      lastTimingReport: this.getLastTimingReport(),
       liveHud: this.liveHud,
     };
   }
@@ -701,6 +737,7 @@ export class CoachEngine {
       ...verification, ...hud, notation: target.notation, characterId: this.character.id, presses,
     });
     if (this.evaluations.length > 10) this.evaluations.shift();
+    this.recordTiming(verification, target.notation, inputs, hud);
 
     const landed = result.outcome === 'landed';
     if (this.activeMode === 'session' && this.activeSession && this.sessionDrill) {

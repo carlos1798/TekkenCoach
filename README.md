@@ -8,29 +8,45 @@
 
 A **fair-play live Tekken 8 AI coach** powered by your local **OpenAI Codex subscription**, built for **Practice Mode** and **Replay Mode** — zero memory hacks, zero DLL injection.
 
+![Combo Dojo: a full Paul route shown step by step, with clean reps and consistency tracking](docs/screenshots/combo-dojo.webp)
+
+| Choose from all 43 fighters | Anti-Matchup: what to punish, and with what |
+|---|---|
+| ![Character select with the 43 fighters](docs/screenshots/character-select.webp) | ![Anti-Matchup punish list for Paul against Dragunov](docs/screenshots/anti-matchup.webp) |
+
 ## Two Editions
 
-| Edition | Where | What's Included |
+| | Web Edition | Windows Desktop App |
 |---|---|---|
-| **Web Edition (Pure Browser)** | [carlos1798.github.io/TekkenCoach](https://carlos1798.github.io/TekkenCoach/) | Zero install. All 43 fighters, 6,681 moves, 518 verified combos, 430 ranked classes, Combo Dojo, Anti-Matchup (1,849 pairings), plus live **USB/Bluetooth Gamepad** & keyboard practice right in your browser. |
-| **Windows Desktop App (Tauri v2)** | [GitHub Releases (.exe)](https://github.com/carlos1798/TekkenCoach/releases/latest) | Everything in Web Edition **plus** live Tekken 8 HUD verification, native click-through **In-Game Overlay (`F7`)**, Practice Mode Auto-Setup, Replay Analyzer, and **Luna AI** powered by your local Codex CLI. |
+| **Get it** | [Open in your browser](https://carlos1798.github.io/TekkenCoach/) (GitHub Pages) | [Download the installer](https://github.com/carlos1798/TekkenCoach/releases/latest) (GitHub Releases) |
+| **Setup** | None | Windows 10/11, Node 20+, Python 3 |
+| **43 fighters, 6,681 moves, 518 combos** | ✅ | ✅ |
+| **Combo Dojo, 430 ranked classes, Anti-Matchup (1,849 pairings)** | ✅ | ✅ |
+| **Gamepad and keyboard practice** | While the tab is focused | Also while Tekken 8 is focused |
+| **Combos verified from the Practice Mode HUD** | ❌ | ✅ |
+| **In-Game Overlay (`F7`) and Practice Mode Auto-Setup** | ❌ | ✅ |
+| **Luna AI coach and Replay Analyzer** | ❌ | ✅ with your local Codex CLI |
+| **Updates** | Always the latest | 1-click, from GitHub Releases |
 
 ## What It Does
 
 - **Full 43-Fighter Roster & Real Community Data**: real Tekken 8 Season 3 frame data, punishers, and 518 verified community combos synced from [TekkenDocs](https://tekkendocs.com/) and [Wavu Wiki](https://wavu.wiki/).
 - **Ranked Coaching Sessions (Beginner → God of Destruction)**: structured classes across all 30 Tekken 8 ranks, plus AI-generated custom sessions and live Practice Mode auto-setup.
 - **Combo Dojo & Live Consistency Tracking**: dedicated step-by-step combo learning with rolling consistency %, streak tracking, compact 2nd-monitor HUD, and hybrid HUD + input combo verification.
+- **Link Timing in Frames**: once you land a combo, Luna compares every later drop with your own clean run, link by link: "`SWA.1+2` ~5f early (19f vs 24f)".
 - **Anti-Matchup Lab ("Cómo Ganarle a X")**: cross-character punish matrix, sidestep recommendations, and defensive drills for all 1,849 fighter pairings.
 - **Luna AI Live Coach & Micro-Drill Overlay**: persistent right-hand AI coach drawer with token telemetry, Replay Analyzer, live voice/text commentary, and 1-click isolated micro-drills pushed straight to your in-game overlay.
 - **Global Real-Time Input Tracking (60Hz)**: reads Xbox / PlayStation (XInput) / Arcade Stick / PC Keyboard inputs even while Tekken 8 is focused, with selectable PlayStation, Xbox, Tekken `1-4`, and Keyboard button art.
 - **In-Game Overlay**: compact always-on-top window showing your active combo, micro-drill or lesson over Tekken 8 (Borderless). Toggle anytime with **Overlay Tekken** or `F7` — no injection or DirectX hooks.
 - **In-game hotkeys**: `F7` overlay, `F8` reset, `F9` ask Luna, `F10` next step.
 
-## Support TekkenCoach
+## ☕ Support TekkenCoach
 
-TekkenCoach is free and open-source. If it helps you land combos, sharpen your punishes, or climb ranks, you can support development with a coffee:
-
-👉 **[https://buymeacoffee.com/maxpower69](https://buymeacoffee.com/maxpower69)**
+> **TekkenCoach is free and open-source.** If it helps you land combos, sharpen your punishes, or climb ranks, you can support development with a coffee:
+>
+> [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-maxpower69-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/maxpower69)
+>
+> **[buymeacoffee.com/maxpower69](https://buymeacoffee.com/maxpower69)**
 
 ## Quick Start
 
@@ -63,9 +79,21 @@ npm run desktop       # Opens the built app (or dev mode if there is no build ye
 - **Closing the window quits everything**: server, telemetry bridge and overlay. To play with the window out of the way, use **Ocultar a bandeja** in the tray menu.
 - If `npm start` is already running on port 4780, the app uses it and leaves it running on exit. If another program holds the port, it moves to the next free one.
 - The `.exe` inside this repo runs `dist/` and `dist-server/` from the repo and shares its `.cache/` (progress, captures). After changing web or server code, run `npm run build:desktop`. The installed app keeps its own data in `%LOCALAPPDATA%\com.tekkencoach.desktop`.
+- **Updates**: a few seconds after startup the app asks GitHub for the latest release and offers it in a banner. **Buscar actualizaciones** in the tray menu checks on demand. Installers are only downloaded from this repository's releases, and are checked against the size and SHA-256 that GitHub publishes.
 - Server log: `desktop-server.log` in that same data folder. Overrides: `PORT`, `TEKKENCOACH_ROOT`, `TEKKENCOACH_DATA_DIR`, `TEKKENCOACH_NODE`.
 - Icons come from `python scripts/generate-icons.py`. `cargo check` needs one `npm run build:desktop` first, because Tauri verifies the bundled files.
 
-## Fair-Play Policy
+## Data Credits
 
-TekkenCoach **never reads or modifies Tekken 8 memory** and **never provides live online reaction/throw-break cheats**. It uses only local controller telemetry + Practice/Replay screen capture.
+TekkenCoach stands on the work of the Tekken community:
+
+- **[TekkenDocs](https://tekkendocs.com/)**: frame data, punishers and character guides.
+- **[Wavu Wiki](https://wavu.wiki/)**: combo routes and strategy notes.
+
+Mistakes in how the app presents that data are ours, not theirs. Please support and contribute to both projects.
+
+## Fair Play & Legal Disclaimer
+
+**Fair play.** TekkenCoach is a training tool for **Practice Mode** and **Replays**. It never reads or writes Tekken 8 memory, injects code, or modifies game files, and it gives no online assistance: no automated reactions, blocks or throw breaks. It only uses your own controller inputs and screen captures. Practice Mode Auto-Setup presses menu keys only when you ask for it.
+
+**Unofficial fan project.** TekkenCoach is an open-source community project. It is not affiliated with, endorsed by, or sponsored by Bandai Namco Entertainment Inc. TEKKEN 8, its fighters, names, logos and related trademarks belong to **Bandai Namco Entertainment Inc.** All other trademarks belong to their respective owners.

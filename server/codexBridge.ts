@@ -26,6 +26,7 @@ import { getRankByNumber } from '../data/ranks.js';
 import { formatInputFrame, parseTekkenNotation } from './notation.js';
 import { DATA_DIR } from './paths.js';
 import { parseComboSegments, type ComboEvaluation } from './comboVerifier.js';
+import { buildTimingPromptBlock, type ComboTimingReport } from './timingAnalyzer.js';
 
 const execFileAsync = promisify(execFile);
 const USAGE_FILE = path.join(DATA_DIR, 'token_usage.json');
@@ -233,6 +234,7 @@ export interface CoachRequestContext {
   activeComboRoute?: string;
   activeScenario?: SessionScenario;
   comboAttempts?: ComboEvaluation[];
+  lastTimingReport?: ComboTimingReport | null;
   liveHud?: LiveGameHudState;
   model?: CodexModelId;
   language?: 'es' | 'en';
@@ -276,6 +278,7 @@ function practiceEvidence(ctx: CoachRequestContext) {
       const presses = attempt.presses.slice(-24).map(p => `${p.input}@${p.ms}`).join(' ');
       lines.push(`${attempt === latest ? 'Latest' : 'Last success'} presses (ms relative to first HUD hit): ${presses || 'no buttons captured'}`);
     }
+    if (ctx.lastTimingReport) lines.push(buildTimingPromptBlock(ctx.lastTimingReport, ctx.language));
   } else {
     lines.push('No finalized verification for this target in the recent window. This does not mean the player has never tried it.');
     if (segments.length) {
@@ -309,7 +312,7 @@ ${character.name} | ${mode}
 ${practiceEvidence(ctx)}
 Recent raw inputs (can include menu taps, never proof of a hit): ${recentNotation || 'none'}
 ${relevantMoves.map(m => `${m.notation}: ${m.startup}, block ${m.onBlock}, hit ${m.onHit}`).join('\n')}
-Answer the current question first. For execution advice, use the latest verification above over any stale chat claims. Quote its hits and damage, distinguish wrong starter from a drop, and focus on one exact transition in the active phase. Compare actual button sequences when available. Timings are observed, not proof of an early/late input or a required frame window. Never invent timing, cause, records or a drop. If presses are missing, say what was captured rather than claiming the player pressed a wrong button.
+Answer the current question first. For execution advice, use the latest verification above over any stale chat claims. Quote its hits and damage, distinguish wrong starter from a drop, and focus on one exact transition in the active phase. Compare actual button sequences when available. Timings are observed, not proof of a required frame window. Call a link early or late only when LINK TIMING compares it with the player's own clean run, and quote those frames. Never invent timing, cause, records or a drop. If presses are missing, say what was captured rather than claiming the player pressed a wrong button.
 Give a short reproducible exercise with a measurable success check. Without verified evidence, choose a specific two-move link or the starter, describe what to press and what to watch on the counter. Avoid generic route recaps. Keep chat under 120 words unless more detail is requested.
 ${ctx.screenshotPath ? 'Inspect the attached screenshot and distinguish visible evidence from recent attempts.' : ''}
 Player: ${userQuestion || 'Review this practice phase and recommend the next drill.'}`;
@@ -654,7 +657,7 @@ ${priorNotes || '(none)'}
 Character: ${ctx.character.name}
 Active Mode: ${ctx.activePracticeMode ?? 'tutorial'}
 ${practiceEvidence(ctx)}
-${ctx.activeComboRoute ? 'Use only the active phase and verified attempts. Never infer a drop or a personal record from total damage.' : `Key Combos: ${topCombos}`}
+${ctx.lastTimingReport ? 'If LINK TIMING has a Timing finding, coach that link and quote its frames.\n' : ''}${ctx.activeComboRoute ? 'Use only the active phase and verified attempts. Never infer a drop or a personal record from total damage.' : `Key Combos: ${topCombos}`}
 Live Tekken 8 Practice HUD (REAL in-game telemetry): ${
     ctx.liveHud?.synced
       ? `TotalDmg=${ctx.liveHud.totalDamage}, MaxCombo=${ctx.liveHud.maxComboDamage}, LastCombo=${ctx.liveHud.lastComboHits} hits / ${ctx.liveHud.lastComboDamage} dmg, LastHit=${ctx.liveHud.lastHitDamage ?? '?'} (${ctx.liveHud.hitProperty}), Startup=${ctx.liveHud.startupFrames || '?'}, Advantage=${ctx.liveHud.frameAdvantage || '?'}, Status=${ctx.liveHud.status || '?'}, Distance=${ctx.liveHud.distance ?? '?'}`
