@@ -1,4 +1,4 @@
-import type { ComboVerification } from '../shared/types.js';
+import type { ComboVerification, LanguageId } from '../shared/types.js';
 import { matchComboInputs, type ComboHudResult } from './comboVerifier.js';
 
 /**
@@ -155,7 +155,7 @@ export function readTimingBaselines(saved: unknown): Record<string, ComboTimingB
 }
 
 /** One phrase for the player, e.g. "`SWA.1+2` ~5f pronto respecto a tu combo limpio (19f vs 24f)". */
-export function describeLink(link: LinkTiming, language: 'es' | 'en' = 'es'): string {
+export function describeLink(link: LinkTiming, language: LanguageId = 'es'): string {
   const es = language === 'es';
   const { from, to, verdict, gapFrames, baselineFrames, deltaFrames } = link;
   const compared = `(${gapFrames}f vs ${baselineFrames}f)`;
@@ -178,7 +178,7 @@ export function describeLink(link: LinkTiming, language: 'es' | 'en' = 'es'): st
 }
 
 /** Compact evidence for Luna. Long routes keep the last links, where the drop is. */
-export function buildTimingPromptBlock(report: ComboTimingReport, language: 'es' | 'en' = 'es'): string {
+export function buildTimingPromptBlock(report: ComboTimingReport, language: LanguageId = 'es'): string {
   const { links, focus, hasBaseline, outcome } = report;
   const lines = links.slice(-6).map(link => {
     const compared = link.deltaFrames === null ? ''
