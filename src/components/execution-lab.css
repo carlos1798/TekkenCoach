@@ -1,0 +1,141 @@
+.exec-modes { flex: 0 1 460px; }
+.exec-modes button { padding-inline: 14px; }
+.exec-hint { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.exec-empty { font-size: 14px; color: var(--muted); }
+
+/* ---------------------------------------------------------------- Verdict */
+.exec-banner {
+  --tone: var(--line-strong);
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(168px, 17cqi, 230px);
+  padding: 22px 16px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--tone) 24%, transparent), transparent 66%),
+    var(--well);
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--line));
+}
+.exec-banner::before, .exec-banner::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 14px;
+  height: 14px;
+  border: solid var(--tone);
+  border-width: 2px 0 0 2px;
+}
+.exec-banner::after { inset: auto -1px -1px auto; transform: rotate(180deg); }
+:is(.exec-banner, .exec-tape-box, .exec-log > li)[data-tone=electric] { --tone: var(--cyan); }
+:is(.exec-banner, .exec-tape-box, .exec-log > li)[data-tone=gold] { --tone: var(--gold); }
+:is(.exec-banner, .exec-tape-box, .exec-log > li)[data-tone=clean] { --tone: var(--mint); }
+:is(.exec-banner, .exec-tape-box, .exec-log > li)[data-tone=warn] { --tone: #ff9d3d; }
+
+.exec-verdict { display: grid; justify-items: center; gap: 8px; min-width: 0; }
+.exec-verdict strong {
+  font: italic 800 clamp(34px, 6cqi, 76px)/1.05 var(--display);
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+  color: color-mix(in srgb, var(--tone) 82%, #fff);
+}
+.exec-banner[data-tone=idle] strong { font-size: clamp(26px, 3.4cqi, 42px); color: var(--muted); }
+.exec-banner[data-tone=warn] strong { font-size: clamp(30px, 4.6cqi, 58px); }
+.exec-verdict p { max-width: 68ch; font-size: 16px; color: var(--text); }
+.exec-verdict small { font: 700 15px/1.3 var(--hud); color: var(--muted); }
+.exec-banner:is([data-tone=electric], [data-tone=gold]) .exec-verdict::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 12%, var(--tone) 46%, #fff 50%, var(--tone) 54%, transparent 88%);
+  opacity: 0;
+  animation: exec-flash .5s ease-out;
+}
+.exec-banner[data-tone=clean] .exec-verdict strong { animation: exec-pulse .4s ease-out; }
+@keyframes exec-flash { from { opacity: .75; } }
+@keyframes exec-pulse { from { transform: scale(1.08); } }
+
+.exec-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font: 700 15px/1.2 var(--hud);
+  color: #a5ffe3;
+  background: #0f3a30;
+}
+.exec-hud[data-hud=wgf] { color: #ffe0ba; background: #40270f; }
+
+/* ------------------------------------------------------------- Input tape */
+.exec-tape-box { display: grid; gap: 10px; min-height: 124px; align-content: start; }
+.exec-tape-box h3 { color: var(--muted); }
+.exec-tape { display: flex; gap: 6px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.exec-tape li { display: flex; align-items: center; margin: 0; }
+.exec-tape b { font: 700 14px/1 var(--hud); font-variant-numeric: tabular-nums; color: var(--muted); }
+.exec-tape[data-size=lg] { overflow-x: auto; }
+.exec-tape[data-size=lg] li {
+  flex: 1 0 84px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  max-width: 180px;
+  min-height: 88px;
+  padding: 10px;
+  background: var(--raised);
+  border-bottom: 3px solid var(--line-strong);
+}
+.exec-tape[data-size=lg] b { font-size: 22px; color: #fff; }
+.exec-tape[data-size=lg] [data-press] { background: color-mix(in srgb, var(--tone) 16%, var(--raised)); border-color: var(--tone); }
+.exec-tape[data-size=sm] { flex-wrap: wrap; gap: 3px 12px; }
+.exec-tape[data-size=sm] li { gap: 3px; }
+
+/* ------------------------------------------------------------------ Stats */
+.exec-stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; border-block: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.exec-stats > div { min-width: 0; padding: 12px 16px; border-inline-start: 1px solid var(--line); }
+.exec-stats > div:first-child { padding-inline-start: 0; border: 0; }
+.exec-stats dt { font: 700 14px/1.25 var(--hud); color: var(--muted); }
+/* The value box is always left to right, but sits on the reading side of its column. */
+.exec-stats dd { width: fit-content; margin-top: 3px; font: 700 clamp(22px, 2.5cqi, 32px)/1.15 var(--hud); color: #fff; }
+.exec-stats dd.gold { color: var(--gold); }
+.exec-stats small { font: 700 14px/1.3 var(--hud); color: var(--muted); }
+.exec-precision { padding: 2px 6px; font: 700 13px/1.2 var(--hud); color: var(--soft); text-decoration: none; background: var(--raised); }
+abbr.exec-precision { margin-inline-start: 8px; vertical-align: middle; cursor: help; }
+.exec-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.exec-foot p { font-size: 13px; color: var(--muted); }
+
+/* --------------------------------------------------------------- Log, tips */
+.exec-columns { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.exec-columns h3 svg { color: var(--muted); }
+.exec-columns .card > h3 { margin-bottom: 10px; }
+.exec-side { display: grid; gap: var(--gap); }
+.exec-tip p { font-size: 15px; color: var(--text); }
+.exec-tip h3 svg { color: #ff9d3d; }
+.exec-tip[data-ok] h3 svg { color: var(--mint); }
+.exec-log { margin: 0; padding: 0; list-style: none; }
+.exec-log > li {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding-block: 7px;
+  border-top: 1px solid var(--line);
+}
+.exec-log .tag { --kind: var(--tone); justify-self: start; }
+.exec-log > li > b { font: 700 17px/1 var(--hud); color: var(--tone); font-variant-numeric: tabular-nums; }
+
+@container work (max-width: 860px) {
+  .exec-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@container work (max-width: 620px) {
+  .exec-modes { flex-basis: 100%; }
+  .exec-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exec-stats > div:nth-child(odd) { padding-inline-start: 0; border: 0; }
+  .exec-stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .exec-foot { align-items: flex-start; flex-direction: column; }
+  .exec-tape[data-size=lg] li { flex-basis: 64px; }
+  .exec-log > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .exec-log .exec-tape { grid-area: 2 / 1 / auto / -1; }
+}
