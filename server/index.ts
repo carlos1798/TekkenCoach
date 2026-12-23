@@ -9,6 +9,7 @@ import { WebSocket, WebSocketServer } from 'ws';
 import { CHARACTER_GUIDES, getCharacterById } from '../data/characters/index.js';
 import { buildFocusedMicroDrillPlan, buildSessionFromCombo } from '../data/sessions/builder.js';
 import { getRankByNumber, RANK_TIERS, TEKKEN8_RANKS } from '../data/ranks.js';
+import { buildSharedRoutinePlan, normalizeSharedRoutine } from '../shared/shareCodec.js';
 import { coachMessage, type CoachMessageKey } from '../shared/coachMessages.js';
 import type {
   ActivePracticeMode,
@@ -972,6 +973,42 @@ app.post('/api/sessions/from-combo', (req, res) => {
     res.json({ ok: true, plan, sessionState, sessions: engine.getAvailableSessions() });
   } catch (err) {
     res.status(500).json({ ok: false, error: (err as Error).message });
+  }
+});
+
+app.post('/api/sessions/import-shared', (req, res) => {
+  try {
+    const parsed = normalizeSharedRoutine(req.body);
+    if (!parsed.ok) {
+      res.status(400).json({ ok: false, error: parsed.error });
+      return;
+    }
+    const payload = parsed.payload;
+    const targetGuide = getCharacterById(payload.characterId);
+    if (!targetGuide) {
+      res.status(404).json({ ok: false, error: `Unknown fighter: ${payload.characterId}` });
+      return;
+    }
+    if (engine.getCharacter().id !== targetGuide.id) {
+      engine.selectCharacter(targetGuide.id);
+    }
+    const curRank = engine.getSessionState()?.currentRankNumber ?? 1;
+    const plan = buildSharedRoutinePlan(engine.getCharacter(), payload, curRank);
+    const sessionState = engine.addCustomSession(plan);
+    engine.setMode('session');
+
+    const comment = commentator.pushComment({
+      source: 'instant',
+      tone: 'combo',
+      speakable: true,
+      moveNotation: plan.scenarios[0]?.notation,
+      text: say('sessionReady', { title: plan.title, notation: plan.scenarios[0]?.notation ?? '' }),
+    });
+    broadcast({ type: 'live_comment', comment, liveComments: commentator.getComments() });
+    broadcastState();
+    res.json({ ok: true, plan, sessionState, sessions: engine.getAvailableSessions() });
+  } catch (err) {
+    res.status(400).json({ ok: false, error: (err as Error).message });
   }
 });
 

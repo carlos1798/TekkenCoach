@@ -35,6 +35,9 @@ A **fair-play live Tekken 8 AI coach** powered by your local **OpenAI Codex subs
 - **Combo Dojo & Live Consistency Tracking**: dedicated step-by-step combo learning with rolling consistency %, streak tracking, compact 2nd-monitor HUD, and hybrid HUD + input combo verification.
 - **Link Timing in Frames**: once you land a combo, Luna compares every later drop with your own clean run, link by link: "`SWA.1+2` ~5f early (19f vs 24f)".
 - **Anti-Matchup Lab ("Cómo Ganarle a X")**: cross-character punish matrix, sidestep recommendations, and defensive drills for all 1,849 fighter pairings.
+- **Daily Punish Quiz**: Wordle-style daily 10-question block-punish challenge (deterministic by date, zero server), endless drill & missed-moves review, and 1-click Discord/Reddit result cards (`?tab=quiz&char=paul`).
+- **Shareable Combos & Custom Routines (`?share=`)**: create 1–5 step combos or micro-drills, share a link or `TC1.` code, and import in 1 click on Web or Desktop (straight into the `F7` overlay).
+- **Execution Lab (EWGF & KBD)**: live 60Hz frame-by-frame tape (`±1f`) diagnosing `PEWGF / EWGF / WGF (+Xf late)` (with optional Practice HUD `+5`/`-10` verification) and Korean Backdash crouch exposure.
 - **Luna AI Live Coach & Micro-Drill Overlay**: persistent right-hand AI coach drawer with token telemetry, Replay Analyzer, live voice/text commentary, and 1-click isolated micro-drills pushed straight to your in-game overlay.
 - **Global Real-Time Input Tracking (60Hz)**: reads Xbox / PlayStation (XInput) / Arcade Stick / PC Keyboard inputs even while Tekken 8 is focused, with selectable PlayStation, Xbox, Tekken `1-4`, and Keyboard button art.
 - **In-Game Overlay**: compact always-on-top window showing your active combo, micro-drill or lesson over Tekken 8 (Borderless). Toggle anytime with **Overlay Tekken** or `F7` — no injection or DirectX hooks.

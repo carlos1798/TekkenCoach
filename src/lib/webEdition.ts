@@ -8,6 +8,7 @@ import {
 } from '../../data/sessions/builder';
 import { buildAntiMatchupSession, buildMatchupReport, canBuildAntiMatchup } from '../../server/matchupEngine';
 import { matchesToken, parseTekkenNotation } from '../../server/notation';
+import { buildSharedRoutinePlan, normalizeSharedRoutine } from '../../shared/shareCodec';
 import type {
   ActivePracticeMode,
   ActiveSessionState,
@@ -951,6 +952,25 @@ export async function installWebEdition(): Promise<void> {
       resetCombo();
       broadcastFullState();
       return jsonResponse({ ok: true });
+    }
+
+    if (apiPath === '/api/sessions/import-shared' && method === 'POST') {
+      try {
+        const parsed = normalizeSharedRoutine(await readJson());
+        if (!parsed.ok) return jsonResponse({ ok: false, error: parsed.error }, 400);
+        const payload = parsed.payload;
+        const targetGuide = guideMap.get(payload.characterId);
+        if (!targetGuide) return jsonResponse({ ok: false, error: `Unknown fighter: ${payload.characterId}` }, 404);
+        if (activeCharacter.id !== targetGuide.id) {
+          selectCharacter(targetGuide.id);
+        }
+        const plan = buildSharedRoutinePlan(activeCharacter, payload, fighterProgress().rank);
+        activeMode = 'session';
+        addCustomSession(plan);
+        return jsonResponse({ ok: true, plan, sessionState: buildSessionState(), sessions: activeSessions });
+      } catch (err) {
+        return jsonResponse({ ok: false, error: (err as Error).message }, 400);
+      }
     }
 
     if (apiPath === '/api/sessions/select' && method === 'POST') {

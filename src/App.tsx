@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppWindow, Award, ChevronDown, Coffee, Crosshair, Download, Flame, Gamepad2, Globe, Monitor, ScanLine, Settings, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X } from 'lucide-react';
+import { AppWindow, Award, ChevronDown, Coffee, Crosshair, Download, Flame, Gamepad2, Globe, HelpCircle, Monitor, ScanLine, Settings, Share2, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X, Zap } from 'lucide-react';
 import { buttonStyles, keyBindings, NotationContext, type ButtonStyle } from './components/MoveNotation';
 import mark from './mark.svg';
 import {
@@ -42,6 +42,7 @@ import { CoachingSessionView } from './components/CoachingSessionView';
 import { ComboDojoView } from './components/ComboDojoView';
 import { ComboLabView } from './components/ComboLabView';
 import { CompactHudOverlay } from './components/CompactHudOverlay';
+import { ExecutionLabView } from './components/ExecutionLabView';
 import { FighterArt } from './components/FighterArt';
 import { InputHistoryStrip } from './components/InputHistoryStrip';
 import { LiveCommentaryBar } from './components/LiveCommentaryBar';
@@ -50,8 +51,11 @@ import { MatchupView } from './components/MatchupView';
 import { OptionsModal } from './components/OptionsModal';
 import { OverlayContext, OverlayControls } from './components/OverlayControls';
 import { CAPTURE_INSTALL_COMMAND } from './components/PracticeSetup';
+import { PunishQuizView } from './components/PunishQuizView';
+import { ShareRoutineModal } from './components/ShareRoutineModal';
 import { TutorialView } from './components/TutorialView';
 import { UpdateBanner } from './components/UpdateBanner';
+import { sharedRoutineFromCombo, type SharedRoutinePayload } from '../shared/shareCodec';
 import type { ComboStatsSummary } from './lib/comboAnalytics';
 import { WindowControls } from './components/WindowControls';
 import { assetUrl, DESKTOP_RELEASES_URL, isWebEdition, SUPPORT_URL } from './lib/assets';
@@ -61,7 +65,17 @@ import { readMenuKeys } from './lib/practiceMenu';
 import { canSpeak, speak } from './lib/speech';
 import { useTopbarFit } from './lib/topbarFit';
 
-type TabId = ActivePracticeMode | 'dojo' | 'matchup';
+type TabId = ActivePracticeMode | 'dojo' | 'matchup' | 'quiz' | 'exec';
+
+const URL_TABS = new Set<TabId>(['session', 'dojo', 'matchup', 'quiz', 'exec', 'tutorial', 'combos', 'coach']);
+
+function readInitialUrlTab(): TabId {
+  try {
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    if (tab && URL_TABS.has(tab as TabId)) return tab as TabId;
+  } catch { /* ignore */ }
+  return 'session';
+}
 
 interface ComboState {
   activeComboId: string | null;
@@ -73,7 +87,10 @@ interface ComboState {
 
 /** Combo Lab, Tutorial and the classes each match inputs on their own, so the server must know which one is open. */
 function sendMode(tab: TabId) {
-  const mode: ActivePracticeMode = tab === 'dojo' ? 'session' : tab === 'matchup' ? 'coach' : tab;
+  const mode: ActivePracticeMode =
+    tab === 'dojo' ? 'session'
+    : tab === 'matchup' || tab === 'quiz' || tab === 'exec' ? 'coach'
+    : tab;
   fetch('/api/mode', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -95,8 +112,22 @@ export default function App() {
     } catch { /* Storage can be disabled. */ }
     return 'tekken';
   });
-  const [activeTab, setActiveTab] = useState<TabId>('session');
+  const [activeTab, setActiveTab] = useState<TabId>(readInitialUrlTab);
   const [opponentId, setOpponentId] = useState('dragunov');
+  const [shareModal, setShareModal] = useState<{
+    tab: 'create' | 'import';
+    payload?: SharedRoutinePayload | null;
+    importText?: string;
+  } | null>(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('share')) {
+        return { tab: 'import', importText: window.location.search };
+      }
+    } catch { /* ignore */ }
+    return null;
+  });
+  const closeShareModal = useCallback(() => setShareModal(null), []);
   const [characters, setCharacters] = useState<CharacterGuide[]>([]);
   const [character, setCharacter] = useState<CharacterGuide | null>(null);
   const [drill, setDrill] = useState<DrillMatchProgress | null>(null);
@@ -305,6 +336,34 @@ export default function App() {
 
   const [keyboardMode, setKeyboardMode] = useState(false);
   const heldKeysRef = useRef<Set<string>>(new Set());
+
+  // Clean ?share= from URL once consumed so reloads do not reopen the dialog
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('share')) {
+        url.searchParams.delete('share');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch { /* ignore */ }
+  }, []);
+
+  // Honor ?char=<id> deep links (e.g. from Daily Punish Quiz share cards)
+  const urlCharAppliedRef = useRef(false);
+  useEffect(() => {
+    if (urlCharAppliedRef.current || !characters.length) return;
+    try {
+      const requested = new URLSearchParams(window.location.search).get('char')?.trim().toLowerCase();
+      if (requested && characters.some((c) => c.id === requested)) {
+        urlCharAppliedRef.current = true;
+        fetch('/api/character/select', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ characterId: requested }),
+        }).catch(() => {});
+      }
+    } catch { /* ignore */ }
+  }, [characters]);
 
   // Fetch initial catalog & Codex status
   useEffect(() => {
@@ -842,6 +901,32 @@ export default function App() {
     }
   };
 
+  const handleTrainSharedRoutine = async (payload: SharedRoutinePayload) => {
+    const res = await fetch('/api/sessions/import-shared', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || t('err.session'));
+    }
+    if (data.sessionState) setSessionState(data.sessionState);
+    if (Array.isArray(data.sessions)) setSessions(data.sessions);
+    setActiveTab('session');
+  };
+
+  const openShareDialog = () => {
+    const activeCombo =
+      (activeTab === 'dojo' && dojoComboId ? character?.combos.find((c) => c.id === dojoComboId) : null) ??
+      (activeTab === 'combos' ? comboState.combo : null) ??
+      null;
+    setShareModal({
+      tab: 'create',
+      payload: character && activeCombo ? sharedRoutineFromCombo(character, activeCombo) : null,
+    });
+  };
+
   const notationContext = useMemo(
     () => ({ style: buttonStyle, side: telemetry.controller.side, keybinds }),
     [buttonStyle, telemetry.controller.side, keybinds]
@@ -866,6 +951,8 @@ export default function App() {
               ['session', Award],
               ['dojo', Target],
               ['matchup', ShieldAlert],
+              ['quiz', HelpCircle],
+              ['exec', Zap],
               ['tutorial', Crosshair],
               ['combos', Flame],
               ['coach', ScanLine],
@@ -908,6 +995,11 @@ export default function App() {
               </select>
               <ChevronDown size={15} />
             </label>
+            <button type="button" className="options-toggle" aria-haspopup="dialog" aria-expanded={Boolean(shareModal)}
+              aria-label={t('top.share')} title={t('top.shareTitle')}
+              onClick={openShareDialog}>
+              <Share2 size={18} />
+            </button>
             <button type="button" className="options-toggle" aria-haspopup="dialog" aria-expanded={optionsOpen}
               aria-keyshortcuts="Control+," aria-label={t('top.settings')} title={`${t('top.settings')} (Ctrl+,)`}
               onClick={() => setOptionsOpen(true)}>
@@ -1025,6 +1117,27 @@ export default function App() {
                   setChatOpen(true);
                   void handleSendChat(question, false);
                 }}
+              />
+            )}
+
+            {activeTab === 'quiz' && (
+              <PunishQuizView
+                player={viewCharacter}
+                characters={viewCharacters}
+                onOpenMatchup={(id) => {
+                  setOpponentId(id);
+                  setActiveTab('matchup');
+                }}
+                onPickPlayer={() => setRosterOpen(true)}
+              />
+            )}
+
+            {activeTab === 'exec' && (
+              <ExecutionLabView
+                character={viewCharacter}
+                recentInputs={telemetry.recentInputs}
+                side={telemetry.controller.side}
+                liveHud={telemetry.liveHud}
               />
             )}
 
@@ -1202,6 +1315,18 @@ export default function App() {
       {rosterOpen && viewCharacter && (
         <CharacterSelectModal characters={viewCharacters} activeId={viewCharacter.id}
           onSelect={id => { if (id !== viewCharacter.id) void handleSelectCharacter(id); }} onClose={closeRoster} />
+      )}
+
+      {shareModal && viewCharacter && (
+        <ShareRoutineModal
+          character={viewCharacter}
+          characters={viewCharacters}
+          initialTab={shareModal.tab}
+          initialPayload={shareModal.payload ?? null}
+          initialImportText={shareModal.importText}
+          onTrainRoutine={handleTrainSharedRoutine}
+          onClose={closeShareModal}
+        />
       )}
 
       {optionsOpen && (
