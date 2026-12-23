@@ -4,6 +4,7 @@ import type {
   MatchupPunish, MatchupReport, OfficialFrameDataRow, PunisherEntry,
 } from '../shared/types.js';
 import { normalizeCommandKey } from '../shared/commandKey.js';
+import { orderPunishes } from '../shared/punishOrder.js';
 
 function commandKey(command: string) {
   return normalizeCommandKey(command.replace(/^(FC|SS|BT|[A-Z]{3})\s+/i, '$1.'))
@@ -123,18 +124,7 @@ export function buildAntiMatchupSession(
 ): CoachingSessionPlan {
   const rank = getRankByNumber(rankNumber);
   const id = 'matchup-' + player.id + '-vs-' + opponent.id;
-  const { standing, crouching } = report.punishMatrix;
-  const drills: MatchupPunish[] = [];
-  for (const [min, max, target] of [[10, 11, 10], [12, 13, 12], [14, Infinity, 15]]) {
-    const row = standing.find(m => -m.onBlock === target)
-      ?? standing.find(m => -m.onBlock >= min && -m.onBlock <= max);
-    if (row) drills.push(row);
-  }
-  if (crouching.length) drills.push(crouching[0]);
-  for (const row of [...standing, ...crouching]) {
-    if (drills.length >= 4) break;
-    if (!drills.includes(row)) drills.push(row);
-  }
+  const drills = orderPunishes(report.punishMatrix).slice(0, 4);
   if (drills.length < 3 || report.playerId !== player.id || report.opponentId !== opponent.id) {
     throw new Error('Faltan castigos verificados para crear esta sesión.');
   }

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ChevronDown, Footprints, Grid3x3, Sparkles, Zap } from 'lucide-react';
+import { useContext, useEffect, useMemo, useState } from 'react';
+import { ArrowRight, ChevronDown, FolderDown, Footprints, Grid3x3, Sparkles, Zap } from 'lucide-react';
 import type {
   ActiveSessionState, CharacterGuide, CoachingSessionPlan, MatchupCheck, MatchupReport,
 } from '../../shared/types';
@@ -7,6 +7,7 @@ import { localizeMatchupReport, useI18n } from '../i18n';
 import { CharacterSelectModal } from './CharacterSelectModal';
 import { FighterArt, rosterName } from './FighterArt';
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import { OpenDojoContext, useOpenDojoText } from './OpenDojoModal';
 import './matchup.css';
 
 interface Props {
@@ -134,6 +135,8 @@ function Defense({ report }: { report: MatchupReport }) {
 
 export function MatchupView({ player, characters, opponentId, onOpponent, onPickPlayer, onSession, onAsk }: Props) {
   const { t, locale, guideDict } = useI18n();
+  const ot = useOpenDojoText();
+  const openDojo = useContext(OpenDojoContext);
   const [picking, setPicking] = useState(false);
   const [data, setData] = useState<MatchupReport | null>(null);
   const [error, setError] = useState('');
@@ -217,6 +220,10 @@ export function MatchupView({ player, characters, opponentId, onOpponent, onPick
           <div className="controls">
             <button className="btn ai" disabled={creating} onClick={() => askLuna(report)}>
               <Sparkles size={15} /> {t('mu.ask')}
+            </button>
+            <button className="btn live" disabled={creating || !report.punishMatrix.standing.length && !report.punishMatrix.crouching.length}
+              aria-haspopup="dialog" title={ot('openTitle')} onClick={() => openDojo({ tab: 'export', opponentId })}>
+              <FolderDown size={16} /> <bdi>OpenDojo (.drill.txt)</bdi>
             </button>
             <button className="btn primary" disabled={creating || report.punishMatrix.standing.length + report.punishMatrix.crouching.length < 3}
               onClick={createSession}><Zap size={16} /> {creating ? t('mu.creating') : t('mu.create', { name: report.opponentName })}</button>

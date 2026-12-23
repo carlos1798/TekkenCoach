@@ -2,10 +2,12 @@ import {
   useContext, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode,
 } from 'react';
 import {
-  Check, Coffee, Database, Download, ExternalLink, Gamepad2, Globe, Info, Languages, PictureInPicture2, RotateCcw,
+  Check, Coffee, Database, Download, ExternalLink, FolderOpen, Gamepad2, Globe, Info, Languages, PictureInPicture2, RotateCcw,
   ShieldCheck, Sparkles, Upload, Volume2, X,
 } from 'lucide-react';
 import { version } from '../../package.json';
+import type { OpenDojoStatus } from '../../server/opendojo';
+import { OPENDOJO_REPOSITORY } from '../../shared/opendojo';
 import type {
   CodexStatus, KeyboardBindingMap, LiveCoachConfig, PlayerSide, TokenUsageSummary,
 } from '../../shared/types';
@@ -16,11 +18,13 @@ import { clearComboAnalytics, loadComboAnalytics } from '../lib/comboAnalytics';
 import { isDesktop } from '../lib/desktop';
 import { DEFAULT_KEYBINDS, prettyCode, useKeyCapture } from '../lib/keybinds';
 import { DEFAULT_MENU_KEYS, MENU_FIELDS, saveMenuKeys, useMenuKeys } from '../lib/practiceMenu';
+import { openDojoFailText } from '../lib/openDojoI18n';
 import { readReducedMotion, saveReducedMotion } from '../lib/preferences';
 import { canSpeak, findVoice, speak } from '../lib/speech';
 import { KeybindEditor } from './KeybindEditor';
 import { ModelSelect } from './LiveCommentaryBar';
 import { buttonStyles, MoveNotation, type ButtonStyle } from './MoveNotation';
+import { OpenDojoContext, openDojoRequest, useOpenDojoStatus, useOpenDojoText } from './OpenDojoModal';
 import { OverlayContext, OverlaySettings } from './OverlayControls';
 import { SettingRow, SettingSwitch } from './ui';
 import { WindowStrip } from './WindowControls';
@@ -446,6 +450,7 @@ function DataPanel({ onDojoReset }: OptionsModalProps) {
       <div role="status">
         {notice && <div className={`diagnostic-box ${notice.ok ? 'success' : 'missed'}`}>{t(notice.key)}</div>}
       </div>
+      <OpenDojoSettings />
       <Group title={t('opt.sources')} hint={t('opt.sourcesHint')}>
         <div className="controls">
           <LinkButton href="https://tekkendocs.com">TekkenDocs</LinkButton>
@@ -453,6 +458,56 @@ function DataPanel({ onDojoReset }: OptionsModalProps) {
         </div>
       </Group>
     </>
+  );
+}
+
+function OpenDojoSettings() {
+  const { locale } = useI18n();
+  const ot = useOpenDojoText();
+  const openDojo = useContext(OpenDojoContext);
+  const [status, setStatus] = useOpenDojoStatus();
+  /** Null shows the folder in use. */
+  const [draft, setDraft] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
+
+  async function saveFolder(customDir: string | null) {
+    try {
+      setStatus(await openDojoRequest<OpenDojoStatus>('config', { customDir }));
+      setDraft(null);
+      setNotice({ ok: true, text: ot(customDir === null ? 'folderAuto' : 'folderSaved') });
+    } catch (error) {
+      setNotice({ ok: false, text: openDojoFailText(locale, (error as Error).message) });
+    }
+  }
+
+  return (
+    <Group title="OpenDojo" hint={ot('settingsHint')}>
+      <div className="controls">
+        {status && <span className="tag" data-kind={status.installed ? 'beginner' : 'wall'}>
+          {status.installed && <Check size={14} />} {ot(status.installed ? 'detected' : 'notDetected')}
+        </span>}
+        {!!status?.drillCount && <span className="tag">{ot('drillCount', { count: status.drillCount })}</span>}
+        <button type="button" className="btn" aria-haspopup="dialog" onClick={() => openDojo({ tab: 'library' })}>
+          <FolderOpen size={16} /> {ot('browse')}
+        </button>
+        {!status?.installed && <LinkButton href={OPENDOJO_REPOSITORY}>{ot('getIt')}</LinkButton>}
+      </div>
+      {status && (
+        <form className="od-folder" onSubmit={event => { event.preventDefault(); void saveFolder(draft ?? ''); }}>
+          <label htmlFor="od-folder">{ot('folder')}</label>
+          <input id="od-folder" className="mono" spellCheck={false} autoComplete="off" value={draft ?? status.drillsDir ?? ''}
+            placeholder="D:\SteamLibrary\steamapps\common\TEKKEN 8\Polaris\Binaries\Win64\opendojo"
+            onChange={event => { setDraft(event.target.value); setNotice(null); }} />
+          <button type="submit" className="btn" disabled={!draft?.trim()}>{ot('folderSave')}</button>
+          {status.customDir && <button type="button" className="btn" onClick={() => void saveFolder(null)}>
+            <RotateCcw size={15} /> {ot('folderReset')}
+          </button>}
+        </form>
+      )}
+      <div role="status">
+        {notice && <div className={`diagnostic-box ${notice.ok ? 'success' : 'missed'}`}>{notice.text}</div>}
+      </div>
+    </Group>
   );
 }
 

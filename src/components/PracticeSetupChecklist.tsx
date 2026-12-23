@@ -1,10 +1,14 @@
-import { useState } from 'react';
-import { Check, Crosshair, Loader2, Video } from 'lucide-react';
+import { useContext, useState } from 'react';
+import { Check, Crosshair, FolderDown, Loader2, Video } from 'lucide-react';
 import type { ScenarioKind, SessionScenario } from '../../shared/types';
 import { translatorFor, useI18n, type Translate } from '../i18n';
+import { OpenDojoContext, useOpenDojoText } from './OpenDojoModal';
 import './practice-pro.css';
 
 type DummySetup = SessionScenario['dummySetup'];
+
+/** Setups where the dummy has to play back an attack. */
+const RECORDED_ATTACK = /repeat|unsafe|\blow|whiff|sidestep/;
 
 export function classifyPracticeSetup(
   dummySetup: DummySetup,
@@ -40,7 +44,7 @@ export function classifyPracticeSetup(
   const manualSteps: string[] = [];
   if (/wall[ -]?splat/.test(action)) {
     manualSteps.push(t('chk.wallSplat'));
-  } else if (/repeat|unsafe|\blow|whiff|sidestep/.test(action)) {
+  } else if (RECORDED_ATTACK.test(action)) {
     const frames = action.match(/[-−]\d+/)?.[0];
     let move = t(/\blow/.test(action) ? 'chk.moveLow' : 'chk.moveAttack');
     if (action.includes('sidestep')) move = t('chk.moveSidestep');
@@ -65,14 +69,18 @@ interface PracticeSetupChecklistProps {
   hudSynced: boolean;
   captureMissing?: boolean;
   menuKeys: Record<string, string>;
+  /** Set in an Anti-X session: OpenDojo can load that rival's attacks. */
+  matchupOpponentId?: string;
   busy?: boolean;
   onLaunchingChange?: (launching: boolean) => void;
 }
 
 export function PracticeSetupChecklist({
-  dummySetup, kind, hudSynced, captureMissing, menuKeys, busy, onLaunchingChange,
+  dummySetup, kind, hudSynced, captureMissing, menuKeys, matchupOpponentId, busy, onLaunchingChange,
 }: PracticeSetupChecklistProps) {
   const { t, locale } = useI18n();
+  const ot = useOpenDojoText();
+  const openDojo = useContext(OpenDojoContext);
   const { autoConfigured, manualSteps, recommendPunishmentTraining } =
     classifyPracticeSetup(dummySetup, kind, menuKeys, t);
   const [launching, setLaunching] = useState(false);
@@ -117,6 +125,12 @@ export function PracticeSetupChecklist({
           <strong><Video size={14} aria-hidden /> {t('chk.manual')}</strong>
           <div>{manualSteps.map((step) => <p key={step}>{step}</p>)}</div>
         </div>
+      )}
+      {(matchupOpponentId || RECORDED_ATTACK.test(dummySetup.action.toLowerCase())) && (
+        <button type="button" className="practice-pro-opendojo" aria-haspopup="dialog" title={ot('openTitle')}
+          onClick={() => openDojo(matchupOpponentId ? { tab: 'export', opponentId: matchupOpponentId } : { tab: 'library' })}>
+          <FolderDown size={15} aria-hidden /> {ot(matchupOpponentId ? 'checklistMatchup' : 'checklistOther')}
+        </button>
       )}
       <div className="practice-pro-launch">
         <button

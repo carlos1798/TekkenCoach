@@ -1058,6 +1058,15 @@ export async function installWebEdition(): Promise<void> {
       return jsonResponse({ ok: true, report });
     }
 
+    // A browser cannot see the game's folder: drills are downloaded and picked as files instead.
+    if (apiPath === '/api/opendojo/status') {
+      return jsonResponse({
+        ok: true, installed: false, dllDetected: false, tekkenWin64Dir: null, drillsDir: null, customDir: null, drillCount: 0,
+      });
+    }
+    if (apiPath === '/api/opendojo/drills') return jsonResponse({ ok: true, drills: [] });
+    if (apiPath.startsWith('/api/opendojo/')) return jsonResponse({ ok: false, error: 'no_folder' }, 409);
+
     if (apiPath === '/api/overlay/focus-drill' && method === 'POST') {
       const drill = await readJson<ProposedMicroDrill>();
       if (!drill.notation) return jsonResponse({ ok: false, error: coachMessage(liveConfig.language, 'errNotation') }, 400);

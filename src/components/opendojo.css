@@ -1,0 +1,77 @@
+/* The frame, header, tabs and fields come from share-routine.css. */
+.od-stack { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; }
+:is(.od-stack, .od-actions) [role=status]:empty, .od-folder + [role=status]:empty { display: none; }
+.od-modal h2 { text-transform: none; }
+
+.od-versus { display: flex; align-items: center; gap: 16px; }
+.od-versus > div:last-child { display: grid; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+.od-versus h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.od-versus h2 svg { color: var(--red); }
+.od-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.od-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px; background: #0d1a22; border: 1px solid #1b8099; }
+.od-actions p { color: #b8dbe6; }
+.od-actions .od-hint { font: 700 16px/1.3 var(--hud); color: #fff; }
+
+.od-warning { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; background: #2a2110; }
+.od-warning :is(p, svg) { color: #ffe299; }
+.od-warning svg { margin-top: 1px; }
+.od-warning strong { color: #fff; }
+
+.od-slots { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); }
+.od-slots li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 8px 14px;
+  background: #0d1119;
+}
+.od-slots[data-library] li { grid-template-columns: 22px minmax(0, 1fr) auto; }
+.od-slots li + li { border-top: 1px solid var(--line); }
+.od-slots li > b { font: 700 19px/1 var(--hud); color: var(--red); }
+.od-slots li > div { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; min-width: 0; overflow-wrap: anywhere; }
+.od-slots li > div > strong { font: 700 17px/1.2 var(--hud); }
+.od-slots[data-library] li > div > strong { flex-basis: 100%; }
+.od-slots li > svg { color: var(--muted); }
+.od-slots :is(small, code) { font-size: 13px; color: var(--muted); }
+.od-slots code { color: #dfe6f3; }
+
+.od-skipped { display: grid; gap: 6px; font-size: 14px; }
+.od-skipped ul { margin: 0; }
+.od-description { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow-y: auto; }
+
+.od-file summary { display: flex; align-items: center; gap: 8px; }
+.od-file pre { max-height: 320px; margin: 10px 0; padding: 12px 14px; overflow: auto; font-size: 13px; line-height: 1.45; background: var(--well); border: 1px solid var(--line); }
+.od-file [role=status] { margin-inline-start: 10px; color: #ffe299; }
+
+.od-library { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); align-items: start; gap: 24px; }
+.od-files { display: grid; grid-template-columns: minmax(0, 1fr); max-height: 300px; margin: 0; padding: 0; overflow-y: auto; list-style: none; border: 1px solid var(--line); }
+.od-files li { margin: 0; }
+.od-files li + li { border-top: 1px solid var(--line); }
+.od-files button { display: grid; gap: 2px; width: 100%; padding: 8px 12px; text-align: start; overflow-wrap: anywhere; background: #0d1119; }
+.od-files button:enabled:hover { background: var(--raised); }
+.od-files [aria-pressed=true] { background: #0b2530; box-shadow: inset 3px 0 var(--cyan); }
+.od-files strong { font: 700 16px/1.25 var(--hud); }
+.od-files small { font-size: 13px; color: var(--muted); }
+.od-drop { display: grid; justify-items: center; gap: 9px; padding: 18px 14px; text-align: center; border: 1px dashed var(--line-strong); background: #0d1119; }
+.od-drop[data-dragging] { border-color: var(--cyan); background: #0b2530; }
+.od-drop svg { color: var(--cyan); }
+.od-drill { padding: 16px; background: #10141d; border: 1px solid var(--line); }
+
+/* Options → Data */
+.od-folder { display: flex; flex-wrap: wrap; gap: 8px; }
+.od-folder label { flex: 1 1 100%; font: 700 14px/1.3 var(--hud); color: var(--soft); }
+.od-folder input { flex: 1 1 280px; min-width: 0; min-height: 38px; padding: 7px 11px; background: var(--well); border: 1px solid var(--line-strong); }
+.od-folder input:focus { border-color: var(--cyan); }
+.od-folder .btn { white-space: normal; }
+
+@media (max-width: 860px) {
+  .od-library { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .od-slots li { grid-template-columns: 22px minmax(0, 1fr); padding-inline: 12px; }
+  .od-slots li > :not(b) { grid-column: 2; }
+  .od-slots li > svg { display: none; }
+}

@@ -48,6 +48,7 @@ import { InputHistoryStrip } from './components/InputHistoryStrip';
 import { LiveCommentaryBar } from './components/LiveCommentaryBar';
 import { LiveReviewView } from './components/LiveReviewView';
 import { MatchupView } from './components/MatchupView';
+import { OpenDojoContext, OpenDojoModal, type OpenDojoRequest } from './components/OpenDojoModal';
 import { OptionsModal } from './components/OptionsModal';
 import { OverlayContext, OverlayControls } from './components/OverlayControls';
 import { CAPTURE_INSTALL_COMMAND } from './components/PracticeSetup';
@@ -317,6 +318,11 @@ export default function App() {
   const closeRoster = useCallback(() => setRosterOpen(false), []);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const closeOptions = useCallback(() => setOptionsOpen(false), []);
+  const [openDojo, setOpenDojo] = useState<OpenDojoRequest | null>(null);
+  const showOpenDojo = useCallback((request: OpenDojoRequest) => {
+    setOptionsOpen(false);
+    setOpenDojo(request);
+  }, []);
   const [dojoResets, setDojoResets] = useState(0);
   const voiceRef = useRef({ enabled: false, speech: localeMeta.speech });
   voiceRef.current = { enabled: liveConfig.voiceEnabled, speech: localeMeta.speech };
@@ -942,6 +948,7 @@ export default function App() {
   return (
     <NotationContext.Provider value={notationContext}>
     <OverlayContext.Provider value={overlayContext}>
+    <OpenDojoContext.Provider value={showOpenDojo}>
     <div className="app-shell" style={{ '--accent': character?.accentColor } as React.CSSProperties}>
       <header className="topbar" ref={topbar} data-tauri-drag-region="deep">
         <div className="header-inner">
@@ -1329,6 +1336,21 @@ export default function App() {
         />
       )}
 
+      {openDojo && viewCharacter && (
+        <OpenDojoModal
+          player={viewCharacter}
+          opponentId={openDojo.opponentId ?? opponentId}
+          characters={viewCharacters}
+          initialTab={openDojo.tab}
+          onOpenMatchup={id => {
+            setOpponentId(id);
+            setActiveTab('matchup');
+            setOpenDojo(null);
+          }}
+          onClose={() => setOpenDojo(null)}
+        />
+      )}
+
       {optionsOpen && (
         <OptionsModal
           side={telemetry.controller.side}
@@ -1408,6 +1430,7 @@ export default function App() {
         );
       })()}
     </div>
+    </OpenDojoContext.Provider>
     </OverlayContext.Provider>
     </NotationContext.Provider>
   );

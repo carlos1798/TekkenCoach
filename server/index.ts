@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import readline from 'node:readline';
-import express from 'express';
+import express, { type Request, type Response } from 'express';
 import { WebSocket, WebSocketServer } from 'ws';
 import { CHARACTER_GUIDES, getCharacterById } from '../data/characters/index.js';
 import { buildFocusedMicroDrillPlan, buildSessionFromCombo } from '../data/sessions/builder.js';
@@ -36,6 +36,7 @@ import {
 } from './codexBridge.js';
 import { LiveCommentator } from './liveCommentator.js';
 import { isAllowedLocalRequest, isDevServer } from './localRequest.js';
+import { OpenDojoBridge, OpenDojoFileError } from './opendojo.js';
 import { buildOverlayPayload, createOverlayPusher, loadOverlayConfig, mergeOverlayConfig } from './overlayPayload.js';
 import { DATA_DIR, ROOT_DIR } from './paths.js';
 import {
@@ -850,6 +851,29 @@ app.post('/api/matchup/create-session', async (req, res) => {
     res.status(500).json({ ok: false, error: (err as Error).message });
   }
 });
+
+// --- OpenDojo drill files ---
+const openDojo = new OpenDojoBridge();
+
+/** Failures carry a code, which the interface translates. */
+const openDojoRoute = (run: (req: Request) => Promise<object>) => async (req: Request, res: Response) => {
+  try {
+    res.json({ ok: true, ...await run(req) });
+  } catch (err) {
+    const known = err instanceof OpenDojoFileError;
+    if (!known) console.warn('[opendojo]', (err as Error).message);
+    res.status(known ? err.status : 500).json({ ok: false, error: known ? err.code : 'write_failed' });
+  }
+};
+
+app.get('/api/opendojo/status', openDojoRoute(() => openDojo.status()));
+app.post('/api/opendojo/config', openDojoRoute(async req => {
+  await openDojo.setCustomDir(req.body?.customDir);
+  return openDojo.status();
+}));
+app.get('/api/opendojo/drills', openDojoRoute(async () => ({ drills: await openDojo.list() })));
+app.get('/api/opendojo/drill/:filename', openDojoRoute(req => openDojo.readDrill(req.params.filename)));
+app.post('/api/opendojo/export', openDojoRoute(req => openDojo.export(req.body?.filename, req.body?.content)));
 
 // --- Ranked Coaching Sessions & AI Scenario Builder ---
 app.get('/api/sessions', (_req, res) => {

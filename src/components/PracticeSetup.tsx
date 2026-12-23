@@ -14,8 +14,10 @@ function bridgeSteps(steps: string[], done: string) {
 export const CAPTURE_INSTALL_COMMAND = 'pip install pillow numpy';
 
 /** One slim row to stage a scenario in Tekken 8. The checklist and menu keys stay behind a toggle. */
-export function PracticeSetup({ scenario, hudSynced, captureMissing = false }: {
+export function PracticeSetup({ scenario, hudSynced, captureMissing = false, matchupOpponentId }: {
   scenario: LocalizedScenario;
+  /** The rival of an Anti-X session. */
+  matchupOpponentId?: string;
   hudSynced: boolean;
   /** Reading the HUD needs Python packages that are not installed. */
   captureMissing?: boolean;
@@ -95,6 +97,7 @@ export function PracticeSetup({ scenario, hudSynced, captureMissing = false }: {
           hudSynced={hudSynced}
           captureMissing={captureMissing}
           menuKeys={menuKeys}
+          matchupOpponentId={matchupOpponentId}
           busy={busy || launching}
           onLaunchingChange={value => {
             setLaunching(value);

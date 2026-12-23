@@ -6,6 +6,8 @@
 .practice-pro li { margin: 0; }
 .practice-pro li svg { color: var(--mint); }
 .practice-pro .manual strong { color: var(--gold); }
+.practice-pro-opendojo { display: flex; align-items: center; gap: 7px; justify-self: start; text-align: start; text-decoration: underline; color: #9cecff; }
+.practice-pro-opendojo:hover { color: #fff; }
 .practice-pro-launch { flex-wrap: wrap; gap: 6px 12px; color: var(--muted); }
 .practice-pro-launch strong { align-self: center; }
 .practice-pro-launch .failed { color: var(--rose); }

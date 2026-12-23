@@ -92,6 +92,7 @@ describe('running server', () => {
 
     const env: NodeJS.ProcessEnv = {
       ...process.env, PORT: String(port), TEKKENCOACH_ROOT: root, TEKKENCOACH_DATA_DIR: path.join(root, '.cache'),
+      TEKKENCOACH_STEAM_DIR: '', // Never look at the developer's own game folder
     };
     // A failing test must not spend the developer's Codex quota
     const pathKey = Object.keys(env).find(key => key.toUpperCase() === 'PATH')!;
@@ -161,6 +162,32 @@ describe('running server', () => {
     // A simple request skips the preflight, so the refusal itself has to protect the state.
     expect((await request('OPTIONS', '/api/mode', { headers: { Origin: 'https://evil.example' } })).status).toBe(403);
     expect((await request('GET', '/api/health?quick=1')).json.characterId).toBe('paul');
+  });
+
+  it('keeps the OpenDojo routes inside their folder and away from other sites', async () => {
+    const dir = temporaryDir();
+    const content = 'character: jin\n--- recording 1\nn 1 5\n';
+    expect((await request('GET', '/api/opendojo/status')).json).toMatchObject({ ok: true, installed: false, drillsDir: null, drillCount: 0 });
+    expect(await request('POST', '/api/opendojo/export', { body: { filename: 'x.drill.txt', content } }))
+      .toMatchObject({ status: 409, json: { ok: false, error: 'no_folder' } });
+    for (const customDir of [undefined, 'relative', path.join(dir, 'missing')]) {
+      expect(await request('POST', '/api/opendojo/config', { body: { customDir } })).toMatchObject({ status: 400, json: { error: 'invalid_dir' } });
+    }
+
+    expect(await post('/api/opendojo/config', { customDir: dir })).toMatchObject({ ok: true, installed: true, drillCount: 0 });
+    expect(await post('/api/opendojo/export', { filename: 'x.drill.txt', content })).toMatchObject({ ok: true, filename: 'x.drill.txt' });
+    expect((await request('GET', '/api/opendojo/drills')).json).toMatchObject({ ok: true, drills: [{ filename: 'x.drill.txt', character: 'jin', slots: 1 }] });
+    expect((await request('GET', '/api/opendojo/drill/x.drill.txt')).json).toMatchObject({ ok: true, content, drill: { character: 'jin' } });
+
+    for (const name of ['..%2Fx.drill.txt', '..%5Cx.drill.txt', '%2e%2e%2fx.drill.txt', 'C%3A%5Cx.drill.txt', 'progress.json']) {
+      expect((await request('GET', '/api/opendojo/drill/' + name)).status, name).toBe(400);
+    }
+    expect((await request('POST', '/api/opendojo/export', { body: { filename: '../evil.drill.txt', content } })).status).toBe(400);
+    expect((await request('POST', '/api/opendojo/export', {
+      body: { filename: 'y.drill.txt', content }, headers: { Origin: 'https://evil.example' },
+    })).status).toBe(403);
+    expect(fs.readdirSync(dir)).toEqual(['x.drill.txt']);
+    expect(await post('/api/opendojo/config', { customDir: null })).toMatchObject({ ok: true, customDir: null });
   });
 
   it('applies the same check to the WebSocket upgrade', async () => {

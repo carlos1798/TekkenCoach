@@ -219,7 +219,8 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
               </div>
             )}
 
-            <PracticeSetup scenario={activeScenario} hudSynced={hudSynced} captureMissing={captureMissing} />
+            <PracticeSetup scenario={activeScenario} hudSynced={hudSynced} captureMissing={captureMissing}
+              matchupOpponentId={activeSession.matchupOpponentId} />
 
             <div className="info-grid">
               <div>

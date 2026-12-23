@@ -121,6 +121,16 @@ describe('Web edition runtime', () => {
     }
   }
 
+  it('has no OpenDojo folder, and says so instead of pretending to save', async () => {
+    await openPage();
+    const get = async (route: string) => (await window.fetch(`/api/opendojo/${route}`)).json();
+    expect(await get('status')).toMatchObject({ ok: true, installed: false, drillsDir: null, drillCount: 0 });
+    expect(await get('drills')).toEqual({ ok: true, drills: [] });
+    expect(await get('drill/x.drill.txt')).toEqual({ ok: false, error: 'no_folder' });
+    expect(await post('opendojo/export', { filename: 'x.drill.txt', content: '' })).toEqual({ ok: false, error: 'no_folder' });
+    expect(await post('opendojo/config', { customDir: 'C:\\' })).toEqual({ ok: false, error: 'no_folder' });
+  });
+
   it('finishes every combo with a dash or delay segment in the Combo Lab', async () => {
     await openPage();
     await post('mode', { mode: 'combos' });
