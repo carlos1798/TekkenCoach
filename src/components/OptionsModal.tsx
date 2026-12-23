@@ -37,7 +37,7 @@ const CATEGORIES = [
 type CategoryId = (typeof CATEGORIES)[number][0];
 
 const HOTKEYS = [
-  ['F7', 'opt.hkOverlay'], ['F8', 'opt.hkReset'], ['F9', 'opt.hkLuna'], ['F10', 'opt.hkNext'],
+  ['F6', 'opt.hkRecord'], ['F7', 'opt.hkOverlay'], ['F8', 'opt.hkReset'], ['F9', 'opt.hkLuna'], ['F10', 'opt.hkNext'],
 ] as const;
 
 interface OptionsModalProps {

@@ -271,8 +271,12 @@ def is_hotkey_context() -> bool:
 NO_TEKKEN = {"ok": False, "error": "Tekken 8 no detectado.", "errorCode": "tekken_not_detected"}
 
 
+# F6 = Record combo, F7 = Overlay, F8 = Reset, F9 = Capture & Luna Vision, F10 = Next
+HOTKEYS = {"F6": 0x75, "F7": 0x76, "F8": 0x77, "F9": 0x78, "F10": 0x79}
+
+
 def hotkey_message(name: str) -> Optional[Dict[str, Any]]:
-    """What a fresh press of F7-F10 means now: nothing in other apps, and no F9 without a game to capture."""
+    """What a fresh press of F6-F10 means now: nothing in other apps, and no F9 without a game to capture."""
     if not is_hotkey_context():
         return None
     if name == "F9" and not find_tekken_window()["detected"]:
@@ -1071,7 +1075,7 @@ def main() -> None:
 
     side = "p1"
     keybinds = dict(DEFAULT_KEYBINDS)
-    hotkey_prev = {"F7": False, "F8": False, "F9": False, "F10": False}
+    hotkey_prev = dict.fromkeys(HOTKEYS, False)
     last_unmapped = None
     last_unmapped_ts = 0.0
     last_dir = "n"
@@ -1188,8 +1192,7 @@ def main() -> None:
         device_label = (pad_label if source == "pad" else "Tekken 8 Keyboard (Live 120Hz)" if source
                         else "Standby (Controller or Tekken 8 Keyboard)")
 
-        # Coach hotkeys (F7 = Overlay, F8 = Reset, F9 = Capture & Luna Vision, F10 = Next)
-        for hk_name, hk_vk in (("F7", 0x76), ("F8", 0x77), ("F9", 0x78), ("F10", 0x79)):
+        for hk_name, hk_vk in HOTKEYS.items():
             is_down = bool(user32.GetAsyncKeyState(hk_vk) & 0x8000)
             if is_down and not hotkey_prev[hk_name]:
                 message = hotkey_message(hk_name)

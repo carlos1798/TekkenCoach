@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowRight, Database, Flame, History, RefreshCw, RotateCcw, Search, ShieldAlert, Sparkles, Swords,
+  ArrowRight, Circle, Database, Flame, History, Pencil, Plus, RefreshCw, RotateCcw, Search, Share2, ShieldAlert, Sparkles, Swords,
+  Trash2,
 } from 'lucide-react';
+import { customFirst } from '../../shared/customCombos';
 import type {
   CharacterFrameDataPack,
   CharacterGuide,
@@ -9,7 +11,9 @@ import type {
   SessionStats,
 } from '../../shared/types';
 import { useI18n, type TranslationKey } from '../i18n';
-import { COMBO_CATEGORIES, ComboBreakdown, type ComboCategory } from './ComboBreakdown';
+import { isWebEdition } from '../lib/assets';
+import { CategoryFilter, ComboBreakdown, ComboTags, inCategory, type ComboCategory } from './ComboBreakdown';
+import { useCreatorText } from './ComboCreatorModal';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import { OverlayButton } from './OverlayControls';
 import { Disclosure, useSelectedInView } from './ui';
@@ -31,6 +35,12 @@ interface ComboLabViewProps {
   onResetCombo: () => void;
   onCreateClassFromCombo: (comboId: string) => void;
   onAskCodexCombos: (question: string) => void;
+  recording: boolean;
+  onCreateCombo: () => void;
+  onRecordCombo: () => void;
+  onEditCombo: (comboId: string) => void;
+  onShareCombo: (comboId: string) => void;
+  onDeleteCombo: (comboId: string) => void;
 }
 
 type MoveFilter = 'all' | 'he' | 'trn' | 'hom' | 'pc' | 'plus' | 'safe' | 'punish';
@@ -59,12 +69,20 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
   onResetCombo,
   onCreateClassFromCombo,
   onAskCodexCombos,
+  recording,
+  onCreateCombo,
+  onRecordCombo,
+  onEditCombo,
+  onShareCombo,
+  onDeleteCombo,
 }) => {
   const { t } = useI18n();
+  const ct = useCreatorText();
+  /** The combo whose delete button waits for a second click. */
+  const [deleting, setDeleting] = useState<string | null>(null);
   const [comboCategory, setComboCategory] = useState<ComboCategory>('all');
   const filteredCombos = useMemo(() => {
-    if (comboCategory === 'all') return character.combos;
-    return character.combos.filter((c) => c.category === comboCategory);
+    return customFirst(character.combos.filter((c) => inCategory(c, comboCategory)));
   }, [character.combos, comboCategory]);
   const activeCombo =
     filteredCombos.find((c) => c.id === comboState.combo?.id) ??
@@ -140,18 +158,25 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
 
   return (
     <div className="stack lab">
+      <section className="card lab-create" aria-labelledby="lab-create-title">
+        <div>
+          <h2 id="lab-create-title">{ct('labTitle')}</h2>
+          <p>{ct(isWebEdition ? 'labHintWeb' : 'labHint')}</p>
+        </div>
+        <div className="controls">
+          <button className="btn primary" onClick={onCreateCombo}><Plus size={19} /> {ct('create')}</button>
+          <button className="btn rec" data-live={recording || undefined} onClick={onRecordCombo}>
+            <Circle size={15} fill="currentColor" /> {ct(recording ? 'recordingNow' : 'record')} <kbd>F6</kbd>
+          </button>
+        </div>
+      </section>
+
       <div className="split">
         <aside className="card list-panel">
           <div className="card-header">
             <h2>{t('lab.combos')}</h2>
             <span className="count">{filteredCombos.length}/{character.combos.length}</span>
-            <div className="controls">
-              {COMBO_CATEGORIES.map((cat) => (
-                <button key={cat} className="btn small" aria-pressed={comboCategory === cat} onClick={() => setComboCategory(cat)}>
-                  {t(cat === 'all' ? 'common.all' : `cat.${cat}`)}
-                </button>
-              ))}
-            </div>
+            <CategoryFilter combos={character.combos} value={comboCategory} onChange={setComboCategory} />
           </div>
           <div className="step-list" ref={list}>
             {filteredCombos.map((c, i) => (
@@ -159,13 +184,18 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
                 onClick={() => onSelectCombo(c.id)}>
                 <b>{String(i + 1).padStart(2, '0')}</b>
                 <span className="step-meta">
-                  <small>{t(`cat.${c.category ?? 'optimal'}`)} · {c.damage != null ? <bdi>{c.damage} DMG</bdi> : t('combo.wallCarry', { level: t(`level.${c.wallCarry}`) })}</small>
+                  <small>{c.isCustom ? <span className="tag" data-kind="custom">{ct('mine')}</span> : t(`cat.${c.category ?? 'optimal'}`)} · {c.isCustom && c.damage == null ? t(`cat.${c.category ?? 'optimal'}`) : c.damage != null ? <bdi>{c.damage} DMG</bdi> : t('combo.wallCarry', { level: t(`level.${c.wallCarry}`) })}</small>
                   <bdi>{c.name}</bdi>
                 </span>
                 <MoveNotation notation={c.starter} size="sm" />
               </button>
             ))}
-            {!filteredCombos.length && <p className="list-empty">{t('lab.emptyCategory')}</p>}
+            {!filteredCombos.length && (comboCategory === 'custom' ? (
+              <div className="lab-empty">
+                <p>{ct('noCombos', { name: character.name })}</p>
+                <button className="btn small" onClick={onCreateCombo}><Plus size={15} /> {ct('create')}</button>
+              </div>
+            ) : <p className="list-empty">{t('lab.emptyCategory')}</p>)}
           </div>
         </aside>
 
@@ -175,10 +205,26 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
               <div>
                 <h2><bdi>{activeCombo.name}</bdi></h2>
                 <p>
-                  <span className="tag" data-kind={activeCombo.category}>{t(`cat.${activeCombo.category ?? 'optimal'}`)}</span>
-                  {activeCombo.source && <><bdi>{activeCombo.source}</bdi> · </>}{t('combo.wallCarry', { level: t(`level.${activeCombo.wallCarry}`) })}
+                  <ComboTags combo={activeCombo} />
+                  {activeCombo.isCustom ? ct(`diff_${activeCombo.difficulty}`) : <>
+                    {activeCombo.source && <><bdi>{activeCombo.source}</bdi> · </>}{t('combo.wallCarry', { level: t(`level.${activeCombo.wallCarry}`) })}
+                  </>}
                 </p>
               </div>
+              {activeCombo.isCustom && (
+                <div className="controls">
+                  <button className="btn" onClick={() => onEditCombo(activeCombo.id)}><Pencil size={14} /> {ct('edit')}</button>
+                  <button className="btn" onClick={() => onShareCombo(activeCombo.id)}><Share2 size={14} /> {ct('share')}</button>
+                  <button className="btn" data-danger={deleting === activeCombo.id || undefined} onBlur={() => setDeleting(null)}
+                    onClick={() => {
+                      if (deleting !== activeCombo.id) return setDeleting(activeCombo.id);
+                      setDeleting(null);
+                      onDeleteCombo(activeCombo.id);
+                    }}>
+                    <Trash2 size={14} /> {ct(deleting === activeCombo.id ? 'removeConfirm' : 'remove')}
+                  </button>
+                </div>
+              )}
               <div className="controls">
                 <OverlayButton />
                 <button className="btn quiet" onClick={onResetCombo}><RotateCcw size={14} /> {t('common.reset')}</button>

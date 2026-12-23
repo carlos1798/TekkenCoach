@@ -110,6 +110,19 @@ export interface ComboRoute {
   commonMistakes: string[];
   whyUseIt: string;
   source?: string;
+  /** Created or recorded by the player. Saved per fighter, apart from the guide. */
+  isCustom?: boolean;
+}
+
+/** A combo being recorded live. */
+export interface ComboRecordingState {
+  active: boolean;
+  startedAt: number | null;
+  notation: string;
+  segments: ComboSegment[];
+  /** The best combo the Tekken 8 HUD has shown so far. Always 0 in the browser, which cannot see it. */
+  hudHits: number;
+  hudDamage: number;
 }
 
 export interface TutorialStep {
@@ -470,7 +483,16 @@ export interface OverlayPayload {
   progress: { done: number; total: number; label: 'REPS' | 'PASOS' };
   hud: { synced: boolean; inCombo: boolean; hits: number; damage: number };
   status: string;
-  tone: 'ok' | 'bad' | 'live' | 'info';
+  tone: 'ok' | 'bad' | 'live' | 'info' | 'rec';
+  /** Present while a combo is being recorded, and for a moment after it is saved as a draft. */
+  recording?: {
+    active: boolean;
+    /** In whole seconds, so an idle recording does not repaint the card. */
+    elapsedMs: number;
+    movesCount: number;
+    /** "F6 Save", in the player's language. */
+    hint: string;
+  };
   /** `KeyboardEvent.code` per input, for the keyboard button style. */
   keybinds?: KeyboardBindingMap;
 }

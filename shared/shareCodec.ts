@@ -91,7 +91,7 @@ const REDIRECT_PATH = /^\/+(?:redirect|attribution_link)\b/i;
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-const cleanText = (value: string) => value.replace(UNSAFE_TEXT, ' ').replace(/\s+/g, ' ').trim();
+export const cleanText = (value: string) => value.replace(UNSAFE_TEXT, ' ').replace(/\s+/g, ' ').trim();
 
 function truncate(text: string, max: number): string {
   if (text.length <= max) return text;

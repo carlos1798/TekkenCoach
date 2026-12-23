@@ -1,6 +1,6 @@
 import { coachMessage } from '../shared/coachMessages.js';
 import type {
-  ActivePracticeMode, ActiveSessionState, CharacterGuide, ComboRoute, DrillMatchProgress, KeyboardBindingMap,
+  ActivePracticeMode, ActiveSessionState, CharacterGuide, ComboRecordingState, ComboRoute, DrillMatchProgress, KeyboardBindingMap,
   LanguageId, LiveGameHudState,
   OverlayConfig, OverlayPayload, OverlaySegment, PlayerSide, SessionStats, WindowTelemetry,
 } from '../shared/types.js';
@@ -96,6 +96,38 @@ export interface OverlaySource {
   stats: SessionStats;
   language?: LanguageId;
   keybinds?: KeyboardBindingMap;
+  /** Takes over the card. With `active: false` it is the result, shown for a moment before the drill returns. */
+  recording?: ComboRecordingState | null;
+  now?: number;
+}
+
+/** 🔴 REC: every move as it is entered. The card shows up even when the player keeps it hidden. */
+function buildRecordingPayload(source: OverlaySource, recording: ComboRecordingState): OverlayPayload {
+  const { hud, language = 'es', now = Date.now() } = source;
+  const { active, segments, startedAt, hudHits, hudDamage } = recording;
+  const count = segments.length;
+  const last = count - 1;
+  const text = (key: Parameters<typeof coachMessage>[1]) => coachMessage(language, key, { count });
+  return {
+    type: 'state',
+    config: { ...source.config, visible: true, autoHideOutsidePractice: false },
+    winRect: source.winRect,
+    side: source.side,
+    fighter: source.character.name,
+    title: active ? text(!count ? 'overlayRecPrompt' : count === 1 ? 'overlayRecStep' : 'overlayRecSteps') : text(count ? 'overlayRecSaved' : 'overlayRecEmpty'),
+    segments: segments.map(({ notation }, i) => ({ notation, state: active && i === last ? 'current' : 'matched', done: null })),
+    progress: { done: count, total: count, label: 'PASOS' },
+    hud: { synced: hud.synced, inCombo: hud.inCombo, hits: hudHits, damage: hudDamage },
+    status: hudDamage ? `${hudHits}H ${hudDamage}DMG` : '',
+    tone: active ? 'rec' : count ? 'ok' : 'bad',
+    recording: {
+      active,
+      elapsedMs: active && startedAt !== null ? Math.max(0, Math.floor((now - startedAt) / 1000) * 1000) : 0,
+      movesCount: count,
+      hint: active ? text('overlayRecHint') : '',
+    },
+    keybinds: source.keybinds,
+  };
 }
 
 /** Converts a flat count of matched inputs into a route segment and the inputs done inside it. */
@@ -111,6 +143,7 @@ function locate(parts: string[], matched: number) {
 }
 
 export function buildOverlayPayload(source: OverlaySource): OverlayPayload {
+  if (source.recording) return buildRecordingPayload(source, source.recording);
   const { mode, character, hud, stats, language = 'es' } = source;
   const combo = mode === 'combos' ? source.comboState.combo : null;
   const session = mode === 'session' || mode === 'coach' ? source.session : null;

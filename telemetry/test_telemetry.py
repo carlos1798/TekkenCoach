@@ -124,7 +124,8 @@ class HotkeyTests(unittest.TestCase):
             return bridge.hotkey_message(name)
 
     def test_nothing_happens_in_other_apps(self):
-        for name in ("F7", "F8", "F9", "F10"):
+        self.assertEqual(list(bridge.HOTKEYS), ["F6", "F7", "F8", "F9", "F10"])
+        for name in bridge.HOTKEYS:
             self.assertIsNone(self.press(name, focused=False, detected=True))
             self.assertEqual(self.press(name, focused=True, detected=True), {"type": "hotkey", "key": name})
 
@@ -302,6 +303,62 @@ class OverlayKeybindTests(unittest.TestCase):
             before = overlay.content_signature(state, rect)
             after = overlay.content_signature({**state, "keybinds": self.NUMPAD}, rect)
             self.assertEqual(before != after, repaints)
+
+
+class OverlayRecordingTests(unittest.TestCase):
+    """Draws the recording card on a real canvas. Its window is never shown."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.window = overlay.Overlay()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.window.root.destroy()
+
+    def draw(self, segments, **extra):
+        rect = {"left": 0, "top": 0, "width": 1920, "height": 1080}
+        self.window.state = {
+            "type": "state", "winRect": rect, "side": "p1", "fighter": "Paul", "title": "5 pasos", "tone": "rec",
+            "status": "6H 78DMG", "progress": {"done": len(segments), "total": len(segments), "label": "PASOS"},
+            "segments": [{"notation": n, "state": "matched", "done": None} for n in segments],
+            "hud": {"synced": True, "inCombo": True, "hits": 6, "damage": 78},
+            "config": {"scale": "sm", "buttonStyle": "tekken", "clickThrough": True, "opacity": 0.92, "visible": True,
+                       "position": "top-center", "autoHideOutsidePractice": False, "offset": None},
+            "recording": {"active": True, "elapsedMs": 67000, "movesCount": len(segments), "hint": "F6 Guardar"}, **extra,
+        }
+        size = self.window.render(rect)
+        canvas = self.window.canvas
+        items = [(canvas.type(i), canvas.itemcget(i, "text" if canvas.type(i) == "text" else "fill"))
+                 for i in canvas.find_all() if canvas.type(i) != "image"]
+        images = sum(canvas.type(i) == "image" for i in canvas.find_all())
+        return size, items, images
+
+    def test_live_card_is_crimson_and_shows_every_move(self):
+        size, items, images = self.draw(["df+2", "3,2", "qcf+1"])
+        self.assertGreater(size[0], 400)
+        self.assertEqual(items[0], ("rectangle", overlay.REC))  # Accent bar
+        self.assertIn(("oval", overlay.REC), items)
+        for text in ("REC 1:07", " · PAUL", " · 5 pasos", "6H 78DMG", "F6 Guardar"):
+            self.assertIn(("text", text), items)
+        self.assertEqual(images, 5)  # An arrow and four button clusters
+        self.assertIn(("text", "QCF"), items)
+
+    def test_waits_for_the_first_move_and_grows_with_the_combo(self):
+        _, items, images = self.draw([], title="Haz tu combo ahora", status="")
+        self.assertIn(("text", "Haz tu combo ahora"), items)
+        self.assertEqual(images, 0)
+        short = self.draw(["df+2"])[0]
+        long = self.draw(["df+2", "3,2", "qcf+1", "b+1,2", "f,n,d,df+2", "d+4,2,1+2", "f,f,f+2"] * 3)[0]
+        self.assertGreater(long[0], short[0])
+        self.assertLess(long[1], 140)  # Two lines at most: the last ones
+
+    def test_result_after_saving(self):
+        result = {"active": False, "elapsedMs": 0, "movesCount": 1, "hint": ""}
+        _, items, _ = self.draw(["df+2"], title="Listo", tone="ok", recording=result)
+        self.assertIn(("text", "Listo"), items)
+        self.assertNotIn(("oval", overlay.REC), items)
+        self.assertNotEqual(items[0], ("rectangle", overlay.REC))
 
 
 if __name__ == "__main__":

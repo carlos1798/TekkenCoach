@@ -19,6 +19,7 @@ import type {
   CoachChatMessage,
   CoachingSessionPlan,
   CodexStatus,
+  ComboRecordingState,
   ComboRoute,
   Direction,
   DrillMatchProgress,
@@ -48,6 +49,7 @@ import { InputHistoryStrip } from './components/InputHistoryStrip';
 import { LiveCommentaryBar } from './components/LiveCommentaryBar';
 import { LiveReviewView } from './components/LiveReviewView';
 import { MatchupView } from './components/MatchupView';
+import { ComboCreatorModal, type ComboDraft, type CreatorTab } from './components/ComboCreatorModal';
 import { OpenDojoContext, OpenDojoModal, type OpenDojoRequest } from './components/OpenDojoModal';
 import { OptionsModal } from './components/OptionsModal';
 import { OverlayContext, OverlayControls } from './components/OverlayControls';
@@ -56,6 +58,7 @@ import { PunishQuizView } from './components/PunishQuizView';
 import { ShareRoutineModal } from './components/ShareRoutineModal';
 import { TutorialView } from './components/TutorialView';
 import { UpdateBanner } from './components/UpdateBanner';
+import { IDLE_RECORDING } from '../shared/comboRecorder';
 import { sharedRoutineFromCombo, type SharedRoutinePayload } from '../shared/shareCodec';
 import type { ComboStatsSummary } from './lib/comboAnalytics';
 import { WindowControls } from './components/WindowControls';
@@ -147,6 +150,11 @@ export default function App() {
     tokenIndex: 0,
     totalSegments: 0,
   });
+
+  const [comboRecording, setComboRecording] = useState<ComboRecordingState>(IDLE_RECORDING);
+  const [creator, setCreator] = useState<{ tab: CreatorTab; comboId?: string } | null>(null);
+  const [recordedDraft, setRecordedDraft] = useState<{ id: number; draft: ComboRoute | null } | null>(null);
+  const [comboShelf, setComboShelf] = useState<ComboDraft[]>([]);
 
   const viewCharacters = useMemo(
     () => characters.map((c) => localizeCharacterGuide(c, guideDict, locale)),
@@ -411,6 +419,8 @@ export default function App() {
       ws.onmessage = (evt) => {
         try {
           const msg = JSON.parse(evt.data);
+          const live = msg.comboRecording as ComboRecordingState | undefined;
+          if (live) setComboRecording(prev => prev.active || live.active ? live : prev);
           if (msg.type === 'full_state') {
             setCharacter(msg.character);
             setDrill(msg.drill);
@@ -423,6 +433,11 @@ export default function App() {
             if (Array.isArray(msg.liveComments)) setLiveComments(msg.liveComments);
             if (msg.liveConfig) setLiveConfig(msg.liveConfig);
             if (msg.overlay) setOverlay(msg.overlay);
+          } else if (msg.type === 'combo_record_draft') {
+            // F6 inside Tekken 8 ends here too: the draft opens on its own, ready to edit.
+            setRecordedDraft({ id: Date.now(), draft: msg.draft });
+            setCreator(prev => prev ?? { tab: 'build' });
+            setActiveTab(tab => tab === 'dojo' ? tab : 'combos');
           } else if (msg.type === 'overlay_status' && msg.overlay) {
             setOverlay(msg.overlay);
           } else if (msg.type === 'unmapped_key' && msg.code) {
@@ -496,9 +511,43 @@ export default function App() {
     }).catch(() => {});
   }, []);
 
-  // Mirror the bridge's keyboard controls when the simulator is active.
+  const startComboRecording = useCallback(async () => {
+    setCreator(prev => prev ?? { tab: 'record' });
+    const data = await fetch('/api/combos/record/start', { method: 'POST' }).then(r => r.json()).catch(() => null);
+    if (data?.comboRecording) setComboRecording(data.comboRecording);
+  }, []);
+  const cancelComboRecording = useCallback(async () => {
+    setComboRecording(IDLE_RECORDING);
+    await fetch('/api/combos/record/cancel', { method: 'POST' }).catch(() => {});
+  }, []);
+  const stopComboRecording = useCallback(() => {
+    void fetch('/api/combos/record/stop', { method: 'POST' }).catch(() => {});
+  }, []);
+
+  // A recording started with F6 in game shows up here as it happens.
+  const isRecordingCombo = comboRecording.active;
   useEffect(() => {
-    if (!keyboardMode) {
+    if (isRecordingCombo) setCreator(prev => prev ?? { tab: 'record' });
+  }, [isRecordingCombo]);
+
+  // F6 in this window. On the desktop the bridge already hears it, here and in Tekken 8.
+  const bridgeHearsKeys = !isWebEdition && telemetry.bridgeConnected;
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'F6' || event.ctrlKey || event.altKey || event.metaKey) return;
+      event.preventDefault(); // Browsers move the focus to the address bar
+      if (event.repeat || bridgeHearsKeys) return;
+      if (isRecordingCombo) stopComboRecording();
+      else void startComboRecording();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [bridgeHearsKeys, isRecordingCombo, startComboRecording, stopComboRecording]);
+
+  // Mirror the bridge's keyboard controls when the simulator is active, or while a combo is recorded here.
+  const readsKeyboard = keyboardMode || isRecordingCombo;
+  useEffect(() => {
+    if (!readsKeyboard) {
       heldKeysRef.current.clear();
       return;
     }
@@ -544,6 +593,7 @@ export default function App() {
 
       const c = e.code;
       const k = e.key.toLowerCase();
+      if (isRecordingCombo && (dirCodes.has(c) || attackByCode[c])) e.preventDefault(); // No scrolling mid-combo
 
       if (dirCodes.has(c)) {
         heldKeysRef.current.add(c);
@@ -569,7 +619,7 @@ export default function App() {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, [keyboardMode, simulateInput, telemetry.controller.side, keybinds]);
+  }, [readsKeyboard, isRecordingCombo, simulateInput, telemetry.controller.side, keybinds]);
 
   const handleSelectCharacter = async (characterId: string) => {
     setLatestFeedback(null);
@@ -680,7 +730,7 @@ export default function App() {
   }, [t]);
 
   // The in-game card always uses the notation style picked here.
-  const overlayEnabled = overlay?.enabled ?? false;
+  const overlayEnabled = (overlay?.enabled ?? false) || (isRecordingCombo && !isWebEdition);
   useEffect(() => {
     if (overlayEnabled) void updateOverlay({ buttonStyle });
   }, [overlayEnabled, buttonStyle, updateOverlay]);
@@ -920,6 +970,28 @@ export default function App() {
     if (data.sessionState) setSessionState(data.sessionState);
     if (Array.isArray(data.sessions)) setSessions(data.sessions);
     setActiveTab('session');
+  };
+
+  const handleSaveCombo = async (combo: ComboRoute, train: boolean) => {
+    const res = await fetch('/api/combos/custom', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...combo, characterId: character?.id }),
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+    if (data.character) setCharacter(data.character);
+    if (train) await handleCreateClassFromCombo(data.combo.id);
+    else setActiveTab('combos');
+  };
+
+  const handleDeleteCombo = async (comboId: string) => {
+    await fetch(`/api/combos/custom/${encodeURIComponent(comboId)}`, { method: 'DELETE' }).catch(() => {});
+  };
+
+  const handleShareCombo = (comboId: string) => {
+    const combo = character?.combos.find(c => c.id === comboId);
+    if (character && combo) setShareModal({ tab: 'create', payload: sharedRoutineFromCombo(character, combo) });
   };
 
   const openShareDialog = () => {
@@ -1180,6 +1252,10 @@ export default function App() {
                 onToggleCompactMode={() => setCompactMode((v) => !v)}
                 onConsistencySummaryChange={setDojoConsistency}
                 onSelectDojoCombo={handleCreateClassFromCombo}
+                onOpenCreator={() => {
+                  setActiveTab('combos');
+                  setCreator({ tab: 'build' });
+                }}
                 onSelectScenario={handleSelectScenario}
                 onResetScenario={handleResetScenario}
                 onAskCodexCombo={(q) => {
@@ -1213,6 +1289,12 @@ export default function App() {
                 onSelectCombo={handleSelectCombo}
                 onResetCombo={handleResetCombo}
                 onCreateClassFromCombo={handleCreateClassFromCombo}
+                recording={isRecordingCombo}
+                onCreateCombo={() => setCreator({ tab: 'build' })}
+                onRecordCombo={() => void startComboRecording()}
+                onEditCombo={comboId => setCreator({ tab: 'build', comboId })}
+                onShareCombo={handleShareCombo}
+                onDeleteCombo={handleDeleteCombo}
                 onAskCodexCombos={(q) => {
                   setChatOpen(true);
                   void handleSendChat(q, false);
@@ -1333,6 +1415,29 @@ export default function App() {
           initialImportText={shareModal.importText}
           onTrainRoutine={handleTrainSharedRoutine}
           onClose={closeShareModal}
+        />
+      )}
+
+      {creator && character && (
+        <ComboCreatorModal
+          key={character.id}
+          character={character}
+          initialTab={creator.tab}
+          initialCombo={character.combos.find(c => c.id === creator.comboId)}
+          recording={comboRecording}
+          hud={telemetry.liveHud}
+          incoming={recordedDraft}
+          shelf={comboShelf}
+          onShelf={setComboShelf}
+          onStart={() => void startComboRecording()}
+          onStop={stopComboRecording}
+          onCancelRecording={() => void cancelComboRecording()}
+          onRestart={() => void cancelComboRecording().then(startComboRecording)}
+          onSave={handleSaveCombo}
+          onClose={() => {
+            setCreator(null);
+            setRecordedDraft(null);
+          }}
         />
       )}
 

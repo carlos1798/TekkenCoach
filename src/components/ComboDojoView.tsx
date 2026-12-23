@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  CheckCircle2, ChevronDown, ChevronRight, Crosshair, Flame, Loader2, Monitor, RotateCcw, Search,
+  CheckCircle2, ChevronDown, ChevronRight, Crosshair, Flame, Hammer, Loader2, Monitor, RotateCcw, Search,
   Sparkles, Timer, Trophy, Zap,
 } from 'lucide-react';
+import { customFirst } from '../../shared/customCombos';
 import type {
   ActiveSessionState,
   CharacterGuide,
@@ -24,7 +25,8 @@ import {
 import { isWebEdition } from '../lib/assets';
 import type { WebSessionState } from '../lib/webEdition';
 import { useI18n, type TranslationKey } from '../i18n';
-import { COMBO_CATEGORIES, ComboBreakdown, type ComboCategory } from './ComboBreakdown';
+import { CategoryFilter, ComboBreakdown, ComboTags, inCategory, type ComboCategory } from './ComboBreakdown';
+import { useCreatorText } from './ComboCreatorModal';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import { OverlayButton } from './OverlayControls';
 import { PracticeSetup } from './PracticeSetup';
@@ -46,6 +48,7 @@ interface ComboDojoViewProps {
   onToggleCompactMode: () => void;
   compactMode: boolean;
   onConsistencySummaryChange?: (summary: ComboStatsSummary) => void;
+  onOpenCreator: () => void;
 }
 
 const STATUS_LABELS: Record<string, TranslationKey> = {
@@ -149,8 +152,10 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   onToggleCompactMode,
   compactMode,
   onConsistencySummaryChange,
+  onOpenCreator,
 }) => {
   const { t } = useI18n();
+  const ct = useCreatorText();
   const [category, setCategory] = useState<ComboCategory>('all');
   const [query, setQuery] = useState('');
   const [picking, setPicking] = useState(false);
@@ -192,11 +197,11 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
 
   const filteredCombos = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return character.combos.filter((c) => {
-      if (category !== 'all' && c.category !== category) return false;
+    return customFirst(character.combos.filter((c) => {
+      if (!inCategory(c, category)) return false;
       if (!q) return true;
       return `${c.name} ${c.starter} ${c.fullNotation} ${c.whyUseIt}`.toLowerCase().includes(q);
-    });
+    }));
   }, [character.combos, category, query]);
 
   const isMatchedSession =
@@ -272,8 +277,10 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
             <h2><bdi>{activeCombo?.name ?? t('nav.dojo')}</bdi></h2>
             {activeCombo && (
               <p>
-                <span className="tag" data-kind={activeCombo.category}>{t(`cat.${activeCombo.category ?? 'optimal'}`)}</span>
-                <bdi>{activeCombo.source ?? t('combo.community')}</bdi> · {t('combo.wallCarry', { level: t(`level.${activeCombo.wallCarry}`) })}
+                <ComboTags combo={activeCombo} />
+                {activeCombo.isCustom ? ct(`diff_${activeCombo.difficulty}`) : <>
+                  <bdi>{activeCombo.source ?? t('combo.community')}</bdi> · {t('combo.wallCarry', { level: t(`level.${activeCombo.wallCarry}`) })}
+                </>}
               </p>
             )}
           </div>
@@ -281,6 +288,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
             <button className="btn" aria-expanded={picking} onClick={() => setPicking(v => !v)}>
               <Flame size={15} /> {t('dojo.change', { count: character.combos.length })} <ChevronDown size={15} className="chevron" />
             </button>
+            <button className="btn quiet" onClick={onOpenCreator}><Hammer size={15} /> {ct('dojoShortcut')}</button>
             <OverlayButton />
             <button className="btn" aria-pressed={compactMode} disabled={!activeCombo} onClick={onToggleCompactMode}
               title={t('dojo.compactTitle')}>
@@ -296,14 +304,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
         {picking && (
           <div className="dojo-picker">
             <div className="toolbar">
-              <div className="controls">
-                {COMBO_CATEGORIES.map((cat) => (
-                  <button key={cat} className="btn small" aria-pressed={category === cat} onClick={() => setCategory(cat)}>
-                    {t(cat === 'all' ? 'common.all' : `cat.${cat}`)}
-                    <span className="count">{cat === 'all' ? character.combos.length : character.combos.filter(c => c.category === cat).length}</span>
-                  </button>
-                ))}
-              </div>
+              <CategoryFilter combos={character.combos} value={category} counts onChange={setCategory} />
               <label className="field">
                 <Search size={15} />
                 <input type="search" aria-label={t('dojo.search')} placeholder={t('dojo.searchHint')} autoFocus
@@ -322,8 +323,8 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
                       if (c.id !== activeCombo?.id) onSelectDojoCombo(c.id);
                     }}>
                     <span className="tile-top">
-                      <span className="tag" data-kind={c.category}>{t(`cat.${c.category ?? 'optimal'}`)}</span>
-                      {pb ? <span className="gold"><Trophy size={12} /> {pb.dmg} DMG</span> : <span>{t('combo.wallCarry', { level: t(`level.${c.wallCarry}`) })}</span>}
+                      <span><ComboTags combo={c} /></span>
+                      {pb ? <span className="gold"><Trophy size={12} /> {pb.dmg} DMG</span> : !c.isCustom && <span>{t('combo.wallCarry', { level: t(`level.${c.wallCarry}`) })}</span>}
                     </span>
                     <strong><bdi>{c.name}</bdi></strong>
                     <MoveNotation notation={c.starter} size="sm" />

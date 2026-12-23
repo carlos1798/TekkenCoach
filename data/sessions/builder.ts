@@ -193,11 +193,12 @@ export function buildRankedSessionsForCharacter(guide: CharacterGuide): Coaching
   const launchers = guide.keyMoves.filter((m) => m.properties.includes('Launcher') || m.properties.includes('Counter Hit Launcher'));
   const lowMoves = guide.keyMoves.filter((m) => /^l/i.test(m.hitLevel));
 
-  const begCombos = guide.combos.filter((c) => c.category === 'beginner');
-  const optCombos = guide.combos.filter((c) => c.category === 'optimal');
-  const wallCombos = guide.combos.filter((c) => c.category === 'wall');
-  const miniCombos = guide.combos.filter((c) => c.category === 'mini');
-  const allCombos = guide.combos;
+  // The ranked classes are the same for everyone: the player's own combos stay out of them.
+  const allCombos = guide.combos.filter((c) => !c.isCustom);
+  const begCombos = allCombos.filter((c) => c.category === 'beginner');
+  const optCombos = allCombos.filter((c) => c.category === 'optimal');
+  const wallCombos = allCombos.filter((c) => c.category === 'wall');
+  const miniCombos = allCombos.filter((c) => c.category === 'mini');
 
   const fallbackMove: MoveData = guide.keyMoves[0] ?? {
     id: `${guide.id}-fb`,
@@ -359,6 +360,8 @@ export function buildSessionFromCombo(
   const segs = (combo.segments.length ? combo.segments.map(s => s.notation) : [combo.fullNotation])
     .flatMap(part => part.split('>')).map(part => part.trim()).filter(Boolean);
   const isAttack = (part: string) => /[1-4]|WGF|TJU/i.test(part);
+  // Notes and tips are optional in the combos a player creates.
+  const advice = (route: string) => combo.whyUseIt || `Domina la transición crítica (${route}) sin aporrear entre pasos.`;
 
   // Step 1: Starter / Entry clean execution (for non-wall combos with >= 2 segments)
   if (segs.length >= 2 && !isWall && isAttack(segs[0])) {
@@ -377,7 +380,7 @@ export function buildSessionFromCombo(
       objective: `Clava el inicio (${segs[0]}) 3 veces limpias para asegurar la entrada del combo.`,
       coachTip: baseSetup.counterHit
         ? 'Activa contraataque (CH) en el modo de práctica.'
-        : combo.segments[0]?.tip ?? combo.whyUseIt,
+        : combo.segments[0]?.tip || advice(segs.slice(0, 2).join(' > ')),
     });
   }
 
@@ -395,7 +398,7 @@ export function buildSessionFromCombo(
       targetReps: 2,
       dummySetup: baseSetup,
       objective: `Domina la transición crítica (${partialNotation}) sin aporrear entre pasos.`,
-      coachTip: combo.segments.slice(1, midCount).slice(-2).map(s => s.tip).join(' ') || combo.whyUseIt,
+      coachTip: combo.segments.slice(1, midCount).slice(-2).map(s => s.tip).filter(Boolean).join(' ') || advice(partialNotation),
     });
   }
 
@@ -408,7 +411,7 @@ export function buildSessionFromCombo(
     targetReps: 3,
     dummySetup: baseSetup,
     objective: `Completa la ruta de ${combo.source ?? 'la comunidad'} tres veces y comprueba el contador de golpes.`,
-    coachTip: combo.whyUseIt,
+    coachTip: advice(segs.join(' > ')),
   });
 
   return {

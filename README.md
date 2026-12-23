@@ -25,6 +25,7 @@ A **fair-play live Tekken 8 AI coach** powered by your local **OpenAI Codex subs
 | **Gamepad and keyboard practice** | While the tab is focused | Also while Tekken 8 is focused |
 | **Combos verified from the Practice Mode HUD** | ❌ | ✅ |
 | **OpenDojo `.drill.txt` export and import** | ✅ download / upload | ✅ also straight from its folder |
+| **Create and record your own combos** | ✅ controller or keyboard | ✅ also inside Tekken 8 (`F6`), with the real damage |
 | **In-Game Overlay (`F7`) and Practice Mode Auto-Setup** | ❌ | ✅ |
 | **Luna AI coach and Replay Analyzer** | ❌ | ✅ with your local Codex CLI |
 | **Updates** | Always the latest | 1-click, from GitHub Releases |
@@ -34,6 +35,7 @@ A **fair-play live Tekken 8 AI coach** powered by your local **OpenAI Codex subs
 - **Full 43-Fighter Roster & Real Community Data**: real Tekken 8 frame data, punishers, and 518 community combos synced from [TekkenDocs](https://tekkendocs.com/) and [Wavu Wiki](https://wavu.wiki/). The community guides include both Season 2 and Season 3 routes, so some predate the latest balance patches.
 - **Ranked Coaching Sessions (Beginner → God of Destruction)**: structured classes across all 30 Tekken 8 ranks, plus AI-generated custom sessions and live Practice Mode auto-setup.
 - **Combo Dojo & Live Consistency Tracking**: dedicated step-by-step combo learning with rolling consistency %, streak tracking, compact 2nd-monitor HUD, and hybrid HUD + input combo verification.
+- **Make Your Own Combos**: press `F6` inside Tekken 8 to record a combo with every move shown live in a red **REC** card, then `F6` again to edit it. Or build the route in **Combo Lab** from the fighter's official moves. Your combos show up in Combo Lab and Combo Dojo, train in the overlay, share with a link, and are part of your backup.
 - **Link Timing in Frames**: once you land a combo, Luna compares every later drop with your own clean run, link by link: "`SWA.1+2` ~5f early (19f vs 24f)".
 - **Anti-Matchup Lab ("Cómo Ganarle a X")**: cross-character punish matrix, sidestep recommendations, and defensive drills for all 1,849 fighter pairings.
 - **[OpenDojo](https://github.com/sirmammingtonham/opendojo) drill files**: turn any Anti-Matchup into a `.drill.txt` with up to 8 of the opponent's punishable moves, and inspect drills other players made. [Details](#opendojo-integration).
@@ -43,7 +45,7 @@ A **fair-play live Tekken 8 AI coach** powered by your local **OpenAI Codex subs
 - **Luna AI Live Coach & Micro-Drill Overlay**: persistent right-hand AI coach drawer with token telemetry, Replay Analyzer, live voice/text commentary, and 1-click isolated micro-drills pushed straight to your in-game overlay.
 - **Global Real-Time Input Tracking (60Hz)**: reads Xbox / PlayStation (XInput) / Arcade Stick / PC Keyboard inputs even while Tekken 8 is focused, with selectable PlayStation, Xbox, Tekken `1-4`, and Keyboard button art.
 - **In-Game Overlay**: compact always-on-top window showing your active combo, micro-drill or lesson over Tekken 8 (Borderless). Toggle anytime with **Overlay Tekken** or `F7` — no injection or DirectX hooks.
-- **Hotkeys**: `F7` overlay, `F8` reset, `F9` capture + ask Luna, `F10` next step. They only work while Tekken 8 or TekkenCoach is the active window, and `F9` needs Tekken 8 to be open: it never captures the rest of your desktop.
+- **Hotkeys**: `F6` record a combo from the overlay (`F6` again saves it, `F8` starts over), `F7` overlay, `F8` reset, `F9` capture + ask Luna, `F10` next step. They only work while Tekken 8 or TekkenCoach is the active window, and `F9` needs Tekken 8 to be open: it never captures the rest of your desktop.
 
 ## OpenDojo Integration
 

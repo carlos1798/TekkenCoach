@@ -11,10 +11,14 @@ import { buildFocusedMicroDrillPlan, buildSessionFromCombo } from '../data/sessi
 import { getRankByNumber, RANK_TIERS, TEKKEN8_RANKS } from '../data/ranks.js';
 import { buildSharedRoutinePlan, normalizeSharedRoutine } from '../shared/shareCodec.js';
 import { coachMessage, type CoachMessageKey } from '../shared/coachMessages.js';
+import { IDLE_RECORDING } from '../shared/comboRecorder.js';
+import { CustomComboError } from '../shared/customCombos.js';
 import type {
   ActivePracticeMode,
   Button,
   CodexModelId,
+  ComboRecordingState,
+  ComboRoute,
   Direction,
   GameModePolicy,
   KeyboardBindingMap,
@@ -103,6 +107,7 @@ function processAndBroadcastHud(msg?: HudSample) {
 
   broadcast({
     type: res.verifiedEvent ? 'combo_verified' : 'hud_update',
+    comboRecording: engine.getRecordingState(),
     comboState: engine.getComboState(),
     liveHud: res.liveHud,
     sessionState: res.sessionState,
@@ -246,6 +251,7 @@ function handleProcessedInput(raw: {
 
   broadcast({
     type: 'input_update',
+    comboRecording: engine.getRecordingState(),
     liveHud: engine.getLiveHud(),
     frame: result.frame,
     drill: result.drill,
@@ -305,6 +311,7 @@ function handleProcessedInput(raw: {
   if (
     cfg.autoCodexComments &&
     !codexLiveBusy &&
+    !engine.isRecording() &&
     !engine.isMidComboOrSequence() &&
     now - lastAutoCodexAt >= 25_000 &&
     (justCompleted || comboEventHappened || repeatedRealMiss)
@@ -397,7 +404,12 @@ function startTelemetryBridge() {
       } else if (msg.type === 'unmapped_key' && msg.code) {
         broadcast({ type: 'unmapped_key', code: String(msg.code) });
       } else if (msg.type === 'hotkey') {
-        if (msg.key === 'F8') {
+        if (msg.key === 'F6') {
+          if (engine.isRecording()) void stopComboRecording();
+          else startComboRecording();
+        } else if (msg.key === 'F8' && engine.isRecording()) {
+          if (!recordingStop) restartComboRecording();
+        } else if (msg.key === 'F8') {
           cancelAutoAdvance();
           if (engine.getMode() === 'session') engine.resetSessionScenario();
           else if (engine.getMode() === 'combos') engine.resetCombo();
@@ -495,7 +507,7 @@ function broadcastOverlayStatus() {
 function updateOverlay(patch: unknown): OverlayStatus {
   overlayConfig = mergeOverlayConfig(overlayConfig, patch);
   engine.saveOverlayConfig(overlayConfig);
-  if (overlayConfig.enabled) startOverlay();
+  if (overlayConfig.enabled || recordingCard()) startOverlay();
   else stopOverlay();
   broadcastOverlayStatus();
   return getOverlayStatus();
@@ -563,9 +575,80 @@ const overlayPusher = createOverlayPusher(
     stats: engine.getStats(),
     language: commentator.getConfig().language,
     keybinds: engine.getKeybinds(),
+    recording: recordingCard(),
   }) : null,
   (line) => overlayProc?.stdin.write(line + '\n'),
 );
+
+// --- Combo recording (F6 in game, or Combo Lab) ---
+/** A forgotten recording stops by itself. */
+const MAX_RECORDING_MS = 3 * 60_000;
+/** Long enough to read the result in game before the card goes back to the drill. */
+const RECORDING_RESULT_MS = 3500;
+let recordingResult: ComboRecordingState | null = null;
+let recordingTimer: ReturnType<typeof setTimeout> | null = null;
+let recordingStop: Promise<ComboRoute | null> | null = null;
+
+/** What the card shows instead of the drill. While there is something, it stays up whatever the player's settings. */
+function recordingCard(): ComboRecordingState | null {
+  return engine.isRecording() ? engine.getRecordingState() : recordingResult;
+}
+
+function setRecordingTimer(run: () => void, ms: number) {
+  if (recordingTimer) clearTimeout(recordingTimer);
+  recordingTimer = setTimeout(run, ms);
+}
+
+function startComboRecording(): ComboRecordingState {
+  if (engine.isRecording()) return engine.getRecordingState();
+  cancelAutoAdvance();
+  recordingResult = null;
+  const comboRecording = engine.startRecording();
+  setRecordingTimer(() => void stopComboRecording(), MAX_RECORDING_MS);
+  startOverlay();
+  broadcast({ type: 'combo_record_state', comboRecording });
+  return comboRecording;
+}
+
+/** Ends the recording, sends the draft to every open window and shows the result in the overlay. */
+function stopComboRecording(): Promise<ComboRoute | null> {
+  if (!engine.isRecording()) return Promise.resolve(null);
+  return recordingStop ??= (async () => {
+    // The screen shows the last hit a moment after its button.
+    const { startedAt } = engine.getRecordingState();
+    const wait = engine.closeRecording();
+    if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+    const { hudHits, hudDamage, startedAt: current } = engine.getRecordingState();
+    if (current !== startedAt) return null; // Canceled meanwhile
+    const draft = engine.finishRecording();
+    recordingResult = { ...IDLE_RECORDING, notation: draft?.fullNotation ?? '', segments: draft?.segments ?? [], hudHits, hudDamage };
+    setRecordingTimer(endRecordingCard, RECORDING_RESULT_MS);
+    broadcast({ type: 'combo_record_draft', draft, characterId: engine.getCharacter().id });
+    broadcastState();
+    return draft;
+  })().finally(() => { recordingStop = null; });
+}
+
+function cancelComboRecording() {
+  const active = engine.isRecording();
+  engine.cancelRecording();
+  if (active || recordingResult) endRecordingCard();
+}
+
+/** F8 while recording: a missed attempt should not mean two more key presses. */
+function restartComboRecording() {
+  engine.cancelRecording();
+  startComboRecording();
+}
+
+/** Gives the overlay back to the drill, or closes it if the player had it closed. */
+function endRecordingCard() {
+  if (recordingTimer) clearTimeout(recordingTimer);
+  recordingTimer = null;
+  recordingResult = null;
+  if (!overlayConfig.enabled) stopOverlay();
+  broadcastState();
+}
 
 function runBridgePracticeCmd(
   cmd: 'practice_restart' | 'practice_setup' | 'practice_punishment',
@@ -690,6 +773,7 @@ function buildFullStatePayload() {
     character: engine.getCharacter(),
     drill: engine.getDrillProgress(),
     comboState: engine.getComboState(),
+    comboRecording: engine.getRecordingState(),
     sessionState: engine.getSessionState(),
     sessions: engine.getAvailableSessions(),
     keybinds: engine.getKeybinds(),
@@ -753,6 +837,7 @@ app.get('/api/characters', (_req, res) => {
 app.post('/api/character/select', (req, res) => {
   try {
     const { characterId } = req.body as { characterId: string };
+    if (getCharacterById(characterId)) cancelComboRecording(); // It belongs to the previous fighter
     const char = engine.selectCharacter(characterId);
     cancelAutoAdvance();
     broadcastState();
@@ -1051,6 +1136,39 @@ app.post('/api/combo/reset', (_req, res) => {
   const comboState = engine.resetCombo();
   broadcastState();
   res.json({ ok: true, comboState });
+});
+
+// --- Combos the player creates or records ---
+const customComboRoute = (run: (req: Request) => object) => (req: Request, res: Response) => {
+  try {
+    const result = run(req);
+    broadcastState();
+    res.json({ ok: true, ...result, character: engine.getCharacter() });
+  } catch (err) {
+    const known = err instanceof CustomComboError;
+    res.status(!known ? 500 : err.code === 'not_found' ? 404 : 400).json({ ok: false, error: (err as Error).message });
+  }
+};
+
+app.post('/api/combos/custom', customComboRoute(req => ({
+  combo: engine.saveCustomCombo(req.body, req.body?.characterId),
+})));
+app.delete('/api/combos/custom/:comboId', customComboRoute(req => {
+  engine.deleteCustomCombo(String(req.params.comboId));
+  return {};
+}));
+
+app.post('/api/combos/record/start', (_req, res) => {
+  res.json({ ok: true, comboRecording: startComboRecording() });
+});
+
+app.post('/api/combos/record/stop', async (_req, res) => {
+  res.json({ ok: true, draft: await stopComboRecording() });
+});
+
+app.post('/api/combos/record/cancel', (_req, res) => {
+  cancelComboRecording();
+  res.json({ ok: true });
 });
 
 app.post('/api/inputs/clear', (_req, res) => {

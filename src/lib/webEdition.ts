@@ -1,5 +1,7 @@
 import { getRankByNumber, RANK_TIERS } from '../../data/ranks';
 import { coachMessage } from '../../shared/coachMessages';
+import { ComboRecorder, IDLE_RECORDING } from '../../shared/comboRecorder';
+import { CustomComboError, readCustomCombos, sameInputs, saveCustomCombo, withCustomCombos, type CustomComboStore } from '../../shared/customCombos';
 import { isLanguageId } from '../../shared/languages';
 import {
   buildFocusedMicroDrillPlan,
@@ -52,6 +54,8 @@ export interface SavedWebProgress {
   characterId: string;
   byCharacter: Record<string, FighterProgress>;
   customSessions: CoachingSessionPlan[];
+  /** The player's own combos per fighter, newest first. Backups copy this whole entry. */
+  customCombos: CustomComboStore;
 }
 
 export type WebSessionState = ActiveSessionState & { inputSequencesCompleted?: number };
@@ -123,7 +127,7 @@ function ownerOf(id: string, fighterIds: string[]): string | undefined {
 }
 
 export function parseWebProgress(raw: string | null, legacyRaw: string | null, fighterIds: string[]): SavedWebProgress {
-  const progress: SavedWebProgress = { characterId: 'paul', byCharacter: {}, customSessions: [] };
+  const progress: SavedWebProgress = { characterId: 'paul', byCharacter: {}, customSessions: [], customCombos: {} };
   const read = (text: string) => {
     try {
       return record(JSON.parse(text));
@@ -150,6 +154,7 @@ export function parseWebProgress(raw: string | null, legacyRaw: string | null, f
     if (Array.isArray(saved.customSessions)) {
       progress.customSessions = saved.customSessions.filter(isSessionPlan).slice(0, MAX_CUSTOM_SESSIONS);
     }
+    progress.customCombos = readCustomCombos(saved.customCombos);
     return progress;
   }
 
@@ -289,8 +294,11 @@ export async function installWebEdition(): Promise<void> {
   const allCharacters = await loadCatalog();
   const progress = loadProgress(allCharacters.map((c) => c.id));
   const fighterProgress = () => (progress.byCharacter[activeCharacter.id] ??= newFighterProgress());
+  const withCustom = (guide: CharacterGuide) => withCustomCombos(guide, progress.customCombos[guide.id]);
   let activeCharacter: CharacterGuide =
-    guideMap.get(progress.characterId) ?? guideMap.get('paul') ?? allCharacters[0];
+    withCustom(guideMap.get(progress.characterId) ?? guideMap.get('paul') ?? allCharacters[0]);
+  let recorder: ComboRecorder | null = null;
+  const recordingState = () => recorder?.state() ?? IDLE_RECORDING;
   let activeMode: ActivePracticeMode = 'session';
   let keybinds: KeyboardBindingMap = { ...DEFAULT_KEYBINDS, ...settings.keybinds };
   let side: PlayerSide = settings.side === 'p2' ? 'p2' : 'p1';
@@ -474,6 +482,7 @@ export async function installWebEdition(): Promise<void> {
       character: activeCharacter,
       drill: tutorialDrill,
       comboState: buildComboState(),
+      comboRecording: recordingState(),
       sessionState: buildSessionState(),
       sessions: activeSessions,
       keybinds,
@@ -500,7 +509,8 @@ export async function installWebEdition(): Promise<void> {
   function selectCharacter(charId: string) {
     const found = guideMap.get(charId);
     if (!found) return false;
-    activeCharacter = found;
+    activeCharacter = withCustom(found);
+    recorder = null; // It was recording the previous fighter
     progress.characterId = found.id;
     stats = newStats();
     saveProgress(progress);
@@ -537,6 +547,71 @@ export async function installWebEdition(): Promise<void> {
     saveProgress(progress);
     activeSessions = getSessionsFor(activeCharacter);
     selectSession(plan.id);
+  }
+
+  function storeCustomCombos(list: ComboRoute[]) {
+    const { [activeCharacter.id]: _previous, ...others } = progress.customCombos;
+    progress.customCombos = list.length ? { ...others, [activeCharacter.id]: list } : others;
+    activeCharacter = withCustom(activeCharacter);
+    saveProgress(progress);
+  }
+
+  function saveCombo(input: unknown): ComboRoute {
+    const list = progress.customCombos[activeCharacter.id] ?? [];
+    const { combo, list: next } = saveCustomCombo(list, activeCharacter.id, input);
+    const previous = list.find((c) => c.id === combo.id);
+    storeCustomCombos(next);
+    loadCombo(combo);
+
+    // The Dojo keeps each class it built. An edited combo needs a new one, and its old reps no longer count.
+    const id = `combo-class-${activeCharacter.id}-${combo.id}`;
+    if (previous && progress.customSessions.some((s) => s.id === id)) {
+      const fighter = fighterProgress();
+      const plan = buildSessionFromCombo(activeCharacter, combo, fighter.rank);
+      progress.customSessions = progress.customSessions.map((s) => s.id === id ? plan : s);
+      if (!sameInputs(previous.fullNotation, combo.fullNotation)) {
+        fighter.completedScenarios = fighter.completedScenarios.filter((done) => !done.startsWith(`${combo.id}-step-`));
+        fighter.completedSessions = fighter.completedSessions.filter((done) => done !== id);
+        delete fighter.sequences[id];
+      }
+      saveProgress(progress);
+      activeSessions = getSessionsFor(activeCharacter);
+      if (activeSession.id === id) selectSession(id);
+    }
+    broadcastFullState();
+    return combo;
+  }
+
+  function deleteSession(id: string) {
+    progress.customSessions = progress.customSessions.filter((s) => s.id !== id);
+    saveProgress(progress);
+    activeSessions = getSessionsFor(activeCharacter);
+    if (activeSession.id === id) selectSession(defaultSession().id);
+    else broadcastFullState();
+  }
+
+  function deleteCombo(id: string) {
+    const list = progress.customCombos[activeCharacter.id] ?? [];
+    if (!list.some((c) => c.id === id)) throw new CustomComboError('not_found');
+    storeCustomCombos(list.filter((c) => c.id !== id));
+    if (activeCombo?.id === id) loadCombo(activeCharacter.combos[0] ?? null);
+    deleteSession(`combo-class-${activeCharacter.id}-${id}`);
+  }
+
+  async function startRecording() {
+    if (recorder) return;
+    const pack = await loadFrameData(activeCharacter.id);
+    recorder ??= new ComboRecorder(Date.now(), { moves: pack?.moves, previous: recentInputs.at(-1) });
+    broadcast({ type: 'combo_record_state', comboRecording: recordingState() });
+  }
+
+  function stopRecording(): ComboRoute | null {
+    const draft = recorder?.draft(liveConfig.language) ?? null;
+    if (!recorder) return null;
+    recorder = null;
+    broadcast({ type: 'combo_record_draft', draft, characterId: activeCharacter.id });
+    broadcastFullState();
+    return draft;
   }
 
   function selectScenario(idx: number) {
@@ -656,11 +731,15 @@ export async function installWebEdition(): Promise<void> {
       direction,
       buttons,
       source,
+      // The page reports presses, never button releases. A pad reports both.
+      ...(source !== 'xinput' && { tap: true }),
     };
     recentInputs = [...recentInputs.slice(-49), frame];
     stats.totalInputs += 1;
 
-    if (activeMode === 'session') {
+    if (recorder) {
+      recorder.push(frame); // The active drill waits: these inputs are not attempts at it
+    } else if (activeMode === 'session') {
       const { status: prevStatus, completedReps } = sessionDrill;
       advanceDrillWithFrame(sessionDrill, frame, pressed);
       if (sessionDrill.completedReps > completedReps && activeSession.id.startsWith('combo-class-')) {
@@ -723,6 +802,7 @@ export async function installWebEdition(): Promise<void> {
       type: 'input_update',
       drill: tutorialDrill,
       comboState: buildComboState(),
+      comboRecording: recordingState(),
       sessionState: buildSessionState(),
       stats,
       recentInputs,
@@ -954,6 +1034,38 @@ export async function installWebEdition(): Promise<void> {
       return jsonResponse({ ok: true });
     }
 
+    if (apiPath === '/api/combos/custom' && method === 'POST' ||
+      apiPath.startsWith('/api/combos/custom/') && method === 'DELETE') {
+      try {
+        if (method === 'DELETE') {
+          deleteCombo(decodeURIComponent(apiPath.slice('/api/combos/custom/'.length)));
+          return jsonResponse({ ok: true, character: activeCharacter });
+        }
+        const body = await readJson<{ characterId?: string }>();
+        if (body.characterId && body.characterId !== activeCharacter.id) throw new CustomComboError('character');
+        const combo = saveCombo(body);
+        return jsonResponse({ ok: true, combo, character: activeCharacter });
+      } catch (err) {
+        const code = (err as Error).message;
+        return jsonResponse({ ok: false, error: code }, code === 'not_found' ? 404 : 400);
+      }
+    }
+
+    if (apiPath === '/api/combos/record/start' && method === 'POST') {
+      await startRecording();
+      return jsonResponse({ ok: true, comboRecording: recordingState() });
+    }
+
+    if (apiPath === '/api/combos/record/stop' && method === 'POST') {
+      return jsonResponse({ ok: true, draft: stopRecording() });
+    }
+
+    if (apiPath === '/api/combos/record/cancel' && method === 'POST') {
+      recorder = null;
+      broadcastFullState();
+      return jsonResponse({ ok: true });
+    }
+
     if (apiPath === '/api/sessions/import-shared' && method === 'POST') {
       try {
         const parsed = normalizeSharedRoutine(await readJson());
@@ -1010,15 +1122,7 @@ export async function installWebEdition(): Promise<void> {
     }
 
     if (apiPath.startsWith('/api/sessions/') && method === 'DELETE') {
-      const id = decodeURIComponent(apiPath.slice('/api/sessions/'.length));
-      progress.customSessions = progress.customSessions.filter((s) => s.id !== id);
-      saveProgress(progress);
-      activeSessions = getSessionsFor(activeCharacter);
-      if (activeSession.id === id) {
-        selectSession(defaultSession().id);
-      } else {
-        broadcastFullState();
-      }
+      deleteSession(decodeURIComponent(apiPath.slice('/api/sessions/'.length)));
       return jsonResponse({ ok: true });
     }
 

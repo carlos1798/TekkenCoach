@@ -153,6 +153,7 @@ def content_signature(state: Dict[str, Any], rect: Dict[str, int]) -> str:
         state["hud"]["inCombo"], state["status"], state["tone"], state["side"],
         cfg["scale"], cfg["buttonStyle"], cfg["clickThrough"], rect["width"], rect["height"],
         state.get("keybinds") if cfg["buttonStyle"] == "keyboard" else None,
+        state.get("recording"),
     ])
 
 
@@ -201,6 +202,7 @@ def self_test() -> None:
     checks += [
         content_signature({**state, "config": {**config, "opacity": 1, "position": "top-right"}}, far) == signature,
         content_signature({**state, "status": "2H 30DMG"}, rect) != signature,
+        content_signature({**state, "recording": {"active": True, "elapsedMs": 1000}}, rect) != signature,
     ]
     if not all(checks):
         raise SystemExit(f"progress checks failed: {checks}")
@@ -211,7 +213,8 @@ def self_test() -> None:
 CARD = "#0b0e16"
 STATE_COLORS = {"matched": "#43eabd", "current": "#00d4ff", "pending": "#ffffff", "dropped": "#ff4d6d"}
 STATE_WELLS = {"matched": "#0d2520", "current": "#0a2836", "dropped": "#2c121b"}
-TONES = {"ok": "#43eabd", "bad": "#ff8ea1", "live": "#7fe7ff", "info": "#c3c9d6"}
+TONES = {"ok": "#43eabd", "bad": "#ff8ea1", "live": "#7fe7ff", "info": "#c3c9d6", "rec": "#ffc53d"}
+REC = "#ff1744"
 FONT = "Bahnschrift SemiBold Condensed"
 SCALES = {"sm": 1.0, "md": 1.2, "lg": 1.6}
 FACE_COLORS = {
@@ -587,6 +590,8 @@ class Overlay:
         state = self.state
         cfg = state["config"]
         style = cfg["buttonStyle"]
+        rec = state.get("recording")
+        recording = bool(rec and rec["active"])
         u = max(0.6, rect["height"] / 1080) * SCALES[cfg["scale"]]
         pad = 10 * u
         max_w = rect["width"] * (0.76 if cfg["position"].endswith("center") else 0.56)
@@ -604,22 +609,32 @@ class Overlay:
                 break
         lines = visible_lines(lines)
         line_h = em * 1.28
-        width = round(max(340 * u, max((w for _, w in lines), default=0) + pad * 2))
+        width = round(max((440 if rec else 340) * u, max((w for _, w in lines), default=0) + pad * 2))
         inner = width - pad * 2
         hero = 25 * u
         strip = max(44 * u, len(lines) * line_h)
         bar_h = max(2, round(3 * u))
         height = round(hero + strip + 2 * u) + bar_h
 
-        accent = "#e11d48" if state["tone"] == "bad" else "#00d4ff"
-        c.create_rectangle(0, 0, max(2, round(3 * u)), height, fill=accent, width=0)
+        accent = REC if recording else "#e11d48" if state["tone"] == "bad" else "#00d4ff"
+        c.create_rectangle(0, 0, max(2, round((5 if recording else 3) * u)), height, fill=accent, width=0)
 
         # Header: PAUL · 2/3 on the left, 4H 72DMG on the right
         progress, status, mid = state["progress"], state["status"], 13 * u
         font = self.font(15 * u)
         x = pad
-        for text, color in ((state["fighter"].upper(), "#ff5c7c"),
-                            (f" · {progress['done']}/{progress['total']}", "#7fe7ff")):
+        labels = [(state["fighter"].upper(), "#ff5c7c"), (f" · {progress['done']}/{progress['total']}", "#7fe7ff")]
+        if recording:
+            # A drawn dot: the font has no 🔴
+            c.create_oval(x, mid - 5 * u, x + 10 * u, mid + 5 * u, width=0, fill=REC)
+            x += 15 * u
+            seconds = rec["elapsedMs"] // 1000
+            labels = [(f"REC {seconds // 60}:{seconds % 60:02d}", "#ff5c7c"), (" · " + state["fighter"].upper(), "#ffffff")]
+            if rec["movesCount"]:
+                labels.append((" · " + state["title"], "#a4acbd"))
+        elif rec:
+            labels = [(state["title"], TONES[state["tone"]])]
+        for text, color in labels:
             c.create_text(x, mid, text=text, anchor="w", font=font, fill=color)
             x += font.measure(text)
         dot = 2.5 * u
@@ -627,7 +642,12 @@ class Overlay:
         c.create_oval(right - dot * 2, mid - dot, right, mid + dot, width=0,
                       fill="#43eabd" if state["hud"]["synced"] else "#5a6275")
         right -= dot * 2 + 6 * u
-        if status:
+        if recording:
+            c.create_text(right, mid, text=rec["hint"], anchor="e", font=font, fill="#ffffff")
+            right -= font.measure(rec["hint"]) + 10 * u
+        if rec and not status:
+            pass  # The label already says it all
+        elif status:
             color = "#ffc53d" if state["hud"]["inCombo"] else TONES[state["tone"]]
             c.create_text(right, mid, text=self.fit(status, font, right - x - 8 * u), anchor="e", font=font, fill=color)
         else:
@@ -637,6 +657,10 @@ class Overlay:
             room = right - small.measure(hint) - x - 8 * u
             c.create_text(x, mid, text=self.fit(" · " + state["title"], font, room), anchor="w", font=font,
                           fill="#a4acbd")
+
+        if recording and not lines:
+            c.create_text(width / 2, hero + strip / 2, text=self.fit(state["title"], self.font(17 * u), inner),
+                          font=self.font(17 * u), fill="#c3c9d6")
 
         # Notation
         top = hero + (strip - len(lines) * line_h) / 2 + em * 0.08
@@ -657,8 +681,8 @@ class Overlay:
 
         # Progress along the bottom edge
         done = min(1.0, progress["done"] / max(1, progress["total"]))
-        c.create_rectangle(0, height - bar_h, width, height, fill="#232938", width=0)
-        if done:
+        c.create_rectangle(0, height - bar_h, width, height, fill=REC if recording else "#232938", width=0)
+        if done and not recording:
             c.create_rectangle(0, height - bar_h, width * done, height, fill="#43eabd" if done == 1 else "#00d4ff",
                                width=0)
         return width, height

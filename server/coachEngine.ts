@@ -1,8 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { CHARACTER_GUIDES, getCharacterById } from '../data/characters/index.js';
-import { buildRankedSessionsForCharacter } from '../data/sessions/builder.js';
+import { buildRankedSessionsForCharacter, buildSessionFromCombo } from '../data/sessions/builder.js';
 import { coachMessage } from '../shared/coachMessages.js';
+import { ComboRecorder, IDLE_RECORDING } from '../shared/comboRecorder.js';
+import {
+  CustomComboError, readCustomCombos, sameInputs, saveCustomCombo, withCustomCombos, type CustomComboStore,
+} from '../shared/customCombos.js';
 import type {
   ActivePracticeMode,
   ActiveSessionState,
@@ -10,6 +14,7 @@ import type {
   CharacterFrameDataPack,
   CharacterGuide,
   CoachingSessionPlan,
+  ComboRecordingState,
   ComboRoute,
   ComboVerification,
   Direction,
@@ -91,6 +96,8 @@ interface PersistedRankProgress {
     }
   >;
   customSessions?: CoachingSessionPlan[];
+  /** The player's own combos per fighter, newest first. */
+  customCombos?: CustomComboStore;
   keybinds?: KeyboardBindingMap;
   liveConfig?: Partial<LiveCoachConfig>;
   overlay?: OverlayConfig;
@@ -129,6 +136,8 @@ export class CoachEngine {
   // Coaching Session state (Ranked Classes & AI Custom Scenarios)
   private frameDataPacks = new Map<string, CharacterFrameDataPack>();
   private customSessions: CoachingSessionPlan[] = [];
+  private customCombos: CustomComboStore = {};
+  private recorder: ComboRecorder | null = null;
   private activeSession: CoachingSessionPlan | null = null;
   private activeScenarioIndex = 0;
   private sessionDrill: DrillMatchProgress | null = null;
@@ -177,7 +186,10 @@ export class CoachEngine {
       this.customSessions = this.progressStore.customSessions;
     }
     this.timingBaselines = readTimingBaselines(this.progressStore.comboTimingBaselines);
-    this.character = getCharacterById(initialCharacterId ?? this.progressStore.lastCharacterId ?? 'paul') ?? CHARACTER_GUIDES[0];
+    this.customCombos = readCustomCombos(this.progressStore.customCombos);
+    this.progressStore.customCombos = this.customCombos;
+    this.character = this.withCustom(
+      getCharacterById(initialCharacterId ?? this.progressStore.lastCharacterId ?? 'paul') ?? CHARACTER_GUIDES[0]);
     this.stats = this.createEmptyStats(this.character.id);
     this.stats.completedStepIds = [...(this.getCharProgress(this.character.id).completedStepIds ?? [])];
     this.drillProgress = this.createDrillProgress(this.getActiveStep());
@@ -217,11 +229,13 @@ export class CoachEngine {
 
     this.progressStore = {
       byCharacter, customSessions: sessions,
+      customCombos: readCustomCombos(progress.customCombos),
       keybinds: { ...DEFAULT_KEYBINDS, ...keybinds },
       liveConfig: progress.liveConfig, overlay: progress.overlay,
       comboTimingBaselines: readTimingBaselines(progress.comboTimingBaselines),
     };
     this.customSessions = sessions;
+    this.customCombos = this.progressStore.customCombos!;
     this.timingBaselines = this.progressStore.comboTimingBaselines!;
     this.lastTimingReport = null;
     this.selectCharacter(this.character.id); // Also saves
@@ -363,7 +377,7 @@ export class CoachEngine {
     this.frameDataPacks.set(pack.characterId, pack);
     if (this.character.id === pack.characterId) {
       const base = getCharacterById(pack.characterId) ?? this.character;
-      this.character = hydrateCharacterGuide(base, pack);
+      this.character = this.withCustom(hydrateCharacterGuide(base, pack));
       // If active tutorial step came from the pre-sync placeholder, refresh drill to the real hydrated tutorial!
       if (!this.character.tutorial.some((s) => s.id === this.drillProgress.drillId)) {
         this.activeStepIndex = 0;
@@ -415,6 +429,96 @@ export class CoachEngine {
       this.initDefaultSessionForCharacter(this.character.id);
     }
     return this.getSessionState();
+  }
+
+  private withCustom(guide: CharacterGuide): CharacterGuide {
+    return withCustomCombos(guide, this.customCombos[guide.id]);
+  }
+
+  private storeCustomCombos(characterId: string, list: ComboRoute[]) {
+    const { [characterId]: _previous, ...others } = this.customCombos;
+    this.customCombos = list.length ? { ...others, [characterId]: list } : others;
+    this.progressStore.customCombos = this.customCombos;
+    if (this.character.id === characterId) this.character = this.withCustom(this.character);
+    this.saveProgressStore();
+  }
+
+  /** Creates a combo, or updates the one with its id. Throws `CustomComboError` when it cannot be trained. */
+  public saveCustomCombo(input: unknown, characterId = this.character.id): ComboRoute {
+    if (!getCharacterById(characterId)) throw new CustomComboError('character');
+    const list = this.customCombos[characterId] ?? [];
+    const { list: next, combo } = saveCustomCombo(list, characterId, input);
+    const previous = list.find(c => c.id === combo.id);
+    this.storeCustomCombos(characterId, next);
+    if (previous) this.refreshComboClass(characterId, previous, combo);
+    if (this.character.id === characterId) this.selectCombo(combo.id);
+    return combo;
+  }
+
+  public deleteCustomCombo(comboId: string, characterId = this.character.id): void {
+    const list = this.customCombos[characterId] ?? [];
+    if (!list.some(c => c.id === comboId)) throw new CustomComboError('not_found');
+    this.storeCustomCombos(characterId, list.filter(c => c.id !== comboId));
+    this.deleteCustomSession(`combo-class-${characterId}-${comboId}`);
+    if (this.activeComboId !== comboId) return;
+    const [first] = this.character.combos;
+    if (first) this.selectCombo(first.id);
+    else this.activeComboId = null;
+  }
+
+  /** The Dojo keeps each class it built. An edited combo needs a new one, and its old reps no longer count. */
+  private refreshComboClass(characterId: string, previous: ComboRoute, combo: ComboRoute) {
+    const id = `combo-class-${characterId}-${combo.id}`;
+    if (!this.customSessions.some(s => s.id === id)) return;
+    const guide = characterId === this.character.id ? this.character : getCharacterById(characterId)!;
+    const progress = this.getCharProgress(characterId);
+    const plan = buildSessionFromCombo(guide, combo, progress.currentRankNumber);
+    this.customSessions = this.customSessions.map(s => s.id === id ? plan : s);
+    this.progressStore.customSessions = this.customSessions;
+    if (!sameInputs(previous.fullNotation, combo.fullNotation)) {
+      progress.completedScenarioIds = progress.completedScenarioIds.filter(done => !done.startsWith(`${combo.id}-step-`));
+      progress.completedSessionIds = progress.completedSessionIds.filter(done => done !== id);
+    }
+    this.saveProgressStore();
+    if (this.activeSession?.id === id) this.loadSessionPlan(plan, 0);
+  }
+
+  public isRecording(): boolean {
+    return this.recorder !== null;
+  }
+
+  /** Records every input until `finishRecording`. The active drill waits: these inputs are not attempts at it. */
+  public startRecording(now = Date.now()): ComboRecordingState {
+    if (!this.recorder) {
+      this.pendingMiss = null;
+      this.resetHudTarget();
+      this.recorder = new ComboRecorder(now, { moves: this.getFrameDataPack()?.moves, previous: this.recentInputs.at(-1) });
+    }
+    return this.getRecordingState();
+  }
+
+  public getRecordingState(): ComboRecordingState {
+    return this.recorder?.state() ?? IDLE_RECORDING;
+  }
+
+  /** Stops taking inputs. Returns how many milliseconds the HUD may still need to show the last hit. */
+  public closeRecording(now = Date.now()): number {
+    const wait = this.recorder?.close(now) ?? 0;
+    return this.liveHud.synced ? wait : 0;
+  }
+
+  /** The recorded combo, or null when nothing was attacked. */
+  public finishRecording(): ComboRoute | null {
+    const draft = this.recorder?.draft(this.language) ?? null;
+    this.cancelRecording();
+    return draft;
+  }
+
+  public cancelRecording() {
+    if (!this.recorder) return;
+    this.recorder = null;
+    this.setMode(this.activeMode); // Half-done drills start again
+    this.resetHudTarget();
   }
 
   public clearInputs() {
@@ -575,7 +679,8 @@ export class CoachEngine {
     }
     const pack = this.frameDataPacks.get(found.id);
     this.resetHudTarget();
-    this.character = pack ? hydrateCharacterGuide(found, pack) : found;
+    this.recorder = null; // It was recording the previous fighter
+    this.character = this.withCustom(pack ? hydrateCharacterGuide(found, pack) : found);
     this.activeStepIndex = 0;
     this.stats = this.createEmptyStats(found.id);
     this.stats.completedStepIds = [...(this.getCharProgress(found.id).completedStepIds ?? [])];
@@ -722,7 +827,7 @@ export class CoachEngine {
 
   /** What HUD damage is checked against. */
   private hudTarget() {
-    if (this.isBlockingSession()) return null;
+    if (this.recorder || this.isBlockingSession()) return null;
     if (this.activeMode === 'session' && this.activeSession) {
       return this.activeSession.scenarios[this.activeScenarioIndex];
     }
@@ -928,6 +1033,9 @@ export class CoachEngine {
         if (comboDamage != null && comboDamage >= hud.activeComboHits) hud.activeComboDamage = comboDamage;
       }
       this.updateLiveSegments();
+      this.recorder?.observeHud({
+        hits: hud.activeComboHits, damage: hud.activeComboDamage, startedAt: this.hudStart!, endedAt: hud.lastHitVerifiedAt!,
+      });
     }
     return this.hudResult(event);
   }
@@ -1105,10 +1213,13 @@ export class CoachEngine {
     this.stats.totalInputs++;
 
     const press = this.readPress(frame);
+    this.recorder?.push(frame);
     // Only run the matcher for the currently active practice mode so tabs never clash!
     const needsHud = !this.isBlockingSession() && (this.liveHud.updatedAt !== null ||
       (this.activeMode === 'session' && this.activeSession !== null && isDojoSession(this.activeSession.id)));
-    if (needsHud && (this.activeMode === 'session' || this.activeMode === 'combos')) {
+    if (this.recorder) {
+      // Nothing to match: the recording reads its own inputs
+    } else if (needsHud && (this.activeMode === 'session' || this.activeMode === 'combos')) {
       if (frame.buttons.length && this.liveHud.inCombo) this.updateLiveSegments();
     } else if (this.activeMode === 'session') {
       this.updateSessionMatcher(press);
