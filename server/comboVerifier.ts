@@ -79,9 +79,12 @@ export function matchComboInputs(notation: string, inputs: readonly Frame[], hud
   let matchedSegments = 0;
   let connectedSegments = 0;
   let requiredHits = 0;
+  // First and last matched press of each segment, for link timing.
+  const segmentTimes: Array<{ first: number; last: number } | null> = segments.map(() => null);
   for (const [index, segment] of segments.entries()) {
     let next = cursor;
     let complete = true;
+    let first = 0;
     for (const [step, attack] of segment.attacks.entries()) {
       const starter = index === 0 && step === 0;
       while (next < presses.length &&
@@ -96,10 +99,12 @@ export function matchComboInputs(notation: string, inputs: readonly Frame[], hud
         complete = false;
         break;
       }
+      if (step === 0) first = frames[presses[next]].timestamp;
       next++;
     }
     if (complete) {
       cursor = next;
+      segmentTimes[index] = { first, last: frames[presses[next - 1]].timestamp };
       matchedSegments++;
       requiredHits += segment.attacks.length;
       if (starterMatched && requiredHits <= hud.hudHits) connectedSegments++;
@@ -107,7 +112,9 @@ export function matchComboInputs(notation: string, inputs: readonly Frame[], hud
   }
   // Keep the original display index across standalone T!, dash and stance labels.
   const liveSegmentIndex = segments[connectedSegments]?.routeIndex ?? notation.split('>').length;
-  return { segments, starterMatched, matchedSegments, expectedAttackCount, connectedSegments, liveSegmentIndex };
+  return {
+    segments, segmentTimes, starterMatched, matchedSegments, expectedAttackCount, connectedSegments, liveSegmentIndex,
+  };
 }
 
 export function evaluateComboAttempt(

@@ -43,6 +43,7 @@ import { MatchupView } from './components/MatchupView';
 import { OptionsModal } from './components/OptionsModal';
 import { OverlayContext, OverlayControls } from './components/OverlayControls';
 import { TutorialView } from './components/TutorialView';
+import { UpdateBanner } from './components/UpdateBanner';
 import type { ComboStatsSummary } from './lib/comboAnalytics';
 import { WindowControls } from './components/WindowControls';
 import { assetUrl, DESKTOP_RELEASES_URL, isWebEdition, SUPPORT_URL } from './lib/assets';
@@ -876,6 +877,7 @@ export default function App() {
         </div>
         <WindowControls />
       </header>
+      <UpdateBanner />
 
       <div className={chatOpen ? 'workspace-with-chat' : 'workspace-with-chat chat-collapsed'}>
       <div className="workspace-main-col">

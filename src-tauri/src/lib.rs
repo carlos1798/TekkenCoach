@@ -5,6 +5,7 @@ mod http;
 #[cfg(windows)]
 mod job;
 mod layout;
+mod updater;
 mod window;
 
 use tauri::{
@@ -15,6 +16,7 @@ use tauri::{
 };
 
 use backend::Backend;
+use updater::Updater;
 
 #[tauri::command]
 fn restart_backend(app: AppHandle) {
@@ -28,11 +30,18 @@ pub fn run() {
             window::focus(app)
         }))
         .manage(Backend::default())
-        .invoke_handler(tauri::generate_handler![restart_backend])
+        .manage(Updater::default())
+        // build.rs and capabilities/ list these too
+        .invoke_handler(tauri::generate_handler![
+            restart_backend,
+            updater::check_for_updates,
+            updater::open_or_download_update
+        ])
         .setup(|app| {
             window::create(app.handle())?;
             create_tray(app)?;
             backend::start(app.handle());
+            updater::check_in_background(app.handle());
             Ok(())
         })
         .build(tauri::generate_context!())
@@ -41,6 +50,7 @@ pub fn run() {
             // Reached both by closing the window and by the tray.
             if let RunEvent::Exit = event {
                 app.state::<Backend>().shutdown();
+                updater::launch_pending(app);
             }
         });
 }
@@ -55,6 +65,7 @@ fn create_tray(app: &App) -> tauri::Result<()> {
             &PredefinedMenuItem::separator(app)?,
             &item("hide", "Ocultar a bandeja")?,
             &item("restart", "Reiniciar Backend")?,
+            &item("update", "Buscar actualizaciones")?,
             &PredefinedMenuItem::separator(app)?,
             &item("quit", "Salir de TekkenCoach")?,
         ],
@@ -69,6 +80,7 @@ fn create_tray(app: &App) -> tauri::Result<()> {
             "overlay" => backend::toggle_overlay(app),
             "hide" => window::hide(app),
             "restart" => backend::start(app),
+            "update" => updater::check_from_tray(app),
             "quit" => {
                 window::hide(app); // Stopping the server can take a moment
                 app.exit(0);
