@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildSessionFromCombo } from '../data/sessions/builder.js';
+import { CHARACTER_GUIDES } from '../data/characters/index.js';
+import { buildRankedSessionsForCharacter, buildSessionFromCombo } from '../data/sessions/builder.js';
 import { CoachEngine, type HudSample } from '../server/coachEngine.js';
 import { buildCoachingPrompt } from '../server/codexBridge.js';
-import { evaluateComboAttempt, parseComboSegments } from '../server/comboVerifier.js';
+import { evaluateComboAttempt, isBlockingDrill, parseComboSegments } from '../server/comboVerifier.js';
 import { parseTekkenNotation } from '../server/notation.js';
-import type { Button, Direction } from '../shared/types.js';
+import type { Button, Direction, SessionScenario } from '../shared/types.js';
 
 const route = 'qcb+1+2 > qcf+1 > df+4 > df+1~b df ws+1,2';
 const press = (timestamp: number, direction: Direction, ...buttons: Button[]) =>
@@ -110,6 +111,140 @@ describe('attack signatures and verification', () => {
     expect(evaluateComboAttempt('b+2,4 > df+2', [
       press(800, 'b', '2'), press(940, 'n', '4'), press(1500, 'df', '2'),
     ], { hudHits: 3, hudDamage: 32 }).outcome).toBe('landed');
+  });
+});
+
+describe('i10 strings and overlapping presses', () => {
+  const jabs = [press(800, 'n', '1'), press(860, 'n'), press(960, 'n', '1'), press(1010, 'n'), press(1120, 'n', '2')];
+
+  it.each([22, 23, 25, 27])('lands a real 3-hit punish for %i damage', damage => {
+    const hud = { hudHits: 3, hudDamage: damage, comboStartTs: 900, comboEndTs: 1300, expectedDamage: damage };
+    expect(evaluateComboAttempt('1,1,2', jabs, hud).outcome).toBe('landed');
+    expect(evaluateComboAttempt('1,1,2', jabs, { ...hud, hudHits: 2, hudDamage: 11 }).outcome).toBe('dropped');
+    expect(evaluateComboAttempt('1,1,2', jabs.slice(0, 3), hud).outcome).toBe('dropped');
+  });
+
+  it('keeps the 24 damage floor for longer routes and for strings without known damage', () => {
+    expect(evaluateComboAttempt('1,1,2', jabs, { hudHits: 3, hudDamage: 22 }).outcome).toBe('dropped');
+    expect(evaluateComboAttempt('1 > 1 > 2', jabs, { hudHits: 3, hudDamage: 22, expectedDamage: 22 }).outcome).toBe('dropped');
+  });
+
+  it('accepts overlapped strings and skewed chords, but not a held button as a second hit', () => {
+    const verify = (notation: string, frames: typeof jabs, hudHits: number, hudDamage: number) =>
+      evaluateComboAttempt(notation, frames, { hudHits, hudDamage }).outcome;
+    for (const overlap of [25, 80]) {
+      expect(verify('1,2', [press(800, 'n', '1'), press(800 + overlap, 'n', '1', '2'), press(950, 'n')], 2, 17)).toBe('landed');
+    }
+    for (const skew of [8, 32]) {
+      const chord = [press(800, 'd', '1'), press(800 + skew, 'df', '1', '2'), press(900, 'n')];
+      expect(verify('df+1+2', chord, 1, 20)).toBe('landed');
+      expect(verify('d+1+2', chord, 1, 20)).toBe('landed');
+      expect(verify('df+1+2,2', chord, 2, 20)).toBe('dropped');
+    }
+    expect(verify('1+2', [press(800, 'n', '1'), press(860, 'n', '1', '2')], 1, 20)).toBe('wrong_move');
+    expect(verify('1,2', [press(800, 'n', '1'), press(808, 'n', '1', '2')], 2, 17)).not.toBe('landed');
+    expect(verify('1,1', [press(800, 'n', '1'), press(840, 'f', '1'), press(880, 'n', '1')], 2, 20)).toBe('dropped');
+  });
+});
+
+/** Types a notation as the bridge would report it, and returns when it ends. */
+function perform(engine: CoachEngine, notation: string, start: number) {
+  let t = start;
+  let held: Direction = 'n';
+  const send = (direction: Direction, buttons: Button[] = []) => {
+    engine.processInput(press(t += 50, direction, ...buttons));
+    held = direction;
+  };
+  for (const { direction, buttons } of parseTekkenNotation(notation)) {
+    if (!buttons.length && direction === held && direction !== 'n') send('n');
+    send(direction ?? 'n', buttons);
+    if (buttons.length) send('n');
+  }
+  return t;
+}
+
+describe('drills against a blocking dummy', () => {
+  const drills = CHARACTER_GUIDES.flatMap(guide => buildRankedSessionsForCharacter(guide).flatMap(plan =>
+    plan.scenarios.flatMap((scenario, index) => isBlockingDrill(scenario) ? [{ guide, plan, scenario, index }] : [])));
+
+  it('tells blocking drills from punishes, where the dummy attacks first', () => {
+    const drill = (guard: string, kind: SessionScenario['kind'] = 'scenario') =>
+      isBlockingDrill({ kind, dummySetup: { action: 'Stand', guard, position: 'Midscreen' } });
+    expect(['Guard All', 'guard all', 'Block All', 'Standing Guard'].map(guard => drill(guard))).toEqual([true, true, true, true]);
+    expect(['Off', 'No guard', 'Sin guardia', 'Guard All (2nd)', 'Guard All tras atacar', 'Crouch Block'].map(guard => drill(guard)))
+      .toEqual([false, false, false, false, false, false]);
+    expect(drill('Guard All', 'punish')).toBe(false);
+  });
+
+  it('completes every Guard All drill of every fighter with the HUD synced and no damage', () => {
+    expect(drills).toHaveLength(147);
+    expect(new Set(drills.map(d => d.guide.id)).size).toBe(43);
+    const stuck = drills.filter(({ guide, plan, scenario, index }) => {
+      const engine = new CoachEngine(guide.id);
+      engine.processHudState({ synced: true, timestamp: 1, totalDamage: 0 });
+      engine.selectSessionById(plan.id, index);
+      let t = 1000;
+      for (let rep = 0; rep < scenario.targetReps; rep++) {
+        t = perform(engine, scenario.notation, t) + 600;
+        engine.processHudState({ synced: true, timestamp: t, totalDamage: 0, frameAdvantage: '+3' });
+      }
+      return engine.getSessionState()?.drill.status !== 'step_complete';
+    });
+    expect(stuck.map(d => `${d.scenario.id}: ${d.scenario.notation}`)).toEqual([]);
+  });
+
+  it('credits one rep, not two, when the dummy was not blocking after all', () => {
+    const engine = new CoachEngine('paul');
+    engine.processHudState({ synced: true, timestamp: 1, totalDamage: 0 });
+    const { plan, scenario, index } = drills.find(d => d.guide.id === 'paul')!;
+    engine.selectSessionById(plan.id, index);
+    const end = perform(engine, scenario.notation, 1000);
+    engine.processHudState({ synced: true, timestamp: end + 100, totalDamage: 26, lastHitScaling: '100%' });
+    engine.finalizeIdleHudCombo(end + 3000);
+    expect(engine.getSessionState()?.drill).toMatchObject({ completedReps: 1, attempts: 1 });
+  });
+
+  it('still needs real damage when the dummy does not block', () => {
+    const engine = new CoachEngine('paul');
+    engine.processHudState({ synced: true, timestamp: 1, totalDamage: 0 });
+    engine.selectSessionById('paul-class-beginner', 0);
+    perform(engine, 'df+2', 1000);
+    expect(engine.getSessionState()?.drill.completedReps).toBe(0);
+  });
+});
+
+describe('Combo Lab segments without an input', () => {
+  it('completes every combo that has a dash, sidestep or delay without the HUD', () => {
+    const routes = CHARACTER_GUIDES.flatMap(guide => guide.combos
+      .filter(combo => combo.segments.some(s => !parseTekkenNotation(s.notation).length))
+      .map(combo => ({ guide, combo })));
+    expect(routes).toHaveLength(118);
+    const stuck = routes.filter(({ guide, combo }) => {
+      const engine = new CoachEngine(guide.id);
+      engine.setMode('combos');
+      engine.selectCombo(combo.id);
+      let t = 1000;
+      for (const segment of combo.segments) t = perform(engine, segment.notation, t) + 300;
+      const [run, ...others] = engine.getStats().comboPracticeHistory;
+      return !run?.completed || others.length > 0 || engine.isMidComboOrSequence();
+    });
+    expect(stuck.map(({ guide, combo }) => `${guide.id}: ${combo.fullNotation}`)).toEqual([]);
+  });
+
+  it('points at the next real input, and is idle before the first one', () => {
+    const engine = new CoachEngine('paul');
+    const guide = engine.getCharacter();
+    const segments = ['ssl', 'df+2', 'dash', 'microdash', '1', 'dash'].map(notation => ({ ...guide.combos[0].segments[0], notation }));
+    const combo = { ...guide.combos[0], id: 'dash-fixture', segments };
+    Object.assign(engine, { character: { ...guide, combos: [combo] } });
+    engine.setMode('combos');
+    engine.selectCombo(combo.id);
+    engine.processInput(press(1000, 'f'));
+    expect(engine.isMidComboOrSequence()).toBe(false);
+    perform(engine, 'df+2', 1100);
+    expect(engine.getComboState().segmentIndex).toBe(4);
+    perform(engine, '1', 1400);
+    expect(engine.getStats().comboPracticeHistory).toMatchObject([{ completed: true, reachedSegment: 6 }]);
   });
 });
 

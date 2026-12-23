@@ -7,6 +7,7 @@ import { CoachEngine } from '../server/coachEngine.js';
 import { isFairPlayViolation } from '../server/codexBridge.js';
 import { parseTekkenNotation } from '../server/notation.js';
 import { hydrateCharacterGuide, parseTotalDamage } from '../server/tekkendocsSync.js';
+import type { Button, Direction } from '../shared/types.js';
 
 describe('Tekken notation parser', () => {
   it('parses basic jab strings and simultaneous buttons', () => {
@@ -68,10 +69,17 @@ describe('CoachEngine live drill and combo matcher', () => {
     engine.setMode('tutorial');
     engine.selectStep('jin-tut-punish'); // 1+2
     engine.processInput({ timestamp: 1000, direction: 'n', buttons: ['2'], source: 'keyboard' });
+    // The 1 may still arrive, so the miss waits for the release
+    expect(engine.getDrillProgress().attempts).toBe(0);
+    engine.processInput({ timestamp: 1080, direction: 'n', buttons: [], source: 'keyboard' });
 
     const drill = engine.getDrillProgress();
     expect(drill.status).toBe('missed');
+    expect(drill.attempts).toBe(1);
     expect(drill.lastDiagnostic).toContain('1+2');
+    // An on-screen tap has no release to wait for
+    engine.processInput({ timestamp: 2000, direction: 'n', buttons: ['2'], source: 'pad-ui', tap: true });
+    expect(drill.attempts).toBe(2);
   });
 
   it('tracks Kazuya 1,1,2 i10 punish step by step', () => {
@@ -79,11 +87,60 @@ describe('CoachEngine live drill and combo matcher', () => {
     engine.setMode('tutorial');
     engine.selectStep('kazuya-tut-i10'); // 1,1,2
     engine.processInput({ timestamp: 100, direction: 'n', buttons: ['1'], source: 'xinput' });
+    engine.processInput({ timestamp: 140, direction: 'n', buttons: [], source: 'xinput' });
     engine.processInput({ timestamp: 180, direction: 'n', buttons: ['1'], source: 'xinput' });
     engine.processInput({ timestamp: 260, direction: 'n', buttons: ['2'], source: 'xinput' });
 
     expect(engine.getDrillProgress().completedReps).toBe(1);
     expect(engine.getDrillProgress().status).toBe('rep_complete');
+  });
+
+  describe('button presses', () => {
+    /** Bridge samples of a tutorial step: every change of the held state, in ms. */
+    function play(notation: string, samples: Array<[ms: number, direction: Direction, held: string]>, tap = false) {
+      const engine = new CoachEngine('jin');
+      const guide = engine.getCharacter();
+      const step = { ...guide.tutorial[0], id: 'press-fixture', notation, targetReps: 9 };
+      Object.assign(engine, { character: { ...guide, tutorial: [step] } });
+      engine.setMode('tutorial');
+      engine.selectStep(step.id);
+      for (const [timestamp, direction, held] of samples) {
+        engine.processInput({ timestamp, direction, buttons: held.split('') as Button[], source: 'xinput', tap });
+      }
+      const { completedReps, attempts } = engine.getDrillProgress();
+      return { completedReps, attempts };
+    }
+    const clean = { completedReps: 1, attempts: 1 };
+
+    it('lands 1,2 when 2 goes down before 1 is released', () => {
+      expect(play('1,2', [[0, 'n', '1'], [80, 'n', '12'], [110, 'n', '2'], [160, 'n', '']])).toEqual(clean);
+      expect(play('1,2', [[0, 'n', '1'], [25, 'n', '12'], [110, 'n', '']])).toEqual(clean);
+    });
+
+    it('lands a chord whose buttons arrive 8 or 32ms apart, without a miss for the first one', () => {
+      for (const skew of [8, 32]) {
+        expect(play('1+2', [[0, 'n', '2'], [skew, 'n', '12'], [90, 'n', '']])).toEqual(clean);
+        expect(play('d+4,2,1+2', [
+          [0, 'd', '4'], [50, 'n', ''], [200, 'n', '2'], [250, 'n', ''], [400, 'n', '1'], [400 + skew, 'n', '12'], [500, 'n', ''],
+        ])).toEqual(clean);
+      }
+      expect(play('df+1+2', [[0, 'd', '1'], [8, 'df', '1'], [16, 'df', '12'], [90, 'n', '']])).toEqual(clean);
+    });
+
+    it('counts one miss when the second button is too late or never comes', () => {
+      expect(play('1+2', [[0, 'n', '1'], [60, 'n', '12'], [90, 'n', '']])).toMatchObject({ completedReps: 0 });
+      expect(play('1+2', [[0, 'n', '1'], [90, 'n', '']])).toEqual({ completedReps: 0, attempts: 1 });
+    });
+
+    it('does not read a held button as another press, nor a same-frame chord as a string', () => {
+      expect(play('1,1', [[0, 'n', '1'], [40, 'f', '1'], [80, 'n', '1'], [120, 'n', '']])).toEqual({ completedReps: 0, attempts: 0 });
+      expect(play('1,1', [[0, 'n', '1'], [40, 'n', ''], [80, 'f', '1'], [120, 'n', '']])).toEqual(clean);
+      expect(play('1,2', [[0, 'n', '1'], [8, 'n', '12'], [90, 'n', '']])).toMatchObject({ completedReps: 0 });
+    });
+
+    it('reads on-screen taps, which have no releases, as separate presses', () => {
+      expect(play('1,1,1+2', [[0, 'n', '1'], [80, 'n', '1'], [160, 'n', '12']], true)).toEqual(clean);
+    });
   });
 
   it('ignores unrelated button presses like menu confirm 3 during df+1 drill', () => {
@@ -192,9 +249,10 @@ describe('Tekken 8 30-rank ladder & Paul ranked coaching sessions', () => {
     const engine = new CoachEngine('paul');
     engine.setMode('session');
     engine.selectSessionById('paul-class-beginner', 0); // df+2 x3
-    engine.processInput({ timestamp: 100, direction: 'df', buttons: ['2'], source: 'keyboard' });
-    engine.processInput({ timestamp: 400, direction: 'df', buttons: ['2'], source: 'keyboard' });
-    engine.processInput({ timestamp: 700, direction: 'df', buttons: ['2'], source: 'keyboard' });
+    for (const timestamp of [100, 400, 700]) {
+      engine.processInput({ timestamp, direction: 'df', buttons: ['2'], source: 'keyboard' });
+      engine.processInput({ timestamp: timestamp + 60, direction: 'n', buttons: [], source: 'keyboard' });
+    }
 
     const st = engine.getSessionState()!;
     expect(st.drill.status).toBe('step_complete');

@@ -50,6 +50,19 @@ export function parseTekkenNotation(notation: string): ParsedToken[] {
   return tokens;
 }
 
+/** Buttons this close together land on the same game frame, so they are always one chord. */
+export const SAME_FRAME_MS = 17;
+/** About two frames: a chord's second button may still arrive this late while the first is held. */
+export const CHORD_WINDOW_MS = 35;
+
+/** Buttons that went down in this frame. Frames list every held button, so holding one is not another press. */
+export function pressedButtons(
+  frame: Pick<InputFrame, 'buttons'>, previous?: Pick<InputFrame, 'buttons' | 'tap'> | null,
+): Button[] {
+  const held = previous && !previous.tap ? previous.buttons : [];
+  return frame.buttons.filter(b => !held.includes(b));
+}
+
 export interface TokenMatchResult {
   matched: boolean;
   reason?: string;

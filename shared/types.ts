@@ -193,6 +193,8 @@ export interface InputFrame {
   buttons: Button[];
   source: 'xinput' | 'keyboard' | 'pad-ui';
   holdFrames?: number;
+  /** An on-screen tap: its buttons are released at once, and no release frame follows. */
+  tap?: boolean;
 }
 
 export interface WindowTelemetry {
@@ -259,6 +261,10 @@ export interface TelemetrySnapshot {
   recentInputs: InputFrame[];
   lastCapturePath: string | null;
   lastCaptureAt: number | null;
+  /** Unknown until the bridge starts. False when Python lacks the packages that read the HUD. */
+  captureAvailable?: boolean;
+  /** The command that installs them, or null when capture works. */
+  captureWarning?: string | null;
 }
 
 export interface ParsedToken {
@@ -465,6 +471,8 @@ export interface OverlayPayload {
   hud: { synced: boolean; inCombo: boolean; hits: number; damage: number };
   status: string;
   tone: 'ok' | 'bad' | 'live' | 'info';
+  /** `KeyboardEvent.code` per input, for the keyboard button style. */
+  keybinds?: KeyboardBindingMap;
 }
 
 export type RankTierId =
