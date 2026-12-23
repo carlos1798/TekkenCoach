@@ -410,6 +410,14 @@ function startTelemetryBridge() {
         } else if (msg.key === 'F7') {
           toggleOverlay();
         }
+      } else if (msg.type === 'hotkey_rejected' && msg.key === 'F9') {
+        const comment = commentator.pushComment({
+          source: 'instant',
+          tone: 'warning',
+          speakable: false,
+          text: String(msg.error || 'F9 solo captura cuando Tekken 8 está abierto.'),
+        });
+        broadcast({ type: 'live_comment', comment, liveComments: commentator.getComments() });
       } else if (msg.type === 'status') {
         telemetry.bridgeConnected = true;
         noteCaptureSupport(msg.captureAvailable);

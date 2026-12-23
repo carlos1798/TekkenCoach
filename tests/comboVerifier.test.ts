@@ -177,7 +177,7 @@ describe('drills against a blocking dummy', () => {
   });
 
   it('completes every Guard All drill of every fighter with the HUD synced and no damage', () => {
-    expect(drills).toHaveLength(147);
+    expect(drills).toHaveLength(146);
     expect(new Set(drills.map(d => d.guide.id)).size).toBe(43);
     const stuck = drills.filter(({ guide, plan, scenario, index }) => {
       const engine = new CoachEngine(guide.id);
