@@ -27,6 +27,7 @@ import type { WebSessionState } from '../lib/webEdition';
 import { useI18n, type TranslationKey } from '../i18n';
 import { CategoryFilter, ComboBreakdown, ComboTags, inCategory, type ComboCategory } from './ComboBreakdown';
 import { useCreatorText } from './ComboCreatorModal';
+import { currentSegmentHits, HitVerifyStrip } from './HitVerifyStrip';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import { OverlayButton } from './OverlayControls';
 import { PracticeSetup } from './PracticeSetup';
@@ -211,6 +212,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   const activeIdx = isMatchedSession && sessionState ? sessionState.scenarioIndex : 0;
   const activeScenario = scenarios[activeIdx] ?? null;
   const verification = liveHud.lastComboVerification;
+  const segmentHits = activeScenario ? currentSegmentHits(liveHud, activeScenario.id) : undefined;
   const segmentState = (idx: number) => {
     if (!activeScenario) return '';
     if (liveHud.inCombo) {
@@ -353,7 +355,8 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
                   : personalBest && <><Trophy size={14} /> {t('dojo.record', { damage: personalBest.dmg, hits: personalBest.hits })}</>}
               </span>
               <MoveNotation notation={activeScenario.notation} size="lg"
-                matchedCount={drill.matchedCount} liveSegmentIndex={liveHud.liveSegmentIndex} />
+                matchedCount={drill.matchedCount} liveSegmentIndex={liveHud.liveSegmentIndex} segmentHits={segmentHits} />
+              <HitVerifyStrip hits={segmentHits} synced={liveHud.synced} />
               <code>{activeScenario.notation}</code>
             </div>
             <div className="rep-row">

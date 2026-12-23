@@ -1,0 +1,51 @@
+/* Per-hit dummy confirmation: green is confirmed by the HUD, amber was only pressed, red is where it broke. */
+.hit-verify {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  max-width: 100%;
+  font: 700 13px/1.2 var(--hud);
+}
+.hit-source { flex: none; padding: 3px 8px; color: var(--gold); border: 1px solid #6b5426; background: #241c0e; cursor: help; }
+.hit-source[data-synced] { color: var(--mint); border-color: #2a7d69; background: #0c1c1b; }
+.hit-verify ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.hit-verify li { --hit: #4b5468; min-width: 0; margin: 0; }
+.hit-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  color: var(--hit);
+  background: #0d1119;
+  border: 1px solid color-mix(in srgb, var(--hit) 45%, transparent);
+  border-bottom: 2px solid var(--hit);
+}
+.hit-chip svg { flex: none; }
+.command-deck .hit-verify code, .hit-verify code { font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
+.hit-verify small { font-size: 12px; white-space: nowrap; }
+.hit-damage { color: var(--gold); }
+.hit-verify [data-state=connected] { --hit: var(--mint); }
+.hit-verify :is([data-state=partial], [data-state=input_only]) { --hit: var(--gold); }
+.hit-verify [data-state=dropped] { --hit: #ff637e; }
+.hit-verify [data-state=reset] { --hit: #ff7a5c; }
+.hit-verify [data-state=current] { --hit: var(--cyan); }
+.hit-verify [data-state=pending] code { color: var(--muted); }
+.hit-pips { display: flex; gap: 3px; }
+.hit-pips i { width: 7px; height: 7px; border: 1.5px solid var(--hit); border-radius: 50%; }
+.hit-pips .filled { background: var(--mint); border-color: var(--mint); }
+
+.compact-stage .hit-verify { font-size: clamp(14px, 1.1vw, 21px); }
+.compact-stage .hit-verify :is(code, small) { font-size: 1em; }
+
+/* The same colours on the notation itself */
+.command:is(.hit-input_only, .hit-partial, .hit-dropped, .hit-reset) { --hit: #ffc53d; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--hit) 60%, transparent)); }
+.command:is(.hit-dropped, .hit-reset) { --hit: #ff4d6d; }
+.command.hit-connected { filter: drop-shadow(0 0 6px #43eabd99); }
+.lg .command:is(.hit-input_only, .hit-partial, .hit-dropped, .hit-reset)::after {
+  content: ''; position: absolute; inset: auto 8% 0; height: 4px;
+  background: var(--hit); box-shadow: 0 0 10px var(--hit);
+}
+.lg .command.hit-partial::after { background: linear-gradient(90deg, #43eabd 50%, var(--hit) 50%); }
+.lg .command.hit-reset::after { background: repeating-linear-gradient(90deg, var(--hit) 0 6px, transparent 6px 10px); }

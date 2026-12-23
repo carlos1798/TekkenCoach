@@ -8,12 +8,14 @@ import type {
   CharacterFrameDataPack,
   CharacterGuide,
   ComboRoute,
+  LiveGameHudState,
   SessionStats,
 } from '../../shared/types';
 import { useI18n, type TranslationKey } from '../i18n';
 import { isWebEdition } from '../lib/assets';
 import { CategoryFilter, ComboBreakdown, ComboTags, inCategory, type ComboCategory } from './ComboBreakdown';
 import { useCreatorText } from './ComboCreatorModal';
+import { currentSegmentHits, HitVerifyStrip } from './HitVerifyStrip';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import { OverlayButton } from './OverlayControls';
 import { Disclosure, useSelectedInView } from './ui';
@@ -30,6 +32,7 @@ interface ComboLabViewProps {
   character: CharacterGuide;
   comboState: ComboState;
   stats: SessionStats;
+  liveHud?: LiveGameHudState;
   codexLoading: boolean;
   onSelectCombo: (comboId: string) => void;
   onResetCombo: () => void;
@@ -64,6 +67,7 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
   character,
   comboState,
   stats,
+  liveHud,
   codexLoading,
   onSelectCombo,
   onResetCombo,
@@ -89,6 +93,9 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
     comboState.combo ??
     filteredCombos[0] ??
     character.combos[0];
+
+  const segmentHits = liveHud && activeCombo && activeCombo.id === comboState.combo?.id
+    ? currentSegmentHits(liveHud, activeCombo.id) : undefined;
 
   const list = useSelectedInView(activeCombo?.id);
 
@@ -240,7 +247,8 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
             <div className="command-deck compact">
               <span className="deck-label"><Flame size={14} /> {t('lab.route')}</span>
               {activeCombo.damage != null && <span className="deck-stat"><bdi>{activeCombo.damage} DMG</bdi></span>}
-              <MoveNotation notation={activeCombo.fullNotation} size="lg" />
+              <MoveNotation notation={activeCombo.fullNotation} size="lg" segmentHits={segmentHits} />
+              {liveHud && <HitVerifyStrip hits={segmentHits} synced={liveHud.synced} />}
               <code>{activeCombo.fullNotation}</code>
             </div>
             <ComboBreakdown combo={activeCombo} segmentClass={idx =>

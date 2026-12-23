@@ -137,7 +137,7 @@ function processAndBroadcastHud(msg?: HudSample) {
 
     if (
       (res.verifiedEvent.kind === 'combo_landed' || res.verifiedEvent.kind === 'hit_rep') &&
-      res.sessionState?.drill.status === 'step_complete'
+      getActiveDrill().status === 'step_complete'
     ) scheduleAutoAdvance();
   }
 
