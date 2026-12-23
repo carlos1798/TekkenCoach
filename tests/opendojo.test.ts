@@ -418,7 +418,8 @@ describe('file bridge', () => {
     const custom = path.join(root, `custom-${count}`);
     fs.mkdirSync(custom);
     await bridge.setCustomDir(` "${custom}" `);
-    expect(await bridge.status()).toMatchObject({ installed: true, customDir: fs.realpathSync(custom), drillsDir: fs.realpathSync(custom) });
+    const realCustom = fs.realpathSync.native(custom);
+    expect(await bridge.status()).toMatchObject({ installed: true, customDir: realCustom, drillsDir: realCustom });
     await bridge.export('x.drill.txt', drill);
     expect(fs.readdirSync(custom)).toEqual(['x.drill.txt']);
     await bridge.setCustomDir(null);
