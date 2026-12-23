@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { CheckCircle2, ChevronDown } from 'lucide-react';
 import type { SessionScenario } from '../../shared/types';
+import { useI18n } from '../i18n';
 
 /** Secondary content: closed by default, one consistent header everywhere. */
 export function Disclosure({ icon, title, count, children }: {
@@ -74,9 +75,30 @@ export function useSelectedInView(selected: string | undefined) {
   return list;
 }
 
-const KIND_LABELS: Record<SessionScenario['kind'], string> = {
-  combo: 'Combo', punish: 'Castigo', scenario: 'Escenario', wall: 'Pared', heat: 'Heat', defense: 'Defensa',
-};
+/** One line of a `.config-list`: a name, what it does and its control. */
+export function SettingRow({ title, hint, children }: { title: ReactNode; hint?: ReactNode; children: ReactNode }) {
+  return (
+    <label>
+      <span><strong>{title}</strong>{hint}</span>
+      {children}
+    </label>
+  );
+}
+
+export function SettingSwitch({ title, hint, checked, disabled, onChange }: {
+  title: ReactNode;
+  hint?: ReactNode;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <SettingRow title={title} hint={hint}>
+      <input type="checkbox" role="switch" checked={checked} disabled={disabled}
+        onChange={event => onChange(event.target.checked)} />
+    </SettingRow>
+  );
+}
 
 export function ScenarioTabs({ scenarios, active, completed, onSelect }: {
   scenarios: SessionScenario[];
@@ -84,6 +106,7 @@ export function ScenarioTabs({ scenarios, active, completed, onSelect }: {
   completed: Set<string>;
   onSelect: (index: number) => void;
 }) {
+  const { t } = useI18n();
   return (
     <div className="scenario-tabs">
       {scenarios.map((scenario, index) => (
@@ -92,12 +115,12 @@ export function ScenarioTabs({ scenarios, active, completed, onSelect }: {
           <b>{index + 1}</b>
           <span>
             <small>
-              {KIND_LABELS[scenario.kind]} · ×{scenario.targetReps}
-              {scenario.expectedDamage ? ` · ${scenario.expectedDamage} DMG` : ''}
+              {t(`kind.${scenario.kind}`)} · <bdi dir="ltr">×{scenario.targetReps}
+              {scenario.expectedDamage ? ` · ${scenario.expectedDamage} DMG` : ''}</bdi>
             </small>
-            {scenario.title}
+            <bdi>{scenario.title}</bdi>
           </span>
-          {completed.has(scenario.id) && <CheckCircle2 size={17} className="done" aria-label="Completado" />}
+          {completed.has(scenario.id) && <CheckCircle2 size={17} className="done" aria-label={t('common.completed')} />}
         </button>
       ))}
     </div>
@@ -105,14 +128,15 @@ export function ScenarioTabs({ scenarios, active, completed, onSelect }: {
 }
 
 export function RepLine({ done, target }: { done: number; target: number }) {
+  const { t } = useI18n();
   return (
     <div className="rep-line">
-      <span>Reps limpias</span>
-      <div className="rep-bar" role="progressbar" aria-label="Repeticiones limpias" aria-valuemin={0}
+      <span>{t('ui.cleanReps')}</span>
+      <div className="rep-bar" role="progressbar" aria-label={t('ui.cleanReps')} aria-valuemin={0}
         aria-valuenow={Math.min(done, target)} aria-valuemax={target}>
         {Array.from({ length: target }, (_, i) => <i key={i} className={i < done ? 'filled' : ''} />)}
       </div>
-      <strong>{done}<small>/{target}</small></strong>
+      <strong dir="ltr">{done}<small>/{target}</small></strong>
     </div>
   );
 }

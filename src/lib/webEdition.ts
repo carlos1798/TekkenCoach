@@ -1,10 +1,12 @@
 import { getRankByNumber } from '../../data/ranks';
+import { coachMessage } from '../../shared/coachMessages';
+import { isLanguageId } from '../../shared/languages';
 import {
   buildFocusedMicroDrillPlan,
   buildRankedSessionsForCharacter,
   buildSessionFromCombo,
 } from '../../data/sessions/builder';
-import { buildAntiMatchupSession, buildMatchupReport } from '../../server/matchupEngine';
+import { buildAntiMatchupSession, buildMatchupReport, canBuildAntiMatchup } from '../../server/matchupEngine';
 import { matchesToken, parseTekkenNotation } from '../../server/notation';
 import type {
   ActivePracticeMode,
@@ -28,7 +30,9 @@ import type {
   SessionStats,
   TelemetrySnapshot,
 } from '../../shared/types';
+import { readLocale, translate, type TranslationKey } from '../i18n';
 import { assetUrl, DESKTOP_RELEASES_URL, SUPPORT_URL } from './assets';
+import { DEFAULT_KEYBINDS } from './keybinds';
 
 interface GeneratedManifest {
   characters: Array<{ id: string }>;
@@ -42,21 +46,22 @@ interface SavedWebProgress {
 }
 
 const STORAGE_KEY = 'tekkencoach.webEdition.progress.v1';
+const SETTINGS_KEY = 'tekkencoach.webEdition.settings.v1';
 
-const DEFAULT_KEYBINDS: KeyboardBindingMap = {
-  up: 'KeyW',
-  down: 'KeyS',
-  left: 'KeyA',
-  right: 'KeyD',
-  b1: 'KeyU',
-  b2: 'KeyI',
-  b3: 'KeyJ',
-  b4: 'KeyK',
-  b12: 'KeyO',
-  b34: 'KeyL',
-  b23: 'KeyP',
-  b14: 'Semicolon',
-};
+interface SavedWebSettings {
+  keybinds?: Partial<KeyboardBindingMap>;
+  side?: PlayerSide;
+  liveConfig?: Partial<LiveCoachConfig>;
+}
+
+function loadSettings(): SavedWebSettings {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}');
+    return saved && typeof saved === 'object' ? saved as SavedWebSettings : {};
+  } catch {
+    return {};
+  }
+}
 
 const EMPTY_HUD: LiveGameHudState = {
   synced: false,
@@ -137,6 +142,7 @@ function jsonResponse(body: unknown, status = 200): Response {
 export async function installWebEdition(): Promise<void> {
   const realFetch = window.fetch.bind(window);
   const progress = loadProgress();
+  const settings = loadSettings();
 
   const guideMap = new Map<string, CharacterGuide>();
   const frameDataMap = new Map<string, CharacterFrameDataPack>();
@@ -178,22 +184,32 @@ export async function installWebEdition(): Promise<void> {
   let activeCharacter: CharacterGuide =
     guideMap.get(progress.characterId) ?? guideMap.get('paul') ?? allCharacters[0];
   let activeMode: ActivePracticeMode = 'session';
-  let keybinds: KeyboardBindingMap = { ...DEFAULT_KEYBINDS };
-  let side: PlayerSide = 'p1';
+  let keybinds: KeyboardBindingMap = { ...DEFAULT_KEYBINDS, ...settings.keybinds };
+  let side: PlayerSide = settings.side === 'p2' ? 'p2' : 'p1';
   let recentInputs: InputFrame[] = [];
   let nextInputId = 1;
   let controllerConnected = false;
-  let controllerName = 'Teclado / Gamepad Web listo';
+  let padName = '';
 
   let liveConfig: LiveCoachConfig = {
     autoCodexComments: false,
     voiceEnabled: false,
     autoAdvance: true,
-    language: 'es',
     autoCaptureWithCodex: false,
     liveModel: 'gpt-6-luna',
     deepModel: 'gpt-6.3-astra',
+    ...settings.liveConfig,
+    language: readLocale(),
   };
+  const say = (key: TranslationKey, vars?: Record<string, string | number>) => translate(liveConfig.language, key, vars);
+
+  function saveSettings() {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ keybinds, side, liveConfig } satisfies SavedWebSettings));
+    } catch {
+      // Session only
+    }
+  }
 
   let liveComments: LiveComment[] = [
     {
@@ -201,7 +217,7 @@ export async function installWebEdition(): Promise<void> {
       timestamp: Date.now(),
       source: 'instant',
       tone: 'coach',
-      text: 'Edición Web activa: 43 luchadores, Combo Dojo, Anti-Matchup y mando USB/teclado directo en el navegador.',
+      text: say('web.welcome'),
     },
   ];
 
@@ -226,7 +242,7 @@ export async function installWebEdition(): Promise<void> {
     autoHideOutsidePractice: true,
     offset: null,
     running: false,
-    error: 'El overlay sobre Tekken 8 requiere la App de Escritorio para Windows (.exe).',
+    error: null,
   };
 
   function getSessionsFor(char: CharacterGuide): CoachingSessionPlan[] {
@@ -286,7 +302,7 @@ export async function installWebEdition(): Promise<void> {
       gameMode: 'practice',
       window: {
         detected: false,
-        title: 'Edición Web (Navegador)',
+        title: 'TekkenCoach Web',
         focused: true,
         rect: null,
         hudCue: 'neutral',
@@ -294,7 +310,7 @@ export async function installWebEdition(): Promise<void> {
       controller: {
         connected: controllerConnected,
         controllerIndex: controllerConnected ? 0 : null,
-        deviceName: controllerName,
+        deviceName: padName || say('web.pad'),
         side,
         direction: recentInputs[recentInputs.length - 1]?.direction ?? 'n',
         buttons: recentInputs[recentInputs.length - 1]?.buttons ?? [],
@@ -397,12 +413,21 @@ export async function installWebEdition(): Promise<void> {
     broadcastFullState();
   }
 
+  /** Same pause as the local server, and only if the player is still on the finished scenario. */
+  function scheduleNextScenario() {
+    const [session, index, drill] = [activeSession, scenarioIndex, sessionDrill];
+    if (index >= session.scenarios.length - 1) return;
+    setTimeout(() => {
+      if (sessionDrill === drill && activeSession === session) selectScenario(index + 1);
+    }, 2200);
+  }
+
   function advanceDrillWithFrame(drill: DrillMatchProgress, frame: InputFrame): boolean {
     if (!drill.tokens.length) return false;
     const expected = drill.tokens[drill.matchedCount];
     if (!expected) return false;
 
-    const result = matchesToken(frame, expected);
+    const result = matchesToken(frame, expected, liveConfig.language);
     if (result.matched) {
       if (drill.matchedCount === 0) repStartedAt = frame.timestamp;
       drill.matchedCount += 1;
@@ -436,7 +461,7 @@ export async function installWebEdition(): Promise<void> {
     if (frame.buttons.length > 0 && drill.matchedCount > 0) {
       drill.attempts += 1;
       stats.totalAttempts += 1;
-      drill.lastDiagnostic = result.reason ?? `Esperado ${expected.display}`;
+      drill.lastDiagnostic = result.reason ?? expected.display;
       drill.missedInputs = [...drill.missedInputs.slice(-9), expected.display];
       drill.matchedCount = 0;
       repStartedAt = null;
@@ -472,18 +497,23 @@ export async function installWebEdition(): Promise<void> {
           if (!activeSession.isAiGenerated && activeSession.targetRankNumber > prevRank) {
             progress.ranks[activeCharacter.id] = activeSession.targetRankNumber;
             const promoted = getRankByNumber(activeSession.targetRankNumber);
-            pushComment(`¡ASCENSO DE RANGO! Ahora eres #${promoted.number} ${promoted.name}!`, 'hype');
+            pushComment(coachMessage(liveConfig.language, 'promotion', {
+              number: promoted.number, rank: promoted.name, name: activeCharacter.name,
+            }), 'hype');
             broadcast({ type: 'promotion', rank: promoted, liveComments });
           }
         }
         saveProgress(progress);
-        pushComment(`¡Completado! ${sc.title} (${sessionDrill.completedReps}/${sessionDrill.targetReps})`, 'hype');
+        if (liveConfig.autoAdvance) scheduleNextScenario();
+        pushComment(say('web.done', { title: sc.title, done: sessionDrill.completedReps, total: sessionDrill.targetReps }), 'hype');
       }
     } else if (activeMode === 'tutorial') {
       const prevStatus = tutorialDrill.status;
       advanceDrillWithFrame(tutorialDrill, frame);
       if (prevStatus !== 'step_complete' && tutorialDrill.status === 'step_complete') {
-        pushComment(`¡Paso completado! ${tutorialStep?.title ?? tutorialDrill.notation}`, 'hype');
+        pushComment(say('web.done', {
+          title: tutorialStep?.title ?? tutorialDrill.notation, done: tutorialDrill.completedReps, total: tutorialDrill.targetReps,
+        }), 'hype');
       }
     } else if (activeMode === 'combos' && activeCombo && comboSegmentTokens.length > 0) {
       const segTokens = comboSegmentTokens[comboSegmentIndex] ?? [];
@@ -506,12 +536,12 @@ export async function installWebEdition(): Promise<void> {
                 estimatedDamage: activeCombo.damage ?? 0,
                 optimalDamage: activeCombo.damage ?? 0,
                 timestamp: Date.now(),
-                diagnostic: 'Completado en Edición Web',
+                diagnostic: coachMessage(liveConfig.language, 'comboDone', { total: comboSegmentTokens.length }),
               },
               ...stats.comboPracticeHistory,
             ].slice(0, 20);
             comboSegmentIndex = 0;
-            pushComment(`¡Combo completado! ${activeCombo.name}`, 'hype');
+            pushComment(say('web.combo', { name: activeCombo.name }), 'hype');
           }
         }
       }
@@ -536,7 +566,7 @@ export async function installWebEdition(): Promise<void> {
     if (pad) {
       if (!controllerConnected) {
         controllerConnected = true;
-        controllerName = pad.id.slice(0, 42) || 'Mando Web USB';
+        padName = pad.id.slice(0, 42) || 'USB Gamepad';
         broadcast({ type: 'telemetry', telemetry: buildTelemetry() });
       }
       const axX = pad.axes[0] ?? 0;
@@ -582,7 +612,7 @@ export async function installWebEdition(): Promise<void> {
       }
     } else if (controllerConnected) {
       controllerConnected = false;
-      controllerName = 'Teclado / Gamepad Web listo';
+      padName = '';
       lastGamepadSig = '';
       broadcast({ type: 'telemetry', telemetry: buildTelemetry() });
     }
@@ -682,9 +712,9 @@ export async function installWebEdition(): Promise<void> {
     if (apiPath === '/api/codex/status') {
       return jsonResponse({
         installed: false,
-        version: 'Edición Web',
+        version: 'Web Edition',
         loggedIn: false,
-        authSummary: 'Luna AI en vivo disponible en la App de Escritorio (.exe)',
+        authSummary: say('web.auth'),
         executablePath: null,
       });
     }
@@ -738,8 +768,8 @@ export async function installWebEdition(): Promise<void> {
     }
 
     if (apiPath === '/api/keybinds' && method === 'POST') {
-      const body = await readJson<{ keybinds?: KeyboardBindingMap }>();
-      if (body.keybinds) keybinds = { ...keybinds, ...body.keybinds };
+      keybinds = { ...keybinds, ...await readJson<Partial<KeyboardBindingMap>>() };
+      saveSettings();
       broadcastFullState();
       return jsonResponse({ ok: true, keybinds });
     }
@@ -747,13 +777,14 @@ export async function installWebEdition(): Promise<void> {
     if (apiPath === '/api/telemetry/settings' && method === 'POST') {
       const body = await readJson<{ side?: PlayerSide }>();
       if (body.side === 'p1' || body.side === 'p2') side = body.side;
+      saveSettings();
       broadcastFullState();
       return jsonResponse({ ok: true, side });
     }
 
     if (apiPath === '/api/drill/select' && method === 'POST') {
-      const body = await readJson<{ drillId?: string }>();
-      const step = activeCharacter.tutorial.find((s) => s.id === body.drillId);
+      const body = await readJson<{ stepId?: string }>();
+      const step = activeCharacter.tutorial.find((s) => s.id === body.stepId);
       if (step) {
         tutorialStep = step;
         tutorialDrill = makeDrill(step.id, step.notation, step.targetReps);
@@ -818,7 +849,7 @@ export async function installWebEdition(): Promise<void> {
     if (apiPath === '/api/sessions/from-combo' && method === 'POST') {
       const body = await readJson<{ comboId?: string }>();
       const combo = activeCharacter.combos.find((c) => c.id === body.comboId);
-      if (!combo) return jsonResponse({ ok: false, error: 'Combo not found' }, 404);
+      if (!combo) return jsonResponse({ ok: false, error: coachMessage(liveConfig.language, 'errCombo') }, 404);
       const plan = buildSessionFromCombo(activeCharacter, combo, progress.ranks[activeCharacter.id] ?? 1);
       const existing = (customSessions.get(activeCharacter.id) ?? []).filter((s) => s.id !== plan.id);
       customSessions.set(activeCharacter.id, [plan, ...existing]);
@@ -846,11 +877,11 @@ export async function installWebEdition(): Promise<void> {
         const body = await readJson<{ characterId?: string }>();
         const targetId = body.characterId || activeCharacter.id;
         const pack = await loadFrameData(targetId);
-        return jsonResponse({ ok: Boolean(pack), framedata: pack, character: guideMap.get(targetId) ?? activeCharacter });
+        return jsonResponse({ ok: Boolean(pack), pack, character: guideMap.get(targetId) ?? activeCharacter });
       }
       const charId = decodeURIComponent(tail);
       const pack = await loadFrameData(charId);
-      return jsonResponse({ ok: Boolean(pack), framedata: pack });
+      return jsonResponse({ ok: Boolean(pack), pack });
     }
 
     if (apiPath.startsWith('/api/matchup/')) {
@@ -858,9 +889,12 @@ export async function installWebEdition(): Promise<void> {
       if (tail === 'create-session' && method === 'POST') {
         const body = await readJson<{ opponentId?: string }>();
         const opp = guideMap.get(body.opponentId || '');
-        if (!opp) return jsonResponse({ ok: false, error: 'Rival no encontrado' }, 404);
+        if (!opp) return jsonResponse({ ok: false, error: coachMessage(liveConfig.language, 'errOpponent') }, 404);
         const oppFd = await loadFrameData(opp.id);
         const report = buildMatchupReport(activeCharacter, opp, oppFd);
+        if (!canBuildAntiMatchup(report)) {
+          return jsonResponse({ ok: false, error: coachMessage(liveConfig.language, 'errPunishes') }, 409);
+        }
         const plan = buildAntiMatchupSession(activeCharacter, opp, report, progress.ranks[activeCharacter.id] ?? 1);
         const existing = (customSessions.get(activeCharacter.id) ?? []).filter((s) => s.id !== plan.id);
         customSessions.set(activeCharacter.id, [plan, ...existing]);
@@ -870,44 +904,48 @@ export async function installWebEdition(): Promise<void> {
       }
       const oppId = decodeURIComponent(tail);
       const opp = guideMap.get(oppId);
-      if (!opp) return jsonResponse({ ok: false, error: 'Rival no encontrado' }, 404);
+      if (!opp) return jsonResponse({ ok: false, error: coachMessage(liveConfig.language, 'errOpponent') }, 404);
       const oppFd = await loadFrameData(opp.id);
       const report = buildMatchupReport(activeCharacter, opp, oppFd);
       return jsonResponse({ ok: true, report });
     }
 
     if (apiPath === '/api/overlay/focus-drill' && method === 'POST') {
-      const body = await readJson<{ drill?: ProposedMicroDrill }>();
-      if (!body.drill?.notation) return jsonResponse({ ok: false, error: 'Drill inválido' }, 400);
-      const plan = buildFocusedMicroDrillPlan(activeCharacter, body.drill, progress.ranks[activeCharacter.id] ?? 1);
+      const drill = await readJson<ProposedMicroDrill>();
+      if (!drill.notation) return jsonResponse({ ok: false, error: coachMessage(liveConfig.language, 'errNotation') }, 400);
+      const plan = buildFocusedMicroDrillPlan(activeCharacter, drill, progress.ranks[activeCharacter.id] ?? 1);
       const existing = (customSessions.get(activeCharacter.id) ?? []).filter((s) => s.id !== plan.id);
       customSessions.set(activeCharacter.id, [plan, ...existing]);
       activeSessions = getSessionsFor(activeCharacter);
       selectSession(plan.id);
-      pushComment(`Micro-drill cargado: ${body.drill.notation}. Descarga la App Windows (.exe) para verlo como overlay sobre Tekken 8.`, 'coach');
+      pushComment(say('web.drill', { notation: drill.notation }), 'coach');
       return jsonResponse({ ok: true, plan, sessionState: buildSessionState(), sessions: activeSessions, overlay });
     }
 
     if (apiPath === '/api/overlay/config' && method === 'POST') {
       return jsonResponse({
         ok: false,
-        error: 'El Overlay nativo sobre Tekken 8 requiere la App de Escritorio para Windows (.exe).',
+        error: say('web.overlay'),
         overlay,
       });
     }
 
     if (apiPath === '/api/coach/live-config' && method === 'POST') {
       const body = await readJson<Partial<LiveCoachConfig>>();
-      liveConfig = { ...liveConfig, ...body, autoCodexComments: false };
+      const language = isLanguageId(body.language) ? body.language : liveConfig.language;
+      // The greeting is on screen from the start, so it follows the language.
+      if (language !== liveConfig.language) {
+        liveComments = liveComments.map(comment =>
+          comment.id === 'web-welcome' ? { ...comment, text: translate(language, 'web.welcome') } : comment);
+      }
+      liveConfig = { ...liveConfig, ...body, language, autoCodexComments: false };
+      saveSettings();
       broadcastFullState();
       return jsonResponse({ ok: true, liveConfig });
     }
 
     if (apiPath === '/api/coach/live-comment' && method === 'POST') {
-      pushComment(
-        'Modo Web: los comentarios en vivo de Luna AI con captura de Tekken 8 están disponibles en la App de Escritorio Windows (.exe).',
-        'coach'
-      );
+      pushComment(say('web.live'), 'coach');
       return jsonResponse({ ok: true });
     }
 
@@ -919,25 +957,25 @@ export async function installWebEdition(): Promise<void> {
       const proposedDrill: ProposedMicroDrill | undefined = staple
         ? {
             id: `web-drill-${activeCharacter.id}-${Date.now()}`,
-            title: `Enlace clave de ${activeCharacter.name}`,
+            title: say('web.drillTitle', { name: activeCharacter.name }),
             notation: staple.segments.slice(0, 2).map((s) => s.notation).join(' > ') || staple.fullNotation,
-            tip: `Repite limpio este arranque de ${activeCharacter.name} con mando USB o teclado antes de añadir el final.`,
+            tip: say('web.drillTip', { name: activeCharacter.name }),
             targetReps: 3,
           }
         : undefined;
 
       const reply = [
-        `### Modo Web — Resumen rápido de **${activeCharacter.name}**`,
+        `### ${say('web.replyTitle', { name: activeCharacter.name })}`,
         body.message ? `> _"${body.message.trim().slice(0, 120)}"_` : '',
         '',
-        `Estás en la **Edición Web de navegador** (sin servidor local ni Codex CLI). Aquí tienes datos reales de **${activeCharacter.name}**:`,
-        pun10 ? `- **Castigo i${pun10.frames}:** \`${pun10.notation}\` (${pun10.damageText ?? `${pun10.damage} dmg`})` : '',
-        pun15 ? `- **Launcher / Castigo i${pun15.frames}:** \`${pun15.notation}\` (${pun15.damageText ?? `${pun15.damage} dmg`})` : '',
-        staple ? `- **Combo recomendado${staple.damage ? ` (${staple.damage} dmg)` : ''}:** \`${staple.fullNotation}\`` : '',
+        `${say('web.replyIntro', { name: activeCharacter.name })}\n`,
+        pun10 ? `- **${say('kind.punish')} i${pun10.frames}:** \`${pun10.notation}\` (${pun10.damageText ?? `${pun10.damage} dmg`})` : '',
+        pun15 ? `- **${say('web.replyLauncher')} i${pun15.frames}:** \`${pun15.notation}\` (${pun15.damageText ?? `${pun15.damage} dmg`})` : '',
+        staple ? `- **${say('web.replyCombo')}${staple.damage ? ` (${staple.damage} dmg)` : ''}:** \`${staple.fullNotation}\`` : '',
         '',
-        `Para activar **Luna AI en directo con Codex, lectura real del HUD de Tekken 8 y el Overlay sobre el juego (\`F7\`)**, descarga la app de Windows:`,
-        `- [Descargar TekkenCoach Desktop (.exe)](${DESKTOP_RELEASES_URL})`,
-        `- [Apoyar el proyecto en Buy Me a Coffee](${SUPPORT_URL})`,
+        `\n${say('web.replyDownload')}\n`,
+        `- [${say('opt.download')}](${DESKTOP_RELEASES_URL})`,
+        `- [${say('top.supportTitle')}](${SUPPORT_URL})`,
       ]
         .filter(Boolean)
         .join('\n');
@@ -958,7 +996,7 @@ export async function installWebEdition(): Promise<void> {
       return jsonResponse(
         {
           ok: false,
-          error: 'Esta función conecta directamente con Tekken 8 y Codex local. Descarga TekkenCoach Desktop (.exe) para usarla.',
+          error: say('web.unavailable'),
         },
         400
       );

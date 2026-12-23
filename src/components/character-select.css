@@ -33,7 +33,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 16px calc(var(--gutter) + 52px) 16px var(--gutter);
+  padding: 16px var(--gutter);
+  padding-inline-end: calc(var(--gutter) + 52px);
   border-bottom: 2px solid var(--slot);
   background:
     repeating-linear-gradient(115deg, transparent 0 12px, #ffffff06 12px 14px),
@@ -62,21 +63,21 @@
 .fs-info h2 { margin: 8px 0 4px; font-size: clamp(34px, min(4.6vw, 8.4dvh), 88px); line-height: 1; letter-spacing: -.025em; }
 .fs-archetype { font: 700 clamp(15px, 1.1vw, 19px)/1.3 var(--hud); color: #fff; }
 .fs-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 8px; font-size: 14px; }
-.fs-side { flex: none; display: grid; gap: 14px; justify-items: end; text-align: right; text-shadow: 0 1px 6px #000; }
+.fs-side { flex: none; display: grid; gap: 14px; justify-items: end; text-align: end; text-shadow: 0 1px 6px #000; }
 .fs-side dl { display: flex; gap: 26px; }
 .fs-side dl > div { display: flex; flex-direction: column; }
 .fs-side dd { font: italic 800 clamp(30px, 2.6vw, 46px)/1 var(--display); }
 .fs-side dt { font: 700 14px/1.3 var(--hud); color: var(--soft); }
 .fs-side small { font-size: 13px; color: var(--soft); }
 .fs-confirm { min-width: 230px; min-height: 46px; font-size: 18px; }
-.fs-confirm span { text-transform: capitalize; }
-.fs-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; background: #0a0b11cc; border: 1px solid #ffffff40; }
+.fs-confirm b { text-transform: capitalize; }
+.fs-close { position: absolute; top: 14px; inset-inline-end: 14px; display: grid; place-items: center; width: 40px; height: 40px; background: #0a0b11cc; border: 1px solid #ffffff40; }
 .fs-close:hover { background: var(--red); border-color: var(--red); }
 
 .fs-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px var(--gutter); }
-.fs-toolbar h1 { margin-right: 8px; }
-.fs-keys { margin-left: auto; font: 700 14px/1 var(--hud); color: var(--muted); }
-.fs-keys kbd { margin-left: 10px; }
+.fs-toolbar h1 { margin-inline-end: 8px; }
+.fs-keys { margin-inline-start: auto; font: 700 14px/1 var(--hud); color: var(--muted); }
+.fs-keys kbd { margin-inline-start: 10px; }
 
 /* 43 fighters read as four arcade rows of eleven that fill whatever height is left. */
 .fs-grid {

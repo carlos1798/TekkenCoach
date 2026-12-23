@@ -1,4 +1,5 @@
-import type { Button, Direction, InputFrame, ParsedToken } from '../shared/types.js';
+import { coachMessage } from '../shared/coachMessages.js';
+import type { Button, Direction, InputFrame, LanguageId, ParsedToken } from '../shared/types.js';
 
 // Read commands individually so stance transitions never become part of a button token.
 export function parseTekkenNotation(notation: string): ParsedToken[] {
@@ -57,7 +58,7 @@ export interface TokenMatchResult {
 /**
  * Checks whether an incoming InputFrame satisfies the expected ParsedToken.
  */
-export function matchesToken(frame: InputFrame, token: ParsedToken): TokenMatchResult {
+export function matchesToken(frame: InputFrame, token: ParsedToken, language: LanguageId = 'en'): TokenMatchResult {
   if (token.isNeutral) {
     if (frame.direction === 'n' && frame.buttons.length === 0) {
       return { matched: true };
@@ -83,7 +84,7 @@ export function matchesToken(frame: InputFrame, token: ParsedToken): TokenMatchR
     if (frame.buttons.length > 0) {
       return {
         matched: false,
-        reason: `Pressed ${frame.buttons.join('+')} instead of ${token.display}`,
+        reason: coachMessage(language, 'missButtons', { got: frame.buttons.join('+'), expected: token.display }),
       };
     }
     return { matched: false };
@@ -105,18 +106,20 @@ export function matchesToken(frame: InputFrame, token: ParsedToken): TokenMatchR
       if (!dirOk && btnsOk) {
         return {
           matched: false,
-          reason: `Pressed ${frame.direction === 'n' ? 'neutral' : frame.direction}+${frame.buttons.join('+')} instead of ${token.display} (check your direction!).`,
+          reason: coachMessage(language, 'missDirection', { got: formatInputFrame(frame), expected: token.display }),
         };
       }
       if (dirOk && !btnsOk) {
         return {
           matched: false,
-          reason: `Direction ${token.direction} was right, but pressed ${frame.buttons.join('+')} instead of ${token.buttons.join('+')}.`,
+          reason: coachMessage(language, 'missAttack', {
+            direction: token.direction, got: frame.buttons.join('+'), expected: token.buttons.join('+'),
+          }),
         };
       }
       return {
         matched: false,
-        reason: `Got ${frame.direction === 'n' ? '' : frame.direction + '+'}${frame.buttons.join('+')} instead of ${token.display}.`,
+        reason: coachMessage(language, 'missButtons', { got: formatInputFrame(frame), expected: token.display }),
       };
     }
   }

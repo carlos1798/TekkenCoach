@@ -1,5 +1,6 @@
+import { coachMessage } from '../shared/coachMessages.js';
 import type {
-  ActivePracticeMode, ActiveSessionState, CharacterGuide, ComboRoute, DrillMatchProgress, LiveGameHudState,
+  ActivePracticeMode, ActiveSessionState, CharacterGuide, ComboRoute, DrillMatchProgress, LanguageId, LiveGameHudState,
   OverlayConfig, OverlayPayload, OverlaySegment, PlayerSide, SessionStats, WindowTelemetry,
 } from '../shared/types.js';
 import { parseTekkenNotation } from './notation.js';
@@ -92,6 +93,7 @@ export interface OverlaySource {
   session: ActiveSessionState | null;
   comboState: { combo: ComboRoute | null; segmentIndex: number; tokenIndex: number };
   stats: SessionStats;
+  language?: LanguageId;
 }
 
 /** Converts a flat count of matched inputs into a route segment and the inputs done inside it. */
@@ -107,7 +109,7 @@ function locate(parts: string[], matched: number) {
 }
 
 export function buildOverlayPayload(source: OverlaySource): OverlayPayload {
-  const { mode, character, hud, stats } = source;
+  const { mode, character, hud, stats, language = 'es' } = source;
   const combo = mode === 'combos' ? source.comboState.combo : null;
   const session = mode === 'session' || mode === 'coach' ? source.session : null;
   const scenario = session?.session.scenarios[session.scenarioIndex];
@@ -156,9 +158,10 @@ export function buildOverlayPayload(source: OverlaySource): OverlayPayload {
     const result = `${verdict.hudHits}H ${verdict.hudDamage}DMG`;
     tone = verdict.outcome === 'landed' ? 'ok' : 'bad';
     status = verdict.outcome === 'landed' ? `✓ ${result}`
-      : verdict.outcome === 'dropped' ? `✗ ${verdict.droppedBefore} · ${result}` : '✗ OTRO GOLPE';
+      : verdict.outcome === 'dropped' ? `✗ ${verdict.droppedBefore} · ${result}` : `✗ ${coachMessage(language, 'overlayOther')}`;
   } else if (failed !== null) {
-    [status, tone] = failed ? ['✗ FALLO', 'bad'] : ['✓ BIEN', 'ok'];
+    [status, tone] = failed
+      ? [`✗ ${coachMessage(language, 'overlayMiss')}`, 'bad'] : [`✓ ${coachMessage(language, 'overlayGood')}`, 'ok'];
   }
 
   return {

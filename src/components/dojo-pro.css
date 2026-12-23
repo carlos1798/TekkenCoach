@@ -9,7 +9,7 @@
   align-items: flex-start;
   gap: 8px;
   padding: 11px 13px;
-  text-align: left;
+  text-align: start;
 }
 .tile:hover { --edge-line: #7a8398; }
 .tile[aria-pressed=true] { --edge-line: var(--red); --fill: linear-gradient(130deg, #35131f, #131219); }
@@ -78,12 +78,12 @@
 .compact-header, .compact-actions { padding-block: clamp(12px, 2vh, 30px); }
 .compact-header { border-bottom: 1px solid var(--line); color: #c3ccdc; }
 .compact-fighter {
-  padding-left: 12px;
-  border-left: 5px solid var(--accent, var(--red));
+  padding-inline-start: 12px;
+  border-inline-start: 5px solid var(--accent, var(--red));
   font: italic 800 1.35em/1.2 var(--display);
   color: white;
 }
-.compact-status { margin-left: auto; gap: 10px; font-size: .9em; }
+.compact-status { margin-inline-start: auto; gap: 10px; font-size: .9em; }
 .compact-stage {
   display: flex;
   flex-direction: column;
@@ -111,7 +111,7 @@
 .compact-stage .lg .current::after { height: 4px; }
 .compact-stage .lg .queued { opacity: .76; }
 .compact-dummy { color: var(--muted); font-size: clamp(14px, 1.1vw, 21px); }
-.compact-dummy b { color: #dae3ef; margin-left: 4px; }
+.compact-dummy b { color: #dae3ef; margin-inline-start: 4px; }
 .compact-metrics {
   display: grid;
   grid-template-columns: 1fr 1.7fr 1fr 1fr;
@@ -122,7 +122,7 @@
   background: #141823;
   clip-path: var(--cut);
 }
-.compact-metrics > div + div { border-left: 1px solid #394154; }
+.compact-metrics > div + div { border-inline-start: 1px solid #394154; }
 .compact-metrics dt {
   font: 700 clamp(14px, 1.2vw, 24px)/1 var(--hud);
   text-transform: uppercase;
@@ -141,7 +141,7 @@
   padding: clamp(14px, 2.4vh, 32px) 0;
   border-bottom: 1px solid var(--line);
   text-transform: none;
-  font: 500 clamp(17px, 1.5vw, 32px)/1.45 'Segoe UI', sans-serif;
+  font: 500 clamp(17px, 1.5vw, 32px)/1.45 var(--ui);
 }
 .compact-coach strong { gap: 7px; color: var(--cyan); }
 .compact-coach > div { max-height: 4.5em; overflow: auto; overflow-wrap: anywhere; }
@@ -166,12 +166,12 @@
   .dojo-consistency { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 920px) {
-  .compact-status { margin-left: 0; }
+  .compact-status { margin-inline-start: 0; }
   .compact-header, .compact-actions { justify-content: center; }
 }
 @media (max-width: 680px) {
   .compact-metrics { grid-template-columns: 1fr 1.3fr; row-gap: 18px; }
-  .compact-metrics > div:nth-child(3) { border-left: 0; }
+  .compact-metrics > div:nth-child(3) { border-inline-start: 0; }
   .compact-metrics dd { font-size: clamp(21px, 6vw, 38px); }
   .compact-hotkeys, .compact-hotkeys button { gap: .3em; }
   .compact-coach { align-items: start; flex-direction: column; }

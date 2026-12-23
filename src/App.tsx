@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppWindow, Award, ChevronDown, Coffee, Crosshair, Download, Flame, Gamepad2, Globe, Monitor, ScanLine, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X } from 'lucide-react';
+import { AppWindow, Award, ChevronDown, Coffee, Crosshair, Download, Flame, Gamepad2, Globe, Monitor, ScanLine, Settings, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X } from 'lucide-react';
 import { buttonStyles, keyBindings, NotationContext, type ButtonStyle } from './components/MoveNotation';
 import mark from './mark.svg';
+import { useI18n } from './i18n';
 import type {
   ActivePracticeMode,
   ActiveSessionState,
@@ -39,13 +40,17 @@ import { InputHistoryStrip } from './components/InputHistoryStrip';
 import { LiveCommentaryBar } from './components/LiveCommentaryBar';
 import { LiveReviewView } from './components/LiveReviewView';
 import { MatchupView } from './components/MatchupView';
+import { OptionsModal } from './components/OptionsModal';
 import { OverlayContext, OverlayControls } from './components/OverlayControls';
 import { TutorialView } from './components/TutorialView';
 import type { ComboStatsSummary } from './lib/comboAnalytics';
 import { WindowControls } from './components/WindowControls';
-import { assetUrl, DESKTOP_RELEASES_URL, isWebEdition } from './lib/assets';
+import { assetUrl, DESKTOP_RELEASES_URL, isWebEdition, SUPPORT_URL } from './lib/assets';
 import { isDesktop } from './lib/desktop';
+import { DEFAULT_KEYBINDS } from './lib/keybinds';
 import { readMenuKeys } from './lib/practiceMenu';
+import { canSpeak, speak } from './lib/speech';
+import { useTopbarFit } from './lib/topbarFit';
 
 type TabId = ActivePracticeMode | 'dojo' | 'matchup';
 
@@ -58,6 +63,9 @@ interface ComboState {
 }
 
 export default function App() {
+  const { t, locale, localeMeta } = useI18n();
+  const topbar = useRef<HTMLElement>(null);
+  useTopbarFit(topbar, locale);
   const [buttonStyle, setButtonStyle] = useState<ButtonStyle>(() => {
     try {
       const saved = localStorage.getItem('tekkencoach.buttonStyle.v2');
@@ -93,7 +101,7 @@ export default function App() {
     controller: {
       connected: false,
       controllerIndex: null,
-      deviceName: 'Conectando…',
+      deviceName: '',
       side: 'p1',
       direction: 'n',
       buttons: [],
@@ -130,7 +138,7 @@ export default function App() {
 
   const createEmptyConversation = (charId = 'paul'): ChatConversation => ({
     id: `conv-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    title: 'Nueva conversación',
+    title: '',
     characterId: charId,
     createdAt: Date.now(),
     updatedAt: Date.now(),
@@ -168,9 +176,13 @@ export default function App() {
 
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
-      if (!event.ctrlKey || (event.key !== '/' && event.code !== 'Slash')) return;
+      if (!event.ctrlKey || event.altKey) return;
+      const options = event.key === ',' || event.code === 'Comma';
+      if (!options && event.key !== '/' && event.code !== 'Slash') return;
       event.preventDefault();
-      if (!event.repeat) toggleChat();
+      if (event.repeat) return;
+      if (options) setOptionsOpen(open => !open);
+      else toggleChat();
     };
     window.addEventListener('keydown', shortcut);
     return () => window.removeEventListener('keydown', shortcut);
@@ -215,46 +227,28 @@ export default function App() {
     autoCodexComments: true,
     voiceEnabled: false,
     autoAdvance: true,
-    language: 'es',
+    language: locale,
     autoCaptureWithCodex: false,
     liveModel: 'gpt-6-luna',
     deepModel: 'gpt-6-luna',
   });
-  const [keybinds, setKeybinds] = useState<KeyboardBindingMap>({
-    up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD',
-    b1: 'KeyU', b2: 'KeyI', b3: 'KeyJ', b4: 'KeyK',
-    b12: 'KeyO', b34: 'KeyL', b23: 'KeyH', b14: 'KeyP',
-  });
+  const [keybinds, setKeybinds] = useState<KeyboardBindingMap>(DEFAULT_KEYBINDS);
   const [promotionRank, setPromotionRank] = useState<TekkenRank | null>(null);
   const [unmappedKey, setUnmappedKey] = useState<string | null>(null);
   const [rosterOpen, setRosterOpen] = useState(false);
   const closeRoster = useCallback(() => setRosterOpen(false), []);
-  const voiceConfigRef = useRef(liveConfig);
-  voiceConfigRef.current = liveConfig;
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const closeOptions = useCallback(() => setOptionsOpen(false), []);
+  const [dojoResets, setDojoResets] = useState(0);
+  const voiceRef = useRef({ enabled: false, speech: localeMeta.speech });
+  voiceRef.current = { enabled: liveConfig.voiceEnabled, speech: localeMeta.speech };
 
   const speakLiveComment = useCallback((comment: LiveComment) => {
-    const cfg = voiceConfigRef.current;
-    if (
-      !cfg.voiceEnabled ||
-      comment.speakable === false ||
-      typeof window === 'undefined' ||
-      !('speechSynthesis' in window)
-    ) {
-      return;
-    }
-    try {
-      // Never spam-cut an ongoing sentence unless a new Codex/Vision coach comment arrives
-      if (window.speechSynthesis.speaking && comment.source === 'instant') {
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(comment.text);
-      utter.lang = cfg.language === 'es' ? 'es-ES' : 'en-US';
-      utter.rate = 1.08;
-      window.speechSynthesis.speak(utter);
-    } catch {
-      // ignore TTS errors
-    }
+    const { enabled, speech } = voiceRef.current;
+    if (!enabled || comment.speakable === false || !canSpeak()) return;
+    // Never spam-cut an ongoing sentence unless a new Codex/Vision coach comment arrives
+    if (window.speechSynthesis.speaking && comment.source === 'instant') return;
+    speak(comment.text, speech);
   }, []);
 
   // Sync active tab mode with backend so Combo Lab and Tutorial never clash
@@ -431,7 +425,7 @@ export default function App() {
     ]);
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement | null)?.closest?.('.coach-dock, .fighter-select, [contenteditable=true]')) return;
+      if ((e.target as HTMLElement | null)?.closest?.('.coach-dock, .fighter-select, .options-modal, [contenteditable=true]')) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.altKey || e.metaKey) return;
       if (e.repeat) return;
@@ -523,7 +517,7 @@ export default function App() {
         body: JSON.stringify({ comboId }),
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || 'No se pudo preparar el combo en el Dojo');
+      if (!data.ok) throw new Error(data.error || t('err.combo'));
       if (data.sessions) setSessions(data.sessions);
       if (data.sessionState) setSessionState(data.sessionState);
       setActiveTab('dojo');
@@ -567,11 +561,11 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(patch),
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok || !(await res.json()).ok) throw new Error();
     } catch {
-      setErrorBanner('No se pudo cambiar el overlay. Comprueba que el servidor de TekkenCoach está abierto.');
+      setErrorBanner(t(isWebEdition ? 'web.overlay' : 'err.overlay'));
     }
-  }, []);
+  }, [t]);
 
   // The in-game card always uses the notation style picked here.
   const overlayEnabled = overlay?.enabled ?? false;
@@ -590,7 +584,7 @@ export default function App() {
         body: JSON.stringify({ captureScreen }),
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || 'Live commentary failed');
+      if (!data.ok) throw new Error(data.error || t('err.luna'));
     } catch (err) {
       setErrorBanner((err as Error).message);
     }
@@ -634,7 +628,7 @@ export default function App() {
         body: JSON.stringify({ goal }),
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || 'Could not generate session');
+      if (!data.ok) throw new Error(data.error || t('err.session'));
     } catch (err) {
       setErrorBanner((err as Error).message);
     } finally {
@@ -658,7 +652,7 @@ export default function App() {
       });
       const data = await res.json();
       if (!data.ok) {
-        throw new Error(data.error || 'Codex request failed');
+        throw new Error(data.error || t('err.luna'));
       }
       setLatestFeedback(data.feedback);
       if (data.screenshotUrl) {
@@ -710,7 +704,7 @@ export default function App() {
         body: JSON.stringify({ ...proposed, enableOverlay: true }),
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || 'No se pudo cargar el micro-drill en el overlay.');
+      if (!data.ok) throw new Error(data.error || t('err.drill'));
       if (data.sessions) setSessions(data.sessions);
       if (data.sessionState) setSessionState(data.sessionState);
       if (data.overlay) setOverlay(data.overlay);
@@ -767,7 +761,7 @@ export default function App() {
         }),
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || 'Codex chat failed');
+      if (!data.ok) throw new Error(data.error || t('err.luna'));
       const usage: TokenUsageRecord | undefined = data.usage ?? undefined;
       if (data.tokenStats) setTokenStats(data.tokenStats);
       const coachMsg: CoachChatMessage = {
@@ -801,24 +795,29 @@ export default function App() {
     }
   };
 
+  const changeButtonStyle = (style: ButtonStyle) => {
+    setButtonStyle(style);
+    try { localStorage.setItem('tekkencoach.buttonStyle.v2', style); } catch { /* Session only */ }
+  };
+
   return (
     <NotationContext.Provider value={{ style: buttonStyle, side: telemetry.controller.side }}>
     <OverlayContext.Provider value={overlayContext}>
     <div className="app-shell" style={{ '--accent': character?.accentColor } as React.CSSProperties}>
-      <header className="topbar" data-tauri-drag-region="deep">
+      <header className="topbar" ref={topbar} data-tauri-drag-region="deep">
         <div className="header-inner">
           <div className="brand"><img src={mark} alt="" /><span>Tekken<b>Coach</b></span></div>
-          <nav aria-label="Modos de entrenamiento">
+          <nav aria-label={t('nav.label')}>
             {([
-              ['session', Award, 'Session'],
-              ['dojo', Target, 'Combo Dojo'],
-              ['matchup', ShieldAlert, 'Anti-Matchup'],
-              ['tutorial', Crosshair, 'Tutor'],
-              ['combos', Flame, 'Combo Lab'],
-              ['coach', ScanLine, 'Live Coach'],
-            ] as const).map(([id, Icon, label]) => (
+              ['session', Award],
+              ['dojo', Target],
+              ['matchup', ShieldAlert],
+              ['tutorial', Crosshair],
+              ['combos', Flame],
+              ['coach', ScanLine],
+            ] as const).map(([id, Icon]) => (
               <button key={id} aria-current={id === activeTab ? 'page' : undefined} onClick={() => setActiveTab(id)}>
-                <Icon size={17} />{label}
+                <Icon size={17} />{t(`nav.${id}`)}
               </button>
             ))}
           </nav>
@@ -829,39 +828,44 @@ export default function App() {
                 href={DESKTOP_RELEASES_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Descarga la App de Escritorio para Windows (.exe) con Overlay en Tekken 8, telemetría HUD y Luna AI"
+                title={t('top.downloadTitle')}
               >
                 <Download size={15} />
-                <span>App Windows</span>
+                <span>{t('top.windowsApp')}</span>
               </a>
             )}
             <a
               className="support-pill"
-              href="https://buymeacoffee.com/maxpower69"
+              href={SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-tauri-drag-region="false"
-              title="Apoya TekkenCoach en Buy Me a Coffee (buymeacoffee.com/maxpower69)"
-              aria-label="Apoyar TekkenCoach en Buy Me a Coffee"
+              title={t('top.supportTitle')}
+              aria-label={t('top.supportTitle')}
             >
               <Coffee size={15} />
-              <span>Apoyar</span>
+              <span>{t('top.support')}</span>
             </a>
-            <label className="style-switch" title="Estilo de notación">
+            <label className="style-switch" title={t('top.notationStyle')}>
               <Gamepad2 size={18} />
-              <select aria-label="Estilo de notación" value={buttonStyle} onChange={e => {
-                const style = e.target.value as ButtonStyle;
-                setButtonStyle(style);
-                try { localStorage.setItem('tekkencoach.buttonStyle.v2', style); } catch { /* Session only */ }
-              }}>
-                {Object.entries(buttonStyles).map(([id, name]) => <option value={id} key={id}>{name}</option>)}
+              <select aria-label={t('top.notationStyle')} value={buttonStyle}
+                onChange={e => changeButtonStyle(e.target.value as ButtonStyle)}>
+                {Object.entries(buttonStyles).map(([id, name]) => <option value={id} key={id}>{id === 'keyboard' ? t('opt.keyboard') : name}</option>)}
               </select>
               <ChevronDown size={15} />
             </label>
+            <button type="button" className="options-toggle" aria-haspopup="dialog" aria-expanded={optionsOpen}
+              aria-keyshortcuts="Control+," aria-label={t('top.settings')} title={`${t('top.settings')} (Ctrl+,)`}
+              onClick={() => setOptionsOpen(true)}>
+              <Settings size={19} />
+            </button>
             <button type="button" ref={chatToggle} className="coach-toggle"
               aria-controls="luna-chat" aria-expanded={chatOpen} aria-keyshortcuts="Control+/"
-              aria-label={`${chatOpen ? 'Cerrar' : 'Abrir'} Luna AI${chatLoading ? ', analizando' : unreadChats.length ? ', respuesta nueva' : ''}`}
-              title={`Luna AI (Ctrl+/) · ${tokenStats.totalTokens} tokens de sesión`}
+              aria-label={[
+                t(chatOpen ? 'top.closeLuna' : 'top.openLuna'),
+                chatLoading ? t('common.analyzing') : unreadChats.length ? t('top.lunaNew') : '',
+              ].filter(Boolean).join(', ')}
+              title={`Luna AI (Ctrl+/) · ${t('top.sessionTokens', { count: tokenStats.totalTokens })}`}
               data-busy={chatLoading} data-unread={unreadChats.length > 0}
               onClick={toggleChat}
               onKeyDown={e => { if (chatOpen && e.key === 'Escape') toggleChat(); }}>
@@ -876,15 +880,15 @@ export default function App() {
       <div className={chatOpen ? 'workspace-with-chat' : 'workspace-with-chat chat-collapsed'}>
       <div className="workspace-main-col">
 
-      <section className="training-dock" aria-label="Luchador activo y telemetría en vivo">
+      <section className="training-dock" aria-label={t('app.dock')}>
         <div className="wrap dock-layout">
           {character && (
             <button className="fighter-plate" aria-haspopup="dialog" onClick={() => setRosterOpen(true)}>
               <FighterArt fighter={character} />
               <span className="plate-text">
                 <strong>{character.name}</strong>
-                <span>{character.archetype}</span>
-                <em><Swords size={14} /> Cambiar luchador ({characters.length})</em>
+                <span><bdi>{character.archetype}</bdi></span>
+                <em><Swords size={14} /> {t('app.changeFighter', { count: characters.length })}</em>
               </span>
             </button>
           )}
@@ -925,14 +929,14 @@ export default function App() {
             style={{ '--rank-color': promotionRank.color, '--rank-glow': promotionRank.glow } as React.CSSProperties}
           >
             <img src={assetUrl(promotionRank.imageUrl)} alt="" className="rank-plate hero" />
-            <h2>¡Ascendiste a {promotionRank.name}!</h2>
+            <h2>{t('app.promoted', { rank: promotionRank.name })}</h2>
           </div>
         )}
 
         {errorBanner && (
           <div role="alert" className="diagnostic-box missed error-banner">
             {errorBanner}
-            <button className="icon-btn" aria-label="Descartar error" onClick={() => setErrorBanner(null)}><X size={16} /></button>
+            <button className="icon-btn" aria-label={t('app.dismissError')} onClick={() => setErrorBanner(null)}><X size={16} /></button>
           </div>
         )}
 
@@ -977,6 +981,7 @@ export default function App() {
 
             {activeTab === 'dojo' && (
               <ComboDojoView
+                key={dojoResets}
                 character={character}
                 selectedComboId={dojoComboId}
                 sessionState={sessionState}
@@ -1068,35 +1073,35 @@ export default function App() {
             )}
           </>
         ) : (
-          <p className="card loading">Conectando con el servidor local de TekkenCoach…</p>
+          <p className="card loading">{t('app.connecting')}</p>
         )}
       </main>
       <footer className="wrap">
         <span className={telemetry.window.detected ? 'ok' : ''}><Monitor size={15} />
-          {telemetry.window.detected ? 'Tekken 8 detectado' : 'Tekken 8 cerrado'}</span>
+          {t(telemetry.window.detected ? 'foot.tekkenOn' : 'foot.tekkenOff')}</span>
         <span className={telemetry.controller.connected ? 'ok' : ''}><Gamepad2 size={16} />
-          {telemetry.controller.connected ? telemetry.controller.deviceName : 'Mando en espera'}</span>
+          {telemetry.controller.connected ? <bdi>{telemetry.controller.deviceName}</bdi> : t('foot.padIdle')}</span>
         <span className={codexStatus?.loggedIn ? 'ok' : ''} title={codexStatus?.version ?? ''}><Sparkles size={15} />
-          {codexStatus?.loggedIn ? 'Codex listo' : 'Codex sin sesión'}</span>
-        <span><ShieldCheck size={15} /> Fair play · En Tekken: F7 Overlay · F8 Reset · F9 Mirar · F10 Siguiente</span>
-        {isDesktop && <span title="Cerrar la ventana cierra también el servidor y el overlay. Para jugar con la ventana oculta: icono de la bandeja, Ocultar a bandeja."><AppWindow size={15} /> App de escritorio</span>}
+          {t(codexStatus?.loggedIn ? 'foot.codexReady' : 'foot.codexOff')}</span>
+        <span><ShieldCheck size={15} /> {t('foot.hotkeys')}</span>
+        {isDesktop && <span title={t('foot.desktopTitle')}><AppWindow size={15} /> {t('foot.desktop')}</span>}
         {isWebEdition && (
           <a
             className="footer-desktop-link"
             href={DESKTOP_RELEASES_URL}
             target="_blank"
             rel="noopener noreferrer"
-            title="Descarga el instalador Windows (.exe) para Overlay sobre Tekken 8 y Luna AI en directo"
+            title={t('top.downloadTitle')}
           >
-            <Globe size={14} /> Edición Web · Descargar App Windows (.exe)
+            <Globe size={14} /> {t('foot.web')}
           </a>
         )}
         <a
           className="footer-support"
-          href="https://buymeacoffee.com/maxpower69"
+          href={SUPPORT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          title="Invítame a un café · buymeacoffee.com/maxpower69"
+          title={t('top.supportTitle')}
         >
           <Coffee size={14} /> Buy Me a Coffee
         </a>
@@ -1129,6 +1134,24 @@ export default function App() {
       {rosterOpen && character && (
         <CharacterSelectModal characters={characters} activeId={character.id}
           onSelect={id => { if (id !== character.id) void handleSelectCharacter(id); }} onClose={closeRoster} />
+      )}
+
+      {optionsOpen && (
+        <OptionsModal
+          side={telemetry.controller.side}
+          buttonStyle={buttonStyle}
+          keybinds={keybinds}
+          liveConfig={liveConfig}
+          codexStatus={codexStatus}
+          tokenStats={tokenStats}
+          onChangeSide={handleChangeSide}
+          onButtonStyle={changeButtonStyle}
+          onUpdateKeybinds={handleUpdateKeybinds}
+          onUpdateLiveConfig={handleUpdateLiveConfig}
+          onResetTokenStats={handleResetTokenStats}
+          onDojoReset={() => setDojoResets(n => n + 1)}
+          onClose={closeOptions}
+        />
       )}
 
       {compactMode && character && (() => {

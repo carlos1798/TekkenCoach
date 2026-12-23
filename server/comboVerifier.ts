@@ -1,4 +1,5 @@
-import type { Button, ComboVerification, Direction, InputFrame } from '../shared/types.js';
+import { coachMessage } from '../shared/coachMessages.js';
+import type { Button, ComboVerification, Direction, InputFrame, LanguageId } from '../shared/types.js';
 import { parseTekkenNotation } from './notation.js';
 
 export interface AttackSignature {
@@ -109,7 +110,9 @@ export function matchComboInputs(notation: string, inputs: readonly Frame[], hud
   return { segments, starterMatched, matchedSegments, expectedAttackCount, connectedSegments, liveSegmentIndex };
 }
 
-export function evaluateComboAttempt(notation: string, inputs: readonly Frame[], hud: ComboHudResult) {
+export function evaluateComboAttempt(
+  notation: string, inputs: readonly Frame[], hud: ComboHudResult, language: LanguageId = 'es',
+) {
   const { hudHits, hudDamage, expectedDamage } = hud;
   const { segments, connectedSegments, starterMatched, matchedSegments, expectedAttackCount } =
     matchComboInputs(notation, inputs, hud);
@@ -143,11 +146,11 @@ export function evaluateComboAttempt(notation: string, inputs: readonly Frame[],
   });
   const result = `${hudHits} hits · ${hudDamage} DMG`;
   const summary = hud.conflictingMove
-    ? `El daño del primer golpe coincide con ${hud.conflictingMove}. Para ${segments[0].notation}, pulsa los botones mientras mantienes la dirección final.`
-    : landed ? `✓ Combo confirmado en Tekken 8 (${result}).`
+    ? coachMessage(language, 'verifyConflict', { move: hud.conflictingMove, target: segments[0].notation })
+    : landed ? coachMessage(language, 'verifyLanded', { result })
     : outcome === 'wrong_move'
-      ? `Conectaste ${result}, pero no fue el combo objetivo (empieza con ${segments[0]?.notation ?? notation}).`
-      : `Se cayó tras segmento ${reached}/${totalSegments} (${result}) antes de ${droppedBefore}.`;
+      ? coachMessage(language, 'verifyWrong', { result, target: segments[0]?.notation ?? notation })
+      : coachMessage(language, 'verifyDropped', { done: reached, total: totalSegments, result, next: droppedBefore ?? '' });
   const segmentIndices = segments.map(s => s.routeIndex);
   return { starterMatched, matchedSegments, totalSegments, expectedAttackCount, segmentStates, segmentIndices,
     hudHits, hudDamage, outcome, droppedBefore, summary };

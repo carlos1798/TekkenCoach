@@ -14,13 +14,13 @@
   justify-content: flex-end;
   min-height: clamp(104px, 9cqi, 150px);
   padding: 14px 11%;
-  text-align: right;
+  text-align: end;
   text-transform: uppercase;
   font: italic 800 clamp(23px, 2.9cqi, 46px)/1 var(--display);
   text-shadow: 0 2px 8px #000, 0 0 3px #000;
   border-bottom: 2px solid var(--red);
 }
-.mu-vs button:last-child { justify-content: flex-start; text-align: left; border-color: var(--cyan); }
+.mu-vs button:last-child { justify-content: flex-start; text-align: start; border-color: var(--cyan); }
 .mu-vs span { position: relative; max-width: 72%; }
 .mu-vs small { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-bottom: 5px; font: 700 15px/1.2 var(--hud); text-transform: none; color: #ff9dad; }
 .mu-vs button:last-child small { justify-content: flex-start; color: #7fe7ff; }
@@ -44,7 +44,7 @@
 .mu-top > .diagnostic-box { margin: 0 var(--pad) 12px; }
 
 .mu-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px var(--pad); border-top: 1px solid var(--line); }
-.mu-actions .controls { margin-left: auto; }
+.mu-actions .controls { margin-inline-start: auto; }
 .mu-actions a { display: flex; align-items: center; gap: 8px; text-decoration: none; font: 700 16px/1.2 var(--hud); color: #9cecff; }
 .mu-actions a small { text-decoration: underline; color: var(--soft); }
 
@@ -53,7 +53,7 @@
 .mu-move, .mu-check, .mu-high-list > div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
 .mu-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; padding: 8px 12px; border-top: 1px solid var(--line); }
 .mu-row:hover { background: #ffffff06; }
-.mu-row strong { margin-left: auto; font: 700 21px/1 var(--hud); }
+.mu-row strong { margin-inline-start: auto; font: 700 21px/1 var(--hud); }
 .mu-row b, .mu-check span:not(.notation, .notation *), .mu-move > span:not(.notation) { font: 700 15px/1.3 var(--hud); color: var(--muted); }
 .mu-row b { color: var(--cyan); }
 .mu-row code, .mu-check code, .mu-high-list code { color: #f0f3ff; font-weight: 700; }
@@ -77,8 +77,8 @@
   .mu-defense { grid-template-columns: minmax(0, 1fr); }
 }
 @container work (max-width: 620px) {
-  .mu-vs button { padding: 12px; min-height: 118px; align-items: flex-end; justify-content: flex-start; text-align: left; }
-  .mu-vs button:last-child { justify-content: flex-end; text-align: right; }
+  .mu-vs button { padding: 12px; min-height: 118px; align-items: flex-end; justify-content: flex-start; text-align: start; }
+  .mu-vs button:last-child { justify-content: flex-end; text-align: end; }
   .mu-vs span { max-width: 88%; }
   .mu-vs button:first-child small { justify-content: flex-start; }
   .mu-vs button:last-child small { justify-content: flex-end; }

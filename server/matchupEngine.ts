@@ -114,6 +114,10 @@ export function buildMatchupReport(
   };
 }
 
+/** A session needs three different verified punishes. */
+export const canBuildAntiMatchup = ({ punishMatrix: { standing, crouching } }: MatchupReport) =>
+  standing.length + crouching.length >= 3;
+
 export function buildAntiMatchupSession(
   player: CharacterGuide, opponent: CharacterGuide, report: MatchupReport, rankNumber: number
 ): CoachingSessionPlan {

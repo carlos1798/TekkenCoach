@@ -12,6 +12,7 @@ import type {
   CodexStatus,
   DrillMatchProgress,
   InputFrame,
+  LanguageId,
   LiveComment,
   LiveGameHudState,
   ProposedMicroDrill,
@@ -22,6 +23,8 @@ import type {
   TokenUsageRecord,
   TokenUsageSummary,
 } from '../shared/types.js';
+import { coachMessage } from '../shared/coachMessages.js';
+import { LANGUAGE_PROMPTS, replyLanguage } from '../shared/languages.js';
 import { getRankByNumber } from '../data/ranks.js';
 import { formatInputFrame, parseTekkenNotation } from './notation.js';
 import { DATA_DIR } from './paths.js';
@@ -235,7 +238,7 @@ export interface CoachRequestContext {
   comboAttempts?: ComboEvaluation[];
   liveHud?: LiveGameHudState;
   model?: CodexModelId;
-  language?: 'es' | 'en';
+  language?: LanguageId;
   recentComments?: LiveComment[];
   chatHistory?: Array<{ role: 'user' | 'coach'; content: string }>;
 }
@@ -298,7 +301,7 @@ export function buildCoachingPrompt(ctx: CoachRequestContext): string {
 
   const introduction = `You are TekkenCoach, a practical Tekken 8 coach.
 STRICT FAIR-PLAY POLICY: Only coach Practice Mode, Replays and general improvement. Never provide cheating tools, memory-reading instructions or automated reaction scripts.
-Respond in ${ctx.language === 'en' ? 'English' : 'Spanish (natural FGC Spanish, concise and direct)'} unless asked otherwise.`;
+Respond in ${replyLanguage(ctx.language ?? 'es')}, unless asked otherwise.`;
   if (ctx.activeComboRoute || ctx.activeScenario?.notation.includes('>')) {
     const target = activeTarget(ctx);
     const commands = new Set([target, userQuestion ?? ''].flatMap(text =>
@@ -367,21 +370,17 @@ export async function runCodexStructuredCoach(
   ctx: CoachRequestContext
 ): Promise<StructuredCoachFeedback> {
   if (ctx.userQuestion && isFairPlayViolation(ctx.userQuestion)) {
+    const lang = ctx.language ?? 'es';
     return {
-      headline: 'Fair-Play Guardrail Active',
-      whatYouDidWell: ['Keeping your Tekken 8 training focused on real skill growth.'],
-      whatYouAreMissing: [
-        'TekkenCoach never assists with live online cheats, auto-blocks, throw-break automation, or memory hacks.',
-      ],
-      comboAndExecutionFixes: [
-        'Use Practice Mode or Replay Mode instead — capture your replay screen and ask Codex which punishes or duckable strings you missed!',
-      ],
+      headline: coachMessage(lang, 'fairHeadline'),
+      whatYouDidWell: [],
+      whatYouAreMissing: [coachMessage(lang, 'fairReply')],
+      comboAndExecutionFixes: [coachMessage(lang, 'fairFix')],
       nextDrill: {
-        title: 'Fair-Play Punishment Lab',
+        title: coachMessage(lang, 'fairDrill'),
         notation: ctx.character.punishers[0]?.notation ?? '2,4',
-        goal: 'Record an unsafe move in Practice Mode and punish it cleanly 5 times in a row.',
+        goal: coachMessage(lang, 'fairGoal'),
       },
-      fairPlayNote: 'TekkenCoach strictly enforces non-cheating Practice & Replay coaching.',
     };
   }
 
@@ -453,7 +452,7 @@ export async function runCodexStructuredCoach(
  * Extracts an optional fenced ```drill {...}``` proposal emitted by Luna AI so the user can
  * send an isolated combo link or move straight into the Tekken 8 overlay with 1 click.
  */
-export function extractProposedDrill(rawReply: string): {
+export function extractProposedDrill(rawReply: string, language: LanguageId = 'es'): {
   reply: string;
   proposedDrill: ProposedMicroDrill | null;
 } {
@@ -472,11 +471,11 @@ export function extractProposedDrill(rawReply: string): {
     const title =
       typeof parsed.title === 'string' && parsed.title.trim()
         ? parsed.title.trim().slice(0, 72)
-        : `Aislar: ${notation}`;
+        : coachMessage(language, 'drillTitle', { notation });
     const tip =
       typeof parsed.tip === 'string' && parsed.tip.trim()
         ? parsed.tip.trim().slice(0, 200)
-        : 'Repite este enlace aislado despacio hasta clavarlo seguido sin machacar.';
+        : coachMessage(language, 'drillTip');
     const rawReps = Number(parsed.targetReps);
     const targetReps = Number.isFinite(rawReps) ? Math.max(2, Math.min(8, Math.round(rawReps))) : 5;
     const ds = parsed.dummySetup;
@@ -491,7 +490,7 @@ export function extractProposedDrill(rawReply: string): {
         : undefined;
 
     return {
-      reply: cleanedReply || `Te he preparado este micro-drill para el overlay: \`${notation}\`.`,
+      reply: cleanedReply || coachMessage(language, 'drillReply', { notation: `\`${notation}\`` }),
       proposedDrill: {
         id: `luna-drill-${crypto.randomUUID().slice(0, 8)}`,
         title,
@@ -516,8 +515,7 @@ export async function runCodexChat(
 }> {
   if (ctx.userQuestion && isFairPlayViolation(ctx.userQuestion)) {
     return {
-      reply:
-        'TekkenCoach only supports fair-play Practice & Replay coaching (no live online hacks, memory reading, or automated reactions). Ask me about your character’s punishers, combos, matchups, or drop a Practice/Replay capture for real coaching!',
+      reply: coachMessage(ctx.language ?? 'es', 'fairReply'),
       proposedDrill: null,
       usage: null,
       tokenStats: getTokenUsageSummary(),
@@ -538,10 +536,11 @@ export async function runCodexChat(
         : '';
     const drillProposalRule = [
       'Format cleanly in Markdown. Wrap move notations in inline backticks like `df+2`, `ws+4,4`, `b+1,2`, `3,2~b`, `SWA.1+2`, `DPD.1`.',
-      'OVERLAY MICRO-DRILL PROPOSAL: Whenever the player says something is not coming out ("no me sale", drops a link, struggles with a transition/cancel/input) OR asks to practice a specific part of a combo or move, isolate ONLY that exact 1-to-3-step link/part (e.g. `3,2~b > SWA.1+2 T!` or `DPD.1 > f,f,f+2` instead of the whole 6-step combo unless they explicitly asked for the full combo) and append ONE fenced ```drill JSON block at the VERY END of your reply with this exact schema:',
+      'OVERLAY MICRO-DRILL PROPOSAL: Whenever the player says, in any language, that something is not coming out (drops a link, struggles with a transition/cancel/input) OR asks to practice a specific part of a combo or move, isolate ONLY that exact 1-to-3-step link/part (e.g. `3,2~b > SWA.1+2 T!` or `DPD.1 > f,f,f+2` instead of the whole 6-step combo unless they explicitly asked for the full combo) and append ONE fenced ```drill JSON block at the VERY END of your reply with this exact schema:',
       '```drill',
-      '{"title":"Enlace: 3,2~b → SWA.1+2","notation":"3,2~b > SWA.1+2 T!","targetReps":5,"tip":"Mantén atrás justo al pulsar 2 y suelta 1+2 sin esperar.","dummySetup":{"action":"Stand","guard":"Off","position":"Midscreen","counterHit":false}}',
+      '{"title":"Link: 3,2~b → SWA.1+2","notation":"3,2~b > SWA.1+2 T!","targetReps":5,"tip":"Hold back as you press 2, then press 1+2 right away.","dummySetup":{"action":"Stand","guard":"Off","position":"Midscreen","counterHit":false}}',
       '```',
+      `Write "title" and "tip" in the language of your reply (default ${LANGUAGE_PROMPTS[ctx.language ?? 'es'].name}); the example only shows the format.`,
       'Use ONLY real Tekken notation supported by the active fighter. Omit the ```drill block for pure theory/general questions where no isolated practice drill is needed.',
     ].join('\n');
     const prompt = `${historyBlock}\n${buildCoachingPrompt(ctx)}\n${drillProposalRule}`;
@@ -611,7 +610,7 @@ export async function runCodexChat(
         }
       }
     }
-    const { reply: cleanedReply, proposedDrill } = extractProposedDrill(reply);
+    const { reply: cleanedReply, proposedDrill } = extractProposedDrill(reply, ctx.language);
     return { reply: cleanedReply, proposedDrill, usage, tokenStats: getTokenUsageSummary() };
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
@@ -644,7 +643,7 @@ export async function runCodexLiveComment(
     .join(' | ');
 
   const prompt = `You are TekkenCoach LIVE — an energetic, razor-sharp Tekken 8 esports coach & live commentator speaking directly to the player while they practice ${ctx.character.name}.
-Respond in ${lang === 'es' ? 'natural Spanish (Spain/LatAm FGC vibe, punchy, direct, motivating)' : 'punchy English FGC coaching style'}.
+Respond in ${replyLanguage(lang)}. Sound punchy and motivating.
 STRICT LIMIT: Maximum 2 short sentences (under 32 words total). No markdown headers, no bullet lists, no preamble.
 ALWAYS write move inputs in clean Tekken notation like df+2, qcf+2, d+4,2,1+2, b+1,2, 2+3 (never spell them out in words like "abajo-adelante + 2"), because our UI automatically renders those tokens as visual Tekken 8 controller buttons!
 Give ONE concrete, high-value live reaction: praise what they nailed OR pinpoint the exact input/timing/combo/punish they are missing right now.
@@ -731,9 +730,7 @@ ${ctx.screenshotPath ? 'A live Tekken 8 Practice/Replay screenshot is attached �
   return {
     text:
       text ||
-      (lang === 'es'
-        ? `¡Buen ritmo con ${ctx.character.name}! Mantén limpio ${ctx.drill.notation}.`
-        : `Good pace with ${ctx.character.name}! Keep ${ctx.drill.notation} crisp.`),
+      coachMessage(lang, 'goodPace', { name: ctx.character.name, notation: ctx.drill.notation }),
     tone,
     latencyMs,
   };
@@ -798,7 +795,7 @@ export async function generateCodexCoachingSession(params: {
   character: CharacterGuide;
   goal: string;
   rankNumber: number;
-  language: 'es' | 'en';
+  language: LanguageId;
   model?: CodexModelId;
 }): Promise<CoachingSessionPlan> {
   const { character, goal, rankNumber, language, model = 'gpt-6-luna' } = params;
@@ -821,7 +818,7 @@ export async function generateCodexCoachingSession(params: {
   const prompt = `You are an elite Tekken 8 coach setting up a live interactive Practice Mode coaching session for ${character.name}.
 Player current rank: #${rank.number} ${rank.name} (${rank.tierLabel}).
 Player request / focus: "${goal}"
-Language: ${language === 'es' ? 'Spanish (natural FGC Spanish)' : 'English'}.
+Write every title, briefing, objective and tip in ${replyLanguage(language)}.
 
 GROUNDED ${character.name.toUpperCase()} DATA:
 Key Moves: ${movesRef}

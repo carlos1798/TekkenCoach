@@ -16,6 +16,7 @@ import type {
   TelemetrySnapshot,
 } from '../../shared/types';
 
+import { useI18n } from '../i18n';
 import { CoachFeedback } from './CoachFeedback';
 import { ReplayAnalyzerPanel } from './ReplayAnalyzerPanel';
 
@@ -51,6 +52,7 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
   onUploadAndReview,
   onSessionReview,
 }) => {
+  const { t, rich } = useI18n();
   // Other views can open the coach with a review already in flight.
   const [replayMode, setReplayMode] = useState(() => !codexLoading && !latestFeedback);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -70,12 +72,12 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
 
   return (
     <div className="stack review">
-      <div className="segmented" role="group" aria-label="Modo de revisión">
+      <div className="segmented" role="group" aria-label={t('rev.mode')}>
         <button aria-pressed={replayMode} onClick={() => setReplayMode(true)}>
-          <Film size={16} /> Analizar replay
+          <Film size={16} /> {t('rev.replay')}
         </button>
         <button aria-pressed={!replayMode} onClick={() => setReplayMode(false)}>
-          <Camera size={16} /> Captura y revisión IA
+          <Camera size={16} /> {t('rev.capture')}
         </button>
       </div>
       <div hidden={!replayMode}>
@@ -93,12 +95,12 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
       <div className="card stage">
         <header className="stage-head">
           <div>
-            <h2>Captura en vivo</h2>
-            <p>Practice Mode o My Replays, con Frame Data y Command History visibles</p>
+            <h2>{t('rev.live')}</h2>
+            <p>{t('rev.liveHint')}</p>
           </div>
           <span className="tag" data-kind="beginner"><ShieldCheck size={13} /> Fair play</span>
         </header>
-        <p>Luna revisa un fotograma junto a tus inputs y el frame data de {character.name}.</p>
+        <p>{t('rev.desc', { name: character.name })}</p>
 
         <div className="controls">
           <button
@@ -107,9 +109,7 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
             onClick={onCaptureAndReview}
           >
             {codexLoading ? <Loader2 size={15} className="spin" /> : <Camera size={15} />}
-            {telemetry.window.detected
-              ? 'Revisar ventana de Tekken 8'
-              : 'Revisar pantalla completa'}
+            {t(telemetry.window.detected ? 'rev.window' : 'rev.full')}
           </button>
 
           <button
@@ -118,7 +118,7 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
             onClick={() => fileInputRef.current?.click()}
           >
             <Upload size={15} />
-            Subir captura
+            {t('rev.upload')}
           </button>
           <input
             ref={fileInputRef}
@@ -134,22 +134,22 @@ export const LiveReviewView: React.FC<LiveReviewViewProps> = ({
             onClick={onSessionReview}
           >
             <Sparkles size={15} />
-            Revisar solo inputs
+            {t('rev.inputs')}
           </button>
         </div>
 
         {!codexStatus?.loggedIn && (
           <div className="diagnostic-box missed">
-            Codex CLI no ha iniciado sesión. Ejecuta <code>codex login</code> en tu terminal y recarga la página.
+            {rich('rev.codex', { cmd: <code>codex login</code> })}
           </div>
         )}
 
         {latestScreenshotUrl && (
           <div>
-            <h3>Último fotograma analizado</h3>
+            <h3>{t('rev.last')}</h3>
             <img
               src={latestScreenshotUrl}
-              alt="Captura de Tekken 8"
+              alt={t('rev.alt')}
               className="snapshot-img"
             />
           </div>

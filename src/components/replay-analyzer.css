@@ -20,7 +20,7 @@
   border: 1px solid #444c5e;
   color: white;
   background: #090c14;
-  font: 14px 'Segoe UI', sans-serif;
+  font: 14px var(--ui);
 }
 .replay-counter {
   display: flex;

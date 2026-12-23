@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { textDir, useI18n } from '../i18n';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 
 /**
@@ -34,8 +35,9 @@ interface CoachMarkdownProps {
 }
 
 export const CoachMarkdown = React.memo(function CoachMarkdown({ content }: CoachMarkdownProps) {
+  const { dir } = useI18n();
   return (
-    <div className="coach-md">
+    <div className="coach-md" dir={dir === 'rtl' || textDir(content) === 'rtl' ? textDir(content) : undefined}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
@@ -58,7 +60,7 @@ export const CoachMarkdown = React.memo(function CoachMarkdown({ content }: Coac
             if (notation) {
               return (
                 <span className="inline-move" title={raw}>
-                  <span className="move-label">{raw}</span>
+                  <span className="move-label" dir="ltr">{raw}</span>
                   <MoveNotation notation={notation} size="sm" />
                 </span>
               );

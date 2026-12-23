@@ -8,8 +8,9 @@ import {
 import type {
   CharacterGuide, ChatConversation, CodexStatus, ProposedMicroDrill, TokenUsageRecord, TokenUsageSummary,
 } from '../../shared/types';
+import { textDir, useI18n, type Translate } from '../i18n';
 import { CoachMarkdown } from './CoachMarkdown';
-import { MoveNotation } from './MoveNotation';
+import { MoveNotation, RichCoachText } from './MoveNotation';
 import { assetUrl } from '../lib/assets';
 import './coach-chat-sidebar.css';
 
@@ -42,10 +43,14 @@ export function fmtTokens(n: number): string {
   return String(Math.round(n));
 }
 
+/** A URL inside a custom property resolves against the stylesheet, so it has to be absolute. */
+const artUrl = (id: string) => new URL(assetUrl(`/banners/${id}.webp`), document.baseURI).href;
+
 const widthKey = 'tekkencoach.chatDockWidth.v1';
 const clampWidth = (width: number) => Math.min(640, Math.max(360, Math.round(width)));
 
 function ResizeHandle() {
+  const { t } = useI18n();
   const grip = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(() => {
     try {
@@ -64,8 +69,8 @@ function ResizeHandle() {
 
   return (
     <div ref={grip} className="coach-grip" role="separator" aria-orientation="vertical"
-      aria-label="Ancho del chat" aria-valuemin={360} aria-valuemax={640} aria-valuenow={width}
-      tabIndex={0} title="Arrastra para ajustar · Doble clic para restablecer"
+      aria-label={t('chat.width')} aria-valuemin={360} aria-valuemax={640} aria-valuenow={width}
+      tabIndex={0} title={t('chat.widthTitle')}
       onDoubleClick={() => setWidth(440)}
       onKeyDown={e => {
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -96,28 +101,29 @@ function UsageStrip({ chat, stats, reset }: {
   stats: TokenUsageSummary;
   reset: () => void;
 }) {
+  const { t } = useI18n();
   const last = stats.lastCall;
   const inputShare = chat.totalTokens ? 100 * chat.inputTokens / chat.totalTokens : 0;
   return (
     <div className="coach-usage">
-      <div title={`${chat.totalTokens} tokens · Entrada ${chat.inputTokens} · Salida ${chat.outputTokens}`}>
-        <span>Chat actual <b>{fmtTokens(chat.totalTokens)}</b></span>
-        <small>in {fmtTokens(chat.inputTokens)} · out {fmtTokens(chat.outputTokens)}</small>
+      <div title={t('chat.usage', { total: chat.totalTokens, input: chat.inputTokens, output: chat.outputTokens })}>
+        <span>{t('chat.current')} <b>{fmtTokens(chat.totalTokens)}</b></span>
+        <small>{t('chat.inOut', { input: fmtTokens(chat.inputTokens), output: fmtTokens(chat.outputTokens) })}</small>
         <div className="coach-meter" aria-hidden="true">
           {chat.totalTokens > 0 && <i style={{ width: inputShare + '%' }} />}
         </div>
       </div>
-      <div title={`${stats.totalTokens} tokens · Entrada ${stats.totalInputTokens} · Salida ${stats.totalOutputTokens} · Caché ${stats.totalCachedTokens}`}>
-        <span>Total sesión <b>{fmtTokens(stats.totalTokens)}</b>
+      <div title={`${t('chat.usage', { total: stats.totalTokens, input: stats.totalInputTokens, output: stats.totalOutputTokens })} · ${t('chat.cached', { count: stats.totalCachedTokens })}`}>
+        <span>{t('chat.session')} <b>{fmtTokens(stats.totalTokens)}</b>
           <button type="button" onClick={reset} disabled={!stats.totalCalls}
-            title="Reiniciar contador de sesión" aria-label="Reiniciar contador de sesión">
+            title={t('chat.resetCounter')} aria-label={t('chat.resetCounter')}>
             <RotateCcw size={13} />
           </button>
         </span>
-        <small>{stats.totalCalls} {stats.totalCalls === 1 ? 'llamada' : 'llamadas'} · caché {fmtTokens(stats.totalCachedTokens)}</small>
+        <small>{t('chat.calls', { count: stats.totalCalls })} · {t('chat.cached', { count: fmtTokens(stats.totalCachedTokens) })}</small>
       </div>
       {last && <div className="coach-last">
-        Último turno <b>{last.model}</b>
+        {t('chat.lastTurn')} <b>{last.model}</b>
         {last.latencyMs != null && <span>{(last.latencyMs / 1000).toFixed(1)}s</span>}
       </div>}
     </div>
@@ -126,11 +132,11 @@ function UsageStrip({ chat, stats, reset }: {
 
 function MessageUsage({ usage }: { usage: TokenUsageRecord }) {
   return (
-    <div className="coach-msg-usage">
+    <div className="coach-msg-usage" dir="ltr">
       <b>{fmtTokens(usage.totalTokens)} tok</b>
       <span>in {fmtTokens(usage.inputTokens)}</span>
       <span>out {fmtTokens(usage.outputTokens)}</span>
-      {usage.cachedInputTokens > 0 && <span>caché {fmtTokens(usage.cachedInputTokens)}</span>}
+      {usage.cachedInputTokens > 0 && <span>cache {fmtTokens(usage.cachedInputTokens)}</span>}
       {usage.latencyMs != null && <span>{(usage.latencyMs / 1000).toFixed(1)}s</span>}
       <span>{usage.model}</span>
     </div>
@@ -138,7 +144,8 @@ function MessageUsage({ usage }: { usage: TokenUsageRecord }) {
 }
 
 function CopyReply({ text }: { text: string }) {
-  const [status, setStatus] = useState('');
+  const { t } = useI18n();
+  const [status, setStatus] = useState<'' | 'chat.copied' | 'chat.copyFailed'>('');
   useEffect(() => {
     if (!status) return;
     const timeout = window.setTimeout(() => setStatus(''), 1800);
@@ -148,21 +155,21 @@ function CopyReply({ text }: { text: string }) {
     <button type="button" className="coach-copy" aria-live="polite" onClick={async () => {
       try {
         await navigator.clipboard.writeText(text);
-        setStatus('Copiado');
+        setStatus('chat.copied');
       } catch {
-        setStatus('No se pudo copiar');
+        setStatus('chat.copyFailed');
       }
     }}>
-      {status === 'Copiado' ? <Check size={13} /> : <Copy size={13} />}
-      {status || 'Copiar'}
+      {status === 'chat.copied' ? <Check size={13} /> : <Copy size={13} />}
+      {t(status || 'chat.copy')}
     </button>
   );
 }
 
-const relativeTime = new Intl.RelativeTimeFormat('es', { numeric: 'auto', style: 'short' });
-function updatedAt(timestamp: number) {
+function updatedAt(timestamp: number, language: string, t: Translate) {
+  const relativeTime = new Intl.RelativeTimeFormat(language, { numeric: 'auto', style: 'short' });
   const minutes = Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
-  if (!minutes) return 'ahora';
+  if (!minutes) return t('chat.now');
   if (minutes < 60) return relativeTime.format(-minutes, 'minute');
   if (minutes < 1440) return relativeTime.format(-Math.floor(minutes / 60), 'hour');
   return relativeTime.format(-Math.floor(minutes / 1440), 'day');
@@ -174,20 +181,28 @@ export function CoachChatSidebar({
   onResetTokenStats, onSendMessage, onApplyProposedDrill, activeDrillId, applyingDrillId,
   unreadChats = [], opponentName, error,
 }: CoachChatSidebarProps) {
+  const { t, localeMeta } = useI18n();
   const [attachCapture, setAttachCapture] = useState(false);
   const [showThreads, setShowThreads] = useState(false);
   const panel = useRef<HTMLElement>(null);
   const threadsButton = useRef<HTMLButtonElement>(null);
   const online = !!codexStatus?.loggedIn;
+  const titleOf = (chat: ChatConversation) => (chat.messages.length && chat.title) || t('chat.untitled');
   const messages = activeConversation.messages;
-  const fighter = character?.name ?? 'tu luchador';
-  const opponent = opponentName ?? 'mi rival';
+  const fighter = character?.name ?? t('chat.yourFighter');
+  const opponent = opponentName ?? t('chat.myRival');
   const prompts = [
-    [Zap, 'Aislar enlace en Overlay', 'No me sale una parte de mi combo actual', `Oye Luna, no me sale bien el enlace clave de mi combo actual con ${fighter}. Aíslame solo la parte difícil para practicarla en el overlay de Tekken.`],
-    [Shield, 'Castigos', 'Respuestas a −10, −12 y −15', `¿Cómo castigo a −10, −12 y −15 con ${fighter}?`],
-    [Crosshair, 'Neutral', 'Distancia y control del espacio', `Dame un plan de neutral con ${fighter}. ¿Qué botones uso a cada distancia?`],
-    [Swords, 'Matchup', `Cómo frenar a ${opponent}`, `¿Cómo juego con ${fighter} contra ${opponent}? Dame tres amenazas y sus respuestas.`],
+    [Zap, t('chat.p1'), t('chat.p1Detail'), t('chat.p1Prompt', { name: fighter })],
+    [Shield, t('chat.p2'), t('chat.p2Detail'), t('chat.p2Prompt', { name: fighter })],
+    [Crosshair, t('chat.p3'), t('chat.p3Detail'), t('chat.p3Prompt', { name: fighter })],
+    [Swords, t('chat.p4'), t('chat.p4Detail', { opponent }), t('chat.p4Prompt', { name: fighter, opponent })],
   ] as const;
+
+  // The chat kit has no props for these labels.
+  useEffect(() => {
+    panel.current?.querySelector('.cs-message-input__content-editor')?.setAttribute('aria-label', t('chat.message'));
+    panel.current?.querySelector('.cs-button--send')?.setAttribute('aria-label', t('chat.send'));
+  }, [t, activeConversation.id]);
 
   useEffect(() => {
     if (!open) {
@@ -195,8 +210,6 @@ export function CoachChatSidebar({
       return;
     }
     const editor = panel.current?.querySelector<HTMLElement>('.cs-message-input__content-editor');
-    editor?.setAttribute('aria-label', 'Mensaje para Luna AI');
-    panel.current?.querySelector('.cs-button--send')?.setAttribute('aria-label', 'Enviar mensaje');
     const target = editor?.isContentEditable ? editor : panel.current;
     target?.focus({ preventScroll: true });
   }, [open, activeConversation.id]);
@@ -206,7 +219,7 @@ export function CoachChatSidebar({
       <div className="coach-shade" aria-hidden="true" onClick={onToggleOpen} />
       <aside ref={panel} id="luna-chat" className="coach-dock" tabIndex={-1}
         aria-label="Luna AI Coach" inert={!open}
-        style={{ '--fighter-art': character ? `url("${assetUrl(`/banners/${character.id}.webp`)}")` : 'none' } as React.CSSProperties}
+        style={{ '--fighter-art': character ? `url("${artUrl(character.id)}")` : 'none' } as React.CSSProperties}
         onKeyDown={e => {
           if (e.key !== 'Escape' || e.repeat) return;
           e.preventDefault();
@@ -221,45 +234,45 @@ export function CoachChatSidebar({
             userName={<span className="coach-title">Luna <b>AI</b> Coach</span>}
             info={<span className="coach-status" data-busy={loading}>
               <i className="coach-light" data-online={online} />
-              {loading ? 'Analizando…' : online ? 'En línea' : 'Codex sin sesión'}
+              {t(loading ? 'common.analyzing' : online ? 'chat.online' : 'foot.codexOff')}
               {character && <strong>{character.name}</strong>}
             </span>}
           />
           <ConversationHeader.Actions>
             <button type="button" className="coach-close" onClick={onToggleOpen}
-              aria-label="Cerrar chat" title="Cerrar chat (Esc)"><X size={20} /></button>
+              aria-label={t('chat.close')} title={`${t('chat.close')} (Esc)`}><X size={20} /></button>
           </ConversationHeader.Actions>
         </ConversationHeader>
 
         <div className="coach-actions">
           <button type="button" onClick={() => { onNewConversation(); setShowThreads(false); }}>
-            <Plus size={16} /> Nueva
+            <Plus size={16} /> {t('chat.new')}
           </button>
           <button type="button" ref={threadsButton} aria-expanded={showThreads}
             data-unread={unreadChats.length > 0} onClick={() => setShowThreads(v => !v)}>
-            <History size={15} /> Chats ({conversations.length})
+            <History size={15} /> {t('chat.chats', { count: conversations.length })}
           </button>
-          <button type="button" aria-pressed={attachCapture} title="Adjuntar última captura de Tekken 8"
+          <button type="button" aria-pressed={attachCapture} title={t('chat.lastCapture')}
             onClick={() => setAttachCapture(v => !v)}>
-            <Camera size={16} /> {attachCapture ? 'Adjunta' : 'Adjuntar'} captura
+            <Camera size={16} /> {t(attachCapture ? 'chat.attached' : 'chat.attach')}
           </button>
         </div>
 
         <div className="coach-body">
           {showThreads && (
-            <div className="coach-threads" aria-label="Conversaciones guardadas">
+            <div className="coach-threads" aria-label={t('chat.saved')}>
               {conversations.map(c => (
                 <div key={c.id} className="coach-thread" data-active={c.id === activeConversation.id}>
                   <button type="button" className="coach-thread-select" aria-current={c.id === activeConversation.id}
                     onClick={() => { onSelectConversation(c.id); setShowThreads(false); threadsButton.current?.focus(); }}>
                     <img alt={c.characterId} src={assetUrl(`/banners/${c.characterId}.webp`)} />
                     <span>
-                      <strong>{unreadChats.includes(c.id) && <i className="coach-light" data-online="true" />}{c.title}</strong>
-                      <small>{updatedAt(c.updatedAt)} · {c.messages.length} mens. <b>{fmtTokens(c.totalTokens)} tok</b></small>
+                      <strong>{unreadChats.includes(c.id) && <i className="coach-light" data-online="true" />}<bdi>{titleOf(c)}</bdi></strong>
+                      <small>{updatedAt(c.updatedAt, localeMeta.speech, t)} · {t('chat.messages', { count: c.messages.length })} <b>{fmtTokens(c.totalTokens)} tok</b></small>
                     </span>
                   </button>
                   {conversations.length > 1 && <button type="button" className="coach-delete"
-                    onClick={() => onDeleteConversation(c.id)} aria-label={`Eliminar ${c.title}`} title="Eliminar conversación">
+                    onClick={() => onDeleteConversation(c.id)} aria-label={`${t('chat.delete')}: ${titleOf(c)}`} title={t('chat.delete')}>
                     <Trash2 size={15} />
                   </button>}
                 </div>
@@ -271,15 +284,15 @@ export function CoachChatSidebar({
           <MainContainer>
             <ChatContainer>
               <MessageList key={activeConversation.id} autoScrollToBottomOnMount={messages.length > 0}
-                scrollBehavior="auto" typingIndicator={loading ? <TypingIndicator content="Luna está analizando tu pregunta…" /> : null}>
+                scrollBehavior="auto" typingIndicator={loading ? <TypingIndicator content={t('chat.typing')} /> : null}>
                 {messages.length === 0 ? (
                   <MessageList.Content>
                     <div className="coach-empty">
                       <div className="coach-hero">
-                        <span>Entrena con</span>
+                        <span>{t('chat.trainWith')}</span>
                         <strong>{character?.name ?? 'Luna AI'}</strong>
                       </div>
-                      <h3>¿Qué quieres practicar?</h3>
+                      <h3>{t('chat.what')}</h3>
                       {prompts.map(([Icon, title, detail, prompt]) => (
                         <button key={title} type="button" disabled={loading || !online}
                           onClick={() => onSendMessage(prompt, attachCapture)} title={prompt}>
@@ -292,16 +305,16 @@ export function CoachChatSidebar({
                   </MessageList.Content>
                 ) : messages.map(msg => {
                   const user = msg.role === 'user';
-                  const time = new Date(msg.timestamp).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
+                  const time = new Date(msg.timestamp).toLocaleTimeString(localeMeta.speech, { hour: '2-digit', minute: '2-digit' });
                   return (
                     <Message key={msg.id} model={{ direction: user ? 'outgoing' : 'incoming', position: 'single' }}>
                       <Message.Header>
-                        <b>{user ? 'Tú' : 'Luna AI'}</b>
+                        <b>{user ? t('chat.you') : 'Luna AI'}</b>
                         <time>{time}</time>
                         {!user && <CopyReply text={msg.content} />}
                       </Message.Header>
                       <Message.CustomContent>
-                        {user ? <div className="coach-user-text">{msg.content}</div> : (
+                        {user ? <div className="coach-user-text" dir={textDir(msg.content)}>{msg.content}</div> : (
                           <>
                             <CoachMarkdown content={msg.content} />
                             {msg.proposedDrill && onApplyProposedDrill && (() => {
@@ -311,14 +324,14 @@ export function CoachChatSidebar({
                               return (
                                 <div className={`coach-drill-card ${isActive ? 'active' : ''}`}>
                                   <div className="coach-drill-head">
-                                    <span><Zap size={13} /> Micro-drill para el overlay</span>
-                                    <b>×{pd.targetReps} reps</b>
+                                    <span><Zap size={13} /> {t('chat.drill')}</span>
+                                    <b dir="ltr">×{pd.targetReps}</b>
                                   </div>
-                                  <div className="coach-drill-title">{pd.title}</div>
+                                  <div className="coach-drill-title"><bdi>{pd.title}</bdi></div>
                                   <div className="coach-drill-notation">
                                     <MoveNotation notation={pd.notation} size="sm" />
                                   </div>
-                                  {pd.tip && <p className="coach-drill-tip">{pd.tip}</p>}
+                                  {pd.tip && <p className="coach-drill-tip"><RichCoachText text={pd.tip} /></p>}
                                   <button
                                     type="button"
                                     className={`coach-drill-cta ${isActive ? 'active' : ''}`}
@@ -326,11 +339,7 @@ export function CoachChatSidebar({
                                     onClick={() => onApplyProposedDrill(pd)}
                                   >
                                     {isActive ? <Check size={14} /> : <Zap size={14} />}
-                                    {isBusy
-                                      ? 'Cargando en Tekken…'
-                                      : isActive
-                                        ? 'Activo en el Overlay de Tekken 8'
-                                        : 'Poner esta parte en el Overlay'}
+                                    {t(isBusy ? 'chat.drillLoading' : isActive ? 'chat.drillActive' : 'chat.drillPush')}
                                   </button>
                                 </div>
                               );
@@ -348,9 +357,9 @@ export function CoachChatSidebar({
           <div className="coach-composer">
             {error && <div role="alert">{error}</div>}
             {attachCapture && <button type="button" className="coach-attachment" onClick={() => setAttachCapture(false)}
-              aria-label="Quitar captura adjunta"><Camera size={14} /> Última captura de Tekken 8 <X size={14} /></button>}
+              aria-label={t('chat.removeCapture')}><Camera size={14} /> {t('chat.lastCapture')} <X size={14} /></button>}
             <MessageInput key={activeConversation.id} activateAfterChange={false}
-              placeholder={online ? `Pregunta sobre ${character?.name ?? 'Tekken 8'}…` : 'Inicia sesión en Codex CLI para chatear'}
+              placeholder={online ? t('chat.placeholder', { name: character?.name ?? 'Tekken 8' }) : t('chat.loginPlaceholder')}
               attachButton={false} disabled={loading || !online} fancyScroll={false}
               onSend={(_, text, innerText) => {
                 const message = (innerText || text).trim();

@@ -1,0 +1,170 @@
+.options-toggle {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--soft);
+  background: var(--raised);
+  border: 1px solid #3d4454;
+}
+.options-toggle:hover, .options-toggle[aria-expanded=true] { color: #fff; border-color: var(--cyan); }
+.options-toggle svg { transition: transform .3s cubic-bezier(.2, .75, .2, 1); }
+.options-toggle:hover svg { transform: rotate(60deg); }
+
+/* The dialog covers the window so the desktop caption buttons can sit on top. The frame is the visible panel. */
+.options-modal {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(0px, 3dvh, 40px) clamp(0px, 2vw, 32px);
+  border: 0;
+  overflow: hidden;
+  background: #04060bcc;
+  color: var(--text);
+}
+.options-modal[open] { display: grid; place-items: center; }
+.options-modal::backdrop { background: transparent; }
+.options-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(1040px, 100%);
+  height: min(780px, 100%);
+  overflow: hidden;
+  background: linear-gradient(125deg, #171b26, #0d1017 58%);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--red);
+  box-shadow: 0 30px 90px #000d;
+  animation: options-in .2s cubic-bezier(.2, .75, .2, 1);
+}
+@keyframes options-in { from { opacity: 0; transform: translateY(14px); } }
+
+.options-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 12px;
+  padding-inline: 22px 14px;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(115deg, transparent 0 12px, #ffffff05 12px 14px);
+}
+.options-head h1 { margin-inline-end: auto; font-size: 27px; }
+.options-close { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #ffffff30; }
+.options-close:hover { background: var(--red); border-color: var(--red); }
+
+.options-tabs { display: flex; flex-direction: column; padding-block: 12px; overflow-y: auto; border-inline-end: 1px solid var(--line); background: #0a0c12a6; }
+.options-tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 20px;
+  text-align: start;
+  font: 700 17px/1.2 var(--hud);
+  color: var(--muted);
+}
+.options-tabs button svg { color: #7b8394; }
+.options-tabs button:hover { color: #fff; background: #ffffff08; }
+.options-tabs [aria-selected=true] { color: #fff; background: linear-gradient(100deg, #ff17443d, #ff17440a); }
+.options-tabs [aria-selected=true] svg { color: #ff6780; }
+.options-tabs [aria-selected=true]::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; background: var(--red); }
+
+.options-body {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 22px 26px 30px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.options-body > h2 { font-size: 24px; }
+.options-body p { font-size: 14px; }
+.options-body .config-list label:last-child { border-bottom: 1px solid var(--line); }
+.options-body .config-list label:has(:disabled) { cursor: default; }
+.options-body .config-list select { max-width: 52%; }
+.options-body .config-list input[type=range] { width: min(220px, 45%); accent-color: var(--cyan); }
+.options-group { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.options-group-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.options-group-head > div { flex: 1 1 260px; min-width: 0; }
+.options-group-head h3 { font-size: 18px; }
+.options-body .options-note { font-size: 13px; color: var(--muted); }
+
+.language-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 8px; }
+.language-card {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 6px;
+  min-height: 78px;
+  padding: 11px 14px;
+  text-align: start;
+  background: #0d1119;
+  border: 1px solid var(--line);
+}
+.language-card strong { font: 700 20px/1.35 var(--hud); color: #e6e9f1; text-align: start; }
+.language-card span { display: flex; align-items: center; gap: 8px; font: 700 14px/1.2 var(--hud); color: var(--muted); }
+.language-card b { padding: 1px 5px; font-size: 12px; color: #7fe7ff; background: #00d4ff1f; }
+.language-card > svg { position: absolute; top: 16px; inset-inline-end: 10px; color: #ff6780; }
+.language-card:hover { border-color: #7a8398; }
+.language-card[aria-pressed=true] { border-color: var(--red); background: linear-gradient(125deg, #3a1420, #14131a); }
+.language-card[aria-pressed=true] strong { color: #fff; }
+
+.options-body .segmented { flex-wrap: wrap; }
+.options-body .segmented button { padding-inline: 12px; }
+.notation-preview {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px 14px 14px;
+  background: radial-gradient(ellipse at 50% 105%, #00d4ff24, transparent 72%), var(--well);
+  border: 1px solid #2c3b49;
+}
+.notation-preview .notation { justify-content: center; font-size: 40px; }
+.notation-preview code { font-size: 14px; color: #a9bccf; }
+
+.keybind-editor { display: grid; gap: 14px; }
+.keybind-editor h4 { margin-bottom: 6px; }
+.keybind-slot[data-conflict] { border-color: #c93552; }
+.options-body .keybinds-grid { grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); }
+.hotkey-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; }
+.hotkey-list > div { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #0d1119; border: 1px solid var(--line); }
+.hotkey-list kbd { display: block; min-width: 42px; padding: 4px 6px; text-align: center; font-size: 15px; color: var(--cyan); }
+.hotkey-list dd { font-size: 14px; color: var(--soft); }
+
+.desktop-card { display: grid; justify-items: start; gap: 12px; padding: 20px; background: #0d1a22; border: 1px solid #1b8099; }
+.desktop-card a, .options-body .controls a { text-decoration: none; }
+.options-body .btn { white-space: normal; text-align: center; }
+
+.voice-test { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: -10px; font: 700 14px/1.3 var(--hud); color: var(--muted); }
+.voice-test p { flex-basis: 100%; font-family: var(--ui); font-weight: 400; color: #ffe299; }
+.connection { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 14px; background: #0d1119; border: 1px solid var(--line); }
+.connection strong { font: 700 16px/1.3 var(--hud); }
+.connection p { flex-basis: 100%; }
+.token-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.token-stats > div { padding: 10px 14px; background: #0d1119; }
+.token-stats dt { font: 700 13px/1.3 var(--hud); color: var(--muted); }
+.token-stats dd { font: 700 21px/1.2 var(--hud); font-variant-numeric: tabular-nums; }
+[dir=rtl] .token-stats dd { text-align: right; }
+
+.options-confirm { display: grid; gap: 12px; padding: 14px 16px; background: #29131a; border: 1px solid #7a2337; }
+.options-confirm p { color: #ffd2da; overflow-wrap: anywhere; }
+.about-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.about-head .brand { flex-basis: 100%; font-size: 40px; }
+.about-head .tag { padding: 4px 9px; font-size: 14px; }
+
+@media (max-width: 800px) {
+  .options-frame { grid-template-rows: auto auto minmax(0, 1fr); }
+  .options-head { padding-block: 9px; padding-inline: 16px 10px; }
+  .options-keys { display: none; }
+  .options-tabs { grid-column: 1 / -1; flex-direction: row; padding: 0; overflow: auto hidden; border-inline-end: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+  .options-tabs button { flex: none; padding-inline: 14px; gap: 8px; font-size: 16px; }
+  .options-tabs [aria-selected=true]::before { inset: auto 0 0; width: auto; height: 3px; }
+  .options-body { grid-column: 1 / -1; padding: 18px 16px 26px; }
+}
+html[data-desktop] .options-modal { padding-top: 44px; }

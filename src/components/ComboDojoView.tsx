@@ -21,14 +21,13 @@ import {
   saveComboAnalytics,
   type ComboStatsSummary,
 } from '../lib/comboAnalytics';
-import { CATEGORY_LABELS, ComboBreakdown } from './ComboBreakdown';
+import { useI18n, type TranslationKey } from '../i18n';
+import { COMBO_CATEGORIES, ComboBreakdown, type ComboCategory } from './ComboBreakdown';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import { OverlayButton } from './OverlayControls';
 import { PracticeSetup } from './PracticeSetup';
 import { Disclosure, RepLine, ScenarioTabs } from './ui';
 import './dojo-pro.css';
-
-type DojoCategoryFilter = 'all' | 'beginner' | 'optimal' | 'wall' | 'mini';
 
 interface ComboDojoViewProps {
   character: CharacterGuide;
@@ -46,10 +45,10 @@ interface ComboDojoViewProps {
   onConsistencySummaryChange?: (summary: ComboStatsSummary) => void;
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  step_complete: '¡Fase completada!',
-  rep_complete: '¡Rep limpia verificada!',
-  in_progress: 'Ejecutando…',
+const STATUS_LABELS: Record<string, TranslationKey> = {
+  step_complete: 'dojo.phaseDone',
+  rep_complete: 'dojo.repDone',
+  in_progress: 'dojo.executing',
 };
 
 const PB_STORAGE_KEY = 'tekkencoach.comboBestDmg.v1';
@@ -64,42 +63,43 @@ function readBestMap(): Record<string, { dmg: number; hits: number }> {
 }
 
 function ConsistencyCard({ summary, onReset }: { summary: ComboStatsSummary; onReset: () => void }) {
+  const { t } = useI18n();
   const { attempts, landed, consistencyPct, rankedReady, recentRuns, avgDamage, bestDamage } = summary;
   const remaining = RANKED_READY_MIN_ATTEMPTS - attempts;
   return (
-    <section className="card dojo-consistency" aria-label="Consistencia real del combo">
+    <section className="card dojo-consistency" aria-label={t('dojo.realConsistency')}>
       <div className="dojo-score" data-level={consistencyPct >= RANKED_READY_MIN_PCT ? 'high' : consistencyPct >= 50 ? 'mid' : 'low'}>
-        <h2>Consistencia: <strong>{consistencyPct}%</strong> <small>({landed}/{attempts})</small></h2>
-        <div className="dojo-progress" role="progressbar" aria-label="Consistencia" aria-valuenow={consistencyPct}>
+        <h2>{t('dojo.consistency')} <strong dir="ltr">{consistencyPct}%</strong> <small dir="ltr">({landed}/{attempts})</small></h2>
+        <div className="dojo-progress" role="progressbar" aria-label={t('dojo.consistency')} aria-valuenow={consistencyPct}>
           <div style={{ width: consistencyPct + '%' }} />
         </div>
         {rankedReady ? (
-          <span className="dojo-ready"><CheckCircle2 size={14} /> Listo para ranked (≥{RANKED_READY_MIN_PCT}%)</span>
+          <span className="dojo-ready"><CheckCircle2 size={14} /> {t('dojo.ready', { pct: RANKED_READY_MIN_PCT })}</span>
         ) : (
           <span className="dojo-goal">
             {remaining > 0
-              ? `${remaining === 1 ? 'Falta 1 intento' : 'Faltan ' + remaining + ' intentos'} · Objetivo ≥${RANKED_READY_MIN_PCT}%`
-              : `Sube a ${RANKED_READY_MIN_PCT}% para jugar ranked`}
+              ? t('dojo.attemptsLeft', { count: remaining, pct: RANKED_READY_MIN_PCT })
+              : t('dojo.improve', { pct: RANKED_READY_MIN_PCT })}
           </span>
         )}
       </div>
       <div className="dojo-damage">
-        <div>Media DMG<strong>{avgDamage || '—'}</strong></div>
-        <div>Récord DMG<strong>{bestDamage || '—'}</strong></div>
+        <div>{t('dojo.avg')}<strong>{avgDamage || '—'}</strong></div>
+        <div>{t('dojo.best')}<strong>{bestDamage || '—'}</strong></div>
       </div>
       <div>
         <div className="dojo-history-title">
-          Últimos {COMBO_RUN_LIMIT} intentos
-          <button className="btn quiet small" onClick={onReset} disabled={!attempts} aria-label="Reiniciar estadísticas de este combo">
-            <RotateCcw size={14} /> Reiniciar
+          {t('dojo.lastAttempts', { count: COMBO_RUN_LIMIT })}
+          <button className="btn quiet small" onClick={onReset} disabled={!attempts} aria-label={t('dojo.resetStats')}>
+            <RotateCcw size={14} /> {t('common.reset')}
           </button>
         </div>
         <div className="dojo-history">
           {Array.from({ length: COMBO_RUN_LIMIT }, (_, index) => {
             const run = recentRuns[index];
             if (!run) return <span key={index} aria-hidden="true" />;
-            const result = run.landed ? `${run.damage} DMG · ${run.hits} hits` : 'Drop';
-            const label = `Intento ${index + 1} · Fase ${run.phaseIndex + 1} · ${result}`;
+            const result = run.landed ? t('hud.hitsDamage', { hits: run.hits, damage: run.damage }) : t('dojo.drop');
+            const label = t('dojo.attempt', { n: index + 1, phase: run.phaseIndex + 1, result });
             return (
               <span key={index} title={label} role="img" aria-label={label}>
                 <i className={run.landed ? 'landed' : 'drop'}
@@ -128,7 +128,8 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   compactMode,
   onConsistencySummaryChange,
 }) => {
-  const [category, setCategory] = useState<DojoCategoryFilter>('all');
+  const { t } = useI18n();
+  const [category, setCategory] = useState<ComboCategory>('all');
   const [query, setQuery] = useState('');
   const [picking, setPicking] = useState(false);
   const [bestMap, setBestMap] = useState<Record<string, { dmg: number; hits: number }>>(readBestMap);
@@ -234,38 +235,38 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   const personalBest = comboKey ? bestMap[comboKey] : undefined;
   const latest = verification?.targetId === activeScenario?.id ? verification : undefined;
   const adviceQuestion = latest?.outcome === 'dropped'
-    ? `Se me cayó antes de ${latest.droppedBefore} (${latest.hudHits} hits, ${latest.hudDamage} DMG). ¿Qué pulsé y cómo practico ese enlace?`
+    ? t('dojo.askDropped', { move: latest.droppedBefore ?? '', hits: latest.hudHits, damage: latest.hudDamage })
     : latest?.outcome === 'wrong_move'
-      ? 'Compara mis últimas pulsaciones con el inicio de esta fase. ¿Qué cambio en el siguiente intento?'
+      ? t('dojo.askWrong')
       : latest?.outcome === 'landed'
-        ? '¿Qué ritmo seguí en mi último acierto y cómo puedo repetirlo de forma consistente?'
-        : 'Elige un enlace de esta fase para practicar. ¿Qué pulso y cómo sé en el contador si lo he conectado?';
+        ? t('dojo.askLanded')
+        : t('dojo.askDefault');
   return (
     <div className="stack dojo-root">
       {/* The active combo is the screen. Choosing another one is a toggle away. */}
       <section className="card stage dojo-stage">
         <header className="stage-head">
           <div>
-            <h2>{activeCombo?.name ?? 'Combo Dojo'}</h2>
+            <h2><bdi>{activeCombo?.name ?? t('nav.dojo')}</bdi></h2>
             {activeCombo && (
               <p>
-                <span className="tag" data-kind={activeCombo.category}>{CATEGORY_LABELS[activeCombo.category ?? 'optimal']}</span>
-                {activeCombo.source ?? 'Comunidad'} · {activeCombo.wallCarry} wall carry
+                <span className="tag" data-kind={activeCombo.category}>{t(`cat.${activeCombo.category ?? 'optimal'}`)}</span>
+                <bdi>{activeCombo.source ?? t('combo.community')}</bdi> · {t('combo.wallCarry', { level: t(`level.${activeCombo.wallCarry}`) })}
               </p>
             )}
           </div>
           <div className="controls">
             <button className="btn" aria-expanded={picking} onClick={() => setPicking(v => !v)}>
-              <Flame size={15} /> Cambiar combo ({character.combos.length}) <ChevronDown size={15} className="chevron" />
+              <Flame size={15} /> {t('dojo.change', { count: character.combos.length })} <ChevronDown size={15} className="chevron" />
             </button>
             <OverlayButton />
             <button className="btn" aria-pressed={compactMode} disabled={!activeCombo} onClick={onToggleCompactMode}
-              title="Vista grande para un segundo monitor">
-              <Monitor size={15} /> Modo compacto
+              title={t('dojo.compactTitle')}>
+              <Monitor size={15} /> {t('dojo.compact')}
             </button>
             <button className="btn ai" disabled={codexLoading || !activeScenario}
               onClick={() => onAskCodexCombo(`${character.name} · ${activeScenario?.notation}. ${adviceQuestion}`)}>
-              <Sparkles size={15} /> {codexLoading ? 'Analizando…' : 'Consejo Luna'}
+              <Sparkles size={15} /> {t(codexLoading ? 'common.analyzing' : 'dojo.lunaTip')}
             </button>
           </div>
         </header>
@@ -274,16 +275,16 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
           <div className="dojo-picker">
             <div className="toolbar">
               <div className="controls">
-                {(['all', 'beginner', 'optimal', 'wall', 'mini'] as const).map((cat) => (
+                {COMBO_CATEGORIES.map((cat) => (
                   <button key={cat} className="btn small" aria-pressed={category === cat} onClick={() => setCategory(cat)}>
-                    {cat === 'all' ? 'Todos' : CATEGORY_LABELS[cat]}
+                    {t(cat === 'all' ? 'common.all' : `cat.${cat}`)}
                     <span className="count">{cat === 'all' ? character.combos.length : character.combos.filter(c => c.category === cat).length}</span>
                   </button>
                 ))}
               </div>
               <label className="field">
                 <Search size={15} />
-                <input type="search" aria-label="Buscar combo" placeholder="Starter o combo (df+2, wall…)" autoFocus
+                <input type="search" aria-label={t('dojo.search')} placeholder={t('dojo.searchHint')} autoFocus
                   value={query} onChange={(e) => setQuery(e.target.value)} />
               </label>
             </div>
@@ -299,21 +300,21 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
                       if (c.id !== activeCombo?.id) onSelectDojoCombo(c.id);
                     }}>
                     <span className="tile-top">
-                      <span className="tag" data-kind={c.category}>{CATEGORY_LABELS[c.category ?? 'optimal']}</span>
-                      {pb ? <span className="gold"><Trophy size={12} /> {pb.dmg} DMG</span> : <span>{c.wallCarry} carry</span>}
+                      <span className="tag" data-kind={c.category}>{t(`cat.${c.category ?? 'optimal'}`)}</span>
+                      {pb ? <span className="gold"><Trophy size={12} /> {pb.dmg} DMG</span> : <span>{t('combo.wallCarry', { level: t(`level.${c.wallCarry}`) })}</span>}
                     </span>
-                    <strong>{c.name}</strong>
+                    <strong><bdi>{c.name}</bdi></strong>
                     <MoveNotation notation={c.starter} size="sm" />
                     {stats.attempts > 0 && (
                       <span className="tile-top">
-                        <span>Consistencia {stats.consistencyPct}%</span>
-                        {stats.rankedReady && <span className="dojo-ready">Ranked ready</span>}
+                        <span>{t('dojo.consistency')} <bdi>{stats.consistencyPct}%</bdi></span>
+                        {stats.rankedReady && <span className="dojo-ready">{t('dojo.rankedReady')}</span>}
                       </span>
                     )}
                   </button>
                 );
               })}
-              {!filteredCombos.length && <p>Ningún combo coincide con la búsqueda.</p>}
+              {!filteredCombos.length && <p>{t('dojo.noMatch')}</p>}
             </div>
           </div>
         )}
@@ -322,11 +323,11 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
           <>
             <ScenarioTabs scenarios={scenarios} active={activeIdx} completed={completedIds} onSelect={onSelectScenario} />
             <div className="command-deck" data-status={drill.status}>
-              <span className="deck-label"><Crosshair size={14} /> {STATUS_LABELS[drill.status] ?? 'En vivo · Pulsa en Tekken 8'}</span>
+              <span className="deck-label"><Crosshair size={14} /> {t(STATUS_LABELS[drill.status] ?? 'dojo.live')}</span>
               <span className="deck-stat" data-live={liveHud.inCombo || undefined}>
                 {liveHud.inCombo
-                  ? <><Zap size={14} /> {liveHud.activeComboHits} hits · {liveHud.activeComboDamage} DMG</>
-                  : personalBest && <><Trophy size={14} /> Récord {personalBest.dmg} DMG · {personalBest.hits} hits</>}
+                  ? <><Zap size={14} /> {t('hud.hitsDamage', { hits: liveHud.activeComboHits, damage: liveHud.activeComboDamage })}</>
+                  : personalBest && <><Trophy size={14} /> {t('dojo.record', { damage: personalBest.dmg, hits: personalBest.hits })}</>}
               </span>
               <MoveNotation notation={activeScenario.notation} size="lg"
                 matchedCount={drill.matchedCount} liveSegmentIndex={liveHud.liveSegmentIndex} />
@@ -335,10 +336,10 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
             <div className="rep-row">
               <RepLine done={drill.completedReps} target={drill.targetReps} />
               <div className="controls">
-                <button className="btn quiet" onClick={onResetScenario}><RotateCcw size={14} /> Reiniciar</button>
+                <button className="btn quiet" onClick={onResetScenario}><RotateCcw size={14} /> {t('common.reset')}</button>
                 {activeIdx < scenarios.length - 1 && (
                   <button className="btn primary" onClick={() => onSelectScenario(activeIdx + 1)}>
-                    Siguiente fase <ChevronRight size={16} />
+                    {t('dojo.nextPhase')} <ChevronRight size={16} className="flip" />
                   </button>
                 )}
               </div>
@@ -351,19 +352,19 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
             <PracticeSetup scenario={activeScenario} hudSynced={liveHud.synced} />
             <div className="info-grid">
               <div>
-                <h3><Crosshair size={16} /> Objetivo</h3>
+                <h3><Crosshair size={16} /> {t('sess.objective')}</h3>
                 <p><RichCoachText text={activeScenario.objective} /></p>
               </div>
               <div>
-                <h3><Timer size={16} /> Tip de ritmo</h3>
+                <h3><Timer size={16} /> {t('dojo.rhythm')}</h3>
                 <p><RichCoachText text={activeScenario.coachTip} /></p>
               </div>
             </div>
           </>
         ) : (
           <p className="loading">{activeCombo
-            ? <><Loader2 size={18} className="spin" /> Preparando las fases de {activeCombo.name}…</>
-            : 'Este luchador aún no tiene combos en la guía.'}</p>
+            ? <><Loader2 size={18} className="spin" /> {t('dojo.preparing', { name: activeCombo.name })}</>
+            : t('combo.none')}</p>
         )}
       </section>
 
@@ -375,7 +376,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
               if (comboKey) setAnalytics(prev => clearComboAnalyticsForKey(prev, comboKey));
             }}
           />
-          <Disclosure icon={<Flame size={18} />} title="Desglose de la ruta" count={activeCombo.segments.length}>
+          <Disclosure icon={<Flame size={18} />} title={t('dojo.breakdown')} count={activeCombo.segments.length}>
             <ComboBreakdown combo={activeCombo} segmentClass={segmentState} />
           </Disclosure>
         </>

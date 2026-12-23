@@ -1,8 +1,9 @@
 import React, { useState, type ReactNode } from 'react';
 import { Camera, ChevronDown, Loader2, Settings2, Sparkles } from 'lucide-react';
 import type { CodexModelId, LiveCoachConfig, LiveComment } from '../../shared/types';
+import { useI18n, type LocaleId } from '../i18n';
 import { MoveNotation, RichCoachText } from './MoveNotation';
-import { Popover } from './ui';
+import { Popover, SettingRow, SettingSwitch } from './ui';
 
 interface LiveCommentaryBarProps {
   comments: LiveComment[];
@@ -22,10 +23,29 @@ const SOURCE_LABELS: Record<LiveComment['source'], string> = {
 };
 
 const SWITCHES = [
-  ['autoCodexComments', 'Comentarios automáticos', 'Luna comenta mientras practicas'],
-  ['voiceEnabled', 'Voz', 'Lee los comentarios en voz alta'],
-  ['autoAdvance', 'Auto-Next', 'Pasa de escenario al completar las reps'],
+  ['autoCodexComments', 'lb.auto', 'lb.autoHint'],
+  ['voiceEnabled', 'lb.voice', 'lb.voiceHint'],
+  ['autoAdvance', 'lb.next', 'lb.nextHint'],
 ] as const;
+
+export function ModelSelect({ config, onChange }: {
+  config: LiveCoachConfig;
+  onChange: (patch: Partial<LiveCoachConfig>) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <SettingRow title={t('lb.model')} hint={t('lb.modelHint')}>
+      <select className="select" value={config.liveModel} onChange={event => {
+        const model = event.target.value as CodexModelId;
+        onChange({ liveModel: model, deepModel: model });
+      }}>
+        <option value="gpt-6-luna">Luna 6 · {t('lb.fast')}</option>
+        <option value="gpt-5.6-luna">Luna 5.6 · {t('lb.fast')}</option>
+        <option value="gpt-6.3-astra">Astra 6.3 · {t('lb.deep')}</option>
+      </select>
+    </SettingRow>
+  );
+}
 
 function CommentText({ comment: { text, moveNotation } }: { comment: LiveComment }) {
   return (
@@ -48,6 +68,7 @@ export const LiveCommentaryBar: React.FC<LiveCommentaryBarProps> = ({
   onTriggerLiveComment,
   extraTools,
 }) => {
+  const { t, locale, LOCALES, setLocale } = useI18n();
   const [expanded, setExpanded] = useState(false);
   const [showConfig, setShowConfig] = useState(false);
   const latest = comments[0] ?? null;
@@ -55,9 +76,9 @@ export const LiveCommentaryBar: React.FC<LiveCommentaryBarProps> = ({
 
   return (
     <>
-      <div className="dock-row coach-row" data-tone={latest?.tone ?? 'coach'} aria-label="Live Coach">
+      <div className="dock-row coach-row" data-tone={latest?.tone ?? 'coach'} aria-label={t('nav.coach')}>
         <span className="caster-tag" data-source={latest?.source ?? 'codex'}>
-          {thinking ? <><Loader2 size={13} className="spin" /> Analizando</> : latest ? SOURCE_LABELS[latest.source] : 'Live Coach'}
+          {thinking ? <><Loader2 size={13} className="spin" /> {t('common.analyzing')}</> : latest ? SOURCE_LABELS[latest.source] : t('nav.coach')}
         </span>
         {latest ? (
           <button className="caster-line" aria-expanded={expanded} title={latest.text}
@@ -66,48 +87,32 @@ export const LiveCommentaryBar: React.FC<LiveCommentaryBarProps> = ({
             <ChevronDown size={16} className="chevron" />
           </button>
         ) : (
-          <p className="caster-line">Empieza a practicar y verás aquí los comentarios en vivo.</p>
+          <p className="caster-line">{t('lb.start')}</p>
         )}
 
         <div className="controls dock-tools">
           <button className="btn small ai" disabled={thinking || !codexLoggedIn} onClick={() => onTriggerLiveComment(false)}
-            title="Pide un comentario sobre tus últimos inputs">
-            <Sparkles size={14} />Comentar
+            title={t('lb.commentTitle')}>
+            <Sparkles size={14} />{t('lb.comment')}
           </button>
           <button className="btn small ai" disabled={thinking || !codexLoggedIn} onClick={() => onTriggerLiveComment(true)}
-            title="Captura la ventana y pide un comentario a Luna">
-            <Camera size={14} />{tekkenDetected ? 'Mirar Tekken' : 'Mirar pantalla'}
+            title={t('lb.lookTitle')}>
+            <Camera size={14} />{t(tekkenDetected ? 'lb.lookTekken' : 'lb.lookScreen')}
           </button>
-          <Popover label="Configurar Live AI, voz y modelo" open={showConfig} onOpenChange={setShowConfig}
+          <Popover label={t('lb.config')} open={showConfig} onOpenChange={setShowConfig}
             trigger={<><Settings2 size={16} />Live AI</>}>
-            <h3>Live Coach</h3>
+            <h3>{t('nav.coach')}</h3>
             <div className="config-list">
-              {SWITCHES.map(([key, label, hint]) => (
-                <label key={key}>
-                  <span><strong>{label}</strong>{hint}</span>
-                  <input type="checkbox" role="switch" checked={config[key]}
-                    onChange={event => onUpdateConfig({ [key]: event.target.checked })} />
-                </label>
+              {SWITCHES.map(([key, title, hint]) => (
+                <SettingSwitch key={key} title={t(title)} hint={t(hint)} checked={config[key]}
+                  onChange={checked => onUpdateConfig({ [key]: checked })} />
               ))}
-              <label>
-                <span><strong>Modelo</strong>Respuesta rápida o análisis profundo</span>
-                <select className="select" value={config.liveModel} onChange={(e) => {
-                  const model = e.target.value as CodexModelId;
-                  onUpdateConfig({ liveModel: model, deepModel: model });
-                }}>
-                  <option value="gpt-6-luna">Luna 6 · rápido</option>
-                  <option value="gpt-5.6-luna">Luna 5.6 · rápido</option>
-                  <option value="gpt-6.3-astra">Astra 6.3 · profundo</option>
+              <ModelSelect config={config} onChange={onUpdateConfig} />
+              <SettingRow title={t('lb.language')} hint={t('lb.languageHint')}>
+                <select className="select" value={locale} onChange={event => setLocale(event.target.value as LocaleId)}>
+                  {LOCALES.map(({ id, nativeName }) => <option key={id} value={id}>{nativeName}</option>)}
                 </select>
-              </label>
-              <label>
-                <span><strong>Idioma</strong>Comentarios y voz</span>
-                <select className="select" value={config.language}
-                  onChange={e => onUpdateConfig({ language: e.target.value as LiveCoachConfig['language'] })}>
-                  <option value="es">Español</option>
-                  <option value="en">English</option>
-                </select>
-              </label>
+              </SettingRow>
             </div>
           </Popover>
           {extraTools}

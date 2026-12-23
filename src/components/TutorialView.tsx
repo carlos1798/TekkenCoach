@@ -10,11 +10,16 @@ import type {
   StructuredCoachFeedback,
 } from '../../shared/types';
 
+import { useI18n } from '../i18n';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import { OverlayButton } from './OverlayControls';
 import { CoachFeedback } from './CoachFeedback';
 import { Disclosure, RepLine, useSelectedInView } from './ui';
 
+const MODULE_KEYS = {
+  Fundamentals: 'module.Fundamentals', 'Neutral & Pokes': 'module.Neutral', Punishment: 'module.Punishment',
+  'Heat System': 'module.Heat', 'Staple Combos': 'module.Combos', 'Wall & Oki': 'module.Wall',
+} as const;
 const numberLabel = (n: number) => String(n).padStart(2, '0');
 const stepName = (title: string) => title.replace(/ \([^()]*\)$/, '');
 
@@ -39,6 +44,7 @@ export const TutorialView: React.FC<TutorialViewProps> = ({
   onResetDrill,
   onAskCodexReview,
 }) => {
+  const { t } = useI18n();
   const activeStep =
     character.tutorial.find((s) => s.id === drill.drillId) ?? character.tutorial[0];
   const activeIdx = character.tutorial.findIndex((s) => s.id === activeStep.id);
@@ -56,7 +62,7 @@ export const TutorialView: React.FC<TutorialViewProps> = ({
     <div className="split">
       <aside className="card list-panel">
         <div className="card-header">
-          <h2>Curriculum</h2>
+          <h2>{t('tut.curriculum')}</h2>
           <span className="count">{stats.completedStepIds.length}/{character.tutorial.length}</span>
         </div>
         <div className="step-list" ref={list}>
@@ -65,41 +71,41 @@ export const TutorialView: React.FC<TutorialViewProps> = ({
             return (
               <button key={step.id} aria-current={activeIdx === i ? 'step' : undefined}
                 className="step-item" onClick={() => onSelectStep(step.id)}>
-                {done ? <CheckCircle2 className="done" size={20} aria-label="Completado" /> : <b>{numberLabel(i + 1)}</b>}
-                <span className="step-meta"><small>{step.module}</small>{stepName(step.title)}</span>
+                {done ? <CheckCircle2 className="done" size={20} aria-label={t('common.completed')} /> : <b>{numberLabel(i + 1)}</b>}
+                <span className="step-meta"><small>{t(MODULE_KEYS[step.module])}</small><bdi>{stepName(step.title)}</bdi></span>
                 <MoveNotation notation={step.notation.split('>')[0]} size="sm" />
               </button>
             );
           })}
         </div>
-        {accuracy !== null && <div className="list-foot">Precisión de la sesión <b>{accuracy}%</b></div>}
+        {accuracy !== null && <div className="list-foot">{t('tut.accuracy')} <b>{accuracy}%</b></div>}
       </aside>
 
       <div className="stack">
         <section className="card stage">
           <header className="stage-head">
             <div>
-              <h2>{stepName(activeStep.title)}</h2>
-              <p>Drill {activeIdx + 1} de {character.tutorial.length} · {activeStep.module}</p>
+              <h2><bdi>{stepName(activeStep.title)}</bdi></h2>
+              <p>{t('tut.drillOf', { n: activeIdx + 1, total: character.tutorial.length })} · {t(MODULE_KEYS[activeStep.module])}</p>
             </div>
             <div className="controls">
               <OverlayButton />
-              <button className="btn quiet" onClick={onResetDrill}><RotateCcw size={14} /> Reiniciar</button>
+              <button className="btn quiet" onClick={onResetDrill}><RotateCcw size={14} /> {t('common.reset')}</button>
               <button className="btn ai" disabled={codexLoading}
-                onClick={() => onAskCodexReview(
-                  `Coach me on ${character.name}'s step "${activeStep.title}" (${activeStep.notation}). What am I doing well and what am I missing based on my recent inputs?`
-                )}>
-                <Sparkles size={15} /> {codexLoading ? 'Analizando…' : 'Revisar ejecución'}
+                onClick={() => onAskCodexReview(t('tut.question', {
+                  name: character.name, step: activeStep.title, notation: activeStep.notation,
+                }))}>
+                <Sparkles size={15} /> {t(codexLoading ? 'common.analyzing' : 'tut.review')}
               </button>
               {nextStep && <button className="btn primary" onClick={() => onSelectStep(nextStep.id)}>
-                Siguiente <ChevronRight size={16} />
+                {t('common.next')} <ChevronRight size={16} className="flip" />
               </button>}
             </div>
           </header>
 
           <div className="command-deck" key={drill.drillId}>
-            <span className="deck-label"><Crosshair size={14} /> Input objetivo</span>
-            {activeStep.expectedDamage != null && <span className="deck-stat"><Zap size={14} /> {activeStep.expectedDamage} DMG</span>}
+            <span className="deck-label"><Crosshair size={14} /> {t('tut.target')}</span>
+            {activeStep.expectedDamage != null && <span className="deck-stat"><Zap size={14} /> <bdi>{activeStep.expectedDamage} DMG</bdi></span>}
             <MoveNotation size="lg" notation={drill.tokens.map(t => t.raw).join(',')}
               matchedCount={complete ? drill.tokens.length : drill.matchedCount} />
             <code>{drill.notation}</code>
@@ -112,18 +118,18 @@ export const TutorialView: React.FC<TutorialViewProps> = ({
           )}
           <p><RichCoachText text={activeStep.explanation} /></p>
           <div className="info-grid">
-            <div><h3><SlidersHorizontal size={16} /> Setup en práctica</h3><p><RichCoachText text={activeStep.practiceSetup} /></p></div>
-            <div><h3><AlertTriangle size={16} /> Error común</h3><p><RichCoachText text={activeStep.commonMistake} /></p></div>
+            <div><h3><SlidersHorizontal size={16} /> {t('tut.setup')}</h3><p><RichCoachText text={activeStep.practiceSetup} /></p></div>
+            <div><h3><AlertTriangle size={16} /> {t('tut.mistake')}</h3><p><RichCoachText text={activeStep.commonMistake} /></p></div>
           </div>
           <details className="more">
-            <summary><Lightbulb size={16} /> Por qué importa <ChevronDown size={16} className="chevron" /></summary>
+            <summary><Lightbulb size={16} /> {t('tut.why')} <ChevronDown size={16} className="chevron" /></summary>
             <p><RichCoachText text={activeStep.whyItMatters} /></p>
           </details>
         </section>
         {latestFeedback && <CoachFeedback feedback={latestFeedback} />}
-        <Disclosure icon={<BookOpen size={18} />} title={`Game plan de ${character.name}`}>
-          <p>{character.summary}</p>
-          <ul>{character.gameplan.map(point => <li key={point}>{point}</li>)}</ul>
+        <Disclosure icon={<BookOpen size={18} />} title={t('tut.gameplan', { name: character.name })}>
+          <p><RichCoachText text={character.summary} /></p>
+          <ul>{character.gameplan.map(point => <li key={point}><RichCoachText text={point} /></li>)}</ul>
         </Disclosure>
       </div>
     </div>

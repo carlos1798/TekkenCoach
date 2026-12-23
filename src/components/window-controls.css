@@ -20,8 +20,14 @@ html[data-desktop] .header-inner {
   flex: 1;
   width: auto;
   min-width: 0;
-  margin-inline: var(--side) max(10px, var(--side) - var(--controls));
+  margin-left: var(--side);
+  margin-right: max(10px, var(--side) - var(--controls));
 }
+
+/* The window buttons stay at the top right, where Windows puts them, also in a right-to-left language. */
+html[data-desktop][dir=rtl] .topbar { direction: ltr; }
+html[data-desktop][dir=rtl] .header-inner { direction: rtl; }
+.window-strip, .window-controls { direction: ltr; }
 
 html[data-desktop] .fs-close { top: 44px; }
 html[data-desktop] .compact-layout { padding-top: 36px; }
@@ -29,7 +35,7 @@ html[data-desktop] .compact-layout { padding-top: 36px; }
 /* The window buttons take 138px, so the topbar compacts earlier than in a browser. */
 @media (max-width: 1470px) {
   html[data-desktop] .topbar .style-switch select { width: 54px; padding: 0; color: transparent; }
-  html[data-desktop] .topbar .style-switch svg:last-child { right: 7px; }
+  html[data-desktop] .topbar .style-switch svg:last-child { inset-inline-end: 7px; }
 }
 @media (max-width: 1310px) {
   html[data-desktop] .topbar nav button { gap: 5px; font-size: 16px; }

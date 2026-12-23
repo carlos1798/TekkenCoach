@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CHARACTER_GUIDES, getCharacterById } from '../data/characters/index.js';
 import { buildRankedSessionsForCharacter } from '../data/sessions/builder.js';
+import { coachMessage } from '../shared/coachMessages.js';
 import type {
   ActivePracticeMode,
   ActiveSessionState,
@@ -13,6 +14,7 @@ import type {
   DrillMatchProgress,
   InputFrame,
   KeyboardBindingMap,
+  LanguageId,
   LiveCoachConfig,
   LiveGameHudState,
   OverlayConfig,
@@ -101,6 +103,7 @@ export class CoachEngine {
   private comboSegmentTimestamps: number[] = [];
 
   private stats: SessionStats;
+  private language: LanguageId = 'es';
 
   // Coaching Session state (Ranked Classes & AI Custom Scenarios)
   private frameDataPacks = new Map<string, CharacterFrameDataPack>();
@@ -157,6 +160,45 @@ export class CoachEngine {
       this.selectCombo(this.character.combos[0].id);
     }
     this.initDefaultSessionForCharacter(this.character.id);
+  }
+
+  /** Language of the diagnostics and combo verdicts. */
+  public setLanguage(language: LanguageId) {
+    this.language = language;
+  }
+
+  public exportProgress(): PersistedRankProgress {
+    return this.progressStore;
+  }
+
+  /** Replaces the saved progress with a backup. Returns false, changing nothing, when it is not one. */
+  public importProgress(data: unknown): boolean {
+    const progress = data as PersistedRankProgress | null;
+    const byCharacter = progress?.byCharacter;
+    if (!byCharacter || typeof byCharacter !== 'object' || Array.isArray(byCharacter)) return false;
+    const strings = (value: unknown) => Array.isArray(value) && value.every(item => typeof item === 'string');
+    const valid = Object.values(byCharacter).every(entry =>
+      Number.isInteger(entry?.currentRankNumber) && entry.currentRankNumber >= 1 && entry.currentRankNumber <= 30 &&
+      strings(entry.completedScenarioIds) && strings(entry.completedSessionIds) &&
+      (entry.completedStepIds === undefined || strings(entry.completedStepIds)));
+    const sessions = progress.customSessions ?? [];
+    if (!valid || !Array.isArray(sessions) || !sessions.every(s =>
+      s && typeof s.id === 'string' && typeof s.characterId === 'string' && Array.isArray(s.scenarios) &&
+      s.scenarios.length > 0 && s.scenarios.every(sc => typeof sc?.notation === 'string' && sc.dummySetup))) return false;
+    const keybinds = Object.fromEntries(Object.keys(DEFAULT_KEYBINDS).flatMap(slot => {
+      const code = progress.keybinds?.[slot as keyof KeyboardBindingMap];
+      return typeof code === 'string' ? [[slot, code]] : [];
+    }));
+
+    this.progressStore = {
+      byCharacter, customSessions: sessions,
+      keybinds: { ...DEFAULT_KEYBINDS, ...keybinds },
+      liveConfig: progress.liveConfig, overlay: progress.overlay,
+    };
+    this.customSessions = sessions;
+    this.saveProgressStore();
+    this.selectCharacter(this.character.id);
+    return true;
   }
 
   public getKeybinds(): KeyboardBindingMap {
@@ -688,7 +730,7 @@ export class CoachEngine {
     this.clearHudWindow();
     if (!target) return null;
 
-    const result = evaluateComboAttempt(target.notation, inputs, { ...hud, expectedDamage: target.expectedDamage });
+    const result = evaluateComboAttempt(target.notation, inputs, { ...hud, expectedDamage: target.expectedDamage }, this.language);
     const verification = {
       ...result, timestamp: now, id: ++this.verificationId, targetId: target.id,
     };
@@ -990,7 +1032,7 @@ export class CoachEngine {
 
     const expected = dp.tokens[dp.matchedCount];
     const effectiveFrame = this.applyDiagonalGrace(frame, expected.direction);
-    const check = matchesToken(effectiveFrame, expected);
+    const check = matchesToken(effectiveFrame, expected, this.language);
 
     if (check.matched) {
       if (dp.matchedCount === 0) {
@@ -1017,7 +1059,7 @@ export class CoachEngine {
 
         if (dp.completedReps >= dp.targetReps) {
           dp.status = 'step_complete';
-          dp.lastDiagnostic = `¡Escenario completado! ${scenario.title} (${dp.completedReps}/${dp.targetReps}).`;
+          dp.lastDiagnostic = coachMessage(this.language, 'scenarioDone', { title: scenario.title, done: dp.completedReps, total: dp.targetReps });
 
           const prog = this.getCharProgress(this.character.id);
           if (!prog.completedScenarioIds.includes(scenario.id)) {
@@ -1036,7 +1078,7 @@ export class CoachEngine {
           this.recordEvent('milestone', `Completed coaching scenario: ${scenario.title} (${scenario.notation})`);
         } else {
           dp.status = 'rep_complete';
-          dp.lastDiagnostic = `Rep limpia (${dp.completedReps}/${dp.targetReps}) en ${dp.lastAttemptMs}ms.`;
+          dp.lastDiagnostic = coachMessage(this.language, 'repDone', { done: dp.completedReps, total: dp.targetReps, ms: dp.lastAttemptMs });
           this.recordEvent('success', `Clean session rep ${scenario.notation} (${dp.lastAttemptMs}ms)`);
         }
       }
@@ -1079,7 +1121,7 @@ export class CoachEngine {
 
     const expected = dp.tokens[dp.matchedCount];
     const effectiveFrame = this.applyDiagonalGrace(frame, expected.direction);
-    const check = matchesToken(effectiveFrame, expected);
+    const check = matchesToken(effectiveFrame, expected, this.language);
 
     if (check.matched) {
       if (dp.matchedCount === 0) {
@@ -1106,7 +1148,7 @@ export class CoachEngine {
 
         if (dp.completedReps >= dp.targetReps) {
           dp.status = 'step_complete';
-          dp.lastDiagnostic = `¡Dominado! ${dp.notation} (${dp.completedReps}/${dp.targetReps} reps limpias).`;
+          dp.lastDiagnostic = coachMessage(this.language, 'drillMastered', { notation: dp.notation, done: dp.completedReps, total: dp.targetReps });
           if (!this.stats.completedStepIds.includes(dp.drillId)) {
             this.stats.completedStepIds.push(dp.drillId);
             const prog = this.getCharProgress(this.character.id);
@@ -1121,7 +1163,7 @@ export class CoachEngine {
           }
         } else {
           dp.status = 'rep_complete';
-          dp.lastDiagnostic = `Rep limpia (${dp.completedReps}/${dp.targetReps}) en ${dp.lastAttemptMs}ms.`;
+          dp.lastDiagnostic = coachMessage(this.language, 'repDone', { done: dp.completedReps, total: dp.targetReps, ms: dp.lastAttemptMs });
           this.recordEvent('success', `Clean ${dp.notation} (${dp.lastAttemptMs}ms)`);
         }
       }
@@ -1164,7 +1206,10 @@ export class CoachEngine {
     ) {
       if (this.comboSegmentIndex > 0) {
         const dropSegment = combo.segments[this.comboSegmentIndex];
-        const diagnostic = `Se cortó en segmento ${this.comboSegmentIndex}/${this.comboSegmentTokens.length} antes de "${dropSegment?.label}" (${dropSegment?.notation}).`;
+        const diagnostic = coachMessage(this.language, 'comboCut', {
+          done: this.comboSegmentIndex, total: this.comboSegmentTokens.length,
+          label: dropSegment?.label ?? '', notation: dropSegment?.notation ?? '',
+        });
         this.stats.comboPracticeHistory.unshift({
           comboId: combo.id,
           comboName: combo.name,
@@ -1192,7 +1237,7 @@ export class CoachEngine {
 
     const expected = segTokens[this.comboTokenIndex];
     const effectiveFrame = this.applyDiagonalGrace(frame, expected.direction);
-    const check = matchesToken(effectiveFrame, expected);
+    const check = matchesToken(effectiveFrame, expected, this.language);
 
     if (check.matched) {
       this.lastComboHitAt = frame.timestamp;
@@ -1210,9 +1255,9 @@ export class CoachEngine {
             const pickupGap =
               this.comboSegmentTimestamps[1] - this.comboSegmentTimestamps[0];
             if (pickupGap < 180) {
-              rhythmNote = ` (ojo: pickup muy rápido en ${pickupGap}ms — en Tekken espera ~450ms tras el launcher)`;
+              rhythmNote = ' ' + coachMessage(this.language, 'pickupFast', { ms: pickupGap });
             } else {
-              rhythmNote = ` (ritmo pickup: ${pickupGap}ms)`;
+              rhythmNote = ' ' + coachMessage(this.language, 'pickupRhythm', { ms: pickupGap });
             }
           }
 
@@ -1225,7 +1270,7 @@ export class CoachEngine {
             estimatedDamage: combo.damage ?? 0,
             optimalDamage: combo.damage ?? 0,
             timestamp: Date.now(),
-            diagnostic: `¡Combo completo (${this.comboSegmentTokens.length}/${this.comboSegmentTokens.length} segmentos)!${rhythmNote}`,
+            diagnostic: coachMessage(this.language, 'comboDone', { total: this.comboSegmentTokens.length }) + rhythmNote,
           });
           if (this.stats.comboPracticeHistory.length > 12) {
             this.stats.comboPracticeHistory.pop();

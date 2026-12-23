@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Crosshair, Loader2, Video } from 'lucide-react';
 import type { ScenarioKind, SessionScenario } from '../../shared/types';
+import { translatorFor, useI18n, type Translate } from '../i18n';
 import './practice-pro.css';
 
 type DummySetup = SessionScenario['dummySetup'];
@@ -9,6 +10,7 @@ export function classifyPracticeSetup(
   dummySetup: DummySetup,
   kind: ScenarioKind,
   menuKeys: Record<string, string> = {},
+  t: Translate = translatorFor('es'),
 ) {
   const action = dummySetup.action.toLowerCase();
   const guard = dummySetup.guard.trim().toLowerCase();
@@ -37,22 +39,22 @@ export function classifyPracticeSetup(
   const recommendPunishmentTraining = kind === 'punish' || /repeat.*(?:unsafe|[-−]1\d\b)/.test(action);
   const manualSteps: string[] = [];
   if (/wall[ -]?splat/.test(action)) {
-    manualSteps.push('Con el rival de espaldas al muro, usa un golpe que lo deje pegado a la pared (Wall Splat).');
+    manualSteps.push(t('chk.wallSplat'));
   } else if (/repeat|unsafe|\blow|whiff|sidestep/.test(action)) {
     const frames = action.match(/[-−]\d+/)?.[0];
-    let move = /\blow/.test(action) ? 'un golpe bajo' : 'el ataque del rival';
-    if (action.includes('sidestep')) move = 'un paso lateral del rival';
-    else if (frames) move += ` de ${frames} al bloqueo`;
-    else if (action.includes('unsafe')) move = 'un ataque castigable';
-    manualSteps.push(`En Record, graba ${move}. Activa Repeat en esa ranura.`);
-    if (action.includes('whiff')) manualSteps.push('Retrocede hasta que el golpe falle y castiga la recuperación.');
+    let move = t(/\blow/.test(action) ? 'chk.moveLow' : 'chk.moveAttack');
+    if (action.includes('sidestep')) move = t('chk.moveSidestep');
+    else if (frames) move = t('chk.moveFrames', { move, frames });
+    else if (action.includes('unsafe')) move = t('chk.moveUnsafe');
+    manualSteps.push(t('chk.record', { move }));
+    if (action.includes('whiff')) manualSteps.push(t('chk.whiff'));
   } else if (recommendPunishmentTraining) {
-    manualSteps.push('En Punishment Training, elige el ataque del rival y practica el castigo tras bloquearlo.');
+    manualSteps.push(t('chk.punish'));
   }
   if (/close range|point blank/i.test(dummySetup.position)) {
-    manualSteps.push('Tras el reinicio, acércate al rival hasta quedar cuerpo a cuerpo.');
+    manualSteps.push(t('chk.close'));
   } else if (/midrange/i.test(dummySetup.position) && !action.includes('whiff')) {
-    manualSteps.push('Tras el reinicio, colócate a media distancia.');
+    manualSteps.push(t('chk.mid'));
   }
   return { autoConfigured, manualSteps, recommendPunishmentTraining };
 }
@@ -69,8 +71,9 @@ interface PracticeSetupChecklistProps {
 export function PracticeSetupChecklist({
   dummySetup, kind, hudSynced, menuKeys, busy, onLaunchingChange,
 }: PracticeSetupChecklistProps) {
+  const { t, locale } = useI18n();
   const { autoConfigured, manualSteps, recommendPunishmentTraining } =
-    classifyPracticeSetup(dummySetup, kind, menuKeys);
+    classifyPracticeSetup(dummySetup, kind, menuKeys, t);
   const [launching, setLaunching] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -87,9 +90,9 @@ export function PracticeSetupChecklist({
       });
       const data = await response.json();
       if (!response.ok || !data.ok) {
-        throw new Error(data.error || 'No se pudo abrir Punishment Training.');
+        throw new Error((!response.ok || locale === 'es') && data.error ? data.error : t('chk.openError'));
       }
-      setResult({ ok: true, text: data.steps?.at(-1) || 'Confirmación enviada a Tekken 8.' });
+      setResult({ ok: true, text: (locale === 'es' && data.steps?.at(-1)) || t('chk.sent') });
     } catch (error) {
       setResult({ ok: false, text: (error as Error).message });
     } finally {
@@ -104,13 +107,13 @@ export function PracticeSetupChecklist({
         <strong>Auto-Setup</strong>
         <ul>
           {autoConfigured.map((item) => (
-            <li key={item}><Check size={13} aria-hidden />{item}</li>
+            <li key={item}><Check size={13} aria-hidden /><bdi>{item}</bdi></li>
           ))}
         </ul>
       </div>
       {manualSteps.length > 0 && (
         <div className="practice-pro-line manual">
-          <strong><Video size={14} aria-hidden /> Manual</strong>
+          <strong><Video size={14} aria-hidden /> {t('chk.manual')}</strong>
           <div>{manualSteps.map((step) => <p key={step}>{step}</p>)}</div>
         </div>
       )}
@@ -122,12 +125,12 @@ export function PracticeSetupChecklist({
           onClick={launchPunishment}
         >
           {launching ? <Loader2 className="spin" size={15} aria-hidden /> : <Crosshair size={15} aria-hidden />}
-          Abrir Punishment Training (Tekken 8)
+          {t('chk.open')}
         </button>
-        {recommendPunishmentTraining && <strong>Recomendado para este ejercicio</strong>}
+        {recommendPunishmentTraining && <strong>{t('chk.recommended')}</strong>}
         <span role="status" className={result?.ok === false ? 'failed' : ''}>
-          {launching ? 'Buscando el entrenamiento de castigo…' : result?.text ||
-            (!hudSynced && 'Activa Attack Info en Practice Mode para conectar el HUD.')}
+          {launching ? t('chk.searching') : result?.text ||
+            (!hudSynced && t('chk.activate'))}
         </span>
       </div>
     </div>

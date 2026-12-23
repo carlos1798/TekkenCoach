@@ -1,6 +1,7 @@
 import { createContext, Fragment, useContext } from 'react';
 import { ChevronRight, ChevronsRight, Plus } from 'lucide-react';
 import type { Button, Direction, PlayerSide } from '../../shared/types';
+import { isolateLtr, textDir, useI18n } from '../i18n';
 import './notation.css';
 
 export const buttonStyles = {
@@ -121,7 +122,7 @@ export function MoveNotation({ notation, style, size = 'md', matchedCount, liveS
   let index = 0;
   let segment = 0;
   return (
-    <span role="img" aria-label={notation} title={notation} className={'notation ' + size + ' style-' + resolvedStyle}>
+    <span role="img" dir="ltr" aria-label={notation} title={notation} className={'notation ' + size + ' style-' + resolvedStyle}>
       {parts.map((part, i) => {
         if (part === '|') return <span className="modifier property" key={i}>Advanced</span>;
         if (part === '>' || part === '→') {
@@ -177,6 +178,10 @@ function expandForVisual(raw: string): string {
  * wherever a move notation appears (e.g., "df+2", "qcf+2", "d+4,2,1+2", "b+1,2", "2+3").
  */
 export function RichCoachText({ text, showNotation = false }: { text: string; showNotation?: boolean }) {
+  const rtl = useI18n().dir === 'rtl';
+  const direction = textDir(text);
+  // "-14" and "i10" keep their order inside Urdu prose. Plain spaces and punctuation stay as they are.
+  const prose = (part: string) => direction === 'rtl' && /[\p{L}\p{N}]/u.test(part) ? isolateLtr(part) : part;
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
 
@@ -184,11 +189,11 @@ export function RichCoachText({ text, showNotation = false }: { text: string; sh
     const raw = match[0];
     const start = match.index ?? 0;
     if (start > lastIndex) {
-      nodes.push(<Fragment key={`t-${lastIndex}`}>{text.slice(lastIndex, start)}</Fragment>);
+      nodes.push(<Fragment key={`t-${lastIndex}`}>{prose(text.slice(lastIndex, start))}</Fragment>);
     }
     nodes.push(
       <span key={`m-${start}`} className="inline-move" title={raw}>
-        {showNotation && <span className="move-label">{raw}</span>}
+        {showNotation && <span className="move-label" dir="ltr">{raw}</span>}
         <MoveNotation notation={expandForVisual(raw)} size="sm" />
       </span>
     );
@@ -196,8 +201,9 @@ export function RichCoachText({ text, showNotation = false }: { text: string; sh
   }
 
   if (lastIndex < text.length) {
-    nodes.push(<Fragment key={`t-${lastIndex}`}>{text.slice(lastIndex)}</Fragment>);
+    nodes.push(<Fragment key={`t-${lastIndex}`}>{prose(text.slice(lastIndex))}</Fragment>);
   }
 
-  return <>{nodes}</>;
+  // Guides and older comments can be in another language: punctuation follows the text, not the app.
+  return rtl || direction === 'rtl' ? <span dir={direction}>{nodes}</span> : <>{nodes}</>;
 }

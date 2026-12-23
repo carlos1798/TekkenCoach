@@ -10,6 +10,7 @@ import { WebSocket, WebSocketServer } from 'ws';
 import { CHARACTER_GUIDES, getCharacterById } from '../data/characters/index.js';
 import { buildFocusedMicroDrillPlan, buildSessionFromCombo } from '../data/sessions/builder.js';
 import { getRankByNumber, RANK_TIERS, TEKKEN8_RANKS } from '../data/ranks.js';
+import { coachMessage, type CoachMessageKey } from '../shared/coachMessages.js';
 import type {
   ActivePracticeMode,
   Button,
@@ -48,7 +49,7 @@ import {
   type ReplayFrameItem,
 } from './replayAnalyzer.js';
 import { fetchOfficialFrameData } from './tekkendocsSync.js';
-import { buildAntiMatchupSession, buildMatchupReport } from './matchupEngine.js';
+import { buildAntiMatchupSession, buildMatchupReport, canBuildAntiMatchup } from './matchupEngine.js';
 
 const PORT = Number(process.env.PORT || 4780);
 const SNAPSHOT_DIR = path.join(DATA_DIR, 'snapshots');
@@ -60,6 +61,12 @@ const savedCfg = engine.getSavedLiveConfig();
 if (savedCfg) {
   commentator.updateConfig(savedCfg);
 }
+engine.setLanguage(commentator.getConfig().language);
+
+/** Server-made text in the language the player chose. */
+const say = (key: CoachMessageKey, vars?: Record<string, string | number>) =>
+  coachMessage(commentator.getConfig().language, key, vars);
+
 let autoAdvanceTimer: ReturnType<typeof setTimeout> | null = null;
 let hudComboFinalizeTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -117,10 +124,7 @@ function processAndBroadcastHud(msg?: HudSample) {
       source: 'instant',
       tone: 'hype',
       speakable: true,
-      text:
-        commentator.getConfig().language === 'es'
-          ? `¡ASCENSO DE RANGO! Ahora eres #${promotedRank.number} ${promotedRank.name} con ${engine.getCharacter().name}!`
-          : `PROMOTION! You reached #${promotedRank.number} ${promotedRank.name} with ${engine.getCharacter().name}!`,
+      text: say('promotion', { number: promotedRank.number, rank: promotedRank.name, name: engine.getCharacter().name }),
     });
     broadcast({
       type: 'promotion',
@@ -253,10 +257,7 @@ function handleProcessedInput(raw: {
       source: 'instant',
       tone: 'hype',
       speakable: true,
-      text:
-        commentator.getConfig().language === 'es'
-          ? `¡ASCENSO DE RANGO! Ahora eres #${promotedRank.number} ${promotedRank.name} con ${engine.getCharacter().name}!`
-          : `PROMOTION! You reached #${promotedRank.number} ${promotedRank.name} with ${engine.getCharacter().name}!`,
+      text: say('promotion', { number: promotedRank.number, rank: promotedRank.name, name: engine.getCharacter().name }),
     });
     broadcast({
       type: 'promotion',
@@ -499,12 +500,12 @@ function startOverlay() {
     if (overlayProc !== child) return; // Stopped on purpose or already replaced
     overlayProc = null;
     overlayConfig = { ...overlayConfig, enabled: false };
-    overlayError = `El overlay se cerró: ${reason}`;
+    overlayError = say('errOverlayClosed', { reason });
     console.warn('[overlay]', stderr.trim() || reason);
     broadcastOverlayStatus();
   };
   child.on('error', (err) => onGone(err.message));
-  child.on('exit', (code) => onGone(stderr.trim().split('\n').at(-1) || `código ${code}`));
+  child.on('exit', (code) => onGone(stderr.trim().split('\n').at(-1) || `exit ${code}`));
   child.stdin.on('error', () => {}); // The exit handler reports a closed pipe
   child.stderr.on('data', (chunk) => {
     stderr = (stderr + chunk).slice(-4000);
@@ -538,6 +539,7 @@ const overlayPusher = createOverlayPusher(
     session: engine.getSessionState(),
     comboState: engine.getComboState(),
     stats: engine.getStats(),
+    language: commentator.getConfig().language,
   }) : null,
   (line) => overlayProc?.stdin.write(line + '\n'),
 );
@@ -548,14 +550,14 @@ function runBridgePracticeCmd(
 ): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
     if (!bridgeProc || bridgeProc.killed) {
-      reject(new Error('El bridge de Windows no está conectado.'));
+      reject(new Error(say('errBridge')));
       return;
     }
     const requestId = crypto.randomUUID();
     const timer = setTimeout(() => {
       if (pendingPracticeOps.has(requestId)) {
         pendingPracticeOps.delete(requestId);
-        reject(new Error('Practice Auto-Setup timed out.'));
+        reject(new Error(say('errTimeout')));
       }
     }, 20_000);
 
@@ -577,7 +579,7 @@ function runBridgePracticeCmd(
 function captureGameScreen(): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
     if (!bridgeProc || bridgeProc.killed) {
-      reject(new Error('Windows telemetry bridge is not connected.'));
+      reject(new Error(say('errBridge')));
       return;
     }
     const requestId = crypto.randomUUID();
@@ -587,7 +589,7 @@ function captureGameScreen(): Promise<Record<string, unknown>> {
     const timer = setTimeout(() => {
       if (pendingCaptures.has(requestId)) {
         pendingCaptures.delete(requestId);
-        reject(new Error('Screen capture timed out.'));
+        reject(new Error(say('errTimeout')));
       }
     }, 8000);
 
@@ -770,29 +772,28 @@ app.post('/api/mode', (req, res) => {
 
 app.get('/api/matchup/:opponentId', async (req, res) => {
   const opponent = getCharacterById(req.params.opponentId);
-  if (!opponent) return res.status(404).json({ ok: false, error: 'Rival desconocido.' });
+  if (!opponent) return res.status(404).json({ ok: false, error: say('errOpponent') });
   const pack = await fetchOfficialFrameData(opponent.id, false).catch(() => null);
   res.json({ ok: true, report: buildMatchupReport(engine.getCharacter(), opponent, pack) });
 });
 
 app.post('/api/matchup/create-session', async (req, res) => {
   const opponent = getCharacterById(req.body?.opponentId);
-  if (!opponent) return res.status(400).json({ ok: false, error: 'Selecciona un rival válido.' });
+  if (!opponent) return res.status(400).json({ ok: false, error: say('errOpponent') });
   try {
     const pack = await fetchOfficialFrameData(opponent.id, false);
     const player = engine.getCharacter();
     if (req.body.playerId && req.body.playerId !== player.id) {
-      return res.status(409).json({ ok: false, error: 'Tu luchador ha cambiado. Vuelve a crear la sesión.' });
+      return res.status(409).json({ ok: false, error: say('errFighterChanged') });
     }
     const report = buildMatchupReport(player, opponent, pack);
+    if (!canBuildAntiMatchup(report)) return res.status(409).json({ ok: false, error: say('errPunishes') });
     const plan = buildAntiMatchupSession(player, opponent, report, engine.getSessionState()?.currentRankNumber ?? 1);
     const sessionState = engine.addCustomSession(plan);
     engine.setMode('session');
     const comment = commentator.pushComment({
       source: 'instant', tone: 'coach', speakable: true, moveNotation: plan.scenarios[0].notation,
-      text: commentator.getConfig().language === 'es'
-        ? `Sesión ${plan.title} lista. Empieza con ${plan.scenarios[0].notation}.`
-        : `${plan.title} ready. Start with ${plan.scenarios[0].notation}.`,
+      text: say('sessionReady', { title: plan.title, notation: plan.scenarios[0].notation }),
     });
     broadcast({ type: 'live_comment', comment, liveComments: commentator.getComments() });
     broadcastState();
@@ -863,7 +864,7 @@ app.post('/api/sessions/generate', async (req, res) => {
   try {
     const { goal, rankNumber } = req.body as { goal: string; rankNumber?: number };
     if (!goal || !goal.trim()) {
-      res.status(400).json({ ok: false, error: 'Describe the scenario or combo goal first.' });
+      res.status(400).json({ ok: false, error: say('errGoal') });
       return;
     }
     const cfg = commentator.getConfig();
@@ -883,10 +884,7 @@ app.post('/api/sessions/generate', async (req, res) => {
       tone: 'coach',
       speakable: true,
       moveNotation: plan.scenarios[0]?.notation,
-      text:
-        cfg.language === 'es'
-          ? `Sesión lista: ${plan.title}. Arranca con ${plan.scenarios[0]?.notation}!`
-          : `Session ready: ${plan.title}. Start with ${plan.scenarios[0]?.notation}!`,
+      text: say('sessionReady', { title: plan.title, notation: plan.scenarios[0]?.notation ?? '' }),
     });
     broadcast({ type: 'live_comment', comment, liveComments: commentator.getComments() });
     broadcastState();
@@ -904,7 +902,7 @@ app.post('/api/sessions/from-combo', (req, res) => {
       ? character.combos.find((c) => c.id === comboId)
       : engine.getComboState().combo ?? character.combos[0];
     if (!combo) {
-      res.status(404).json({ ok: false, error: `Combo no encontrado: ${comboId ?? ''}` });
+      res.status(404).json({ ok: false, error: say('errCombo') });
       return;
     }
     const curRank = engine.getSessionState()?.currentRankNumber ?? 1;
@@ -912,16 +910,12 @@ app.post('/api/sessions/from-combo', (req, res) => {
     const sessionState = engine.addCustomSession(plan);
     engine.setMode('session');
 
-    const cfg = commentator.getConfig();
     const comment = commentator.pushComment({
       source: 'instant',
       tone: 'combo',
       speakable: true,
       moveNotation: plan.scenarios[0]?.notation,
-      text:
-        cfg.language === 'es'
-          ? `Clase creada para ${combo.name}: ${plan.scenarios.length} pasos progresivos. ¡Dale caña!`
-          : `Combo class ready for ${combo.name}: ${plan.scenarios.length} progressive drills. Let's go!`,
+      text: say('comboReady', { name: combo.name, count: plan.scenarios.length }),
     });
     broadcast({ type: 'live_comment', comment, liveComments: commentator.getComments() });
     broadcastState();
@@ -1029,7 +1023,7 @@ app.post('/api/overlay/focus-drill', (req, res) => {
       enableOverlay = true,
     } = (req.body ?? {}) as Partial<ProposedMicroDrill> & { enableOverlay?: boolean };
     if (!notation || !notation.trim()) {
-      res.status(400).json({ ok: false, error: 'Falta la notación del micro-drill.' });
+      res.status(400).json({ ok: false, error: say('errNotation') });
       return;
     }
     const character = engine.getCharacter();
@@ -1038,10 +1032,10 @@ app.post('/api/overlay/focus-drill', (req, res) => {
       character,
       {
         id: id || `micro-${crypto.randomUUID().slice(0, 8)}`,
-        title: title?.trim() || `Enlace: ${notation.trim()}`,
+        title: title?.trim() || say('drillTitle', { notation: notation.trim() }),
         notation: notation.trim(),
         targetReps: Math.max(2, Math.min(8, Number(targetReps) || 5)),
-        tip: tip.trim() || 'Repite este enlace aislado hasta clavarlo seguido.',
+        tip: tip.trim() || say('drillTip'),
         dummySetup,
       },
       curRank
@@ -1053,16 +1047,12 @@ app.post('/api/overlay/focus-drill', (req, res) => {
       ? updateOverlay({ enabled: true, visible: true })
       : getOverlayStatus();
 
-    const cfg = commentator.getConfig();
     const comment = commentator.pushComment({
       source: 'codex',
       tone: 'combo',
       speakable: true,
       moveNotation: plan.scenarios[0]?.notation,
-      text:
-        cfg.language === 'es'
-          ? `Micro-drill cargado en el overlay: ${plan.scenarios[0]?.notation} (×${plan.scenarios[0]?.targetReps}).`
-          : `Micro-drill loaded in overlay: ${plan.scenarios[0]?.notation} (×${plan.scenarios[0]?.targetReps}).`,
+      text: say('drillLoaded', { notation: plan.scenarios[0].notation, reps: plan.scenarios[0].targetReps }),
     });
     broadcast({ type: 'live_comment', comment, liveComments: commentator.getComments() });
     broadcastState();
@@ -1070,6 +1060,23 @@ app.post('/api/overlay/focus-drill', (req, res) => {
   } catch (err) {
     res.status(500).json({ ok: false, error: (err as Error).message });
   }
+});
+
+app.get('/api/progress/export', (_req, res) => {
+  res.json({ ok: true, progress: engine.exportProgress() });
+});
+
+app.post('/api/progress/import', (req, res) => {
+  if (!engine.importProgress(req.body?.progress)) {
+    res.status(400).json({ ok: false, error: 'Invalid progress backup' });
+    return;
+  }
+  const saved = engine.getSavedLiveConfig();
+  if (saved) engine.setLanguage(commentator.updateConfig(saved).language);
+  overlayConfig = { ...loadOverlayConfig(engine.getSavedOverlayConfig()), enabled: overlayConfig.enabled, visible: overlayConfig.visible };
+  sendBridgeCommand({ cmd: 'set_keybinds', keybinds: engine.getKeybinds() });
+  broadcastState();
+  res.json({ ok: true });
 });
 
 app.get('/api/coach/live-config', (_req, res) => {
@@ -1083,6 +1090,7 @@ app.get('/api/coach/live-config', (_req, res) => {
 app.post('/api/coach/live-config', (req, res) => {
   const patch = req.body as Partial<LiveCoachConfig>;
   const config = commentator.updateConfig(patch);
+  engine.setLanguage(config.language);
   engine.saveLiveConfig(config);
   broadcast({ type: 'live_config', liveConfig: config });
   res.json({ ok: true, config });
@@ -1116,7 +1124,7 @@ app.post('/api/practice/restart', async (req, res) => {
   if (!telemetry.window.detected || !telemetry.liveHud.synced) {
     res.status(409).json({
       ok: false,
-      error: 'Solo disponible dentro de Tekken 8 Practice Mode (esperando TEKKEN 8 HUD LIVE).',
+      error: say('errPracticeLocked'),
     });
     return;
   }
@@ -1134,8 +1142,7 @@ app.post('/api/practice/auto-setup', async (req, res) => {
   if (!telemetry.window.detected || !telemetry.liveHud.synced) {
     res.status(409).json({
       ok: false,
-      error:
-        'Bloqueo Fair-Play activo: entra primero a Tekken 8 Practice Mode con Attack Info visible (TEKKEN 8 HUD LIVE en verde) para usar Auto-Setup.',
+      error: say('errPracticeLocked'),
     });
     return;
   }
@@ -1163,8 +1170,7 @@ app.post('/api/practice/punishment', async (req, res) => {
   if (!telemetry.window.detected || !telemetry.liveHud.synced) {
     res.status(409).json({
       ok: false,
-      error:
-        'Bloqueo Fair-Play activo: entra primero a Tekken 8 Practice Mode con Attack Info visible (TEKKEN 8 HUD LIVE en verde) para abrir Punishment Training.',
+      error: say('errPracticeLocked'),
     });
     return;
   }
@@ -1209,7 +1215,7 @@ app.post('/api/replay/capture', async (req, res) => {
       timestamp: Date.now(),
       imagePath: String(cap.path ?? ''),
       imageUrl: String(cap.url ?? ''),
-      label: label?.trim() || `Momento #${queueBefore.length + 1}`,
+      label: label?.trim() || say('replayMoment', { n: queueBefore.length + 1 }),
       hudSnapshot: telemetry.liveHud.synced ? { ...telemetry.liveHud } : undefined,
     };
     const queue = addReplayFrame(frame);
@@ -1248,7 +1254,7 @@ app.post('/api/replay/analyze', async (req, res) => {
     if (frames.length === 0 && !userNote?.trim()) {
       res.status(400).json({
         ok: false,
-        error: 'Captura al menos 1 momento del replay o escribe qué pasó en la partida antes de analizar.',
+        error: say('errReplayEmpty'),
       });
       return;
     }
@@ -1273,10 +1279,7 @@ app.post('/api/replay/analyze', async (req, res) => {
       source: 'vision',
       tone: 'coach',
       speakable: true,
-      text:
-        cfg.language === 'es'
-          ? `Replay analizado vs ${report.opponentName}: ${report.summary.slice(0, 140)}`
-          : `Replay analyzed vs ${report.opponentName}: ${report.summary.slice(0, 140)}`,
+      text: say('replayDone', { name: report.opponentName, summary: report.summary.slice(0, 140) }),
     });
     broadcast({ type: 'live_comment', comment, liveComments: commentator.getComments() });
     res.json({ ok: true, report, history });
@@ -1290,7 +1293,7 @@ app.post('/api/replay/apply-session', (req, res) => {
     const { reportId } = (req.body ?? {}) as { reportId?: string };
     const report = getReplayHistory().find((r) => r.id === reportId);
     if (!report) {
-      res.status(404).json({ ok: false, error: 'Informe de replay no encontrado.' });
+      res.status(404).json({ ok: false, error: say('errReport') });
       return;
     }
     if (report.characterId && report.characterId !== engine.getCharacter().id) {

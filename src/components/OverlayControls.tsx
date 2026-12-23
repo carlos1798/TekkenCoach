@@ -1,95 +1,94 @@
 import { createContext, useContext, useState } from 'react';
 import { PictureInPicture2, SlidersHorizontal } from 'lucide-react';
 import type { OverlayConfig, OverlayStatus } from '../../shared/types';
-import { Popover } from './ui';
+import { useI18n, type TranslationKey } from '../i18n';
+import { isWebEdition } from '../lib/assets';
+import { Popover, SettingRow, SettingSwitch } from './ui';
 
 export const OverlayContext = createContext<{
   overlay: OverlayStatus | null;
   update: (patch: Partial<OverlayConfig>) => Promise<void>;
 }>({ overlay: null, update: async () => {} });
 
-const POSITIONS: Array<[OverlayConfig['position'], string]> = [
-  ['top-center', 'Arriba, centro'],
-  ['top-right', 'Arriba, derecha'],
-  ['bottom-right', 'Abajo, derecha'],
-  ['bottom-center', 'Abajo, centro'],
+const POSITIONS: Array<[OverlayConfig['position'], TranslationKey]> = [
+  ['top-center', 'ov.topCenter'],
+  ['top-right', 'ov.topRight'],
+  ['bottom-right', 'ov.bottomRight'],
+  ['bottom-center', 'ov.bottomCenter'],
 ];
-const SCALES: Array<[OverlayConfig['scale'], string]> = [
-  ['sm', 'Compacto'], ['md', 'Medio'], ['lg', 'Grande (sofá / TV)'],
+const SCALES: Array<[OverlayConfig['scale'], TranslationKey]> = [
+  ['sm', 'ov.sm'], ['md', 'ov.md'], ['lg', 'ov.lg'],
 ];
 
 /** One click shows or hides the card on top of Tekken 8. */
-export function OverlayButton({ label = 'Overlay en Tekken', small = false }: { label?: string; small?: boolean }) {
+export function OverlayButton({ small = false }: { small?: boolean }) {
+  const { t } = useI18n();
   const { overlay, update } = useContext(OverlayContext);
   const on = Boolean(overlay?.enabled && overlay.visible);
   return (
     <button type="button" className={small ? 'btn small' : 'btn'} aria-pressed={on} disabled={!overlay}
-      title={on ? 'Ocultar el overlay (F7 dentro de Tekken 8)' : 'Ver este combo o lección encima de Tekken 8 (F7)'}
+      title={t(on ? 'ov.hide' : 'ov.show')}
       onClick={() => void update(on ? { enabled: false } : { enabled: true, visible: true })}>
-      <PictureInPicture2 size={small ? 14 : 15} /> {label}
+      <PictureInPicture2 size={small ? 14 : 15} /> {t('ov.button')}
     </button>
   );
 }
 
 export function OverlayControls() {
-  const { overlay, update } = useContext(OverlayContext);
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
-  const [draftOpacity, setDraftOpacity] = useState<number | null>(null);
-  const opacity = draftOpacity ?? overlay?.opacity ?? 0.92;
   return (
     <>
-      <OverlayButton label="Overlay Tekken" small />
-      <Popover label="Ajustes del overlay" open={open} onOpenChange={setOpen} trigger={<SlidersHorizontal size={16} />}>
-        <h3>Overlay en Tekken 8</h3>
-        <p>Pon Tekken 8 en Sin Bordes / Borderless para ver el overlay encima.</p>
-        {overlay?.error && <div role="alert" className="diagnostic-box missed">{overlay.error}</div>}
-        {overlay && (
-          <div className="config-list">
-            <label>
-              <span>
-                <strong>Posición</strong>
-                {overlay.offset ? 'Movido a mano. Elige una para recolocarlo' : 'Dentro de la ventana de Tekken 8'}
-              </span>
-              <select className="select" value={overlay.offset ? '' : overlay.position}
-                onChange={e => void update({ position: e.target.value as OverlayConfig['position'] })}>
-                {overlay.offset && <option value="" disabled>Personalizada</option>}
-                {POSITIONS.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-              </select>
-            </label>
-            <label>
-              <span><strong>Tamaño</strong>Se adapta a tu resolución</span>
-              <select className="select" value={overlay.scale}
-                onChange={e => void update({ scale: e.target.value as OverlayConfig['scale'] })}>
-                {SCALES.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-              </select>
-            </label>
-            <label>
-              <span><strong>Opacidad</strong>{opacity === 1 ? '100% (Max FPS)' : `${Math.round(opacity * 100)}%`}</span>
-              <input type="range" min={0.6} max={1} step={0.02} value={opacity}
-                onChange={e => {
-                  setDraftOpacity(Number(e.target.value));
-                  void update({ opacity: Number(e.target.value) });
-                }}
-                onPointerUp={() => setDraftOpacity(null)} onBlur={() => setDraftOpacity(null)} />
-            </label>
-            <label>
-              <span><strong>Modo Max FPS (opaco)</strong>Sin transparencia, menos trabajo para la GPU</span>
-              <input type="checkbox" role="switch" checked={opacity === 1}
-                onChange={e => void update({ opacity: e.target.checked ? 1 : 0.92 })} />
-            </label>
-            <label>
-              <span><strong>Click-through</strong>Los clics pasan al juego. Apágalo para arrastrar el overlay</span>
-              <input type="checkbox" role="switch" checked={overlay.clickThrough}
-                onChange={e => void update({ clickThrough: e.target.checked })} />
-            </label>
-            <label>
-              <span><strong>Solo Practice Mode</strong>Se oculta si no se lee el HUD de práctica</span>
-              <input type="checkbox" role="switch" checked={overlay.autoHideOutsidePractice}
-                onChange={e => void update({ autoHideOutsidePractice: e.target.checked })} />
-            </label>
-          </div>
-        )}
+      <OverlayButton small />
+      <Popover label={t('ov.settings')} open={open} onOpenChange={setOpen} trigger={<SlidersHorizontal size={16} />}>
+        <h3>{t('ov.settings')}</h3>
+        <OverlaySettings />
       </Popover>
+    </>
+  );
+}
+
+/** Every overlay setting. The dock popover and the Options menu show the same list. */
+export function OverlaySettings() {
+  const { t } = useI18n();
+  const { overlay, update } = useContext(OverlayContext);
+  const [draftOpacity, setDraftOpacity] = useState<number | null>(null);
+  const opacity = draftOpacity ?? overlay?.opacity ?? 0.92;
+  if (isWebEdition) return <p>{t('web.overlay')}</p>;
+  if (!overlay) return <p>{t('opt.overlayOffline')}</p>;
+  return (
+    <>
+      <p>{t('ov.borderless')}</p>
+      {overlay.error && <div role="alert" className="diagnostic-box missed"><bdi>{overlay.error}</bdi></div>}
+      <div className="config-list">
+        <SettingRow title={t('ov.position')} hint={t(overlay.offset ? 'ov.moved' : 'ov.inside')}>
+          <select className="select" value={overlay.offset ? '' : overlay.position}
+            onChange={e => void update({ position: e.target.value as OverlayConfig['position'] })}>
+            {overlay.offset && <option value="" disabled>{t('ov.custom')}</option>}
+            {POSITIONS.map(([id, name]) => <option key={id} value={id}>{t(name)}</option>)}
+          </select>
+        </SettingRow>
+        <SettingRow title={t('ov.size')} hint={t('ov.sizeHint')}>
+          <select className="select" value={overlay.scale}
+            onChange={e => void update({ scale: e.target.value as OverlayConfig['scale'] })}>
+            {SCALES.map(([id, name]) => <option key={id} value={id}>{t(name)}</option>)}
+          </select>
+        </SettingRow>
+        <SettingRow title={t('ov.opacity')} hint={<bdi>{opacity === 1 ? '100% (Max FPS)' : `${Math.round(opacity * 100)}%`}</bdi>}>
+          <input type="range" min={0.6} max={1} step={0.02} value={opacity}
+            onChange={e => {
+              setDraftOpacity(Number(e.target.value));
+              void update({ opacity: Number(e.target.value) });
+            }}
+            onPointerUp={() => setDraftOpacity(null)} onBlur={() => setDraftOpacity(null)} />
+        </SettingRow>
+        <SettingSwitch title={t('ov.maxFps')} hint={t('ov.maxFpsHint')} checked={opacity === 1}
+          onChange={checked => void update({ opacity: checked ? 1 : 0.92 })} />
+        <SettingSwitch title={t('ov.clickThrough')} hint={t('ov.clickThroughHint')} checked={overlay.clickThrough}
+          onChange={clickThrough => void update({ clickThrough })} />
+        <SettingSwitch title={t('ov.practiceOnly')} hint={t('ov.practiceOnlyHint')} checked={overlay.autoHideOutsidePractice}
+          onChange={autoHideOutsidePractice => void update({ autoHideOutsidePractice })} />
+      </div>
     </>
   );
 }

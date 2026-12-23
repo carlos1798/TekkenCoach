@@ -416,11 +416,14 @@ export interface KeyboardBindingMap {
   b14: string;
 }
 
+/** Languages of the UI, Luna AI and the voice. */
+export type LanguageId = 'en' | 'es' | 'ja' | 'ko' | 'ur' | 'ru' | 'pt';
+
 export interface LiveCoachConfig {
   autoCodexComments: boolean;
   voiceEnabled: boolean;
   autoAdvance: boolean;
-  language: 'es' | 'en';
+  language: LanguageId;
   autoCaptureWithCodex: boolean;
   liveModel: CodexModelId;
   deepModel: CodexModelId;

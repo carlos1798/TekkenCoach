@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Check, Search, X } from 'lucide-react';
 import type { CharacterGuide } from '../../shared/types';
+import { textDir, useI18n } from '../i18n';
 import { FighterArt, rosterName } from './FighterArt';
 import { WindowStrip } from './WindowControls';
 import './character-select.css';
@@ -8,6 +9,9 @@ import './character-select.css';
 type Difficulty = CharacterGuide['difficulty'];
 
 const DIFFICULTIES: Difficulty[] = ['Beginner Friendly', 'Intermediate', 'Execution Heavy'];
+const DIFFICULTY_KEYS = {
+  'Beginner Friendly': 'difficulty.easy', Intermediate: 'difficulty.mid', 'Execution Heavy': 'difficulty.hard',
+} as const;
 
 interface CharacterSelectModalProps {
   characters: CharacterGuide[];
@@ -19,6 +23,7 @@ interface CharacterSelectModalProps {
 }
 
 export function CharacterSelectModal({ characters, activeId, side = 'player', onSelect, onClose }: CharacterSelectModalProps) {
+  const { t, rich } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -83,10 +88,11 @@ export function CharacterSelectModal({ characters, activeId, side = 'player', on
 
   if (!hero) return null;
   const isActive = hero.id === activeId;
+  const heading = t(side === 'player' ? 'fs.pickFighter' : 'fs.pickOpponent');
 
   return (
     <dialog ref={dialog} className="fighter-select" data-side={side}
-      aria-label={side === 'player' ? 'Elige tu luchador' : 'Elige rival'}
+      aria-label={heading}
       style={{ '--fighter': hero.accentColor } as CSSProperties}
       onCancel={event => { event.preventDefault(); onClose(); }}>
       <div className="fs-layout">
@@ -94,32 +100,34 @@ export function CharacterSelectModal({ characters, activeId, side = 'player', on
           <div className="fs-art" key={hero.id}><FighterArt fighter={hero} /></div>
           <div className="fs-info">
             <div className="fs-tags">
-              <span data-difficulty={hero.difficulty}>{hero.difficulty}</span>
-              {isActive && <span className="fs-current"><Check size={14} /> {side === 'player' ? 'Activo' : 'Rival actual'}</span>}
+              <span data-difficulty={hero.difficulty}>{t(DIFFICULTY_KEYS[hero.difficulty])}</span>
+              {isActive && <span className="fs-current"><Check size={14} /> {t(side === 'player' ? 'fs.active' : 'fs.currentOpponent')}</span>}
             </div>
             <h2 aria-live="polite">{hero.name}</h2>
-            <p className="fs-archetype">{hero.archetype}</p>
-            <p className="fs-summary">{hero.summary}</p>
+            <p className="fs-archetype"><bdi>{hero.archetype}</bdi></p>
+            <p className="fs-summary" dir={textDir(hero.summary)}>{hero.summary}</p>
           </div>
           <div className="fs-side">
             <dl>
-              <div><dd>{hero.keyMoves.length}</dd><dt>Golpes clave</dt></div>
-              <div><dd>{hero.combos.length}</dd><dt>Combos</dt></div>
-              <div><dd>{hero.punishers.length}</dd><dt>Castigos</dt></div>
+              <div><dd>{hero.keyMoves.length}</dd><dt>{t('fs.keyMoves')}</dt></div>
+              <div><dd>{hero.combos.length}</dd><dt>{t('lab.combos')}</dt></div>
+              <div><dd>{hero.punishers.length}</dd><dt>{t('fs.punishers')}</dt></div>
             </dl>
             <button className="btn primary fs-confirm" onClick={() => choose(hero.id)}>
-              {side === 'opponent' ? 'Enfrentar a' : isActive ? 'Seguir con' : 'Elegir a'} <span>{rosterName(hero.id)}</span>
+              <span>{rich(side === 'opponent' ? 'fs.faceName' : isActive ? 'fs.keepName' : 'fs.chooseName', {
+                name: <b>{rosterName(hero.id)}</b>,
+              })}</span>
             </button>
-            {hero.guideSource && <small>{hero.guideSource}</small>}
+            {hero.guideSource && <small><bdi>{hero.guideSource}</bdi></small>}
           </div>
-          <button className="fs-close" onClick={onClose} aria-label="Cerrar" title="Cerrar (Esc)"><X size={22} /></button>
+          <button className="fs-close" onClick={onClose} aria-label={t('common.close')} title={`${t('common.close')} (Esc)`}><X size={22} /></button>
         </section>
 
         <div className="fs-toolbar">
-          <h1>{side === 'player' ? 'Elige tu luchador' : 'Elige rival'}</h1>
+          <h1>{heading}</h1>
           <label className="field">
             <Search size={16} />
-            <input ref={search} type="search" placeholder="Buscar por nombre o estilo" aria-label="Buscar luchador"
+            <input ref={search} type="search" placeholder={t('fs.search')} aria-label={t('fs.search')}
               value={query} onChange={event => setQuery(event.target.value)}
               onKeyDown={event => {
                 if (event.key === 'Enter' && shown.length) {
@@ -136,18 +144,18 @@ export function CharacterSelectModal({ characters, activeId, side = 'player', on
                 }
               }} />
           </label>
-          <div className="controls" role="group" aria-label="Dificultad">
+          <div className="controls" role="group" aria-label={t('fs.difficulty')}>
             {(['all', ...DIFFICULTIES] as const).map(value => (
               <button key={value} className="btn small" aria-pressed={difficulty === value} onClick={() => setDifficulty(value)}>
-                {value === 'all' ? 'Todos' : value}
+                {t(value === 'all' ? 'common.all' : DIFFICULTY_KEYS[value])}
                 <span className="count">{value === 'all' ? matches.length : matches.filter(c => c.difficulty === value).length}</span>
               </button>
             ))}
           </div>
-          <span className="fs-keys"><kbd>←↑↓→</kbd> Mover <kbd>Enter</kbd> Elegir <kbd>Esc</kbd> Cerrar</span>
+          <span className="fs-keys"><kbd>←↑↓→</kbd> {t('fs.move')} <kbd>Enter</kbd> {t('fs.select')} <kbd>Esc</kbd> {t('common.close')}</span>
         </div>
 
-        <div className="fs-grid" ref={grid} onKeyDown={navigate}>
+        <div className="fs-grid" dir="ltr" ref={grid} onKeyDown={navigate}>
           {shown.map(c => (
             <button key={c.id} className="fs-tile" aria-label={c.name} title={c.name}
               aria-pressed={c.id === activeId} data-preview={c.id === hero.id}
@@ -160,10 +168,10 @@ export function CharacterSelectModal({ characters, activeId, side = 'player', on
             </button>
           ))}
           {!shown.length && (
-            <div className="fs-empty">
-              <p>Ningún luchador coincide con estos filtros.</p>
+            <div className="fs-empty" dir="auto">
+              <p>{t('fs.none')}</p>
               <button className="btn" onClick={() => { setQuery(''); setDifficulty('all'); search.current?.focus(); }}>
-                Ver los {characters.length}
+                {t('fs.showAll', { count: characters.length })}
               </button>
             </div>
           )}

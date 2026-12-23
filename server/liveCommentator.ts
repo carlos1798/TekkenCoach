@@ -1,4 +1,6 @@
 import crypto from 'node:crypto';
+import { coachMessage } from '../shared/coachMessages.js';
+import { isLanguageId } from '../shared/languages.js';
 import type {
   ActivePracticeMode,
   CharacterGuide,
@@ -33,7 +35,9 @@ export class LiveCommentator {
   }
 
   public updateConfig(patch: Partial<LiveCoachConfig>): LiveCoachConfig {
-    this.config = { ...this.config, ...patch };
+    // The language also comes from saved files, so an unknown one keeps the current value.
+    const language = isLanguageId(patch.language) ? patch.language : this.config.language;
+    this.config = { ...this.config, ...patch, language };
     return this.config;
   }
 
@@ -82,7 +86,8 @@ export class LiveCommentator {
       stats,
     } = params;
 
-    const es = this.config.language === 'es';
+    const lang = this.config.language;
+    const reps = { notation: drill.notation, done: drill.completedReps, total: drill.targetReps };
     const now = Date.now();
 
     // --- COMBO LAB MODE ---
@@ -97,9 +102,7 @@ export class LiveCommentator {
             tone: 'hype',
             speakable: true,
             moveNotation: combo?.fullNotation,
-            text: es
-              ? `¡COMBO LIMPIO! ${latest.comboName} (${latest.totalSegments}/${latest.totalSegments} segmentos).`
-              : `CLEAN COMBO! ${latest.comboName} (${latest.totalSegments}/${latest.totalSegments} segments).`,
+            text: coachMessage(lang, 'comboClean', { name: latest.comboName, count: latest.totalSegments }),
           });
         } else {
           this.consecutiveMisses += 1;
@@ -110,9 +113,9 @@ export class LiveCommentator {
             tone: 'warning',
             speakable: true,
             moveNotation: seg?.notation,
-            text: es
-              ? `Drop en segmento ${latest.reachedSegment}/${latest.totalSegments} antes de ${seg?.label ?? 'ender'}. ${seg?.tip ?? ''}`
-              : `Dropped at segment ${latest.reachedSegment}/${latest.totalSegments} before ${seg?.label ?? 'ender'}. ${seg?.tip ?? ''}`,
+            text: coachMessage(lang, 'comboDropped', {
+              done: latest.reachedSegment, total: latest.totalSegments, next: seg?.label ?? 'ender', tip: seg?.tip ?? '',
+            }),
           });
         }
       }
@@ -133,9 +136,7 @@ export class LiveCommentator {
           tone: 'hype',
           speakable: true,
           moveNotation: drill.notation,
-          text: es
-            ? `¡ESCENARIO SUPERADO! ${drill.notation} (${drill.completedReps}/${drill.targetReps}) — pasa al siguiente ejercicio de la clase.`
-            : `SCENARIO CLEARED! ${drill.notation} (${drill.completedReps}/${drill.targetReps}) — move to the next drill in class.`,
+          text: coachMessage(lang, 'scenarioCleared', reps),
         });
       }
       if (drill.completedReps > prevReps) {
@@ -146,9 +147,7 @@ export class LiveCommentator {
           tone: 'hype',
           speakable: false,
           moveNotation: drill.notation,
-          text: es
-            ? `¡Bien! ${drill.notation} (${drill.completedReps}/${drill.targetReps}) en ${drill.lastAttemptMs ?? 50}ms.`
-            : `Clean! ${drill.notation} (${drill.completedReps}/${drill.targetReps}) in ${drill.lastAttemptMs ?? 50}ms.`,
+          text: coachMessage(lang, 'repTimed', { ...reps, label: coachMessage(lang, 'labelClean'), ms: drill.lastAttemptMs ?? 50 }),
         });
       }
       return null;
@@ -167,9 +166,7 @@ export class LiveCommentator {
         tone: 'hype',
         speakable: true,
         moveNotation: drill.notation,
-        text: es
-          ? `¡DOMINADO! ${drill.notation} (${drill.completedReps}/${drill.targetReps}). Ya puedes pasar al siguiente paso.`
-          : `MASTERED! ${drill.notation} (${drill.completedReps}/${drill.targetReps}). Ready for the next step.`,
+        text: coachMessage(lang, 'stepMastered', reps),
       });
     }
 
@@ -180,21 +177,13 @@ export class LiveCommentator {
       this.missesSinceLastTip = 0;
       const isDeathfist = drill.notation.toLowerCase().includes('qcf+2');
       const isDemoman = drill.notation.toLowerCase().includes('d+4,2,1+2');
-      const label = isDeathfist
-        ? '¡BOOOOM Deathfist!'
-        : isDemoman
-          ? '¡Demoman limpio!'
-          : es
-            ? '¡Limpio!'
-            : 'Clean!';
+      const label = coachMessage(lang, isDeathfist ? 'labelDeathfist' : isDemoman ? 'labelDemoman' : 'labelClean');
       return this.pushComment({
         source: 'instant',
         tone: 'hype',
         speakable: false,
         moveNotation: drill.notation,
-        text: es
-          ? `${label} ${drill.notation} (${drill.completedReps}/${drill.targetReps}) en ${drill.lastAttemptMs ?? 50}ms.`
-          : `${label} ${drill.notation} (${drill.completedReps}/${drill.targetReps}) in ${drill.lastAttemptMs ?? 50}ms.`,
+        text: coachMessage(lang, 'repTimed', { ...reps, label, ms: drill.lastAttemptMs ?? 50 }),
       });
     }
 
@@ -220,9 +209,7 @@ export class LiveCommentator {
         tone: 'tip',
         speakable: false, // Keep voice calm for Luna AI & milestones only
         moveNotation: drill.notation,
-        text: es
-          ? `Ajuste en ${drill.notation} con ${character.name}: ${drill.lastDiagnostic}`
-          : `Quick fix on ${drill.notation} (${character.name}): ${drill.lastDiagnostic}`,
+        text: coachMessage(lang, 'quickFix', { notation: drill.notation, name: character.name, reason: drill.lastDiagnostic }),
       });
     }
 

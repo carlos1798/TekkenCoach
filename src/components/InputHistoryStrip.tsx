@@ -1,5 +1,8 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowLeftRight, Eraser, Gamepad2, Keyboard, X } from 'lucide-react';
+import { useI18n } from '../i18n';
+import { NUMPAD_PRESETS, prettyCode } from '../lib/keybinds';
+import { KeybindEditor } from './KeybindEditor';
 import { keyBindings, MoveNotation } from './MoveNotation';
 import { Popover } from './ui';
 import { formatInputFrame } from '../../server/notation';
@@ -13,72 +16,6 @@ import type {
 } from '../../shared/types';
 
 const dirs: Direction[] = ['ub', 'u', 'uf', 'b', 'n', 'f', 'db', 'd', 'df'];
-
-const KEYBIND_PRESETS: Array<{ label: string; map: KeyboardBindingMap }> = [
-  {
-    label: 'WASD + UIJK (Default)',
-    map: {
-      up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD',
-      b1: 'KeyU', b2: 'KeyI', b3: 'KeyJ', b4: 'KeyK',
-      b12: 'KeyO', b34: 'KeyL', b23: 'KeyH', b14: 'KeyP',
-    },
-  },
-  {
-    label: 'WASD + Numpad 4512',
-    map: {
-      up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD',
-      b1: 'Numpad4', b2: 'Numpad5', b3: 'Numpad1', b4: 'Numpad2',
-      b12: 'Numpad6', b34: 'Numpad3', b23: 'Numpad0', b14: 'NumpadAdd',
-    },
-  },
-  {
-    label: 'WASD + Numpad 7845',
-    map: {
-      up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD',
-      b1: 'Numpad7', b2: 'Numpad8', b3: 'Numpad4', b4: 'Numpad5',
-      b12: 'Numpad9', b34: 'Numpad6', b23: 'Numpad0', b14: 'NumpadAdd',
-    },
-  },
-  {
-    label: 'WASD + 1 2 3 4 (Arriba)',
-    map: {
-      up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD',
-      b1: 'Digit1', b2: 'Digit2', b3: 'Digit3', b4: 'Digit4',
-      b12: 'Digit5', b34: 'Digit6', b23: 'KeyH', b14: 'KeyP',
-    },
-  },
-  {
-    label: 'Flechas + Numpad 4512',
-    map: {
-      up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight',
-      b1: 'Numpad4', b2: 'Numpad5', b3: 'Numpad1', b4: 'Numpad2',
-      b12: 'Numpad6', b34: 'Numpad3', b23: 'Numpad0', b14: 'NumpadAdd',
-    },
-  },
-];
-
-const BIND_SLOTS: Array<{ key: keyof KeyboardBindingMap; label: string; notation: string }> = [
-  { key: 'up', label: 'Arriba', notation: 'u' },
-  { key: 'down', label: 'Abajo', notation: 'd' },
-  { key: 'left', label: 'Izq', notation: 'b' },
-  { key: 'right', label: 'Der', notation: 'f' },
-  { key: 'b1', label: '1 (LP)', notation: '1' },
-  { key: 'b2', label: '2 (RP)', notation: '2' },
-  { key: 'b3', label: '3 (LK)', notation: '3' },
-  { key: 'b4', label: '4 (RK)', notation: '4' },
-  { key: 'b12', label: '1+2', notation: '1+2' },
-  { key: 'b34', label: '3+4', notation: '3+4' },
-  { key: 'b23', label: '2+3 (Heat)', notation: '2+3' },
-  { key: 'b14', label: '1+4', notation: '1+4' },
-];
-
-function prettyCode(code: string): string {
-  return code
-    .replace(/^Key/, '')
-    .replace(/^Digit/, '')
-    .replace(/^Numpad/, 'Num ')
-    .replace(/^Arrow/, '');
-}
 
 interface InputHistoryStripProps {
   liveHud: LiveGameHudState;
@@ -109,15 +46,10 @@ export const InputHistoryStrip: React.FC<InputHistoryStripProps> = ({
   onClearInputs,
   onUpdateKeybinds,
 }) => {
+  const { t, rich } = useI18n();
   const [padDir, setPadDir] = useState<Direction>('n');
   const [showPad, setShowPad] = useState(false);
   const [showKeybinds, setShowKeybinds] = useState(false);
-  const [listeningSlot, setListeningSlot] = useState<keyof KeyboardBindingMap | null>(null);
-
-  const openKeybinds = useCallback((open: boolean) => {
-    setShowKeybinds(open);
-    if (!open) setListeningSlot(null);
-  }, []);
 
   const track = React.useRef<HTMLDivElement>(null);
 
@@ -125,27 +57,11 @@ export const InputHistoryStrip: React.FC<InputHistoryStripProps> = ({
     if (track.current) track.current.scrollLeft = track.current.scrollWidth;
   }, [recentInputs]);
 
-  useEffect(() => {
-    if (!listeningSlot) return;
-    const onKey = (e: KeyboardEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (e.code === 'Escape') {
-        setListeningSlot(null);
-        return;
-      }
-      onUpdateKeybinds({ [listeningSlot]: e.code });
-      setListeningSlot(null);
-    };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, [listeningSlot, onUpdateKeybinds]);
-
   return (
     <>
       <div className="dock-row">
-        <div className="history-track" ref={track} aria-label="Inputs en vivo">
-          {recentInputs.length === 0 ? <span className="muted">Esperando inputs…</span> :
+        <div className="history-track" dir="ltr" ref={track} aria-label={t('in.live')}>
+          {recentInputs.length === 0 ? <span className="muted" dir="auto">{t('in.waiting')}</span> :
             recentInputs.slice(-36).map(frame => {
               const isNeutral = frame.direction === 'n' && frame.buttons.length === 0;
               return (
@@ -162,60 +78,41 @@ export const InputHistoryStrip: React.FC<InputHistoryStripProps> = ({
 
         <div className="controls dock-tools">
           <button className="btn small" onClick={() => onChangeSide(side === 'p1' ? 'p2' : 'p1')}
-            title="Cambiar lado P1 / P2"><ArrowLeftRight size={14} />{side.toUpperCase()}</button>
+            title={t('in.side')}><ArrowLeftRight size={14} />{side.toUpperCase()}</button>
           <button className="btn small" aria-expanded={showPad} data-active={keyboardMode || undefined}
-            title={keyboardMode ? 'Simulador de teclado activo' : 'Pad en pantalla y simulador de teclado'}
+            title={t(keyboardMode ? 'in.padOn' : 'in.padOff')}
             onClick={() => setShowPad(v => !v)}>
             <Gamepad2 size={16} />{keyboardMode ? 'Pad · KB' : 'Pad'}
           </button>
-          <Popover label="Teclas y keybinds" open={showKeybinds} onOpenChange={openKeybinds}
-            trigger={<><Keyboard size={16} />Teclas</>}>
-            <h3>Tus teclas en Tekken 8</h3>
-            <p>Haz clic en un comando y pulsa la tecla que usas en el juego. Se aplica al momento.</p>
-            <div className="keybinds-grid">
-              {BIND_SLOTS.map((slot) => {
-                const isListening = listeningSlot === slot.key;
-                return (
-                  <button key={slot.key} className="keybind-slot" data-listening={isListening || undefined}
-                    onClick={() => setListeningSlot(isListening ? null : slot.key)}>
-                    <MoveNotation notation={slot.notation} size="sm" />
-                    <small>{slot.label}</small>
-                    <kbd>{isListening ? 'Pulsa…' : prettyCode(keybinds[slot.key])}</kbd>
-                  </button>
-                );
-              })}
-            </div>
-            <h4>Esquemas rápidos</h4>
-            <div className="controls">
-              {KEYBIND_PRESETS.map((p) => (
-                <button key={p.label} className="btn small" onClick={() => onUpdateKeybinds(p.map)}>{p.label}</button>
-              ))}
-            </div>
+          <Popover label={t('in.keysTitle')} open={showKeybinds} onOpenChange={setShowKeybinds}
+            trigger={<><Keyboard size={16} />{t('in.keys')}</>}>
+            <h3>{t('in.keysTitle')}</h3>
+            <KeybindEditor keybinds={keybinds} onChange={onUpdateKeybinds} />
           </Popover>
         </div>
       </div>
 
       {unmappedKey && (
         <div className="dock-notice" role="status">
-          <span>Tekken 8 recibió <kbd>{prettyCode(unmappedKey)}</kbd>, pero no está asignada a ningún golpe.</span>
+          <span>{rich('in.unmapped', { key: <kbd>{prettyCode(unmappedKey)}</kbd> })}</span>
           <div className="controls">
-            {([[2, 'Numpad 7/8/4/5'], [1, 'Numpad 4/5/1/2']] as const).map(([preset, label]) => (
-              <button key={preset} className="btn small" onClick={() => {
-                onUpdateKeybinds(KEYBIND_PRESETS[preset].map);
+            {NUMPAD_PRESETS.map(({ label, map }) => (
+              <button key={label} className="btn small" onClick={() => {
+                onUpdateKeybinds(map);
                 onDismissUnmapped();
-              }}>Usar {label}</button>
+              }}>{t('in.use', { label })}</button>
             ))}
             <button className="btn small" onClick={() => {
               setShowKeybinds(true);
               onDismissUnmapped();
-            }}>Elegir teclas</button>
-            <button className="icon-btn" aria-label="Descartar aviso" onClick={onDismissUnmapped}><X size={16} /></button>
+            }}>{t('in.chooseKeys')}</button>
+            <button className="icon-btn" aria-label={t('in.dismiss')} onClick={onDismissUnmapped}><X size={16} /></button>
           </div>
         </div>
       )}
 
       {showPad && <div className="pad">
-        <div className="dpad">
+        <div className="dpad" dir="ltr">
           {dirs.map(d => {
             const direction = side === 'p1' ? d : d.replace(/[fb]/, m => m === 'f' ? 'b' : 'f') as Direction;
             return <button key={d} aria-pressed={direction === padDir} onClick={() => {
@@ -224,7 +121,7 @@ export const InputHistoryStrip: React.FC<InputHistoryStripProps> = ({
             }}><MoveNotation notation={direction} size="sm" /></button>;
           })}
         </div>
-        <div className="attacks">
+        <div className="attacks" dir="ltr">
           {Object.entries(keyBindings).map(([key, buttons]) => (
             <button key={key} onClick={() => onSimulateInput(padDir, buttons, 'pad-ui')}>
               <MoveNotation notation={(padDir === 'n' ? '' : padDir + '+') + buttons.join('+')} size="sm" />
@@ -234,11 +131,11 @@ export const InputHistoryStrip: React.FC<InputHistoryStripProps> = ({
         </div>
         <div className="pad-options">
           <button className="btn small" aria-pressed={keyboardMode} onClick={onToggleKeyboardMode}
-            title="Simular inputs con el teclado dentro del navegador"><Keyboard size={16} />Simular con teclado</button>
+            title={t('in.simulateTitle')}><Keyboard size={16} />{t('in.simulate')}</button>
           <button className="btn small" disabled={!recentInputs.length} onClick={onClearInputs}>
-            <Eraser size={15} />Limpiar inputs
+            <Eraser size={15} />{t('in.clear')}
           </button>
-          <p>{keyboardMode ? 'Usa tus teclas configuradas.' : 'Elige dirección y pulsa un ataque. La estrella es neutral.'}</p>
+          <p>{t(keyboardMode ? 'in.padHelpOn' : 'in.padHelpOff')}</p>
         </div>
       </div>}
     </>
@@ -246,11 +143,12 @@ export const InputHistoryStrip: React.FC<InputHistoryStripProps> = ({
 };
 
 function LiveHudReadout({ hud }: { hud: LiveGameHudState }) {
+  const { t } = useI18n();
   if (!hud.synced) {
     return (
-      <div className="hud-readout" title="Entra en Practice Mode con Attack Info y Display Settings visibles para verificar impactos y combos reales.">
+      <div className="hud-readout" title={t('hud.help')}>
         <span className="live-dot" />
-        <p><strong>HUD en espera</strong> Activa Attack Info en Practice Mode</p>
+        <p><strong>{t('hud.standby')}</strong> {t('hud.enable')}</p>
       </div>
     );
   }
@@ -258,16 +156,16 @@ function LiveHudReadout({ hud }: { hud: LiveGameHudState }) {
   const damage = hud.inCombo ? hud.activeComboDamage : hud.lastComboDamage;
   return (
     <div className="hud-readout" data-synced>
-      <span className="live-dot on green" role="img" aria-label="HUD de Tekken 8 conectado" title="HUD de Tekken 8 conectado" />
+      <span className="live-dot on green" role="img" aria-label={t('hud.connected')} title={t('hud.connected')} />
       <dl>
         <div data-hot={hud.inCombo || undefined}>
-          <dt>{hud.inCombo ? 'En combo' : 'Último combo'}</dt>
-          <dd>{hud.inCombo || damage > 0 ? `${hits} hits · ${damage} dmg` : '—'}</dd>
+          <dt>{t(hud.inCombo ? 'hud.inCombo' : 'hud.lastCombo')}</dt>
+          <dd>{hud.inCombo || damage > 0 ? t('hud.hitsDamage', { hits, damage }) : '—'}</dd>
         </div>
-        <div><dt>Total</dt><dd>{hud.totalDamage ?? '—'}</dd></div>
-        <div><dt>Máximo</dt><dd>{hud.maxComboDamage ?? '—'}</dd></div>
-        <div className="hud-extra"><dt>Estado</dt><dd>{[hud.hitProperty, hud.status].filter(Boolean).join(' · ') || '—'}</dd></div>
-        <div className="hud-extra"><dt>Distancia</dt><dd>{hud.distance != null ? hud.distance.toFixed(2) : '—'}</dd></div>
+        <div><dt>{t('hud.total')}</dt><dd>{hud.totalDamage ?? '—'}</dd></div>
+        <div><dt>{t('hud.max')}</dt><dd>{hud.maxComboDamage ?? '—'}</dd></div>
+        <div className="hud-extra"><dt>{t('hud.state')}</dt><dd dir="ltr">{[hud.hitProperty, hud.status].filter(Boolean).join(' · ') || '—'}</dd></div>
+        <div className="hud-extra"><dt>{t('hud.distance')}</dt><dd>{hud.distance != null ? hud.distance.toFixed(2) : '—'}</dd></div>
       </dl>
     </div>
   );

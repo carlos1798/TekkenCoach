@@ -97,6 +97,15 @@ export function clearComboAnalyticsForKey(map: ComboAnalyticsMap, key: string): 
   return next;
 }
 
+/** Forgets every attempt of every combo. Damage records live under their own key. */
+export function clearComboAnalytics() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Nothing was saved if storage is disabled.
+  }
+}
+
 function isRun(value: unknown): value is ComboRunRecord {
   if (!value || typeof value !== 'object') return false;
   const run = value as Partial<ComboRunRecord>;

@@ -8,7 +8,8 @@ import type {
   ComboRoute,
   SessionStats,
 } from '../../shared/types';
-import { CATEGORY_LABELS, ComboBreakdown } from './ComboBreakdown';
+import { useI18n, type TranslationKey } from '../i18n';
+import { COMBO_CATEGORIES, ComboBreakdown, type ComboCategory } from './ComboBreakdown';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import { OverlayButton } from './OverlayControls';
 import { Disclosure, useSelectedInView } from './ui';
@@ -33,17 +34,17 @@ interface ComboLabViewProps {
 }
 
 type MoveFilter = 'all' | 'he' | 'trn' | 'hom' | 'pc' | 'plus' | 'safe' | 'punish';
-type ComboCategoryFilter = 'all' | 'beginner' | 'optimal' | 'wall' | 'mini';
 
-const MOVE_FILTERS: Array<[MoveFilter, string]> = [
-  ['all', 'Todos'],
-  ['he', 'Heat Engager'],
-  ['trn', 'Tornado'],
-  ['plus', 'Plus en bloque'],
-  ['safe', 'Seguros (≥ −9)'],
-  ['punish', 'Castigables (≤ −10)'],
-  ['hom', 'Homing'],
-  ['pc', 'Power Crush'],
+// Official move properties keep their in-game name in every language.
+const MOVE_FILTERS: Array<{ id: MoveFilter; key: TranslationKey } | { id: MoveFilter; name: string }> = [
+  { id: 'all', key: 'common.all' },
+  { id: 'he', name: 'Heat Engager' },
+  { id: 'trn', name: 'Tornado' },
+  { id: 'plus', key: 'lab.fPlus' },
+  { id: 'safe', key: 'lab.fSafe' },
+  { id: 'punish', key: 'lab.fPunish' },
+  { id: 'hom', name: 'Homing' },
+  { id: 'pc', name: 'Power Crush' },
 ];
 
 const blockTone = (onBlock: string) =>
@@ -59,7 +60,8 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
   onCreateClassFromCombo,
   onAskCodexCombos,
 }) => {
-  const [comboCategory, setComboCategory] = useState<ComboCategoryFilter>('all');
+  const { t } = useI18n();
+  const [comboCategory, setComboCategory] = useState<ComboCategory>('all');
   const filteredCombos = useMemo(() => {
     if (comboCategory === 'all') return character.combos;
     return character.combos.filter((c) => c.category === comboCategory);
@@ -103,7 +105,7 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
         body: JSON.stringify({ characterId: character.id }),
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || 'Sync failed');
+      if (!data.ok) throw new Error(data.error || t('lab.syncFailed'));
       setPack(data.pack);
     } catch (err) {
       setSyncError((err as Error).message);
@@ -141,12 +143,12 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
       <div className="split">
         <aside className="card list-panel">
           <div className="card-header">
-            <h2>Combos</h2>
+            <h2>{t('lab.combos')}</h2>
             <span className="count">{filteredCombos.length}/{character.combos.length}</span>
             <div className="controls">
-              {(['all', 'beginner', 'optimal', 'wall', 'mini'] as const).map((cat) => (
+              {COMBO_CATEGORIES.map((cat) => (
                 <button key={cat} className="btn small" aria-pressed={comboCategory === cat} onClick={() => setComboCategory(cat)}>
-                  {cat === 'all' ? 'Todos' : CATEGORY_LABELS[cat]}
+                  {t(cat === 'all' ? 'common.all' : `cat.${cat}`)}
                 </button>
               ))}
             </div>
@@ -157,13 +159,13 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
                 onClick={() => onSelectCombo(c.id)}>
                 <b>{String(i + 1).padStart(2, '0')}</b>
                 <span className="step-meta">
-                  <small>{c.category ? CATEGORY_LABELS[c.category] : c.difficulty} · {c.damage != null ? `${c.damage} DMG` : `${c.wallCarry} carry`}</small>
-                  {c.name}
+                  <small>{t(`cat.${c.category ?? 'optimal'}`)} · {c.damage != null ? <bdi>{c.damage} DMG</bdi> : t('combo.wallCarry', { level: t(`level.${c.wallCarry}`) })}</small>
+                  <bdi>{c.name}</bdi>
                 </span>
                 <MoveNotation notation={c.starter} size="sm" />
               </button>
             ))}
-            {!filteredCombos.length && <p className="list-empty">No hay combos en esta categoría.</p>}
+            {!filteredCombos.length && <p className="list-empty">{t('lab.emptyCategory')}</p>}
           </div>
         </aside>
 
@@ -171,53 +173,52 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
           <section className="card stage">
             <header className="stage-head">
               <div>
-                <h2>{activeCombo.name}</h2>
+                <h2><bdi>{activeCombo.name}</bdi></h2>
                 <p>
-                  <span className="tag" data-kind={activeCombo.category}>{CATEGORY_LABELS[activeCombo.category ?? 'optimal']}</span>
-                  {activeCombo.source ? `${activeCombo.source} · ` : ''}{activeCombo.wallCarry} wall carry
+                  <span className="tag" data-kind={activeCombo.category}>{t(`cat.${activeCombo.category ?? 'optimal'}`)}</span>
+                  {activeCombo.source && <><bdi>{activeCombo.source}</bdi> · </>}{t('combo.wallCarry', { level: t(`level.${activeCombo.wallCarry}`) })}
                 </p>
               </div>
               <div className="controls">
                 <OverlayButton />
-                <button className="btn quiet" onClick={onResetCombo}><RotateCcw size={14} /> Reiniciar</button>
+                <button className="btn quiet" onClick={onResetCombo}><RotateCcw size={14} /> {t('common.reset')}</button>
                 <button className="btn ai" disabled={codexLoading}
-                  onClick={() =>
-                    onAskCodexCombos(
-                      `Analyze my ${character.name} combo execution for "${activeCombo.name}". Tell me what combos or punishers I should work on using exact latest-patch frame data.`
-                    )
-                  }>
-                  <Sparkles size={15} /> {codexLoading ? 'Analizando…' : 'Revisar con Luna'}
+                  onClick={() => onAskCodexCombos(t('lab.question', { name: character.name, combo: activeCombo.name }))}>
+                  <Sparkles size={15} /> {t(codexLoading ? 'common.analyzing' : 'lab.review')}
                 </button>
                 <button className="btn primary" onClick={() => onCreateClassFromCombo(activeCombo.id)}>
-                  <Swords size={15} /> Entrenar en Dojo
+                  <Swords size={15} /> {t('lab.train')}
                 </button>
               </div>
             </header>
             <div className="command-deck compact">
-              <span className="deck-label"><Flame size={14} /> Ruta completa</span>
-              {activeCombo.damage != null && <span className="deck-stat">{activeCombo.damage} DMG</span>}
+              <span className="deck-label"><Flame size={14} /> {t('lab.route')}</span>
+              {activeCombo.damage != null && <span className="deck-stat"><bdi>{activeCombo.damage} DMG</bdi></span>}
               <MoveNotation notation={activeCombo.fullNotation} size="lg" />
               <code>{activeCombo.fullNotation}</code>
             </div>
             <ComboBreakdown combo={activeCombo} segmentClass={idx =>
               idx < comboState.segmentIndex ? 'done' : idx === comboState.segmentIndex ? 'active' : ''} />
           </section>
-        ) : <div className="card">Este luchador aún no tiene combos en la guía.</div>}
+        ) : <div className="card">{t('combo.none')}</div>}
       </div>
 
-      <Disclosure icon={<ShieldAlert size={18} />} title="Castigos de pie y agachado" count={character.punishers.length}>
+      <Disclosure icon={<ShieldAlert size={18} />} title={t('lab.punishers')} count={character.punishers.length}>
         <div className="table-wrap">
           <table className="data-table">
             <thead>
-              <tr><th>Frames</th><th>Postura</th><th>Input</th><th>Golpe</th><th>Daño</th><th>Nota</th></tr>
+              <tr>
+                <th>{t('lab.frames')}</th><th>{t('lab.stance')}</th><th>{t('lab.input')}</th>
+                <th>{t('lab.move')}</th><th>{t('lab.damage')}</th><th>{t('lab.note')}</th>
+              </tr>
             </thead>
             <tbody>
               {character.punishers.map((p, i) => (
                 <tr key={i}>
                   <td className="mono cyan">i{p.frames}</td>
-                  <td>{p.stance === 'standing' ? 'De pie' : 'Agachado'}</td>
+                  <td>{t(p.stance === 'standing' ? 'lab.standing' : 'lab.crouching')}</td>
                   <td className="move"><MoveNotation notation={p.notation} size="sm" /></td>
-                  <td>{p.name}</td>
+                  <td><bdi>{p.name}</bdi></td>
                   <td className="mono gold">{p.damageText ? `${p.damage} (${p.damageText})` : p.damage}</td>
                   <td><RichCoachText text={p.notes} /></td>
                 </tr>
@@ -227,20 +228,20 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
         </div>
       </Disclosure>
 
-      <Disclosure icon={<Swords size={18} />} title="Golpes clave y frame data" count={character.keyMoves.length}>
+      <Disclosure icon={<Swords size={18} />} title={t('lab.keyMoves')} count={character.keyMoves.length}>
         <div className="table-wrap">
           <table className="data-table">
             <thead>
               <tr>
-                <th>Input</th><th>Nombre</th><th>Altura</th><th>Inicio</th><th>Bloqueo</th><th>Golpe</th><th>Daño</th>
-                <th>Propiedades y consejo</th>
+                <th>{t('lab.input')}</th><th>{t('lab.name')}</th><th>{t('lab.height')}</th><th>{t('lab.startup')}</th>
+                <th>{t('lab.block')}</th><th>{t('lab.hit')}</th><th>{t('lab.damage')}</th><th>{t('lab.props')}</th>
               </tr>
             </thead>
             <tbody>
               {character.keyMoves.map((m) => (
                 <tr key={m.id}>
                   <td className="move"><MoveNotation notation={m.notation} size="sm" /></td>
-                  <td>{m.name}</td>
+                  <td><bdi>{m.name}</bdi></td>
                   <td className="mono">{m.hitLevel}</td>
                   <td className="mono">{m.startup}</td>
                   <td className={'mono ' + blockTone(m.onBlock)}>{m.onBlock}</td>
@@ -258,16 +259,16 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
       </Disclosure>
 
       {heatTips.length + frameTraps.length > 0 && (
-        <Disclosure icon={<Flame size={18} />} title="Heat y frame traps" count={heatTips.length + frameTraps.length}>
+        <Disclosure icon={<Flame size={18} />} title={t('lab.heatTraps')} count={heatTips.length + frameTraps.length}>
           {heatTips.length > 0 && <div>
-            <h3>Plan con Heat</h3>
+            <h3>{t('lab.heatPlan')}</h3>
             <ul>{heatTips.map((tip, i) => <li key={i}><RichCoachText text={tip} /></li>)}</ul>
           </div>}
           {frameTraps.length > 0 && <div>
-            <h3>Frame traps</h3>
+            <h3>{t('lab.frameTraps')}</h3>
             <div className="trap-list">
               {frameTraps.map((ft, i) => (
-                <div key={i}>
+                <div key={i} dir="ltr">
                   <MoveNotation notation={ft.starter} size="sm" />
                   <ArrowRight size={16} />
                   <MoveNotation notation={ft.trap} size="sm" />
@@ -278,20 +279,22 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
         </Disclosure>
       )}
 
-      <Disclosure icon={<Database size={18} />} title="Movelist completo" count={pack?.moveCount}>
+      <Disclosure icon={<Database size={18} />} title={t('lab.movelist')} count={pack?.moveCount}>
         <div className="toolbar">
           <div className="controls">
-            {MOVE_FILTERS.map(([id, label]) => (
-              <button key={id} className="btn small" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
+            {MOVE_FILTERS.map(item => (
+              <button key={item.id} className="btn small" aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>
+                {'key' in item ? t(item.key) : item.name}
+              </button>
             ))}
           </div>
           <label className="field">
             <Search size={15} />
-            <input type="search" aria-label="Buscar en el movelist" placeholder="Comando, nombre o nota (qcf+2, ws…)"
+            <input type="search" aria-label={t('lab.search')} placeholder={t('lab.searchHint')}
               value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
           <button className="btn small" disabled={syncing} onClick={handleForceSync}>
-            <RefreshCw size={14} className={syncing ? 'spin' : ''} /> {syncing ? 'Sincronizando…' : 'Sincronizar parche'}
+            <RefreshCw size={14} className={syncing ? 'spin' : ''} /> {t(syncing ? 'lab.syncing' : 'lab.sync')}
           </button>
         </div>
         {syncError && <div role="alert" className="diagnostic-box missed">{syncError}</div>}
@@ -300,14 +303,15 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>Comando</th><th>Nombre</th><th>Altura</th><th>Daño</th><th>Inicio</th><th>Bloqueo</th><th>Golpe</th><th>CH</th>
+                  <th>{t('lab.command')}</th><th>{t('lab.name')}</th><th>{t('lab.height')}</th><th>{t('lab.damage')}</th>
+                  <th>{t('lab.startup')}</th><th>{t('lab.block')}</th><th>{t('lab.hit')}</th><th>CH</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredOfficialMoves.slice(0, 120).map((row) => (
                   <tr key={row.id}>
                     <td className="mono strong">{row.command}</td>
-                    <td>{row.name || '—'}</td>
+                    <td><bdi>{row.name || '—'}</bdi></td>
                     <td className="mono">{row.hitLevel}</td>
                     <td className="mono gold">{row.damageText}</td>
                     <td className="mono">{row.startup}</td>
@@ -319,18 +323,18 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
               </tbody>
             </table>
           </div>
-        ) : <p>Sincronizando el movelist oficial…</p>}
+        ) : <p>{t('lab.loadingList')}</p>}
         <p className="source">
-          {filteredOfficialMoves.length > 120 && `Mostrando 120 de ${filteredOfficialMoves.length}. Filtra o busca para ver el resto. `}
-          {character.guideSource ?? 'TekkenDocs API'}{character.guideAuthor ? ` · por ${character.guideAuthor}` : ''}
+          {filteredOfficialMoves.length > 120 && `${t('lab.showing', { count: filteredOfficialMoves.length })} `}
+          <bdi>{character.guideSource ?? 'TekkenDocs API'}</bdi>{character.guideAuthor ? ` · ${t('lab.by', { author: character.guideAuthor })}` : ''}
         </p>
       </Disclosure>
 
       {history.length > 0 && (
-        <Disclosure icon={<History size={18} />} title="Historial de reps" count={history.length}>
+        <Disclosure icon={<History size={18} />} title={t('lab.history')} count={history.length}>
           {history.slice(0, 5).map((h, i) => (
             <div key={`${h.timestamp}-${i}`} className={`diagnostic-box ${h.completed ? 'success' : 'missed'}`}>
-              <strong>{h.comboName}:</strong> {h.diagnostic}
+              <strong><bdi>{h.comboName}</bdi>:</strong> <RichCoachText text={h.diagnostic} />
             </div>
           ))}
         </Disclosure>
