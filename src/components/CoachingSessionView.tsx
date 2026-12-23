@@ -18,6 +18,7 @@ interface CoachingSessionViewProps {
   sessionState: ActiveSessionState | null;
   codexStatus: CodexStatus | null;
   hudSynced: boolean;
+  captureMissing?: boolean;
   generating: boolean;
   onSelectSession: (sessionId: string) => void;
   onSelectScenario: (scenarioIndex: number) => void;
@@ -37,6 +38,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
   sessionState,
   codexStatus,
   hudSynced,
+  captureMissing,
   generating,
   onSelectSession,
   onSelectScenario,
@@ -217,7 +219,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
               </div>
             )}
 
-            <PracticeSetup scenario={activeScenario} hudSynced={hudSynced} />
+            <PracticeSetup scenario={activeScenario} hudSynced={hudSynced} captureMissing={captureMissing} />
 
             <div className="info-grid">
               <div>

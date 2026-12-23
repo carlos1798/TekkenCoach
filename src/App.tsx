@@ -3,6 +3,7 @@ import { AppWindow, Award, ChevronDown, Coffee, Crosshair, Download, Flame, Game
 import { buttonStyles, keyBindings, NotationContext, type ButtonStyle } from './components/MoveNotation';
 import mark from './mark.svg';
 import {
+  getRawDummySetup,
   localizeActiveSessionState,
   localizeCharacterGuide,
   localizeComboRoute,
@@ -48,6 +49,7 @@ import { LiveReviewView } from './components/LiveReviewView';
 import { MatchupView } from './components/MatchupView';
 import { OptionsModal } from './components/OptionsModal';
 import { OverlayContext, OverlayControls } from './components/OverlayControls';
+import { CAPTURE_INSTALL_COMMAND } from './components/PracticeSetup';
 import { TutorialView } from './components/TutorialView';
 import { UpdateBanner } from './components/UpdateBanner';
 import type { ComboStatsSummary } from './lib/comboAnalytics';
@@ -69,8 +71,21 @@ interface ComboState {
   totalSegments: number;
 }
 
+/** Combo Lab, Tutorial and the classes each match inputs on their own, so the server must know which one is open. */
+function sendMode(tab: TabId) {
+  const mode: ActivePracticeMode = tab === 'dojo' ? 'session' : tab === 'matchup' ? 'coach' : tab;
+  fetch('/api/mode', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mode }),
+  }).catch(() => {});
+}
+
+/** Reported by the bridge when it knows whether Pillow and NumPy are installed. */
+type CaptureTelemetry = TelemetrySnapshot & { captureAvailable?: boolean; captureWarning?: string | null };
+
 export default function App() {
-  const { t, locale, localeMeta, guideDict } = useI18n();
+  const { t, rich, locale, localeMeta, guideDict } = useI18n();
   const topbar = useRef<HTMLElement>(null);
   useTopbarFit(topbar, locale);
   const [buttonStyle, setButtonStyle] = useState<ButtonStyle>(() => {
@@ -166,6 +181,7 @@ export default function App() {
   const [latestFeedback, setLatestFeedback] = useState<StructuredCoachFeedback | null>(null);
   const [latestScreenshotUrl, setLatestScreenshotUrl] = useState<string | null>(null);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
+  const [captureDismissed, setCaptureDismissed] = useState(false);
 
   const createEmptyConversation = (charId = 'paul'): ChatConversation => ({
     id: `conv-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -283,14 +299,9 @@ export default function App() {
   }, []);
 
   // Sync active tab mode with backend so Combo Lab and Tutorial never clash
-  useEffect(() => {
-    const backendMode: ActivePracticeMode = activeTab === 'dojo' ? 'session' : activeTab === 'matchup' ? 'coach' : activeTab;
-    fetch('/api/mode', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode: backendMode }),
-    }).catch(() => {});
-  }, [activeTab]);
+  const activeTabRef = useRef(activeTab);
+  activeTabRef.current = activeTab;
+  useEffect(() => sendMode(activeTab), [activeTab]);
 
   const [keyboardMode, setKeyboardMode] = useState(false);
   const heldKeysRef = useRef<Set<string>>(new Set());
@@ -326,6 +337,11 @@ export default function App() {
     const connect = () => {
       const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
       ws = new WebSocket(`${proto}://${window.location.host}/ws`);
+
+      // A restarted server starts in its default mode
+      ws.onopen = () => {
+        if (!disposed) sendMode(activeTabRef.current);
+      };
 
       ws.onmessage = (evt) => {
         try {
@@ -826,13 +842,20 @@ export default function App() {
     }
   };
 
+  const notationContext = useMemo(
+    () => ({ style: buttonStyle, side: telemetry.controller.side, keybinds }),
+    [buttonStyle, telemetry.controller.side, keybinds]
+  );
+  const { captureAvailable, captureWarning } = telemetry as CaptureTelemetry;
+  const captureMissing = telemetry.bridgeConnected && captureAvailable === false;
+
   const changeButtonStyle = (style: ButtonStyle) => {
     setButtonStyle(style);
     try { localStorage.setItem('tekkencoach.buttonStyle.v2', style); } catch { /* Session only */ }
   };
 
   return (
-    <NotationContext.Provider value={{ style: buttonStyle, side: telemetry.controller.side }}>
+    <NotationContext.Provider value={notationContext}>
     <OverlayContext.Provider value={overlayContext}>
     <div className="app-shell" style={{ '--accent': character?.accentColor } as React.CSSProperties}>
       <header className="topbar" ref={topbar} data-tauri-drag-region="deep">
@@ -927,6 +950,7 @@ export default function App() {
           <div className="dock-body">
             <InputHistoryStrip
               liveHud={telemetry.liveHud}
+              captureMissing={captureMissing}
               recentInputs={telemetry.recentInputs}
               side={telemetry.controller.side}
               keyboardMode={keyboardMode}
@@ -972,6 +996,16 @@ export default function App() {
           </div>
         )}
 
+        {captureMissing && !captureDismissed && (
+          <div role="status" className="dock-notice capture-notice" title={captureWarning ?? undefined}>
+            <span>
+              <strong>{t('capture.title')}</strong>{' '}
+              {rich('capture.hint', { cmd: <code dir="ltr">{CAPTURE_INSTALL_COMMAND}</code> })}
+            </span>
+            <button className="icon-btn" aria-label={t('in.dismiss')} onClick={() => setCaptureDismissed(true)}><X size={16} /></button>
+          </div>
+        )}
+
         {viewCharacter && drill && stats ? (
           <>
             {activeTab === 'matchup' && (
@@ -1001,6 +1035,7 @@ export default function App() {
                 sessionState={viewSessionState}
                 codexStatus={codexStatus}
                 hudSynced={Boolean(telemetry.liveHud?.synced)}
+                captureMissing={captureMissing}
                 generating={generatingSession}
                 onSelectSession={handleSelectSession}
                 onSelectScenario={handleSelectScenario}
@@ -1018,6 +1053,7 @@ export default function App() {
                 selectedComboId={dojoComboId}
                 sessionState={viewSessionState}
                 liveHud={telemetry.liveHud}
+                captureMissing={captureMissing}
                 codexLoading={codexLoading}
                 preparingCombo={preparingDojoCombo}
                 compactMode={compactMode}
@@ -1205,7 +1241,7 @@ export default function App() {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  scenario: activeScenario.dummySetup,
+                  scenario: getRawDummySetup(activeScenario),
                   menuKeys: readMenuKeys(),
                 }),
               }).catch(() => {});

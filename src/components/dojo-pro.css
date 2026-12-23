@@ -27,6 +27,9 @@
   font-variant-numeric: tabular-nums;
 }
 .dojo-score { --rate: #ff6078; }
+.dojo-consistency.dojo-web { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.dojo-web .dojo-score { --rate: var(--mint); }
+.dojo-web > p { margin: 0; color: var(--muted); font-size: 14px; }
 .dojo-score[data-level=mid] { --rate: var(--gold); }
 .dojo-score[data-level=high] { --rate: var(--mint); }
 .dojo-score h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 20px; }

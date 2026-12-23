@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { MoveNotation, NotationContext, RichCoachText, type ButtonStyle } from './MoveNotation';
+import { DEFAULT_KEYBINDS } from '../lib/keybinds';
 import { parseTekkenNotation } from '../../server/notation';
 import { CHARACTER_GUIDES } from '../../data/characters';
 
@@ -30,6 +31,19 @@ describe('MoveNotation', () => {
     expect(render('2+3', 'tekken').match(/class="lit limb-/g)).toHaveLength(2);
     const html = render('1,2,3,4,1+2,3+4,2+3,1+4', 'keyboard');
     expect([...html.matchAll(/<kbd>(.)<\/kbd>/g)].map(m => m[1]).join('')).toBe('UIJKOLHP');
+  });
+
+  it('draws the keys the player bound in Keyboard style', () => {
+    const keybinds = {
+      ...DEFAULT_KEYBINDS, b1: 'Numpad4', b2: 'Numpad5', b3: 'Numpad1', b4: 'Numpad2', b12: 'NumpadAdd', b34: 'Digit6', b23: 'KeyZ', b14: '',
+    };
+    const html = renderToStaticMarkup(
+      <NotationContext.Provider value={{ style: 'keyboard', side: 'p1', keybinds }}>
+        <MoveNotation notation="1,2,3,4,1+2,3+4,2+3,1+4" />
+      </NotationContext.Provider>
+    );
+    // A chord without its own key shows the two single keys
+    expect([...html.matchAll(/<kbd>([^<]+)<\/kbd>/g)].map(m => m[1])).toEqual(['N4', 'N5', 'N1', 'N2', 'N+', '6', 'Z', 'N4', 'N2']);
   });
 
   it('keeps modifiers and neutral separate from attack buttons', () => {

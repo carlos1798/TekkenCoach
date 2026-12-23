@@ -84,6 +84,15 @@ export function prettyCode(code: string): string {
     .replace(/^Arrow/, '');
 }
 
+/** Shortest readable name, for the small keys drawn inside notation: "Numpad4" is "N4". */
+export function keyCap(code: string): string {
+  return prettyCode(code)
+    .replace(/^Num (?=.)/, 'N')
+    .replace(/Add$/, '+').replace(/Subtract$/, '−').replace(/Multiply$/, '×').replace(/Divide$/, '÷').replace(/Decimal$/, '.')
+    .replace(/^Semicolon$/, ';').replace(/^Quote$/, "'").replace(/^Comma$/, ',').replace(/^Period$/, '.').replace(/^Slash$/, '/')
+    .replace(/^BracketLeft$/, '[').replace(/^BracketRight$/, ']').replace(/^Minus$/, '-').replace(/^Equal$/, '=');
+}
+
 /** Key codes used by more than one command. */
 export function keybindConflicts(keybinds: KeyboardBindingMap): string[] {
   const codes = Object.values(keybinds);

@@ -516,8 +516,8 @@
     {
       "frames": 13,
       "stance": "crouching",
-      "notation": "ws+1+2, 1+2",
-      "name": "ws+1+2, 1+2",
+      "notation": "ws+1+2,1+2",
+      "name": "ws+1+2,1+2",
       "damage": 0,
       "damageText": "-",
       "notes": "Preserves Heat, gives Install",

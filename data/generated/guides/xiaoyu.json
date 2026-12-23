@@ -29,19 +29,19 @@
   "frameTraps": [
     {
       "starter": "f,f,f+3",
-      "trap": "AOP.2,1 | AOP.uf+3 | AOP.4"
+      "trap": "AOP.2,1"
     },
     {
       "starter": "b+3",
       "trap": "BT.2,2,1"
     },
     {
-      "starter": "1 | f+4 | db+3 | BT.db+4",
+      "starter": "1",
       "trap": "4"
     },
     {
       "starter": "f,f+4",
-      "trap": "HYP.2 | HYP.3 | HYP.4"
+      "trap": "HYP.2"
     }
   ],
   "defensiveTips": [
@@ -1326,7 +1326,7 @@
       "title": "Castigo Agachado i10 (FC.d+1)",
       "notation": "FC.d+1",
       "targetReps": 3,
-      "explanation": "While Standing real: FC.d+1 (i10, - dmg). Castigo crouching i10.",
+      "explanation": "While Standing real: FC.d+1 (i10). Castigo crouching i10.",
       "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
       "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
       "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."

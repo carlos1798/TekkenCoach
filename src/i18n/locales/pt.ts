@@ -597,4 +597,23 @@ export const pt: Dictionary = {
   'web.replyLauncher': 'Launcher / punição',
   'web.replyCombo': 'Combo recomendado',
   'web.replyDownload': 'Para Luna AI ao vivo, leitura real do HUD e o overlay no jogo, baixe o app de Windows:',
+  // Browser input counter
+  'web.sequences': 'Sequências de inputs concluídas',
+  'web.sequenceNow': 'Sequência atual',
+  'web.sequencesHint': 'O navegador confere seus inputs, não os hits no Tekken 8. O app para Windows verifica combos e dano pelo HUD do jogo.',
+  // Missing screen reading packages
+  'capture.title': 'O TekkenCoach ainda não consegue ler o HUD do Practice Mode.',
+  'capture.hint': 'Faltam dois pacotes do Python. Execute {cmd} e reinicie o TekkenCoach.',
+  'capture.short': 'Instale pillow e numpy para conectar o HUD',
+  // Desktop updates
+  'update.title': 'Nova versão disponível',
+  'update.current': 'Você tem a v{version}',
+  'update.install': 'Atualizar agora',
+  'update.installing': 'Baixando…',
+  'update.installHint': 'Baixa o instalador, fecha o TekkenCoach e o reabre atualizado',
+  'update.changes': 'Ver mudanças',
+  'update.dismiss': 'Dispensar aviso de atualização',
+  'update.upToDate': 'Você já tem a versão mais recente',
+  'update.checkFailed': 'Não foi possível verificar atualizações',
+  'update.failed': 'Não foi possível instalar a atualização. Baixe em “Ver mudanças”.',
 };

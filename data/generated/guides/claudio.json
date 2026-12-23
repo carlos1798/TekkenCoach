@@ -1118,7 +1118,7 @@
       "title": "Castigo Agachado i10 (FC d+1)",
       "notation": "FC d+1",
       "targetReps": 3,
-      "explanation": "While Standing real: FC d+1 (i10, - dmg). Castigo crouching i10.",
+      "explanation": "While Standing real: FC d+1 (i10). Castigo crouching i10.",
       "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
       "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
       "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."

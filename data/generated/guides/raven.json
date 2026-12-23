@@ -29,7 +29,7 @@
   ],
   "frameTraps": [
     {
-      "starter": "BT b+3 | f,f,f+3",
+      "starter": "BT b+3",
       "trap": "BT f+3"
     },
     {
@@ -41,7 +41,7 @@
       "trap": "BT 2,2,1"
     },
     {
-      "starter": "BT d+2 d",
+      "starter": "BT d+2",
       "trap": "ws+2"
     }
   ],
@@ -526,11 +526,12 @@
       "frames": 10,
       "stance": "crouching",
       "notation": "FC d+1",
-      "name": "FC d+1",
-      "damage": 0,
-      "damageText": "-",
+      "name": "Crouch Jab",
+      "damage": 5,
+      "damageText": "5",
+      "onHit": "+6",
       "notes": "Castigo crouching i10",
-      "verifiedSource": null
+      "verifiedSource": "tekkendocs"
     },
     {
       "frames": 11,
@@ -1335,10 +1336,11 @@
       "title": "Castigo Agachado i10 (FC d+1)",
       "notation": "FC d+1",
       "targetReps": 3,
-      "explanation": "While Standing real: FC d+1 (i10, - dmg). Castigo crouching i10.",
+      "explanation": "While Standing real: FC d+1 (i10, 5 dmg). Castigo crouching i10.",
       "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
       "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
-      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 5
     },
     {
       "id": "raven-tut-heat",

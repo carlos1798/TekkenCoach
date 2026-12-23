@@ -11,6 +11,9 @@
 .practice-pro-launch .failed { color: var(--rose); }
 .practice-pro-launch span:empty { display: none; }
 
+.setup-capture { margin: 0; color: #ffe299; font-size: 14px; }
+.setup-capture code, .capture-notice code { padding: 1px 6px; background: var(--well); user-select: all; }
+
 @container work (max-width: 620px) {
   .practice-pro-line { grid-template-columns: minmax(0, 1fr); }
 }

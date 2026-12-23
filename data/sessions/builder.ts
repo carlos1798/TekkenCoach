@@ -8,7 +8,7 @@ import type {
   RankTierId,
   SessionScenario,
 } from '../../shared/types.js';
-import { getRankByNumber } from '../ranks.js';
+import { getRankByNumber, RANK_TIERS } from '../ranks.js';
 import { PAUL_RANKED_SESSIONS } from './paulSessions.js';
 
 interface TierBlueprint {
@@ -21,18 +21,62 @@ interface TierBlueprint {
   focusTag: string;
 }
 
-const TIER_BLUEPRINTS: TierBlueprint[] = [
-  { tier: 'beginner', rankRangeLabel: 'Beginner → 2nd Dan', minRankNumber: 1, targetRankNumber: 3, classNum: 1, subtitle: 'Fundamentos y Primer Combo', focusTag: 'Core Pokes & Day-1 Combo' },
-  { tier: 'teal', rankRangeLabel: 'Fighter → Combatant', minRankNumber: 4, targetRankNumber: 6, classNum: 2, subtitle: 'Castigo Rápido i10–i12 y Presión', focusTag: 'Standing Punishment' },
-  { tier: 'green', rankRangeLabel: 'Brawler → Ranger', minRankNumber: 7, targetRankNumber: 9, classNum: 3, subtitle: 'Neutral Seguro y Heat Engagers', focusTag: 'Heat System & Mid Control' },
-  { tier: 'yellow', rankRangeLabel: 'Cavalry → Dominator', minRankNumber: 10, targetRankNumber: 12, classNum: 4, subtitle: 'Castigo Agachado (WS) y Muro', focusTag: 'Crouch Punish & Wall' },
-  { tier: 'orange', rankRangeLabel: 'Vanquisher → Eliminator', minRankNumber: 13, targetRankNumber: 15, classNum: 5, subtitle: 'BnB de Comunidad y Anti-Sidestep', focusTag: 'Community BnB & Homing' },
-  { tier: 'red', rankRangeLabel: 'Garyu → Tenryu', minRankNumber: 16, targetRankNumber: 18, classNum: 6, subtitle: 'Launchers de Castigo y Frame Traps', focusTag: 'Launch Punish & Traps' },
-  { tier: 'purple', rankRangeLabel: 'Mighty Ruler → Battle Ruler', minRankNumber: 19, targetRankNumber: 21, classNum: 7, subtitle: 'Presión Plus Frames y Mini-Combos', focusTag: 'Plus Frames & Guaranteed Hits' },
-  { tier: 'blue', rankRangeLabel: 'Fujin → Bushin', minRankNumber: 22, targetRankNumber: 24, classNum: 8, subtitle: 'Rutas Óptimas de Comunidad', focusTag: 'Optimal Community Routes' },
-  { tier: 'gold', rankRangeLabel: 'Tekken King → Tekken God Supreme', minRankNumber: 25, targetRankNumber: 29, classNum: 9, subtitle: 'Maestría de Muro y Confirmaciones', focusTag: 'Wall Mastery & Confirms' },
-  { tier: 'destruction', rankRangeLabel: 'God of Destruction', minRankNumber: 30, targetRankNumber: 30, classNum: 10, subtitle: 'God of Destruction — Ejecución Perfecta', focusTag: 'Peak Tournament Execution' },
-];
+/** The official ladder is the only source of each class's rank range. */
+function tierRange(tier: RankTierId): Pick<TierBlueprint, 'rankRangeLabel' | 'minRankNumber' | 'targetRankNumber'> {
+  const { minRank, maxRank } = RANK_TIERS.find((t) => t.id === tier)!;
+  const [first, last] = [getRankByNumber(minRank).name, getRankByNumber(maxRank).name];
+  return {
+    rankRangeLabel: minRank === maxRank ? first : `${first} → ${last}`,
+    minRankNumber: minRank,
+    targetRankNumber: maxRank,
+  };
+}
+
+export const TIER_BLUEPRINTS: TierBlueprint[] = ([
+  { tier: 'beginner', classNum: 1, subtitle: 'Fundamentos y Primer Combo', focusTag: 'Core Pokes & Day-1 Combo' },
+  { tier: 'teal', classNum: 2, subtitle: 'Castigo Rápido i10–i12 y Presión', focusTag: 'Standing Punishment' },
+  { tier: 'green', classNum: 3, subtitle: 'Neutral Seguro y Heat Engagers', focusTag: 'Heat System & Mid Control' },
+  { tier: 'yellow', classNum: 4, subtitle: 'Castigo Agachado (WS) y Muro', focusTag: 'Crouch Punish & Wall' },
+  { tier: 'orange', classNum: 5, subtitle: 'BnB de Comunidad y Anti-Sidestep', focusTag: 'Community BnB & Homing' },
+  { tier: 'red', classNum: 6, subtitle: 'Launchers de Castigo y Frame Traps', focusTag: 'Launch Punish & Traps' },
+  { tier: 'purple', classNum: 7, subtitle: 'Presión Plus Frames y Mini-Combos', focusTag: 'Plus Frames & Guaranteed Hits' },
+  { tier: 'blue', classNum: 8, subtitle: 'Rutas Óptimas de Comunidad', focusTag: 'Optimal Community Routes' },
+  { tier: 'gold', classNum: 9, subtitle: 'Maestría de Muro y Confirmaciones', focusTag: 'Wall Mastery & Confirms' },
+  { tier: 'destruction', classNum: 10, subtitle: 'God of Destruction — Ejecución Perfecta', focusTag: 'Peak Tournament Execution' },
+] satisfies Array<Omit<TierBlueprint, 'rankRangeLabel' | 'minRankNumber' | 'targetRankNumber'>>)
+  .map((bp) => ({ ...bp, ...tierRange(bp.tier) }));
+
+// One playable command: optional hit condition and stance, then strings of buttons.
+// Keep in step with attack_options() in scripts/sync-community-data.py.
+const DIR = '(?:qc[fb]|hc[fb]|i?ws|fc|wr|ss[lr]?|cd|[ud]?[fb]|[udn])';
+const ATOM = `(?:${DIR}(?:\\s*[,+~:.]\\s*|\\s+|(?=[1-4])))*[1-4](?:\\+?[1-4])*\\*?`;
+const COMMAND = new RegExp(
+  `^(?:CH\\s+)?(?:P?E?WGF\\b|(?:(?!on\\b|or\\b)[a-z]{2,3}[ .+]?|H\\.)?${ATOM}(?:\\s*[,~:]\\s*${ATOM})*(?:[~,]${DIR}\\b)?)`, 'i');
+/** What may follow a command: nothing, punctuation, another input or a note about it. */
+const AFTER_COMMAND = /^\s*(?:$|[,.;("-]|(?:on|into|in|or|then)\b|[A-Z]{2,4}\b|(?:[fbduFBDU]{1,2}|bt|BT)\b|[1-4])/;
+
+/**
+ * Community cells list alternatives ("EWGF | 2~1") and prose ("Throws"). A drill needs one input,
+ * so this returns the first playable command, or null when the cell has none.
+ */
+export function firstAttackNotation(raw: string): string | null {
+  for (const cell of raw.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').split('|')) {
+    const option = cell.replace(/^[\s"']+|[\s"']+$/g, '');
+    const command = option.match(COMMAND)?.[0];
+    if (!command || !AFTER_COMMAND.test(option.slice(command.length))) continue;
+    return command
+      .replace(/(?<![\w+])[1-4]{2,}(?!\w)/g, (string) => [...string].join(',')) // "112" means 1,1,2
+      .replace(/\s*,\s*/g, ',')
+      .replace(/^(?:bt|fc|ch)\b/i, (stance) => stance.toUpperCase());
+  }
+  return null;
+}
+
+/** Damage to show the player, or null when no source confirms it. */
+function damageLabel({ damage, damageText }: Pick<MoveData, 'damage' | 'damageText'>): string | null {
+  if (!damage) return null;
+  return damageText && /\d/.test(damageText) ? damageText : String(damage);
+}
 
 function pick<T>(arr: T[], idx: number): T | undefined {
   if (!arr.length) return undefined;
@@ -68,6 +112,9 @@ function punishScenario(
   reps: number,
   isCrouch: boolean
 ): SessionScenario {
+  const damage = damageLabel(pun);
+  // The sync writes this note when the guide gives none. It only repeats the start-up.
+  const notes = /^Castigo (?:standing|crouching) i\d+$/.test(pun.notes) ? '' : pun.notes;
   return {
     id,
     title,
@@ -78,7 +125,7 @@ function punishScenario(
     dummySetup: isCrouch
       ? { action: `Repeat -${pun.frames} Low`, guard: 'Crouch Block', position: 'Midscreen' }
       : { action: `Repeat Unsafe -${pun.frames} Move`, guard: 'Guard All (2nd)', position: 'Midscreen' },
-    objective: `Castigo oficial i${pun.frames} (${pun.damageText ?? pun.damage} dmg): ${pun.notes}.`,
+    objective: `${damage ? `Castigo oficial i${pun.frames} (${damage} dmg)` : `Castigo i${pun.frames}`}${notes && `: ${notes}`}.`,
     coachTip: isCrouch
       ? `Suelta abajo a neutro y ejecuta ${pun.notation} justo al levantarte (WS).`
       : `Confirma el bloqueo y castiga limpio con ${pun.notation} sin machacar botones extra.`,
@@ -128,10 +175,14 @@ export function buildRankedSessionsForCharacter(guide: CharacterGuide): Coaching
     return PAUL_RANKED_SESSIONS;
   }
 
-  const standingPuns = [...guide.punishers]
+  const punishers = guide.punishers.flatMap((p) => {
+    const notation = firstAttackNotation(p.notation);
+    return notation ? [{ ...p, notation }] : [];
+  });
+  const standingPuns = punishers
     .filter((p) => p.stance === 'standing')
     .sort((a, b) => a.frames - b.frames);
-  const crouchPuns = [...guide.punishers]
+  const crouchPuns = punishers
     .filter((p) => p.stance === 'crouching')
     .sort((a, b) => a.frames - b.frames);
 
@@ -196,7 +247,8 @@ export function buildRankedSessionsForCharacter(guide: CharacterGuide): Coaching
         if (p10) list.push(punishScenario(`${pre}-1`, `Castigo Rápido i${p10.frames} (${p10.notation})`, p10, 3, false));
         if (p12 && p12.notation !== p10?.notation) list.push(punishScenario(`${pre}-2`, `Castigo i${p12.frames} (${p12.notation})`, p12, 3, false));
         const low = pick(lowMoves, 0) ?? pick(guide.keyMoves, 2) ?? fallbackMove;
-        list.push(moveScenario(`${pre}-3`, `Presión Baja / Mixup (${low.notation})`, 'scenario', low, 3, { action: 'Stand', guard: 'Off', position: 'Close Range' }, `Abre la guardia rival con ${low.notation} (${low.hitLevel}, ${low.startup}, ${low.damageText ?? low.damage} dmg).`));
+        const lowMeta = [low.hitLevel, low.startup, damageLabel(low) && `${damageLabel(low)} dmg`].filter(Boolean).join(', ');
+        list.push(moveScenario(`${pre}-3`, `Presión Baja / Mixup (${low.notation})`, 'scenario', low, 3, { action: 'Stand', guard: 'Off', position: 'Close Range' }, `Abre la guardia rival con ${low.notation} (${lowMeta}).`));
         break;
       }
       case 'green': {
@@ -224,7 +276,9 @@ export function buildRankedSessionsForCharacter(guide: CharacterGuide): Coaching
       }
       case 'red': {
         if (p14) list.push(punishScenario(`${pre}-1`, `Castigo Pesado i${p14.frames} (${p14.notation})`, p14, 3, false));
-        const ft = guide.frameTraps?.[0];
+        const ft = guide.frameTraps
+          ?.map((t) => ({ starter: firstAttackNotation(t.starter), trap: firstAttackNotation(t.trap) }))
+          .find((t) => t.starter && t.trap);
         if (ft) {
           list.push({
             id: `${pre}-2`,

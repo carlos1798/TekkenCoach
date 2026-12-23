@@ -21,6 +21,8 @@ import {
   saveComboAnalytics,
   type ComboStatsSummary,
 } from '../lib/comboAnalytics';
+import { isWebEdition } from '../lib/assets';
+import type { WebSessionState } from '../lib/webEdition';
 import { useI18n, type TranslationKey } from '../i18n';
 import { COMBO_CATEGORIES, ComboBreakdown, type ComboCategory } from './ComboBreakdown';
 import { MoveNotation, RichCoachText } from './MoveNotation';
@@ -34,6 +36,7 @@ interface ComboDojoViewProps {
   selectedComboId: string | null;
   sessionState: ActiveSessionState | null;
   liveHud: LiveGameHudState;
+  captureMissing?: boolean;
   codexLoading: boolean;
   preparingCombo: boolean;
   onSelectDojoCombo: (comboId: string) => void;
@@ -113,11 +116,30 @@ function ConsistencyCard({ summary, onReset }: { summary: ComboStatsSummary; onR
   );
 }
 
+/** The browser cannot read the Tekken 8 HUD, so it counts complete input sequences instead of verified combos. */
+function WebSequencesCard({ total, matched, tokens }: { total: number; matched: number; tokens: number }) {
+  const { t } = useI18n();
+  return (
+    <section className="card dojo-consistency dojo-web" aria-label={t('web.sequences')}>
+      <div className="dojo-score">
+        <h2>{t('web.sequences')} <strong dir="ltr" role="status">{total}</strong></h2>
+        <div className="dojo-progress" role="progressbar" aria-label={t('web.sequenceNow')}
+          aria-valuemin={0} aria-valuemax={tokens} aria-valuenow={matched}>
+          <div style={{ width: (tokens ? 100 * matched / tokens : 0) + '%' }} />
+        </div>
+        <span className="dojo-goal">{t('web.sequenceNow')} <b dir="ltr">{matched}/{tokens}</b></span>
+      </div>
+      <p>{t('web.sequencesHint')}</p>
+    </section>
+  );
+}
+
 export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
   character,
   selectedComboId,
   sessionState,
   liveHud,
+  captureMissing,
   codexLoading,
   preparingCombo,
   onSelectDojoCombo,
@@ -349,7 +371,7 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
                 <RichCoachText text={drill.lastDiagnostic} />
               </div>
             )}
-            <PracticeSetup scenario={activeScenario} hudSynced={liveHud.synced} />
+            <PracticeSetup scenario={activeScenario} hudSynced={liveHud.synced} captureMissing={captureMissing} />
             <div className="info-grid">
               <div>
                 <h3><Crosshair size={16} /> {t('sess.objective')}</h3>
@@ -370,12 +392,20 @@ export const ComboDojoView: React.FC<ComboDojoViewProps> = ({
 
       {activeCombo && (
         <>
-          <ConsistencyCard
-            summary={summary}
-            onReset={() => {
-              if (comboKey) setAnalytics(prev => clearComboAnalyticsForKey(prev, comboKey));
-            }}
-          />
+          {isWebEdition ? (
+            <WebSequencesCard
+              total={isMatchedSession ? (sessionState as WebSessionState).inputSequencesCompleted ?? 0 : 0}
+              matched={drill?.matchedCount ?? 0}
+              tokens={drill?.tokens.length ?? 0}
+            />
+          ) : (
+            <ConsistencyCard
+              summary={summary}
+              onReset={() => {
+                if (comboKey) setAnalytics(prev => clearComboAnalyticsForKey(prev, comboKey));
+              }}
+            />
+          )}
           <Disclosure icon={<Flame size={18} />} title={t('dojo.breakdown')} count={activeCombo.segments.length}>
             <ComboBreakdown combo={activeCombo} segmentClass={segmentState} />
           </Disclosure>

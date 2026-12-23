@@ -1,4 +1,4 @@
-import { getRankByNumber } from '../../data/ranks';
+import { getRankByNumber, RANK_TIERS } from '../../data/ranks';
 import { coachMessage } from '../../shared/coachMessages';
 import { isLanguageId } from '../../shared/languages';
 import {
@@ -38,15 +38,31 @@ interface GeneratedManifest {
   characters: Array<{ id: string }>;
 }
 
-interface SavedWebProgress {
-  characterId: string;
-  ranks: Record<string, number>;
+interface FighterProgress {
+  rank: number;
   completedScenarios: string[];
   completedSessions: string[];
+  completedSteps: string[];
+  /** Complete input sequences per combo class. The browser has no HUD to verify the combo itself. */
+  sequences: Record<string, number>;
 }
 
-const STORAGE_KEY = 'tekkencoach.webEdition.progress.v1';
+export interface SavedWebProgress {
+  characterId: string;
+  byCharacter: Record<string, FighterProgress>;
+  customSessions: CoachingSessionPlan[];
+}
+
+export type WebSessionState = ActiveSessionState & { inputSequencesCompleted?: number };
+
+const STORAGE_KEY = 'tekkencoach.webEdition.progress.v2';
+/** v1 kept one list of completed classes for the whole roster. */
+const LEGACY_STORAGE_KEY = 'tekkencoach.webEdition.progress.v1';
 const SETTINGS_KEY = 'tekkencoach.webEdition.settings.v1';
+/** Same limit as the local server. */
+const MAX_CUSTOM_SESSIONS = 12;
+/** About three frames, as on the desktop: a diagonal released right before the button still counts. */
+const DIAGONAL_GRACE_MS = 55;
 
 interface SavedWebSettings {
   keybinds?: Partial<KeyboardBindingMap>;
@@ -83,22 +99,86 @@ const EMPTY_HUD: LiveGameHudState = {
   lastHitVerifiedAt: null,
 };
 
-function loadProgress(): SavedWebProgress {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<SavedWebProgress>;
-      return {
-        characterId: typeof parsed.characterId === 'string' ? parsed.characterId : 'paul',
-        ranks: parsed.ranks && typeof parsed.ranks === 'object' ? parsed.ranks : {},
-        completedScenarios: Array.isArray(parsed.completedScenarios) ? parsed.completedScenarios : [],
-        completedSessions: Array.isArray(parsed.completedSessions) ? parsed.completedSessions : [],
+const newFighterProgress = (): FighterProgress =>
+  ({ rank: 1, completedScenarios: [], completedSessions: [], completedSteps: [], sequences: {} });
+const strings = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+const record = (value: unknown): Record<string, unknown> =>
+  value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
+const validRank = (value: unknown) =>
+  typeof value === 'number' && Number.isFinite(value) ? Math.max(1, Math.min(30, Math.round(value))) : 1;
+
+function isSessionPlan(value: unknown): value is CoachingSessionPlan {
+  const plan = record(value);
+  return typeof plan.id === 'string' && typeof plan.characterId === 'string' &&
+    Array.isArray(plan.scenarios) && plan.scenarios.length > 0 &&
+    plan.scenarios.every((sc) => typeof sc?.id === 'string' && typeof sc.notation === 'string' && sc.dummySetup);
+}
+
+/** Session and scenario ids carry their fighter: "jin-class-teal", "combo-class-devil-jin-opt-1". */
+function ownerOf(id: string, fighterIds: string[]): string | undefined {
+  const rest = id.replace(/^(?:combo-class|micro-drill|matchup|web-drill)-/, '');
+  return fighterIds.filter((fighter) => rest.startsWith(`${fighter}-`)).sort((a, b) => b.length - a.length)[0];
+}
+
+export function parseWebProgress(raw: string | null, legacyRaw: string | null, fighterIds: string[]): SavedWebProgress {
+  const progress: SavedWebProgress = { characterId: 'paul', byCharacter: {}, customSessions: [] };
+  const read = (text: string) => {
+    try {
+      return record(JSON.parse(text));
+    } catch {
+      return {};
+    }
+  };
+
+  if (raw) {
+    const saved = read(raw);
+    if (typeof saved.characterId === 'string') progress.characterId = saved.characterId;
+    for (const [id, value] of Object.entries(record(saved.byCharacter))) {
+      const entry = record(value);
+      progress.byCharacter[id] = {
+        rank: validRank(entry.rank),
+        completedScenarios: strings(entry.completedScenarios),
+        completedSessions: strings(entry.completedSessions),
+        completedSteps: strings(entry.completedSteps),
+        sequences: Object.fromEntries(
+          Object.entries(record(entry.sequences)).filter((item): item is [string, number] => typeof item[1] === 'number')
+        ),
       };
     }
-  } catch {
-    // Ignore storage failures
+    if (Array.isArray(saved.customSessions)) {
+      progress.customSessions = saved.customSessions.filter(isSessionPlan).slice(0, MAX_CUSTOM_SESSIONS);
+    }
+    return progress;
   }
-  return { characterId: 'paul', ranks: {}, completedScenarios: [], completedSessions: [] };
+
+  if (legacyRaw) {
+    const saved = read(legacyRaw);
+    if (typeof saved.characterId === 'string') progress.characterId = saved.characterId;
+    const fighter = (id: string) => (progress.byCharacter[id] ??= newFighterProgress());
+    for (const list of ['completedScenarios', 'completedSessions'] as const) {
+      for (const id of strings(saved[list])) {
+        const owner = ownerOf(id, fighterIds);
+        if (owner) fighter(owner)[list].push(id);
+      }
+    }
+    for (const [id, value] of Object.entries(record(saved.ranks))) {
+      const entry = fighter(id);
+      const rank = validRank(value);
+      // v1 stopped at the last rank of a finished class. The desktop app moves on to the next one.
+      const finished = RANK_TIERS.some((t) => t.maxRank === rank && entry.completedSessions.includes(`${id}-class-${t.id}`));
+      entry.rank = finished ? Math.min(30, rank + 1) : rank;
+    }
+  }
+  return progress;
+}
+
+function loadProgress(fighterIds: string[]): SavedWebProgress {
+  try {
+    return parseWebProgress(localStorage.getItem(STORAGE_KEY), localStorage.getItem(LEGACY_STORAGE_KEY), fighterIds);
+  } catch {
+    return parseWebProgress(null, null, fighterIds); // Storage can be disabled
+  }
 }
 
 function saveProgress(progress: SavedWebProgress) {
@@ -133,6 +213,33 @@ function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
+/** Same button and shoulder layout as telemetry/bridge.py: LB 1+2, RB 2+3, LT 3+4, RT 1+4. */
+const PAD_BUTTONS: Array<[index: number, buttons: Button[]]> = [
+  [2, ['1']], [3, ['2']], [0, ['3']], [1, ['4']],
+  [4, ['1', '2']], [5, ['2', '3']], [6, ['3', '4']], [7, ['1', '4']],
+];
+
+export function decodeGamepad(
+  pad: Pick<Gamepad, 'axes' | 'buttons'>, side: PlayerSide
+): { direction: Direction; buttons: Button[] } {
+  let [up, down, left, right] = [12, 13, 14, 15].map((index) => Boolean(pad.buttons[index]?.pressed));
+  // The stick only counts while the D-pad is neutral
+  if (!(up || down || left || right)) {
+    const [x = 0, y = 0] = pad.axes;
+    [up, down, left, right] = [y < -0.45, y > 0.45, x < -0.45, x > 0.45];
+  }
+  if (up && down) up = down = false;
+  if (left && right) left = right = false;
+
+  const vertical = up ? 'u' : down ? 'd' : '';
+  const horizontal = right ? (side === 'p1' ? 'f' : 'b') : left ? (side === 'p1' ? 'b' : 'f') : '';
+  const pressed = new Set(PAD_BUTTONS.flatMap(([index, buttons]) => pad.buttons[index]?.pressed ? buttons : []));
+  return {
+    direction: (`${vertical}${horizontal}` || 'n') as Direction,
+    buttons: [...pressed].sort(),
+  };
+}
+
 /**
  * Pure Browser Edition runtime:
  * Serves all 43 fighters, 6,681 moves, 518 combos, 430 ranked sessions,
@@ -141,12 +248,10 @@ function jsonResponse(body: unknown, status = 200): Response {
  */
 export async function installWebEdition(): Promise<void> {
   const realFetch = window.fetch.bind(window);
-  const progress = loadProgress();
   const settings = loadSettings();
 
   const guideMap = new Map<string, CharacterGuide>();
   const frameDataMap = new Map<string, CharacterFrameDataPack>();
-  const customSessions = new Map<string, CoachingSessionPlan[]>();
 
   async function loadCatalog(): Promise<CharacterGuide[]> {
     const manifestRes = await realFetch(assetUrl('/data/manifest.json'));
@@ -181,6 +286,8 @@ export async function installWebEdition(): Promise<void> {
   }
 
   const allCharacters = await loadCatalog();
+  const progress = loadProgress(allCharacters.map((c) => c.id));
+  const fighterProgress = () => (progress.byCharacter[activeCharacter.id] ??= newFighterProgress());
   let activeCharacter: CharacterGuide =
     guideMap.get(progress.characterId) ?? guideMap.get('paul') ?? allCharacters[0];
   let activeMode: ActivePracticeMode = 'session';
@@ -221,15 +328,16 @@ export async function installWebEdition(): Promise<void> {
     },
   ];
 
-  const stats: SessionStats = {
+  const newStats = (): SessionStats => ({
     characterId: activeCharacter.id,
     totalInputs: 0,
     totalAttempts: 0,
     totalSuccesses: 0,
-    completedStepIds: [],
+    completedStepIds: [...fighterProgress().completedSteps],
     comboPracticeHistory: [],
     recentEvents: [],
-  };
+  });
+  let stats = newStats();
 
   const overlay: OverlayStatus = {
     enabled: false,
@@ -246,13 +354,18 @@ export async function installWebEdition(): Promise<void> {
   };
 
   function getSessionsFor(char: CharacterGuide): CoachingSessionPlan[] {
-    const base = buildRankedSessionsForCharacter(char);
-    const custom = customSessions.get(char.id) ?? [];
-    return [...custom, ...base];
+    const custom = progress.customSessions.filter((s) => s.characterId === char.id);
+    return [...custom, ...buildRankedSessionsForCharacter(char)];
+  }
+
+  /** The class for the player's current rank, as on the desktop. */
+  function defaultSession(): CoachingSessionPlan {
+    const { rank } = fighterProgress();
+    return activeSessions.find((s) => rank >= s.minRankNumber && rank <= s.targetRankNumber) ?? activeSessions[0];
   }
 
   let activeSessions = getSessionsFor(activeCharacter);
-  let activeSession = activeSessions[0];
+  let activeSession = defaultSession();
   let scenarioIndex = 0;
   let sessionDrill = makeDrill(
     activeSession.scenarios[0].id,
@@ -267,22 +380,41 @@ export async function installWebEdition(): Promise<void> {
     tutorialStep?.targetReps ?? 3
   );
 
-  let activeCombo: ComboRoute | null = activeCharacter.combos[0] ?? null;
+  let activeCombo: ComboRoute | null = null;
   let comboSegmentIndex = 0;
   let comboTokenIndex = 0;
-  let comboSegmentTokens: ParsedToken[][] = (activeCombo?.segments ?? []).map((s) =>
-    parseTekkenNotation(s.notation)
-  );
+  let comboSegmentTokens: ParsedToken[][] = [];
+
+  /** "dash" or "delay" have no command to press, so they never hold the route back. */
+  function skipTokenlessSegments() {
+    while (comboSegmentTokens[comboSegmentIndex]?.length === 0) comboSegmentIndex += 1;
+  }
+
+  function resetCombo() {
+    comboSegmentIndex = 0;
+    comboTokenIndex = 0;
+    skipTokenlessSegments();
+  }
+
+  function loadCombo(combo: ComboRoute | null) {
+    activeCombo = combo;
+    comboSegmentTokens = (combo?.segments ?? []).map((s) => parseTekkenNotation(s.notation));
+    resetCombo();
+  }
+
+  loadCombo(activeCharacter.combos[0] ?? null);
   let repStartedAt: number | null = null;
 
-  function buildSessionState(): ActiveSessionState {
+  function buildSessionState(): WebSessionState {
+    const { rank, completedScenarios, completedSessions, sequences } = fighterProgress();
     return {
-      currentRankNumber: progress.ranks[activeCharacter.id] ?? 1,
+      currentRankNumber: rank,
       session: activeSession,
       scenarioIndex,
       drill: sessionDrill,
-      completedScenarioIds: progress.completedScenarios,
-      completedSessionIds: progress.completedSessions,
+      completedScenarioIds: completedScenarios,
+      completedSessionIds: completedSessions,
+      inputSequencesCompleted: sequences[activeSession.id] ?? 0,
     };
   }
 
@@ -368,12 +500,12 @@ export async function installWebEdition(): Promise<void> {
     const found = guideMap.get(charId);
     if (!found) return false;
     activeCharacter = found;
-    stats.characterId = found.id;
     progress.characterId = found.id;
+    stats = newStats();
     saveProgress(progress);
 
     activeSessions = getSessionsFor(found);
-    activeSession = activeSessions[0];
+    activeSession = defaultSession();
     scenarioIndex = 0;
     const firstSc = activeSession.scenarios[0];
     sessionDrill = makeDrill(firstSc.id, firstSc.notation, firstSc.targetReps);
@@ -385,24 +517,25 @@ export async function installWebEdition(): Promise<void> {
       tutorialStep?.targetReps ?? 3
     );
 
-    activeCombo = found.combos[0] ?? null;
-    comboSegmentIndex = 0;
-    comboTokenIndex = 0;
-    comboSegmentTokens = (activeCombo?.segments ?? []).map((s) => parseTekkenNotation(s.notation));
+    loadCombo(found.combos[0] ?? null);
 
     broadcastFullState();
     return true;
   }
 
-  function selectSession(sessionId: string) {
+  function selectSession(sessionId: string, index = 0) {
     const found = activeSessions.find((s) => s.id === sessionId);
     if (!found) return false;
     activeSession = found;
-    scenarioIndex = 0;
-    const sc = found.scenarios[0];
-    sessionDrill = makeDrill(sc.id, sc.notation, sc.targetReps);
-    broadcastFullState();
+    selectScenario(index);
     return true;
+  }
+
+  function addCustomSession(plan: CoachingSessionPlan) {
+    progress.customSessions = [plan, ...progress.customSessions.filter((s) => s.id !== plan.id)].slice(0, MAX_CUSTOM_SESSIONS);
+    saveProgress(progress);
+    activeSessions = getSessionsFor(activeCharacter);
+    selectSession(plan.id);
   }
 
   function selectScenario(idx: number) {
@@ -422,12 +555,33 @@ export async function installWebEdition(): Promise<void> {
     }, 2200);
   }
 
-  function advanceDrillWithFrame(drill: DrillMatchProgress, frame: InputFrame): boolean {
+  /** Desktop's diagonal grace: "df" released a moment before pressing 2 is still df+2. */
+  function withDiagonalGrace(frame: InputFrame, expected: ParsedToken): InputFrame {
+    if (!expected.direction || !frame.buttons.length || frame.direction === expected.direction) return frame;
+    const held = recentInputs.some((past) =>
+      past.direction === expected.direction && frame.timestamp - past.timestamp <= DIAGONAL_GRACE_MS);
+    return held ? { ...frame, direction: expected.direction } : frame;
+  }
+
+  /**
+   * `pressed` lists the buttons that went down in this frame. A pad also reports the ones still held, and those
+   * must not count as a new attack when only the direction changes.
+   */
+  function matchInput(frame: InputFrame, pressed: Button[], expected: ParsedToken) {
+    const attempt = (buttons: Button[]) =>
+      matchesToken(withDiagonalGrace({ ...frame, buttons }, expected), expected, liveConfig.language);
+    const result = attempt(pressed.length ? frame.buttons : []);
+    if (result.matched || pressed.length === frame.buttons.length) return result;
+    const alone = attempt(pressed);
+    return alone.matched ? alone : result;
+  }
+
+  function advanceDrillWithFrame(drill: DrillMatchProgress, frame: InputFrame, pressed: Button[]): boolean {
     if (!drill.tokens.length) return false;
     const expected = drill.tokens[drill.matchedCount];
     if (!expected) return false;
 
-    const result = matchesToken(frame, expected, liveConfig.language);
+    const result = matchInput(frame, pressed, expected);
     if (result.matched) {
       if (drill.matchedCount === 0) repStartedAt = frame.timestamp;
       drill.matchedCount += 1;
@@ -458,7 +612,10 @@ export async function installWebEdition(): Promise<void> {
       return true;
     }
 
-    if (frame.buttons.length > 0 && drill.matchedCount > 0) {
+    // The fingers of a chord rarely land in the same poll: 1 on the way to 1+2 is not a miss.
+    const partialChord = frame.source === 'xinput' && frame.buttons.length < expected.buttons.length &&
+      frame.buttons.every((b) => expected.buttons.includes(b));
+    if (pressed.length > 0 && drill.matchedCount > 0 && !partialChord) {
       drill.attempts += 1;
       stats.totalAttempts += 1;
       drill.lastDiagnostic = result.reason ?? expected.display;
@@ -469,7 +626,29 @@ export async function installWebEdition(): Promise<void> {
     return false;
   }
 
-  function processInput(direction: Direction, buttons: Button[], source: InputFrame['source'] = 'keyboard') {
+  /** Records a finished scenario for the active fighter and moves up a rank when its class is complete. */
+  function completeScenario() {
+    const fighter = fighterProgress();
+    const { id } = activeSession.scenarios[scenarioIndex];
+    if (!fighter.completedScenarios.includes(id)) fighter.completedScenarios.push(id);
+
+    const allDone = activeSession.scenarios.every((s) => fighter.completedScenarios.includes(s.id));
+    if (!allDone || fighter.completedSessions.includes(activeSession.id)) return;
+    fighter.completedSessions.push(activeSession.id);
+    // Finishing Class 1 (Beginner to 2nd Dan) promotes to Fighter, the first rank of Class 2
+    const nextRank = Math.min(30, activeSession.targetRankNumber + 1);
+    if (activeSession.isAiGenerated || nextRank <= fighter.rank) return;
+    fighter.rank = nextRank;
+    const promoted = getRankByNumber(nextRank);
+    pushComment(coachMessage(liveConfig.language, 'promotion', {
+      number: promoted.number, rank: promoted.name, name: activeCharacter.name,
+    }), 'hype');
+    broadcast({ type: 'promotion', rank: promoted, liveComments });
+  }
+
+  function processInput(
+    direction: Direction, buttons: Button[], source: InputFrame['source'] = 'keyboard', pressed: Button[] = buttons
+  ) {
     const frame: InputFrame = {
       id: nextInputId++,
       timestamp: Date.now(),
@@ -481,36 +660,27 @@ export async function installWebEdition(): Promise<void> {
     stats.totalInputs += 1;
 
     if (activeMode === 'session') {
-      const prevStatus = sessionDrill.status;
-      advanceDrillWithFrame(sessionDrill, frame);
+      const { status: prevStatus, completedReps } = sessionDrill;
+      advanceDrillWithFrame(sessionDrill, frame, pressed);
+      if (sessionDrill.completedReps > completedReps && activeSession.id.startsWith('combo-class-')) {
+        const { sequences } = fighterProgress();
+        sequences[activeSession.id] = (sequences[activeSession.id] ?? 0) + 1;
+        saveProgress(progress);
+      }
       if (prevStatus !== 'step_complete' && sessionDrill.status === 'step_complete') {
         const sc = activeSession.scenarios[scenarioIndex];
-        if (sc && !progress.completedScenarios.includes(sc.id)) {
-          progress.completedScenarios.push(sc.id);
-        }
-        const allDone = activeSession.scenarios.every((s) =>
-          progress.completedScenarios.includes(s.id)
-        );
-        if (allDone && !progress.completedSessions.includes(activeSession.id)) {
-          progress.completedSessions.push(activeSession.id);
-          const prevRank = progress.ranks[activeCharacter.id] ?? 1;
-          if (!activeSession.isAiGenerated && activeSession.targetRankNumber > prevRank) {
-            progress.ranks[activeCharacter.id] = activeSession.targetRankNumber;
-            const promoted = getRankByNumber(activeSession.targetRankNumber);
-            pushComment(coachMessage(liveConfig.language, 'promotion', {
-              number: promoted.number, rank: promoted.name, name: activeCharacter.name,
-            }), 'hype');
-            broadcast({ type: 'promotion', rank: promoted, liveComments });
-          }
-        }
+        completeScenario();
         saveProgress(progress);
         if (liveConfig.autoAdvance) scheduleNextScenario();
         pushComment(say('web.done', { title: sc.title, done: sessionDrill.completedReps, total: sessionDrill.targetReps }), 'hype');
       }
     } else if (activeMode === 'tutorial') {
       const prevStatus = tutorialDrill.status;
-      advanceDrillWithFrame(tutorialDrill, frame);
+      advanceDrillWithFrame(tutorialDrill, frame, pressed);
       if (prevStatus !== 'step_complete' && tutorialDrill.status === 'step_complete') {
+        const { completedSteps } = fighterProgress();
+        if (!completedSteps.includes(tutorialDrill.drillId)) completedSteps.push(tutorialDrill.drillId);
+        saveProgress(progress);
         pushComment(say('web.done', {
           title: tutorialStep?.title ?? tutorialDrill.notation, done: tutorialDrill.completedReps, total: tutorialDrill.targetReps,
         }), 'hype');
@@ -518,11 +688,12 @@ export async function installWebEdition(): Promise<void> {
     } else if (activeMode === 'combos' && activeCombo && comboSegmentTokens.length > 0) {
       const segTokens = comboSegmentTokens[comboSegmentIndex] ?? [];
       const expected = segTokens[comboTokenIndex];
-      if (expected && matchesToken(frame, expected).matched) {
+      if (expected && matchInput(frame, pressed, expected).matched) {
         comboTokenIndex += 1;
         if (comboTokenIndex >= segTokens.length) {
           comboSegmentIndex += 1;
           comboTokenIndex = 0;
+          skipTokenlessSegments();
           if (comboSegmentIndex >= comboSegmentTokens.length) {
             stats.totalAttempts += 1;
             stats.totalSuccesses += 1;
@@ -540,7 +711,7 @@ export async function installWebEdition(): Promise<void> {
               },
               ...stats.comboPracticeHistory,
             ].slice(0, 20);
-            comboSegmentIndex = 0;
+            resetCombo();
             pushComment(say('web.combo', { name: activeCombo.name }), 'hype');
           }
         }
@@ -559,7 +730,8 @@ export async function installWebEdition(): Promise<void> {
   }
 
   // HTML5 Gamepad API polling (60Hz) for USB/Bluetooth controllers in the browser
-  let lastGamepadSig = '';
+  const PAD_IDLE = { direction: 'n' as Direction, buttons: [] as Button[] };
+  let lastPad = PAD_IDLE;
   function pollWebGamepad() {
     const pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
     const pad = pads[0];
@@ -569,51 +741,17 @@ export async function installWebEdition(): Promise<void> {
         padName = pad.id.slice(0, 42) || 'USB Gamepad';
         broadcast({ type: 'telemetry', telemetry: buildTelemetry() });
       }
-      const axX = pad.axes[0] ?? 0;
-      const axY = pad.axes[1] ?? 0;
-      const up = pad.buttons[12]?.pressed || axY < -0.45;
-      const down = pad.buttons[13]?.pressed || axY > 0.45;
-      const left = pad.buttons[14]?.pressed || axX < -0.45;
-      const right = pad.buttons[15]?.pressed || axX > 0.45;
-
-      const forward = side === 'p1' ? right : left;
-      const back = side === 'p1' ? left : right;
-      let dir: Direction = 'n';
-      if (up && forward) dir = 'uf';
-      else if (up && back) dir = 'ub';
-      else if (down && forward) dir = 'df';
-      else if (down && back) dir = 'db';
-      else if (up) dir = 'u';
-      else if (down) dir = 'd';
-      else if (forward) dir = 'f';
-      else if (back) dir = 'b';
-
-      const btns: Button[] = [];
-      if (pad.buttons[2]?.pressed) btns.push('1');
-      if (pad.buttons[3]?.pressed) btns.push('2');
-      if (pad.buttons[0]?.pressed) btns.push('3');
-      if (pad.buttons[1]?.pressed) btns.push('4');
-      if (pad.buttons[5]?.pressed) {
-        if (!btns.includes('1')) btns.push('1');
-        if (!btns.includes('2')) btns.push('2');
-      }
-      if (pad.buttons[7]?.pressed) {
-        if (!btns.includes('3')) btns.push('3');
-        if (!btns.includes('4')) btns.push('4');
-      }
-      btns.sort();
-
-      const sig = `${dir}|${btns.join('+')}`;
-      if (sig !== lastGamepadSig) {
-        lastGamepadSig = sig;
-        if (dir !== 'n' || btns.length > 0) {
-          processInput(dir, btns, 'xinput');
-        }
+      const { direction, buttons } = decodeGamepad(pad, side);
+      if (direction !== lastPad.direction || buttons.join() !== lastPad.buttons.join()) {
+        // Neutral is an input too: f,n,d,df+2 needs the release between f and d
+        const pressed = buttons.filter((b) => !lastPad.buttons.includes(b));
+        lastPad = { direction, buttons };
+        processInput(direction, buttons, 'xinput', pressed);
       }
     } else if (controllerConnected) {
       controllerConnected = false;
       padName = '';
-      lastGamepadSig = '';
+      lastPad = PAD_IDLE;
       broadcast({ type: 'telemetry', telemetry: buildTelemetry() });
     }
     window.requestAnimationFrame(pollWebGamepad);
@@ -803,25 +941,21 @@ export async function installWebEdition(): Promise<void> {
       const body = await readJson<{ comboId?: string }>();
       const found = activeCharacter.combos.find((c) => c.id === body.comboId);
       if (found) {
-        activeCombo = found;
-        comboSegmentIndex = 0;
-        comboTokenIndex = 0;
-        comboSegmentTokens = found.segments.map((s) => parseTekkenNotation(s.notation));
+        loadCombo(found);
         broadcastFullState();
       }
       return jsonResponse({ ok: true, comboState: buildComboState() });
     }
 
     if (apiPath === '/api/combo/reset' && method === 'POST') {
-      comboSegmentIndex = 0;
-      comboTokenIndex = 0;
+      resetCombo();
       broadcastFullState();
       return jsonResponse({ ok: true });
     }
 
     if (apiPath === '/api/sessions/select' && method === 'POST') {
-      const body = await readJson<{ sessionId?: string }>();
-      if (body.sessionId) selectSession(body.sessionId);
+      const body = await readJson<{ sessionId?: string; scenarioIndex?: number }>();
+      if (body.sessionId) selectSession(body.sessionId, body.scenarioIndex);
       return jsonResponse({ ok: true, sessionState: buildSessionState() });
     }
 
@@ -839,7 +973,7 @@ export async function installWebEdition(): Promise<void> {
     if (apiPath === '/api/sessions/set-rank' && method === 'POST') {
       const body = await readJson<{ rankNumber?: number }>();
       if (typeof body.rankNumber === 'number') {
-        progress.ranks[activeCharacter.id] = Math.max(1, Math.min(30, Math.round(body.rankNumber)));
+        fighterProgress().rank = validRank(body.rankNumber);
         saveProgress(progress);
         broadcastFullState();
       }
@@ -850,21 +984,18 @@ export async function installWebEdition(): Promise<void> {
       const body = await readJson<{ comboId?: string }>();
       const combo = activeCharacter.combos.find((c) => c.id === body.comboId);
       if (!combo) return jsonResponse({ ok: false, error: coachMessage(liveConfig.language, 'errCombo') }, 404);
-      const plan = buildSessionFromCombo(activeCharacter, combo, progress.ranks[activeCharacter.id] ?? 1);
-      const existing = (customSessions.get(activeCharacter.id) ?? []).filter((s) => s.id !== plan.id);
-      customSessions.set(activeCharacter.id, [plan, ...existing]);
-      activeSessions = getSessionsFor(activeCharacter);
-      selectSession(plan.id);
+      const plan = buildSessionFromCombo(activeCharacter, combo, fighterProgress().rank);
+      addCustomSession(plan);
       return jsonResponse({ ok: true, plan, sessionState: buildSessionState(), sessions: activeSessions });
     }
 
     if (apiPath.startsWith('/api/sessions/') && method === 'DELETE') {
       const id = decodeURIComponent(apiPath.slice('/api/sessions/'.length));
-      const nextCustom = (customSessions.get(activeCharacter.id) ?? []).filter((s) => s.id !== id);
-      customSessions.set(activeCharacter.id, nextCustom);
+      progress.customSessions = progress.customSessions.filter((s) => s.id !== id);
+      saveProgress(progress);
       activeSessions = getSessionsFor(activeCharacter);
       if (activeSession.id === id) {
-        selectSession(activeSessions[0].id);
+        selectSession(defaultSession().id);
       } else {
         broadcastFullState();
       }
@@ -895,11 +1026,8 @@ export async function installWebEdition(): Promise<void> {
         if (!canBuildAntiMatchup(report)) {
           return jsonResponse({ ok: false, error: coachMessage(liveConfig.language, 'errPunishes') }, 409);
         }
-        const plan = buildAntiMatchupSession(activeCharacter, opp, report, progress.ranks[activeCharacter.id] ?? 1);
-        const existing = (customSessions.get(activeCharacter.id) ?? []).filter((s) => s.id !== plan.id);
-        customSessions.set(activeCharacter.id, [plan, ...existing]);
-        activeSessions = getSessionsFor(activeCharacter);
-        selectSession(plan.id);
+        const plan = buildAntiMatchupSession(activeCharacter, opp, report, fighterProgress().rank);
+        addCustomSession(plan);
         return jsonResponse({ ok: true, plan, sessionState: buildSessionState(), sessions: activeSessions });
       }
       const oppId = decodeURIComponent(tail);
@@ -913,11 +1041,8 @@ export async function installWebEdition(): Promise<void> {
     if (apiPath === '/api/overlay/focus-drill' && method === 'POST') {
       const drill = await readJson<ProposedMicroDrill>();
       if (!drill.notation) return jsonResponse({ ok: false, error: coachMessage(liveConfig.language, 'errNotation') }, 400);
-      const plan = buildFocusedMicroDrillPlan(activeCharacter, drill, progress.ranks[activeCharacter.id] ?? 1);
-      const existing = (customSessions.get(activeCharacter.id) ?? []).filter((s) => s.id !== plan.id);
-      customSessions.set(activeCharacter.id, [plan, ...existing]);
-      activeSessions = getSessionsFor(activeCharacter);
-      selectSession(plan.id);
+      const plan = buildFocusedMicroDrillPlan(activeCharacter, drill, fighterProgress().rank);
+      addCustomSession(plan);
       pushComment(say('web.drill', { notation: drill.notation }), 'coach');
       return jsonResponse({ ok: true, plan, sessionState: buildSessionState(), sessions: activeSessions, overlay });
     }
@@ -969,8 +1094,8 @@ export async function installWebEdition(): Promise<void> {
         body.message ? `> _"${body.message.trim().slice(0, 120)}"_` : '',
         '',
         `${say('web.replyIntro', { name: activeCharacter.name })}\n`,
-        pun10 ? `- **${say('kind.punish')} i${pun10.frames}:** \`${pun10.notation}\` (${pun10.damageText ?? `${pun10.damage} dmg`})` : '',
-        pun15 ? `- **${say('web.replyLauncher')} i${pun15.frames}:** \`${pun15.notation}\` (${pun15.damageText ?? `${pun15.damage} dmg`})` : '',
+        pun10 ? `- **${say('kind.punish')} i${pun10.frames}:** \`${pun10.notation}\`${pun10.damage ? ` (${pun10.damageText ?? pun10.damage} dmg)` : ''}` : '',
+        pun15 ? `- **${say('web.replyLauncher')} i${pun15.frames}:** \`${pun15.notation}\`${pun15.damage ? ` (${pun15.damageText ?? pun15.damage} dmg)` : ''}` : '',
         staple ? `- **${say('web.replyCombo')}${staple.damage ? ` (${staple.damage} dmg)` : ''}:** \`${staple.fullNotation}\`` : '',
         '',
         `\n${say('web.replyDownload')}\n`,

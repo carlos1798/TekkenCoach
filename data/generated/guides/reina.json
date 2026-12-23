@@ -32,7 +32,7 @@
       "trap": "1+2"
     },
     {
-      "starter": "f,f,f+4 into WRA Stance",
+      "starter": "f,f,f+4",
       "trap": "WRA 2"
     },
     {
@@ -406,22 +406,24 @@
     {
       "frames": 14,
       "stance": "standing",
-      "notation": "EWGF | 2~1",
-      "name": "EWGF | 2~1",
-      "damage": 0,
-      "damageText": "-",
+      "notation": "EWGF",
+      "name": "Electric Wind God Fist",
+      "damage": 23,
+      "damageText": "23",
+      "onHit": "+35a (+25)",
       "notes": "2~1 also confirms into EWGK on hit if you do this punish properly",
-      "verifiedSource": null
+      "verifiedSource": "tekkendocs"
     },
     {
       "frames": 15,
       "stance": "standing",
-      "notation": "EWGF | df+2",
-      "name": "EWGF | df+2",
-      "damage": 0,
-      "damageText": "-",
+      "notation": "df+2",
+      "name": "Queen Bee Stinger",
+      "damage": 13,
+      "damageText": "13",
+      "onHit": "+30a (+20)",
       "notes": "Castigo standing i15",
-      "verifiedSource": null
+      "verifiedSource": "tekkendocs"
     },
     {
       "frames": 17,
@@ -471,11 +473,12 @@
       "frames": 15,
       "stance": "crouching",
       "notation": "FC df+4",
-      "name": "FC df+4",
-      "damage": 0,
-      "damageText": "-",
+      "name": "Manji-geri",
+      "damage": 20,
+      "damageText": "20",
+      "onHit": "+54a",
       "notes": "Launch punish for lows",
-      "verifiedSource": null
+      "verifiedSource": "tekkendocs"
     }
   ],
   "combos": [

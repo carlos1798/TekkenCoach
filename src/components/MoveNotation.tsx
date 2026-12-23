@@ -1,7 +1,8 @@
 import { createContext, Fragment, useContext } from 'react';
 import { ChevronRight, ChevronsRight, Plus } from 'lucide-react';
-import type { Button, Direction, PlayerSide } from '../../shared/types';
+import type { Button, Direction, KeyboardBindingMap, PlayerSide } from '../../shared/types';
 import { isolateLtr, textDir, useI18n } from '../i18n';
+import { DEFAULT_KEYBINDS, keyCap, type BindSlotId } from '../lib/keybinds';
 import './notation.css';
 
 export const buttonStyles = {
@@ -11,14 +12,22 @@ export const buttonStyles = {
   keyboard: 'Keyboard',
 };
 export type ButtonStyle = keyof typeof buttonStyles;
-export const NotationContext = createContext<{ style: ButtonStyle; side: PlayerSide }>({
+export const NotationContext = createContext<{ style: ButtonStyle; side: PlayerSide; keybinds?: KeyboardBindingMap }>({
   style: 'tekken', side: 'p1',
 });
 export const keyBindings: Record<string, Button[]> = {
   u: ['1'], i: ['2'], j: ['3'], k: ['4'], o: ['1', '2'], l: ['3', '4'],
   h: ['2', '3'], p: ['1', '4'],
 };
-const keys = Object.fromEntries(Object.entries(keyBindings).map(([k, b]) => [b.join('+'), k.toUpperCase()]));
+const ATTACK_SLOTS: Record<string, BindSlotId> = {
+  '1': 'b1', '2': 'b2', '3': 'b3', '4': 'b4', '1+2': 'b12', '3+4': 'b34', '2+3': 'b23', '1+4': 'b14',
+};
+/** Key bound to an attack or macro, or undefined when the chord has no key of its own. */
+export function boundKey(buttons: Button[], keybinds: KeyboardBindingMap = DEFAULT_KEYBINDS): string | undefined {
+  const slot = ATTACK_SLOTS[buttons.join('+')];
+  const code = slot && keybinds[slot];
+  return code ? keyCap(code) : undefined;
+}
 const angles = { f: 0, df: 45, d: 90, db: 135, b: 180, ub: 225, u: 270, uf: 315 };
 const symbols = [
   <rect x="9" y="9" width="18" height="18" />,
@@ -70,7 +79,8 @@ function DirectionGlyph({ dir, side }: { dir: Direction; side: PlayerSide }) {
 }
 
 function FaceButtons({ buttons, style }: { buttons: Button[]; style: ButtonStyle }) {
-  const binding = keys[buttons.join('+')];
+  const { keybinds } = useContext(NotationContext);
+  const binding = boundKey(buttons, keybinds);
   if (style === 'keyboard' && binding) return <kbd>{binding}</kbd>;
   if (style === 'tekken') {
     return (
@@ -93,7 +103,7 @@ function FaceButtons({ buttons, style }: { buttons: Button[]; style: ButtonStyle
   return <span className="chord">
     {buttons.map((b, i) => <Fragment key={i}>
       {i > 0 && <Plus className="plus" />}
-      {style === 'keyboard' ? <kbd>{keys[b]}</kbd> :
+      {style === 'keyboard' ? <kbd>{boundKey([b], keybinds) ?? b}</kbd> :
         <svg className={'face ' + style + ' limb-' + b} viewBox="0 0 36 36" stroke="currentColor" fill="none">
           <circle cx="18" cy="18" r="17" strokeWidth="1.25" />
           <g strokeWidth={style === 'playstation' ? 2.9 : 3.2} strokeLinejoin="round">

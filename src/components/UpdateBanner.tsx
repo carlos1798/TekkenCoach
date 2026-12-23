@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { ArrowUpCircle, Check, LoaderCircle, TriangleAlert, X } from 'lucide-react';
+import { useI18n } from '../i18n';
 import { isDesktop } from '../lib/desktop';
 import './update-banner.css';
 
@@ -22,25 +23,13 @@ interface UpdateStatus {
 const DISMISSED_KEY = 'tekkencoach.updateDismissed.v1';
 const NOTICE_MS = 5000;
 
-const text = {
-  title: 'Nueva versión disponible',
-  current: (version: string) => `Tienes la v${version}`,
-  install: 'Actualizar ahora',
-  installing: 'Descargando…',
-  installHint: 'Descarga el instalador, cierra TekkenCoach y lo vuelve a abrir actualizado',
-  changes: 'Ver cambios',
-  dismiss: 'Descartar aviso de actualización',
-  upToDate: 'Ya tienes la última versión',
-  checkFailed: 'No se pudo comprobar si hay actualizaciones',
-  manualHint: 'Descárgala desde «Ver cambios».',
-};
-
 function wasDismissed(version: string) {
   try { return localStorage.getItem(DISMISSED_KEY) === version; } catch { return false; }
 }
 
 /** Offers newer desktop releases. Renders nothing in a browser. */
 export function UpdateBanner() {
+  const { t } = useI18n();
   const [update, setUpdate] = useState<UpdateInfo | null>(null);
   const [notice, setNotice] = useState<'upToDate' | 'checkFailed' | null>(null);
   const [installing, setInstalling] = useState(false);
@@ -80,7 +69,7 @@ export function UpdateBanner() {
     return (
       <aside className="update-banner update-notice" role="status">
         {notice === 'upToDate' ? <Check size={18} /> : <TriangleAlert size={18} />}
-        {text[notice]}
+        {t(`update.${notice}`)}
       </aside>
     );
   }
@@ -106,25 +95,26 @@ export function UpdateBanner() {
   };
 
   return (
-    <aside className="update-banner" role="status" aria-label={text.title}>
+    <aside className="update-banner" role="status" aria-label={t('update.title')}>
       <ArrowUpCircle className="update-icon" size={26} />
       <div className="update-text">
-        <strong>{text.title} <b>v{update.version}</b></strong>
-        <span className={error ? 'update-error' : undefined}>
-          {error ? `${error}. ${text.manualHint}` : text.current(update.currentVersion)}
+        <strong>{t('update.title')} <b dir="ltr">v{update.version}</b></strong>
+        {/* The updater reports in its own language, so its detail stays in the tooltip. */}
+        <span className={error ? 'update-error' : undefined} title={error ?? undefined}>
+          {error ? t('update.failed') : t('update.current', { version: update.currentVersion })}
         </span>
       </div>
       <div className="update-actions">
         {update.installable && (
-          <button type="button" className="update-install" disabled={installing} title={text.installHint} onClick={install}>
+          <button type="button" className="update-install" disabled={installing} title={t('update.installHint')} onClick={install}>
             {installing && <LoaderCircle size={16} />}
-            {installing ? text.installing : text.install}
+            {t(installing ? 'update.installing' : 'update.install')}
           </button>
         )}
-        <button type="button" className="update-changes" onClick={openPage}>{text.changes}</button>
+        <button type="button" className="update-changes" onClick={openPage}>{t('update.changes')}</button>
       </div>
       {!installing && (
-        <button type="button" className="update-dismiss" aria-label={text.dismiss} title={text.dismiss} onClick={dismiss}>
+        <button type="button" className="update-dismiss" aria-label={t('update.dismiss')} title={t('update.dismiss')} onClick={dismiss}>
           <X size={16} />
         </button>
       )}

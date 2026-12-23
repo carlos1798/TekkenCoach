@@ -28,15 +28,15 @@
   "frameTraps": [
     {
       "starter": "1,2,3",
-      "trap": "\"uf+2\""
+      "trap": "uf+2"
     },
     {
       "starter": "CD.df:2",
-      "trap": "\"d+2\","
+      "trap": "d+2"
     },
     {
       "starter": "d+2",
-      "trap": "\"ws+4,4\""
+      "trap": "ws+4,4"
     }
   ],
   "defensiveTips": [

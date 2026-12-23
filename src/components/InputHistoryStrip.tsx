@@ -3,7 +3,7 @@ import { ArrowLeftRight, Eraser, Gamepad2, Keyboard, X } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { NUMPAD_PRESETS, prettyCode } from '../lib/keybinds';
 import { KeybindEditor } from './KeybindEditor';
-import { keyBindings, MoveNotation } from './MoveNotation';
+import { boundKey, keyBindings, MoveNotation } from './MoveNotation';
 import { Popover } from './ui';
 import { formatInputFrame } from '../../server/notation';
 import type {
@@ -19,6 +19,8 @@ const dirs: Direction[] = ['ub', 'u', 'uf', 'b', 'n', 'f', 'db', 'd', 'df'];
 
 interface InputHistoryStripProps {
   liveHud: LiveGameHudState;
+  /** Python packages for reading the screen are not installed, so the HUD can never connect. */
+  captureMissing?: boolean;
   recentInputs: InputFrame[];
   side: PlayerSide;
   keyboardMode: boolean;
@@ -34,6 +36,7 @@ interface InputHistoryStripProps {
 
 export const InputHistoryStrip: React.FC<InputHistoryStripProps> = ({
   liveHud,
+  captureMissing,
   recentInputs,
   side,
   keyboardMode,
@@ -74,7 +77,7 @@ export const InputHistoryStrip: React.FC<InputHistoryStripProps> = ({
             })}
         </div>
 
-        <LiveHudReadout hud={liveHud} />
+        <LiveHudReadout hud={liveHud} captureMissing={captureMissing} />
 
         <div className="controls dock-tools">
           <button className="btn small" onClick={() => onChangeSide(side === 'p1' ? 'p2' : 'p1')}
@@ -125,7 +128,7 @@ export const InputHistoryStrip: React.FC<InputHistoryStripProps> = ({
           {Object.entries(keyBindings).map(([key, buttons]) => (
             <button key={key} onClick={() => onSimulateInput(padDir, buttons, 'pad-ui')}>
               <MoveNotation notation={(padDir === 'n' ? '' : padDir + '+') + buttons.join('+')} size="sm" />
-              {keyboardMode && <small>{key.toUpperCase()}</small>}
+              {keyboardMode && <small>{boundKey(buttons, keybinds)}</small>}
             </button>
           ))}
         </div>
@@ -142,13 +145,13 @@ export const InputHistoryStrip: React.FC<InputHistoryStripProps> = ({
   );
 };
 
-function LiveHudReadout({ hud }: { hud: LiveGameHudState }) {
+function LiveHudReadout({ hud, captureMissing }: { hud: LiveGameHudState; captureMissing?: boolean }) {
   const { t } = useI18n();
   if (!hud.synced) {
     return (
-      <div className="hud-readout" title={t('hud.help')}>
+      <div className="hud-readout" title={captureMissing ? undefined : t('hud.help')}>
         <span className="live-dot" />
-        <p><strong>{t('hud.standby')}</strong> {t('hud.enable')}</p>
+        <p><strong>{t('hud.standby')}</strong> {t(captureMissing ? 'capture.short' : 'hud.enable')}</p>
       </div>
     );
   }

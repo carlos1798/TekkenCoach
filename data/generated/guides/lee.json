@@ -28,7 +28,7 @@
   ],
   "frameTraps": [
     {
-      "starter": "HMS u+4 | f,f+2",
+      "starter": "HMS u+4",
       "trap": "df+3,2,3"
     },
     {
@@ -36,7 +36,7 @@
       "trap": "2,2,3"
     },
     {
-      "starter": "f,f,f+3,4 HMS",
+      "starter": "f,f,f+3,4",
       "trap": "HMS 1,1,1"
     }
   ],
@@ -497,11 +497,12 @@
       "frames": 18,
       "stance": "crouching",
       "notation": "FC uf+4",
-      "name": "FC uf+4",
-      "damage": 0,
-      "damageText": "-",
+      "name": "Catapult Kick",
+      "damage": 25,
+      "damageText": "25",
+      "onHit": "+28a (+18)",
       "notes": "Big damage launch",
-      "verifiedSource": null
+      "verifiedSource": "tekkendocs"
     }
   ],
   "combos": [

@@ -356,42 +356,50 @@ const EXTRA_GUIDE_TEMPLATES: Record<
     structuredBrief: (fighter: string, source: string, range: string) => string;
     masterPillar: (move: string, meta: string, fighter: string) => string;
     practiceRoute: (starter: string, src?: string) => string;
+    punish: (frames: string, damage: string) => string;
   }
 > = {
   en: {
     structuredBrief: (f, src, range) => `${f} (${src}): structured training for ${range} with 100% verified community moves, punishers, and combos.`,
     masterPillar: (move, meta, f) => `Master ${move} (${meta}) as a core starter tool for ${f}.`,
     practiceRoute: (starter, src) => `Practice the ${starter} route from the front and confirm each link.${src ? ` (${src}).` : ''}`,
+    punish: (i, d) => `i${i} punisher${d}.`,
   },
   es: {
     structuredBrief: (f, src, range) => `${f} (${src}): entrenamiento estructurado para ${range} con movimientos, castigos y combos 100% reales de la comunidad.`,
     masterPillar: (move, meta, f) => `Domina ${move} (${meta}) como pilar inicial de ${f}.`,
     practiceRoute: (starter, src) => `Practica la ruta de ${starter} de frente y confirma cada enlace.${src ? ` (${src}).` : ''}`,
+    punish: (i, d) => `Castigo i${i}${d}.`,
   },
   ja: {
     structuredBrief: (f, src, range) => `${f} (${src}): ${range}向けの実戦的な主要技・確定反撃・コンボ練習。`,
     masterPillar: (move, meta, f) => `${f}の基本主力技として ${move} (${meta}) を習得しましょう。`,
     practiceRoute: (starter, src) => `正面から ${starter} のルートを練習し、各つなぎを確認しましょう。${src ? ` (${src})` : ''}`,
+    punish: (i, d) => `i${i}の確定反撃${d}。`,
   },
   ko: {
     structuredBrief: (f, src, range) => `${f} (${src}): ${range} 구간을 위한 검증된 핵심 기술·딜레이 캐치·콤보 훈련.`,
     masterPillar: (move, meta, f) => `${f}의 기본 핵심 기술인 ${move} (${meta})를 익히세요.`,
     practiceRoute: (starter, src) => `정면에서 ${starter} 루트를 연습하고 각 연결을 확인하세요.${src ? ` (${src})` : ''}`,
+    punish: (i, d) => `i${i} 딜레이 캐치${d}.`,
   },
   ur: {
     structuredBrief: (f, src, range) => `${f} (${src}): ${range} کے لیے کمیونٹی کے مستند مووز، پنشرز اور کومبوز کی منظم مشق۔`,
     masterPillar: (move, meta, f) => `${f} کے بنیادی ہتھیار کے طور پر ${move} (${meta}) پر مہارت حاصل کریں۔`,
     practiceRoute: (starter, src) => `سامنے سے ${starter} روٹ کی مشق کریں اور ہر لنک کی تصدیق کریں۔${src ? ` (${src})` : ''}`,
+    punish: (i, d) => `i${i} پنش${d}۔`,
   },
   ru: {
     structuredBrief: (f, src, range) => `${f} (${src}): структурированная тренировка для ${range} с реальными приёмами, наказаниями и комбо сообщества.`,
     masterPillar: (move, meta, f) => `Освойте ${move} (${meta}) как базовый инструмент за ${f}.`,
     practiceRoute: (starter, src) => `Отработайте маршрут с ${starter} с фронта и проверьте каждую связку.${src ? ` (${src})` : ''}`,
+    punish: (i, d) => `Наказание i${i}${d}.`,
   },
   pt: {
     structuredBrief: (f, src, range) => `${f} (${src}): treino estruturado para ${range} com golpes, punições e combos reais da comunidade.`,
     masterPillar: (move, meta, f) => `Domine ${move} (${meta}) como ferramenta base de ${f}.`,
     practiceRoute: (starter, src) => `Pratique a rota de ${starter} de frente e confirme cada link.${src ? ` (${src}).` : ''}`,
+    punish: (i, d) => `Punição i${i}${d}.`,
   },
 };
 
@@ -625,6 +633,8 @@ export function trContent(text: string | undefined | null, dict: GuideDict, loca
     if (m) return ext.masterPillar(m[1], m[2], m[3]);
     m = trimmed.match(/^Practica la ruta de (.+?) de frente y confirma cada enlace\.(?: \((.+)\)\.)?$/);
     if (m) return ext.practiceRoute(m[1], m[2]);
+    m = trimmed.match(/^Castigo (?:oficial )?i(\d+)( \([^)]* dmg\))?\.$/);
+    if (m) return ext.punish(m[1], m[2] ?? '');
   }
   return text;
 }
@@ -669,21 +679,21 @@ function translateDynamicSessionString(text: string, locale: LocaleId, dict: Gui
   m = text.match(/^Domina la transición crítica \((.+)\) sin aporrear entre pasos\.$/);
   if (m) return cd.step2Obj(m[1]);
   m = text.match(/^Paso Final · (.+)$/);
-  if (m) return cd.stepFinal(trContent(m[1], dict));
+  if (m) return cd.stepFinal(trContent(m[1], dict, locale));
   m = text.match(/^Completa la ruta de (.+) tres veces y comprueba el contador de golpes\.$/);
   if (m) return cd.stepFinalObj(m[1]);
   m = text.match(/^Clase de Combo: (.+)$/);
-  if (m) return cd.comboClass(trContent(m[1], dict));
+  if (m) return cd.comboClass(trContent(m[1], dict, locale));
   m = text.match(/^Clase progresiva creada desde (.+) para dominar "(.+)" paso a paso \(starter → conexión → combo completo\) con (.+)\.$/);
-  if (m) return cd.comboBriefing(m[1], trContent(m[2], dict), m[3]);
+  if (m) return cd.comboBriefing(m[1], trContent(m[2], dict, locale), m[3]);
   m = text.match(/^Completa los (\d+) pasos y clava 3 repeticiones limpias del combo completo en Tekken 8\.$/);
   if (m) return cd.comboWin(m[1]);
   m = text.match(/^(Pared|Combo) · (.+)$/);
   if (m) return m[1] === 'Pared' ? cd.wallTag(m[2]) : cd.comboTag(m[2]);
   m = text.match(/^Micro-Drill Luna: (.+)$/);
-  if (m) return cd.microTitle(trContent(m[1], dict));
+  if (m) return cd.microTitle(trContent(m[1], dict, locale));
   m = text.match(/^Parte aislada propuesta por Luna AI para dominar "(.+)" con (.+) directamente en el overlay\.$/);
-  if (m) return cd.microBrief(trContent(m[1], dict), m[2]);
+  if (m) return cd.microBrief(trContent(m[1], dict, locale), m[2]);
   m = text.match(/^Clava (\d+) repeticiones limpias de (.+)\.$/);
   if (m) return cd.microWin(m[1], m[2]);
   m = text.match(/^Aísla solo esta parte \((.+)\) y clávala (\d+) veces seguidas antes de volver al combo completo\.$/);
@@ -751,9 +761,25 @@ export function localizeCharacterGuide(guide: CharacterGuide, dict: GuideDict, l
   };
 }
 
-function localizeScenario(sc: SessionScenario, locale: LocaleId, dict: GuideDict): SessionScenario {
+type DummySetup = SessionScenario['dummySetup'];
+/** A scenario ready to show, with the setup for the automation next to the translated one. */
+export type LocalizedScenario = SessionScenario & { rawDummySetup?: DummySetup };
+
+/**
+ * Setup in the English keywords the Tekken 8 automation reads, never in the player's language.
+ * Sessions already define it that way, except Anti-Matchup ones: those are written in Spanish.
+ */
+export function getRawDummySetup(scenario: LocalizedScenario): DummySetup {
+  if (scenario.rawDummySetup) return scenario.rawDummySetup;
+  const { action, guard, position } = scenario.dummySetup;
+  const english = (text: string) => translateDynamicSessionString(text, 'en', {});
+  return { ...scenario.dummySetup, action: english(action), guard: english(guard), position: english(position) };
+}
+
+function localizeScenario(sc: LocalizedScenario, locale: LocaleId, dict: GuideDict): LocalizedScenario {
   return {
     ...sc,
+    rawDummySetup: getRawDummySetup(sc),
     title: translateDynamicSessionString(sc.title, locale, dict),
     objective: translateDynamicSessionString(sc.objective, locale, dict),
     coachTip: translateDynamicSessionString(sc.coachTip, locale, dict),
@@ -794,32 +820,32 @@ export function localizeActiveSessionState(
   };
 }
 
-export function localizeMatchupReport(report: MatchupReport, dict: GuideDict): MatchupReport {
-  if (!dict || Object.keys(dict).length === 0) return report;
+export function localizeMatchupReport(report: MatchupReport, dict: GuideDict, locale?: LocaleId): MatchupReport {
+  if (!locale && (!dict || Object.keys(dict).length === 0)) return report;
   return {
     ...report,
-    sidestepHint: report.sidestepHint ? trContent(report.sidestepHint, dict) : report.sidestepHint,
+    sidestepHint: report.sidestepHint ? trContent(report.sidestepHint, dict, locale) : report.sidestepHint,
     defensiveTips: report.defensiveTips.map((d) => ({
-      title: trContent(d.title, dict),
-      description: trContent(d.description, dict),
+      title: trContent(d.title, dict, locale),
+      description: trContent(d.description, dict, locale),
     })),
     knowledgeChecks: report.knowledgeChecks.map((k) => ({
       ...k,
-      description: trContent(k.description, dict),
+      description: trContent(k.description, dict, locale),
     })),
     duckableHighs: report.duckableHighs.map((h) => ({
       ...h,
-      description: trContent(h.description, dict),
-      punisher: h.punisher ? { ...h.punisher, notes: trContent(h.punisher.notes, dict) } : null,
+      description: trContent(h.description, dict, locale),
+      punisher: h.punisher ? { ...h.punisher, notes: trContent(h.punisher.notes, dict, locale) } : null,
     })),
     punishMatrix: {
       standing: report.punishMatrix.standing.map((p) => ({
         ...p,
-        punisher: { ...p.punisher, notes: trContent(p.punisher.notes, dict) },
+        punisher: { ...p.punisher, notes: trContent(p.punisher.notes, dict, locale) },
       })),
       crouching: report.punishMatrix.crouching.map((p) => ({
         ...p,
-        punisher: { ...p.punisher, notes: trContent(p.punisher.notes, dict) },
+        punisher: { ...p.punisher, notes: trContent(p.punisher.notes, dict, locale) },
       })),
     },
   };
