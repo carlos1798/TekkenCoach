@@ -1,6 +1,7 @@
 import { coachMessage } from '../shared/coachMessages.js';
 import type {
-  ActivePracticeMode, ActiveSessionState, CharacterGuide, ComboRoute, DrillMatchProgress, LanguageId, LiveGameHudState,
+  ActivePracticeMode, ActiveSessionState, CharacterGuide, ComboRoute, DrillMatchProgress, KeyboardBindingMap,
+  LanguageId, LiveGameHudState,
   OverlayConfig, OverlayPayload, OverlaySegment, PlayerSide, SessionStats, WindowTelemetry,
 } from '../shared/types.js';
 import { parseTekkenNotation } from './notation.js';
@@ -94,6 +95,7 @@ export interface OverlaySource {
   comboState: { combo: ComboRoute | null; segmentIndex: number; tokenIndex: number };
   stats: SessionStats;
   language?: LanguageId;
+  keybinds?: KeyboardBindingMap;
 }
 
 /** Converts a flat count of matched inputs into a route segment and the inputs done inside it. */
@@ -179,5 +181,6 @@ export function buildOverlayPayload(source: OverlaySource): OverlayPayload {
     hud: { synced: hud.synced, inCombo: hud.inCombo, hits: hud.activeComboHits, damage: hud.activeComboDamage },
     status,
     tone,
+    keybinds: source.keybinds,
   };
 }

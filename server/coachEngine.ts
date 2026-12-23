@@ -6,6 +6,7 @@ import { coachMessage } from '../shared/coachMessages.js';
 import type {
   ActivePracticeMode,
   ActiveSessionState,
+  Button,
   CharacterFrameDataPack,
   CharacterGuide,
   CoachingSessionPlan,
@@ -24,9 +25,11 @@ import type {
   SessionStats,
   TutorialStep,
 } from '../shared/types.js';
-import { formatInputFrame, matchesToken, parseTekkenNotation } from './notation.js';
 import {
-  attackPressIndices, evaluateComboAttempt, matchComboInputs, type ComboEvaluation, type ComboHudResult,
+  CHORD_WINDOW_MS, formatInputFrame, matchesToken, parseTekkenNotation, pressedButtons, SAME_FRAME_MS,
+} from './notation.js';
+import {
+  attackPresses, evaluateComboAttempt, isBlockingDrill, matchComboInputs, type ComboEvaluation, type ComboHudResult,
 } from './comboVerifier.js';
 import { DATA_DIR } from './paths.js';
 import {
@@ -58,6 +61,9 @@ const SEQUENCE_TIMEOUT_MS = 1800;
 const COMBO_SEGMENT_IDLE_TIMEOUT_MS = 2300;
 const DIAGONAL_GRACE_MS = 55; // ~3.3 frames Tekken-like diagonal input buffer
 const PROGRESS_FILE = path.join(DATA_DIR, 'progress.json');
+/** Combo Dojo classes and every other custom session each keep this many, so neither evicts the other. */
+const MAX_CUSTOM_SESSIONS = 12;
+const isDojoSession = (id: string) => id.startsWith('combo-class-');
 
 export const DEFAULT_KEYBINDS: KeyboardBindingMap = {
   up: 'KeyW',
@@ -89,6 +95,7 @@ interface PersistedRankProgress {
   liveConfig?: Partial<LiveCoachConfig>;
   overlay?: OverlayConfig;
   comboTimingBaselines?: Record<string, ComboTimingBaseline>;
+  lastCharacterId?: string;
 }
 
 export class CoachEngine {
@@ -98,6 +105,12 @@ export class CoachEngine {
   private activeComboId: string | null = null;
   private recentInputs: InputFrame[] = [];
   private nextInputId = 1;
+
+  // Presses are button edges: `lastFrame` tells what was already held.
+  private lastFrame: InputFrame | null = null;
+  private livePress: { startedAt: number; buttons: Button[]; partial: boolean } | null = null;
+  /** Half a chord looks like a wrong button until its window closes. */
+  private pendingMiss: (() => void) | null = null;
 
   private drillProgress: DrillMatchProgress;
   private sequenceStartedAt: number | null = null;
@@ -157,13 +170,14 @@ export class CoachEngine {
   private timingBaselines: Record<string, ComboTimingBaseline> = {};
   private lastTimingReport: ComboTimingReport | null = null;
 
-  constructor(initialCharacterId = 'paul') {
+  /** Without an id, resumes with the last fighter the player chose. */
+  constructor(initialCharacterId?: string) {
     this.progressStore = this.loadProgressStore();
     if (Array.isArray(this.progressStore.customSessions)) {
       this.customSessions = this.progressStore.customSessions;
     }
     this.timingBaselines = readTimingBaselines(this.progressStore.comboTimingBaselines);
-    this.character = getCharacterById(initialCharacterId) ?? CHARACTER_GUIDES[0];
+    this.character = getCharacterById(initialCharacterId ?? this.progressStore.lastCharacterId ?? 'paul') ?? CHARACTER_GUIDES[0];
     this.stats = this.createEmptyStats(this.character.id);
     this.stats.completedStepIds = [...(this.getCharProgress(this.character.id).completedStepIds ?? [])];
     this.drillProgress = this.createDrillProgress(this.getActiveStep());
@@ -205,10 +219,12 @@ export class CoachEngine {
       byCharacter, customSessions: sessions,
       keybinds: { ...DEFAULT_KEYBINDS, ...keybinds },
       liveConfig: progress.liveConfig, overlay: progress.overlay,
+      comboTimingBaselines: readTimingBaselines(progress.comboTimingBaselines),
     };
     this.customSessions = sessions;
-    this.saveProgressStore();
-    this.selectCharacter(this.character.id);
+    this.timingBaselines = this.progressStore.comboTimingBaselines!;
+    this.lastTimingReport = null;
+    this.selectCharacter(this.character.id); // Also saves
     return true;
   }
 
@@ -241,23 +257,33 @@ export class CoachEngine {
   }
 
   private loadProgressStore(): PersistedRankProgress {
+    if (!fs.existsSync(PROGRESS_FILE)) return { byCharacter: {} };
     try {
-      if (fs.existsSync(PROGRESS_FILE)) {
-        const parsed = JSON.parse(fs.readFileSync(PROGRESS_FILE, 'utf8')) as PersistedRankProgress;
-        if (parsed && typeof parsed.byCharacter === 'object') return parsed;
-      }
+      const parsed = JSON.parse(fs.readFileSync(PROGRESS_FILE, 'utf8')) as PersistedRankProgress | null;
+      if (parsed?.byCharacter && typeof parsed.byCharacter === 'object') return parsed;
     } catch {
-      // ignore corrupt progress file
+      // Damaged: handled below
+    }
+    try {
+      // The next save replaces the file, so keep what the player had.
+      fs.copyFileSync(PROGRESS_FILE, `${PROGRESS_FILE}.corrupt.bak`);
+      console.warn('[progress] progress.json is damaged. Kept a copy as progress.json.corrupt.bak');
+    } catch {
+      // Nothing left to rescue
     }
     return { byCharacter: {} };
   }
 
   private saveProgressStore() {
+    const temp = `${PROGRESS_FILE}.${process.pid}.tmp`;
     try {
       fs.mkdirSync(path.dirname(PROGRESS_FILE), { recursive: true });
-      fs.writeFileSync(PROGRESS_FILE, JSON.stringify(this.progressStore, null, 2), 'utf8');
-    } catch {
-      // ignore disk write issues
+      // A crash halfway through the write must not cost the player their progress.
+      fs.writeFileSync(temp, JSON.stringify(this.progressStore, null, 2), 'utf8');
+      fs.renameSync(temp, PROGRESS_FILE);
+    } catch (err) {
+      console.warn('[progress] Could not save:', (err as Error).message);
+      fs.rmSync(temp, { force: true });
     }
   }
 
@@ -373,7 +399,9 @@ export class CoachEngine {
   }
 
   public addCustomSession(plan: CoachingSessionPlan): ActiveSessionState {
-    this.customSessions = [plan, ...this.customSessions.filter((s) => s.id !== plan.id)].slice(0, 12);
+    const kept = { dojo: 0, other: 0 };
+    this.customSessions = [plan, ...this.customSessions.filter((s) => s.id !== plan.id)]
+      .filter((s) => ++kept[isDojoSession(s.id) ? 'dojo' : 'other'] <= MAX_CUSTOM_SESSIONS);
     this.progressStore.customSessions = this.customSessions;
     this.saveProgressStore();
     return this.loadSessionPlan(plan, 0);
@@ -442,6 +470,7 @@ export class CoachEngine {
     this.activeSession = plan;
     const clampedIdx = Math.max(0, Math.min(plan.scenarios.length - 1, scenarioIndex));
     this.activeScenarioIndex = clampedIdx;
+    this.pendingMiss = null;
     this.sessionDrill = this.createScenarioDrill(plan.scenarios[clampedIdx]);
     this.sessionStartedAt = null;
     this.sessionLastMatchedAt = null;
@@ -519,6 +548,7 @@ export class CoachEngine {
     if (mode !== this.activeMode) this.resetHudTarget();
     this.activeMode = mode;
     // Reset in-flight partial buffers cleanly when switching mode
+    this.pendingMiss = null;
     this.drillProgress.matchedCount = 0;
     this.sequenceStartedAt = null;
     this.lastMatchedAt = null;
@@ -558,6 +588,8 @@ export class CoachEngine {
       this.activeComboId = null;
     }
     this.initDefaultSessionForCharacter(found.id);
+    this.progressStore.lastCharacterId = found.id;
+    this.saveProgressStore();
     return this.character;
   }
 
@@ -571,6 +603,7 @@ export class CoachEngine {
       throw new Error(`Unknown tutorial step: ${stepId}`);
     }
     this.activeStepIndex = idx;
+    this.pendingMiss = null;
     this.drillProgress = this.createDrillProgress(this.character.tutorial[idx]);
     this.sequenceStartedAt = null;
     this.lastMatchedAt = null;
@@ -578,6 +611,7 @@ export class CoachEngine {
   }
 
   public resetDrill(): DrillMatchProgress {
+    this.pendingMiss = null;
     this.drillProgress = this.createDrillProgress(this.getActiveStep());
     this.sequenceStartedAt = null;
     this.lastMatchedAt = null;
@@ -680,7 +714,15 @@ export class CoachEngine {
     };
   }
 
+  /** The session drill the dummy blocks, which only the inputs can confirm. */
+  private isBlockingSession() {
+    const scenario = this.activeMode === 'session' && this.activeSession?.scenarios[this.activeScenarioIndex];
+    return Boolean(scenario) && isBlockingDrill(scenario as SessionScenario);
+  }
+
+  /** What HUD damage is checked against. */
   private hudTarget() {
+    if (this.isBlockingSession()) return null;
     if (this.activeMode === 'session' && this.activeSession) {
       return this.activeSession.scenarios[this.activeScenarioIndex];
     }
@@ -772,8 +814,8 @@ export class CoachEngine {
     };
     this.liveHud.lastComboVerification = verification;
     const frames = inputs.filter(f => f.timestamp <= hud.comboEndTs + 150);
-    const presses = attackPressIndices(frames).map(i => ({
-      input: formatInputFrame(frames[i]), ms: frames[i].timestamp - hud.comboStartTs,
+    const presses = attackPresses(frames).map(({ start, index, buttons }) => ({
+      input: formatInputFrame({ ...frames[index], buttons }), ms: frames[start].timestamp - hud.comboStartTs,
     }));
     this.evaluations.push({
       ...verification, ...hud, notation: target.notation, characterId: this.character.id, presses,
@@ -997,6 +1039,42 @@ export class CoachEngine {
     return sharesButton || matchesDir || nearDiagonal;
   }
 
+  /**
+   * The frame as the matchers read it: only the buttons that went down now. The second button of a chord
+   * brings the first one along, and drops the miss the first one alone would have been.
+   */
+  private readPress(frame: InputFrame): InputFrame {
+    const pressed = pressedButtons(frame, this.lastFrame);
+    this.lastFrame = frame;
+    const press = this.livePress;
+    const elapsed = press ? frame.timestamp - press.startedAt : Infinity;
+    const held = press?.buttons.every(b => frame.buttons.includes(b) && !pressed.includes(b)) ?? false;
+    const inWindow = held && elapsed <= CHORD_WINDOW_MS;
+    // A button that already matched stays separate unless the other one came on the same game frame.
+    const completes = pressed.length > 0 && inWindow && (press!.partial || elapsed <= SAME_FRAME_MS);
+
+    if (completes) this.pendingMiss = null;
+    else if (pressed.length > 0 || !inWindow) this.settleMiss();
+    if (!pressed.length) return { ...frame, buttons: [] };
+    const buttons = completes ? [...press!.buttons, ...pressed].sort() : pressed;
+    this.livePress = { startedAt: completes ? press!.startedAt : frame.timestamp, buttons, partial: false };
+    return { ...frame, buttons };
+  }
+
+  private settleMiss() {
+    const miss = this.pendingMiss;
+    this.pendingMiss = null;
+    miss?.();
+  }
+
+  /** Marks a press that may still grow into the expected chord. */
+  private startsChord(press: InputFrame, expected: ParsedToken): boolean {
+    const partial = !press.tap && press.buttons.length > 0 && press.buttons.length < expected.buttons.length &&
+      press.buttons.every(b => expected.buttons.includes(b));
+    if (partial && this.livePress) this.livePress.partial = true;
+    return partial;
+  }
+
   public processInput(raw: Omit<InputFrame, 'id'>): {
     frame: InputFrame;
     drill: DrillMatchProgress;
@@ -1026,17 +1104,18 @@ export class CoachEngine {
     }
     this.stats.totalInputs++;
 
+    const press = this.readPress(frame);
     // Only run the matcher for the currently active practice mode so tabs never clash!
-    const needsHud = this.liveHud.updatedAt !== null ||
-      (this.activeMode === 'session' && this.activeSession?.id.startsWith('combo-class-'));
+    const needsHud = !this.isBlockingSession() && (this.liveHud.updatedAt !== null ||
+      (this.activeMode === 'session' && this.activeSession !== null && isDojoSession(this.activeSession.id)));
     if (needsHud && (this.activeMode === 'session' || this.activeMode === 'combos')) {
       if (frame.buttons.length && this.liveHud.inCombo) this.updateLiveSegments();
     } else if (this.activeMode === 'session') {
-      this.updateSessionMatcher(frame);
+      this.updateSessionMatcher(press);
     } else if (this.activeMode === 'tutorial') {
-      this.updateDrillMatcher(frame);
+      this.updateDrillMatcher(press);
     } else if (this.activeMode === 'combos') {
-      this.updateComboMatcher(frame);
+      this.updateComboMatcher(press);
     }
 
     return {
@@ -1122,8 +1201,11 @@ export class CoachEngine {
       return;
     }
 
+    const { reason } = check;
+    const startsChord = this.startsChord(frame, expected);
     // For multi-hit combos, ignore intermediate dash/neutral frames silently; only flag genuine misses on short drills
-    if (!isMultiHitCombo && check.reason && this.isRelevantDrillAttempt(effectiveFrame, expected, dp.matchedCount)) {
+    if (isMultiHitCombo || !reason || !this.isRelevantDrillAttempt(effectiveFrame, expected, dp.matchedCount)) return;
+    const miss = () => {
       if (dp.matchedCount > 0 && matchesToken(effectiveFrame, dp.tokens[0]).matched) {
         dp.matchedCount = 1;
         this.sessionStartedAt = frame.timestamp;
@@ -1133,13 +1215,15 @@ export class CoachEngine {
       dp.attempts += 1;
       this.stats.totalAttempts += 1;
       dp.status = 'missed';
-      dp.lastDiagnostic = check.reason;
+      dp.lastDiagnostic = reason;
       dp.missedInputs.unshift(`${formatInputFrame(frame)} (expected ${expected.display})`);
       if (dp.missedInputs.length > 8) dp.missedInputs.pop();
       dp.matchedCount = 0;
       this.sessionStartedAt = null;
       this.sessionLastMatchedAt = null;
-    }
+    };
+    if (startsChord) this.pendingMiss = miss;
+    else miss();
   }
 
   private updateDrillMatcher(frame: InputFrame) {
@@ -1207,8 +1291,11 @@ export class CoachEngine {
       return;
     }
 
+    const { reason } = check;
+    const startsChord = this.startsChord(frame, expected);
     // Ignore completely unrelated button presses (e.g., menu confirm `3` while practicing `df+2`)!
-    if (check.reason && this.isRelevantDrillAttempt(effectiveFrame, expected, dp.matchedCount)) {
+    if (!reason || !this.isRelevantDrillAttempt(effectiveFrame, expected, dp.matchedCount)) return;
+    const miss = () => {
       if (dp.matchedCount > 0 && matchesToken(effectiveFrame, dp.tokens[0]).matched) {
         dp.matchedCount = 1;
         this.sequenceStartedAt = frame.timestamp;
@@ -1219,15 +1306,23 @@ export class CoachEngine {
       dp.attempts += 1;
       this.stats.totalAttempts += 1;
       dp.status = 'missed';
-      dp.lastDiagnostic = check.reason;
+      dp.lastDiagnostic = reason;
       dp.missedInputs.unshift(`${formatInputFrame(frame)} (expected ${expected.display})`);
       if (dp.missedInputs.length > 8) dp.missedInputs.pop();
-      this.recordEvent('miss', `Drill ${dp.notation}: ${check.reason}`);
+      this.recordEvent('miss', `Drill ${dp.notation}: ${reason}`);
 
       dp.matchedCount = 0;
       this.sequenceStartedAt = null;
       this.lastMatchedAt = null;
-    }
+    };
+    if (startsChord) this.pendingMiss = miss;
+    else miss();
+  }
+
+  /** The first segment from `index` on that has an input. "dash" or "ssl" are instructions, not commands. */
+  private nextComboSegment(index: number): number {
+    while (this.comboSegmentTokens[index]?.length === 0) index++;
+    return index;
   }
 
   private updateComboMatcher(frame: InputFrame) {
@@ -1269,20 +1364,23 @@ export class CoachEngine {
       this.comboSegmentTimestamps = [];
     }
 
-    const segTokens = this.comboSegmentTokens[this.comboSegmentIndex];
-    if (!segTokens || segTokens.length === 0) return;
+    const segmentIndex = this.nextComboSegment(this.comboSegmentIndex);
+    const segTokens = this.comboSegmentTokens[segmentIndex];
+    if (!segTokens) return;
 
     const expected = segTokens[this.comboTokenIndex];
     const effectiveFrame = this.applyDiagonalGrace(frame, expected.direction);
     const check = matchesToken(effectiveFrame, expected, this.language);
 
-    if (check.matched) {
+    if (!check.matched) this.startsChord(frame, expected);
+    else {
       this.lastComboHitAt = frame.timestamp;
+      this.comboSegmentIndex = segmentIndex;
       this.comboTokenIndex += 1;
 
       if (this.comboTokenIndex >= segTokens.length) {
         this.comboSegmentTimestamps.push(frame.timestamp);
-        this.comboSegmentIndex += 1;
+        this.comboSegmentIndex = this.nextComboSegment(segmentIndex + 1);
         this.comboTokenIndex = 0;
 
         if (this.comboSegmentIndex >= this.comboSegmentTokens.length) {

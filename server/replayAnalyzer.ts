@@ -1,4 +1,3 @@
-import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -10,6 +9,7 @@ import type {
   CharacterGuide, CoachingSessionPlan, CodexModelId, LanguageId, LiveGameHudState, SessionScenario,
 } from '../shared/types.js';
 import { isFairPlayViolation } from './codexBridge.js';
+import { runCodex } from './codexCli.js';
 import { parseTekkenNotation } from './notation.js';
 import { DATA_DIR } from './paths.js';
 
@@ -301,15 +301,8 @@ export async function analyzeReplayWithCodex(params: ReplayRequest): Promise<Rep
       ...frames.flatMap(frame => ['--image', path.resolve(frame.imagePath)]), '-',
     ];
     const prompt = buildPrompt({ ...params, frames });
-    await new Promise<void>((resolve, reject) => {
-      const child = execFile(process.platform === 'win32' ? 'codex.exe' : 'codex', args,
-        { timeout: 120_000, maxBuffer: 4 * 1024 * 1024, windowsHide: true, cwd: dir },
-        error => {
-          if (error) reject(new Error('Codex CLI · ' + (error.killed ? 'Timeout' : error.code ?? 'Error')));
-          else resolve();
-        });
-      child.stdin?.on('error', reject);
-      child.stdin?.end(prompt);
+    await runCodex(args, prompt, { timeout: 120_000, maxBuffer: 4 * 1024 * 1024, cwd: dir }).catch(error => {
+      throw new Error('Codex CLI · ' + (error.killed ? 'Timeout' : error.code ?? 'Error'));
     });
     const raw = await fs.promises.readFile(output, 'utf8');
     return normalizeReplayReport(raw, { ...params, frames }, { id: 'replay-' + randomUUID(), createdAt: Date.now() });

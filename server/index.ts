@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import readline from 'node:readline';
-import cors from 'cors';
 import express from 'express';
 import { WebSocket, WebSocketServer } from 'ws';
 import { CHARACTER_GUIDES, getCharacterById } from '../data/characters/index.js';
@@ -35,6 +34,7 @@ import {
   runCodexStructuredCoach,
 } from './codexBridge.js';
 import { LiveCommentator } from './liveCommentator.js';
+import { isAllowedLocalRequest, isDevServer } from './localRequest.js';
 import { buildOverlayPayload, createOverlayPusher, loadOverlayConfig, mergeOverlayConfig } from './overlayPayload.js';
 import { DATA_DIR, ROOT_DIR } from './paths.js';
 import {
@@ -48,6 +48,7 @@ import {
   saveReplayReport,
   type ReplayFrameItem,
 } from './replayAnalyzer.js';
+import { pruneSnapshots } from './snapshots.js';
 import { fetchOfficialFrameData } from './tekkendocsSync.js';
 import { buildAntiMatchupSession, buildMatchupReport, canBuildAntiMatchup } from './matchupEngine.js';
 
@@ -55,7 +56,7 @@ const PORT = Number(process.env.PORT || 4780);
 const SNAPSHOT_DIR = path.join(DATA_DIR, 'snapshots');
 fs.mkdirSync(SNAPSHOT_DIR, { recursive: true });
 
-const engine = new CoachEngine('paul');
+const engine = new CoachEngine();
 const commentator = new LiveCommentator();
 const savedCfg = engine.getSavedLiveConfig();
 if (savedCfg) {
@@ -67,7 +68,29 @@ engine.setLanguage(commentator.getConfig().language);
 const say = (key: CoachMessageKey, vars?: Record<string, string | number>) =>
   coachMessage(commentator.getConfig().language, key, vars);
 
+/** The drill the active tab shows. Each reset or new scenario makes a new object. */
+const getActiveDrill = () =>
+  (engine.getMode() === 'session' ? engine.getSessionState()?.drill : null) ?? engine.getDrillProgress();
+
 let autoAdvanceTimer: ReturnType<typeof setTimeout> | null = null;
+
+function cancelAutoAdvance() {
+  if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+  autoAdvanceTimer = null;
+}
+
+/** Moves on shortly after a completed step, unless the player goes somewhere else first. */
+function scheduleAutoAdvance() {
+  cancelAutoAdvance();
+  if (!commentator.getConfig().autoAdvance) return;
+  const completed = getActiveDrill();
+  autoAdvanceTimer = setTimeout(() => {
+    autoAdvanceTimer = null;
+    if (getActiveDrill() !== completed || !commentator.getConfig().autoAdvance) return;
+    if (engine.advanceNext().advanced) broadcastState();
+  }, 2200);
+}
+
 let hudComboFinalizeTimer: ReturnType<typeof setTimeout> | null = null;
 
 function processAndBroadcastHud(msg?: HudSample) {
@@ -107,15 +130,8 @@ function processAndBroadcastHud(msg?: HudSample) {
 
     if (
       (res.verifiedEvent.kind === 'combo_landed' || res.verifiedEvent.kind === 'hit_rep') &&
-      res.sessionState?.drill.status === 'step_complete' &&
-      commentator.getConfig().autoAdvance
-    ) {
-      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
-      autoAdvanceTimer = setTimeout(() => {
-        const adv = engine.advanceNext();
-        if (adv.advanced) broadcastState();
-      }, 2200);
-    }
+      res.sessionState?.drill.status === 'step_complete'
+    ) scheduleAutoAdvance();
   }
 
   if (newRank > prevRank) {
@@ -196,11 +212,9 @@ function handleProcessedInput(raw: {
   direction: Direction;
   buttons: Button[];
   source: 'xinput' | 'keyboard' | 'pad-ui';
+  tap?: boolean;
 }) {
-  const prevDrill =
-    engine.getMode() === 'session'
-      ? engine.getSessionState()?.drill ?? engine.getDrillProgress()
-      : engine.getDrillProgress();
+  const prevDrill = getActiveDrill();
   const prevReps = prevDrill.completedReps;
   const prevAttempts = prevDrill.attempts;
   const prevCombo = engine.getComboState();
@@ -209,10 +223,7 @@ function handleProcessedInput(raw: {
   const prevRank = engine.getSessionState()?.currentRankNumber ?? 1;
   const result = engine.processInput(raw);
   const newRank = result.sessionState?.currentRankNumber ?? prevRank;
-  const activeDrill =
-    engine.getMode() === 'session'
-      ? result.sessionState?.drill ?? result.drill
-      : result.drill;
+  const activeDrill = getActiveDrill();
   telemetry.recentInputs = engine.getRecentInputs();
   if (raw.source === 'xinput') {
     telemetry.controller.direction = result.frame.direction;
@@ -270,19 +281,11 @@ function handleProcessedInput(raw: {
   // Hands-free Auto-Advance after completing a scenario or tutorial step (so you never Alt-Tab out of Tekken 8!)
   const justCompleted =
     activeDrill.completedReps > prevReps && activeDrill.status === 'step_complete';
-  if (justCompleted && commentator.getConfig().autoAdvance) {
-    if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
-    autoAdvanceTimer = setTimeout(() => {
-      const adv = engine.advanceNext();
-      if (adv.advanced) {
-        broadcastState();
-      }
-    }, 2200);
-  }
+  if (justCompleted) scheduleAutoAdvance();
 
   // Track ONLY genuine new misses (not random unrelated keys!)
   const hadNewMiss =
-    result.drill.attempts > prevAttempts && result.drill.status === 'missed';
+    activeDrill.attempts > prevAttempts && activeDrill.status === 'missed';
   if (hadNewMiss) {
     relevantMistakesSinceLuna += 1;
   }
@@ -293,8 +296,6 @@ function handleProcessedInput(raw: {
   // - Only fires on real coaching moments (step mastery, combo drop/complete, or 4+ genuine misses)
   const cfg = commentator.getConfig();
   const now = Date.now();
-  const stepJustMastered =
-    result.drill.completedReps > prevReps && result.drill.status === 'step_complete';
   const comboEventHappened =
     engine.getStats().comboPracticeHistory.length > prevComboHistLen;
   const repeatedRealMiss = relevantMistakesSinceLuna >= 4;
@@ -304,11 +305,11 @@ function handleProcessedInput(raw: {
     !codexLiveBusy &&
     !engine.isMidComboOrSequence() &&
     now - lastAutoCodexAt >= 25_000 &&
-    (stepJustMastered || comboEventHappened || repeatedRealMiss)
+    (justCompleted || comboEventHappened || repeatedRealMiss)
   ) {
     void triggerLiveCodexComment({
       captureScreen: cfg.autoCaptureWithCodex && telemetry.window.detected,
-      reason: comboEventHappened ? 'combo' : stepJustMastered ? 'mastered' : 'miss_pattern',
+      reason: comboEventHappened ? 'combo' : justCompleted ? 'mastered' : 'miss_pattern',
     });
   }
 
@@ -356,6 +357,13 @@ function sendBridgeCommand(cmd: Record<string, unknown>) {
   }
 }
 
+/** The bridge reads the HUD with Pillow and NumPy. Without them only the inputs work. */
+function noteCaptureSupport(available: unknown) {
+  if (typeof available !== 'boolean') return;
+  telemetry.captureAvailable = available;
+  telemetry.captureWarning = available ? null : 'pip install pillow numpy';
+}
+
 function startTelemetryBridge() {
   const scriptPath = path.join(ROOT_DIR, 'telemetry', 'bridge.py');
   if (!fs.existsSync(scriptPath)) {
@@ -379,6 +387,7 @@ function startTelemetryBridge() {
       const msg = JSON.parse(line);
       if (msg.type === 'ready') {
         telemetry.bridgeConnected = true;
+        noteCaptureSupport(msg.captureAvailable);
         sendBridgeCommand({ cmd: 'set_keybinds', keybinds: engine.getKeybinds() });
         broadcastState();
       } else if (msg.type === 'hud_state') {
@@ -387,6 +396,7 @@ function startTelemetryBridge() {
         broadcast({ type: 'unmapped_key', code: String(msg.code) });
       } else if (msg.type === 'hotkey') {
         if (msg.key === 'F8') {
+          cancelAutoAdvance();
           if (engine.getMode() === 'session') engine.resetSessionScenario();
           else if (engine.getMode() === 'combos') engine.resetCombo();
           else engine.resetDrill();
@@ -394,6 +404,7 @@ function startTelemetryBridge() {
         } else if (msg.key === 'F9') {
           void triggerLiveCodexComment({ captureScreen: true, reason: 'hotkey_f9' });
         } else if (msg.key === 'F10') {
+          cancelAutoAdvance();
           engine.advanceNext();
           broadcastState();
         } else if (msg.key === 'F7') {
@@ -401,6 +412,7 @@ function startTelemetryBridge() {
         }
       } else if (msg.type === 'status') {
         telemetry.bridgeConnected = true;
+        noteCaptureSupport(msg.captureAvailable);
         if (msg.window) telemetry.window = msg.window;
         if (msg.controller) telemetry.controller = msg.controller;
         broadcast({ type: 'telemetry', telemetry });
@@ -540,6 +552,7 @@ const overlayPusher = createOverlayPusher(
     comboState: engine.getComboState(),
     stats: engine.getStats(),
     language: commentator.getConfig().language,
+    keybinds: engine.getKeybinds(),
   }) : null,
   (line) => overlayProc?.stdin.write(line + '\n'),
 );
@@ -576,6 +589,14 @@ function runBridgePracticeCmd(
   });
 }
 
+function cleanSnapshots() {
+  try {
+    pruneSnapshots(SNAPSHOT_DIR, getReplayQueue().map(frame => frame.imagePath));
+  } catch {
+    // An unreadable replay queue: keep every capture rather than delete one it needs
+  }
+}
+
 function captureGameScreen(): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
     if (!bridgeProc || bridgeProc.killed) {
@@ -596,6 +617,7 @@ function captureGameScreen(): Promise<Record<string, unknown>> {
     pendingCaptures.set(requestId, {
       resolve: (val) => {
         clearTimeout(timer);
+        cleanSnapshots();
         resolve({ ...val, filename, url: `/api/captures/${filename}` });
       },
       reject: (err) => {
@@ -609,12 +631,24 @@ function captureGameScreen(): Promise<Record<string, unknown>> {
 }
 
 // --- Express + WebSocket ---
+const localServer = { port: PORT, dev: isDevServer(process.env, import.meta.url) };
 const app = express();
-app.use(cors());
+app.use((req, res, next) => {
+  if (isAllowedLocalRequest(req.headers, localServer)) next();
+  else res.status(403).json({ ok: false, error: 'Forbidden origin/host' });
+});
 app.use(express.json({ limit: '15mb' }));
 
 const server = http.createServer(app);
-const wss = new WebSocketServer({ server, path: '/ws' });
+const wss = new WebSocketServer({
+  server,
+  path: '/ws',
+  // Browsers let any page open a WebSocket to any host, and Express never sees the upgrade.
+  verifyClient: ({ req }, done) => done(
+    isAllowedLocalRequest(req.headers, localServer), 403,
+    JSON.stringify({ ok: false, error: 'Forbidden origin/host' }), { 'Content-Type': 'application/json' },
+  ),
+});
 
 function broadcast(payload: Record<string, unknown>) {
   if (overlayProc) overlayPusher.queue();
@@ -710,6 +744,7 @@ app.post('/api/character/select', (req, res) => {
   try {
     const { characterId } = req.body as { characterId: string };
     const char = engine.selectCharacter(characterId);
+    cancelAutoAdvance();
     broadcastState();
     void syncCharacterFrameData(characterId, false);
     res.json({ ok: true, character: char, drill: engine.getDrillProgress() });
@@ -746,6 +781,7 @@ app.post('/api/drill/select', (req, res) => {
   try {
     const { stepId } = req.body as { stepId: string };
     const drill = engine.selectStep(stepId);
+    cancelAutoAdvance();
     broadcastState();
     res.json({ ok: true, drill });
   } catch (err) {
@@ -755,6 +791,7 @@ app.post('/api/drill/select', (req, res) => {
 
 app.post('/api/drill/reset', (_req, res) => {
   const drill = engine.resetDrill();
+  cancelAutoAdvance();
   broadcastState();
   res.json({ ok: true, drill });
 });
@@ -763,6 +800,7 @@ app.post('/api/mode', (req, res) => {
   const { mode } = req.body as { mode?: ActivePracticeMode };
   if (mode === 'session' || mode === 'tutorial' || mode === 'combos' || mode === 'coach') {
     engine.setMode(mode);
+    cancelAutoAdvance();
     relevantMistakesSinceLuna = 0;
     broadcastState();
     res.json({ ok: true, mode });
@@ -822,6 +860,7 @@ app.post('/api/sessions/select', (req, res) => {
       scenarioIndex?: number;
     };
     const sessionState = engine.selectSessionById(sessionId, scenarioIndex);
+    cancelAutoAdvance();
     broadcastState();
     res.json({ ok: true, sessionState });
   } catch (err) {
@@ -833,6 +872,7 @@ app.post('/api/sessions/scenario', (req, res) => {
   try {
     const { scenarioIndex } = req.body as { scenarioIndex: number };
     const sessionState = engine.selectSessionScenario(scenarioIndex);
+    cancelAutoAdvance();
     broadcastState();
     res.json({ ok: true, sessionState });
   } catch (err) {
@@ -843,6 +883,7 @@ app.post('/api/sessions/scenario', (req, res) => {
 app.post('/api/sessions/reset', (_req, res) => {
   try {
     const sessionState = engine.resetSessionScenario();
+    cancelAutoAdvance();
     broadcastState();
     res.json({ ok: true, sessionState });
   } catch (err) {
@@ -996,6 +1037,7 @@ app.post('/api/input/simulate', (req, res) => {
     direction,
     buttons,
     source,
+    tap: true, // The page reports presses, never button releases
   });
   res.json({ ok: true, ...result });
 });
@@ -1343,6 +1385,7 @@ app.post('/api/coach/review', async (req, res) => {
       const filename = `upload-${Date.now()}.png`;
       screenshotPath = path.join(SNAPSHOT_DIR, filename);
       fs.writeFileSync(screenshotPath, Buffer.from(cleaned, 'base64'));
+      cleanSnapshots();
       screenshotUrl = `/api/captures/${filename}`;
     } else if (captureLive) {
       const cap = await captureGameScreen();
@@ -1444,6 +1487,7 @@ if (fs.existsSync(distDir)) {
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`[TekkenCoach] Server running at http://127.0.0.1:${PORT}`);
+  cleanSnapshots();
   startTelemetryBridge();
   if (overlayConfig.enabled) startOverlay();
   void syncCharacterFrameData(engine.getCharacter().id, false);

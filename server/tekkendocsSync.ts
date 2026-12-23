@@ -94,28 +94,21 @@ export async function fetchOfficialFrameData(
   const cachePath = path.join(CACHE_DIR, `${characterId}.json`);
 
   if (!forceRefresh) {
-    const inMem = memoryPacks.get(characterId);
-    if (inMem && Date.now() - inMem.syncedAt < CACHE_TTL_MS) {
-      return inMem;
-    }
-    try {
-      const disk = JSON.parse(await fs.readFile(cachePath, 'utf8')) as CharacterFrameDataPack;
-      if (disk && Array.isArray(disk.moves) && Date.now() - disk.syncedAt < CACHE_TTL_MS) {
-        memoryPacks.set(characterId, disk);
-        return disk;
-      }
-    } catch {
-      // check bundled generated framedata pack below
-    }
-    try {
-      const bundledPath = path.join(GENERATED_FD_DIR, `${characterId}.json`);
-      const bundled = JSON.parse(await fs.readFile(bundledPath, 'utf8')) as CharacterFrameDataPack;
-      if (bundled && Array.isArray(bundled.moves) && bundled.moves.length > 0) {
-        memoryPacks.set(characterId, bundled);
-        return bundled;
-      }
-    } catch {
-      // fetch fresh below
+    const usable = (pack?: CharacterFrameDataPack | null) =>
+      pack && Array.isArray(pack.moves) && pack.moves.length > 0 && Number.isFinite(pack.syncedAt) ? [pack] : [];
+    const load = (file: string) =>
+      fs.readFile(file, 'utf8').then((raw) => usable(JSON.parse(raw) as CharacterFrameDataPack)).catch(() => []);
+    const isFresh = (pack: CharacterFrameDataPack) => Date.now() - pack.syncedAt < CACHE_TTL_MS;
+
+    const inMem = usable(memoryPacks.get(characterId));
+    if (inMem.some(isFresh)) return inMem[0];
+    const packs = [...inMem, ...await load(cachePath)];
+    // An expired sync is still newer than the data bundled with an older release.
+    if (!packs.some(isFresh)) packs.push(...await load(path.join(GENERATED_FD_DIR, `${characterId}.json`)));
+    if (packs.length > 0) {
+      const newest = packs.reduce((a, b) => (b.syncedAt > a.syncedAt ? b : a));
+      memoryPacks.set(characterId, newest);
+      return newest;
     }
   }
 

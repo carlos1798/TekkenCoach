@@ -27,8 +27,9 @@ import { coachMessage } from '../shared/coachMessages.js';
 import { LANGUAGE_PROMPTS, replyLanguage } from '../shared/languages.js';
 import { getRankByNumber } from '../data/ranks.js';
 import { formatInputFrame, parseTekkenNotation } from './notation.js';
+import { resolveCodexCommand, runCodex } from './codexCli.js';
 import { DATA_DIR } from './paths.js';
-import { parseComboSegments, type ComboEvaluation } from './comboVerifier.js';
+import { isBlockingDrill, parseComboSegments, type ComboEvaluation } from './comboVerifier.js';
 import { buildTimingPromptBlock, type ComboTimingReport } from './timingAnalyzer.js';
 
 const execFileAsync = promisify(execFile);
@@ -179,16 +180,12 @@ export function isFairPlayViolation(text: string): boolean {
   return FAIR_PLAY_BLOCK_PATTERNS.some((rx) => rx.test(text));
 }
 
-function getCodexBinary(): string {
-  return process.platform === 'win32' ? 'codex.exe' : 'codex';
-}
-
 export async function checkCodexStatus(): Promise<CodexStatus> {
-  const bin = getCodexBinary();
+  const { file, args, source } = resolveCodexCommand();
   try {
     const [verRes, loginRes] = await Promise.allSettled([
-      execFileAsync(bin, ['--version'], { timeout: 6000, windowsHide: true }),
-      execFileAsync(bin, ['login', 'status'], { timeout: 6000, windowsHide: true }),
+      execFileAsync(file, [...args, '--version'], { timeout: 6000, windowsHide: true }),
+      execFileAsync(file, [...args, 'login', 'status'], { timeout: 6000, windowsHide: true }),
     ]);
 
     const version =
@@ -211,7 +208,7 @@ export async function checkCodexStatus(): Promise<CodexStatus> {
         : version
           ? 'Codex CLI installed â€” run `codex login` to connect your ChatGPT subscription'
           : 'Codex CLI not found in PATH',
-      executablePath: version ? bin : null,
+      executablePath: version ? source : null,
     };
   } catch {
     return {
@@ -286,7 +283,9 @@ function practiceEvidence(ctx: CoachRequestContext) {
     lines.push('No finalized verification for this target in the recent window. This does not mean the player has never tried it.');
     if (segments.length) {
       lines.push(`Practice suggestion, not a diagnosed drop: ${segments.slice(0, 2).map(s => s.notation).join(' > ')}. ` +
-        (segments.length > 1
+        (activeScenario && isBlockingDrill(activeScenario)
+          ? 'The dummy blocks this drill, so no damage is expected. Check the input and the frame advantage on block. Repeat three times.'
+          : segments.length > 1
           ? 'Check that the combo counter continues across the link. Add the next segment only after three clean repetitions.'
           : 'Check that Total Damage increases on contact. Repeat three times.'));
     }
@@ -422,26 +421,7 @@ export async function runCodexStructuredCoach(
     // Pass prompt via stdin ("-") to avoid Windows command-line length/escaping issues
     args.push('-');
 
-    await new Promise<void>((resolve, reject) => {
-      const child = execFile(
-        getCodexBinary(),
-        args,
-        {
-          timeout: 90_000,
-          maxBuffer: 4 * 1024 * 1024,
-          windowsHide: true,
-        },
-        (error, _stdout, stderr) => {
-          if (error) {
-            reject(new Error(stderr?.trim() || error.message));
-          } else {
-            resolve();
-          }
-        }
-      );
-      child.stdin?.write(prompt);
-      child.stdin?.end();
-    });
+    await runCodex(args, prompt, { timeout: 90_000, maxBuffer: 4 * 1024 * 1024 });
 
     const raw = await fs.readFile(outPath, 'utf8');
     const parsed = JSON.parse(raw) as StructuredCoachFeedback;
@@ -572,26 +552,7 @@ export async function runCodexChat(
 
     args.push('-');
 
-    const stdout = await new Promise<string>((resolve, reject) => {
-      const child = execFile(
-        getCodexBinary(),
-        args,
-        {
-          timeout: 90_000,
-          maxBuffer: 4 * 1024 * 1024,
-          windowsHide: true,
-        },
-        (error, out, stderr) => {
-          if (error) {
-            reject(new Error(stderr?.trim() || error.message));
-          } else {
-            resolve(out);
-          }
-        }
-      );
-      child.stdin?.write(prompt);
-      child.stdin?.end();
-    });
+    const stdout = await runCodex(args, prompt, { timeout: 90_000, maxBuffer: 4 * 1024 * 1024 });
 
     const latencyMs = Date.now() - startedAt;
     const usage = extractUsageFromJsonl(stdout, chosenModel, latencyMs);
@@ -687,26 +648,7 @@ ${ctx.screenshotPath ? 'A live Tekken 8 Practice/Replay screenshot is attached â
   }
   args.push('-');
 
-  const stdout = await new Promise<string>((resolve, reject) => {
-    const child = execFile(
-      getCodexBinary(),
-      args,
-      {
-        timeout: 35_000,
-        maxBuffer: 2 * 1024 * 1024,
-        windowsHide: true,
-      },
-      (error, out, stderr) => {
-        if (error) {
-          reject(new Error(stderr?.trim() || error.message));
-        } else {
-          resolve(out);
-        }
-      }
-    );
-    child.stdin?.write(prompt);
-    child.stdin?.end();
-  });
+  const stdout = await runCodex(args, prompt, { timeout: 35_000, maxBuffer: 2 * 1024 * 1024 });
 
   let text = '';
   for (const line of stdout.split(/\r?\n/)) {
@@ -863,19 +805,7 @@ STRICT NOTATION RULES (CRITICAL so our live controller tracker can track every i
       '-',
     ];
 
-    await new Promise<void>((resolve, reject) => {
-      const child = execFile(
-        getCodexBinary(),
-        args,
-        { timeout: 60_000, maxBuffer: 4 * 1024 * 1024, windowsHide: true },
-        (error, _stdout, stderr) => {
-          if (error) reject(new Error(stderr?.trim() || error.message));
-          else resolve();
-        }
-      );
-      child.stdin?.write(prompt);
-      child.stdin?.end();
-    });
+    await runCodex(args, prompt, { timeout: 60_000, maxBuffer: 4 * 1024 * 1024 });
 
     const raw = JSON.parse(await fs.readFile(outPath, 'utf8')) as {
       title: string;

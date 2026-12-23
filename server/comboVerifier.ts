@@ -1,6 +1,8 @@
 import { coachMessage } from '../shared/coachMessages.js';
-import type { Button, ComboVerification, Direction, InputFrame, LanguageId } from '../shared/types.js';
-import { parseTekkenNotation } from './notation.js';
+import type {
+  Button, ComboVerification, Direction, InputFrame, LanguageId, SessionScenario,
+} from '../shared/types.js';
+import { CHORD_WINDOW_MS, parseTekkenNotation, pressedButtons, SAME_FRAME_MS } from './notation.js';
 
 export interface AttackSignature {
   buttons: Button[];
@@ -19,7 +21,16 @@ export function parseComboSegments(notation: string) {
   }).filter(segment => segment.attacks.length);
 }
 
-type Frame = Pick<InputFrame, 'timestamp' | 'direction' | 'buttons'>;
+/**
+ * A dummy that blocks everything never loses health, so Total Damage cannot confirm these drills.
+ * Punish drills are different: there the dummy attacks first and guards only afterwards.
+ */
+export function isBlockingDrill({ kind, dummySetup: { guard } }: Pick<SessionScenario, 'kind' | 'dummySetup'>) {
+  return kind !== 'punish' && /\b(?:guard|block)\s*all\b|\bstanding\s*(?:guard|block)\b/i.test(guard) &&
+    !/2nd|after|tras/i.test(guard);
+}
+
+type Frame = Pick<InputFrame, 'timestamp' | 'direction' | 'buttons' | 'tap'>;
 export interface ComboEvaluation extends ComboVerification {
   notation: string;
   characterId: string;
@@ -28,10 +39,32 @@ export interface ComboEvaluation extends ComboVerification {
   presses: Array<{ input: string; ms: number }>;
 }
 
+export interface AttackPress {
+  /** Frames where the first and the last button of the press went down. */
+  start: number;
+  index: number;
+  buttons: Button[];
+}
+
+/** Whether `next` completes the chord `press` started: soon enough, and with the first buttons still held. */
+function joins(frames: readonly Frame[], press: AttackPress, next: Omit<AttackPress, 'start'>, windowMs: number) {
+  return frames[next.index].timestamp - frames[press.start].timestamp <= windowMs &&
+    press.buttons.every(b => frames[next.index].buttons.includes(b) && !next.buttons.includes(b));
+}
+
 // Bridge frames are state changes. A direction change or chord release isn't another press.
-export function attackPressIndices(frames: readonly Frame[]) {
-  return frames.map((_, i) => i).filter(i =>
-    frames[i].buttons.some(b => !frames[i - 1]?.buttons.includes(b)));
+export function attackPresses(frames: readonly Frame[]): AttackPress[] {
+  const presses: AttackPress[] = [];
+  for (const [index, frame] of frames.entries()) {
+    const buttons = pressedButtons(frame, frames[index - 1]);
+    if (!buttons.length) continue;
+    const last = presses.at(-1);
+    if (last && joins(frames, last, { index, buttons }, SAME_FRAME_MS)) {
+      last.index = index;
+      last.buttons = [...last.buttons, ...buttons].sort();
+    } else presses.push({ start: index, index, buttons });
+  }
+  return presses;
 }
 
 export interface ComboHudResult {
@@ -45,10 +78,8 @@ export interface ComboHudResult {
   conflictingMove?: string;
 }
 
-function matches(attack: AttackSignature, frames: readonly Frame[], index: number, confirmedMotion = false) {
+function matchesDirection(attack: AttackSignature, frames: readonly Frame[], index: number, confirmedMotion: boolean) {
   const frame = frames[index];
-  if (frame.buttons.length !== attack.buttons.length ||
-      !attack.buttons.every(b => frame.buttons.includes(b))) return false;
   const { dirHint, motionHint } = attack;
   if (!dirHint) return true;
   const accepts = (d: Direction) => d === dirHint ||
@@ -67,12 +98,29 @@ function matches(attack: AttackSignature, frames: readonly Frame[], index: numbe
   return false;
 }
 
+/** How many presses, from `at` on, make up the attack. 0 when they do not match it. */
+function pressesUsed(
+  attack: AttackSignature, frames: readonly Frame[], presses: AttackPress[], at: number, confirmedMotion = false,
+) {
+  let press = presses[at];
+  let used = 1;
+  // Between one and two frames apart, two buttons can be a chord or a fast string. The route decides.
+  while (press.buttons.length < attack.buttons.length) {
+    const next = presses[at + used++];
+    if (!next || !joins(frames, press, next, CHORD_WINDOW_MS)) return 0;
+    press = { start: press.start, index: next.index, buttons: [...press.buttons, ...next.buttons] };
+  }
+  return press.buttons.length === attack.buttons.length && attack.buttons.every(b => press.buttons.includes(b)) &&
+    [press.start, press.index].some(i => matchesDirection(attack, frames, i, confirmedMotion)) ? used : 0;
+}
+
 export function matchComboInputs(notation: string, inputs: readonly Frame[], hud: ComboHudResult) {
   const segments = parseComboSegments(notation);
   const start = hud.comboStartTs ?? -Infinity;
   const end = hud.comboEndTs ?? Infinity;
   const frames = inputs.filter(f => f.timestamp >= start - (hud.inputLookbackMs ?? 450) && f.timestamp <= end + 150);
-  const presses = attackPressIndices(frames);
+  const presses = attackPresses(frames);
+  const pressedAt = (press: number) => frames[presses[press].start].timestamp;
   const expectedAttackCount = segments.reduce((n, s) => n + s.attacks.length, 0);
   let cursor = 0;
   let starterMatched = false;
@@ -85,26 +133,29 @@ export function matchComboInputs(notation: string, inputs: readonly Frame[], hud
     let next = cursor;
     let complete = true;
     let first = 0;
+    let last = 0;
     for (const [step, attack] of segment.attacks.entries()) {
       const starter = index === 0 && step === 0;
+      let used = 0;
       while (next < presses.length &&
-          !matches(attack, frames, presses[next], starter && hud.starterDamageMatched)) next++;
+          !(used = pressesUsed(attack, frames, presses, next, starter && hud.starterDamageMatched))) next++;
       // A late finisher with the same buttons cannot retroactively validate the launch.
       if (starter) {
         starterMatched = !hud.conflictingMove && next < presses.length &&
-          (hud.comboStartTs == null || frames[presses[next]].timestamp <= start + 150);
+          (hud.comboStartTs == null || pressedAt(next) <= start + 150);
         if (!starterMatched) next = presses.length;
       }
       if (next === presses.length) {
         complete = false;
         break;
       }
-      if (step === 0) first = frames[presses[next]].timestamp;
-      next++;
+      last = pressedAt(next);
+      if (step === 0) first = last;
+      next += used;
     }
     if (complete) {
       cursor = next;
-      segmentTimes[index] = { first, last: frames[presses[next - 1]].timestamp };
+      segmentTimes[index] = { first, last };
       matchedSegments++;
       requiredHits += segment.attacks.length;
       if (starterMatched && requiredHits <= hud.hudHits) connectedSegments++;
@@ -126,7 +177,9 @@ export function evaluateComboAttempt(
   const totalSegments = segments.length;
   const single = totalSegments === 1 && expectedAttackCount <= 2;
   const minHits = totalSegments === 1 ? expectedAttackCount : totalSegments >= 4 ? 3 : 2;
-  const minDamage = totalSegments >= 4 ? 48 : totalSegments === 3 ? 35 : 24;
+  // A real i10 string such as 1,1,2 deals only 22, so its own damage sets the bar.
+  const minDamage = totalSegments >= 4 ? 48 : totalSegments === 3 ? 35
+    : totalSegments === 1 && expectedDamage ? Math.min(24, Math.max(12, expectedDamage - 6)) : 24;
   const damageMatches = expectedDamage != null && expectedDamage > 0 &&
     Math.abs(hudDamage - expectedDamage) <= 8;
   // Two quick presses can arrive as one Total Damage delta. Both inputs
@@ -138,7 +191,8 @@ export function evaluateComboAttempt(
     hudHits >= expectedAttackCount && hudDamage >= Math.max(minDamage, (expectedDamage ?? 0) - 8);
   const landed = starterMatched && hudDamage > 0 && (single
     ? complete && singleConfirmed
-    : hudHits >= minHits && hudDamage >= minDamage && (complete || bufferedEnd));
+    : hudHits >= minHits && (hudDamage >= minDamage || (totalSegments === 1 && damageMatches)) &&
+      (complete || bufferedEnd));
   const outcome: ComboVerification['outcome'] = hud.conflictingMove ? 'wrong_move' : landed ? 'landed'
     : !starterMatched && (!totalSegments || matchedSegments * 2 < totalSegments) ? 'wrong_move'
     : 'dropped';
