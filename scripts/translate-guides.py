@@ -5,8 +5,13 @@ in public/i18n/guides/{en,es,ja,ko,ur,ru,pt}.json.
 
 - Preserves ALL Tekken 8 move notation (df+2, f,F+2, WS+4, SWA.1+2, DPD.1, qcf+2, i15, -12, +8, T!, CH)
   and core FGC terminology (Heat Engager, Heat Smash, Power Crush, Tornado, Wall Splat, etc.)
-  via sentinel placeholders before translation.
-- Uses resumable disk cache (.cache/guide-i18n-cache.json) and parallel batched requests.
+  via sentinel placeholders before translation. The placeholders are digits in brackets: translators
+  transliterate letters ("TK3X" came back as "ТК3Х" in Russian and "TK3倍" in Japanese).
+- Reuses every clean entry of the published packs and of .cache/guide-i18n-cache.json, so a run only
+  requests what is new, leaked a placeholder or lost a command.
+- Stops without writing a pack if a placeholder would leak into it.
+
+  python scripts/translate-guides.py [--retranslate REGEX]   # REGEX selects source strings to redo
 """
 
 from __future__ import annotations
@@ -32,6 +37,9 @@ TARGET_LANGS = ["en", "es", "ja", "ko", "ur", "ru", "pt"]
 BATCH_SEP = "\n=====\n"
 MAX_BATCH_CHARS = 3200
 MAX_BATCH_ITEMS = 28
+# Google answers HTTP 429 to anything much faster
+MAX_WORKERS = 2
+REQUEST_DELAY = 0.35
 
 # Heuristic patterns to detect Spanish template strings inside guides/sessions
 SPANISH_MARKERS = [
@@ -47,6 +55,9 @@ SPANISH_MARKERS = [
     "Fundamentos", "Comunidad Tekken", "Saca provecho", "Frena el movimiento",
     "Abre la guardia", "Impón tu turno", "Elige a ", "Graba a ", "Espera al último",
     "Paso ", "Objetivo", "Nivel ", "Escenario", "baja", "pared",
+    "Combo real de", "Seguimiento tras", "Heat Engagers clave", "Comprueba ", "Enlace Clave",
+    "sin cancelar", "en Bloque", "Seguro (", "de forma segura", "Aplica Tornado", "Pared · ",
+    "dos series de", "Espaciado", "Tu mejor", "Tornado de Deep Dive",
 ]
 
 # Protect Tekken commands, frame data, and core FGC terms verbatim
@@ -99,23 +110,63 @@ def is_spanish(text: str) -> bool:
     return False
 
 
-def protect_terms(text: str) -> tuple[str, list[str]]:
+# Strings that src/i18n/guideI18n.ts writes itself in every language
+APP_TEMPLATES = re.compile(
+    r"^.+ \(.+\): entrenamiento estructurado para .+ con movimientos, castigos y combos 100% reales de la comunidad\.$"
+    r"|^Domina .+ \(.+\) como pilar inicial de .+\.$"
+    r"|^Practica la ruta de .+ de frente y confirma cada enlace\.(?: \(.+\)\.)?$"
+    r"|^Castigo (?:oficial )?i\d+(?: \([^)]* dmg\))?\.$"
+)
+
+SENTINEL_STYLES = ("⟨{}⟩", "[900{}]")
+# Any bracket shape and any script's digits, in case a translator localizes them
+SENTINEL_RE = re.compile(r"[⟨〈《<«(（［\[]\s*(?:900)?(\d{1,3})\s*[⟩〉》>»)）］\]]")
+LEAK_RE = re.compile(
+    r"[⟨⟩]|\[\s*900\d+|9900\d{2}|(?:[TТ]\s?[KКkк]|ٹی\s?کے)\s*\d+\s*(?:[XХxх×✕倍배]|ایکس)", re.IGNORECASE
+)
+
+
+def protect_terms(text: str, style: str = SENTINEL_STYLES[0]) -> tuple[str, list[str]]:
     tokens: list[str] = []
 
     def repl(m: re.Match[str]) -> str:
-        idx = len(tokens)
         tokens.append(m.group(0))
-        return f"TK{idx}X"
+        return style.format(len(tokens) - 1)
 
     return PROTECT_RE.sub(repl, text), tokens
 
 
-def restore_terms(text: str, tokens: list[str]) -> str:
-    out = text
-    for idx, tok in enumerate(tokens):
-        # Handle occasional spacing Google Translate inserts around tokens
-        out = re.sub(rf"TK\s*{idx}\s*X", lambda _: tok, out, flags=re.IGNORECASE)
-    return out
+def restore_terms(text: str, tokens: list[str], style: str = SENTINEL_STYLES[0]) -> str:
+    marked = style.format("").strip("⟨⟩[]")  # "900" for the second style, nothing for the first
+
+    def repl(m: re.Match[str]) -> str:
+        inner = m.group(0)
+        if marked and marked not in inner:
+            return inner
+        # "(1)" is prose; only our own bracket shape may change into round ones
+        if not marked and inner[0] in "([（［" :
+            return inner
+        idx = int(m.group(1))
+        return tokens[idx] if idx < len(tokens) else inner
+
+    return SENTINEL_RE.sub(repl, text)
+
+
+def is_clean(source: str, translated: str) -> bool:
+    """No placeholder left behind and every command of the source still there."""
+    return bool(translated) and not LEAK_RE.search(translated) and all(
+        token in translated for token in protect_terms(source)[1]
+    )
+
+
+FIXES = {"en": [(re.compile(r"\ben bloc\b"), "on block")]}
+
+
+def polish(text: str, tl: str) -> str:
+    text = re.sub(r"[\u200b\u200c\u2060\ufeff]" if tl != "ur" else r"[\u200b\u2060\ufeff]", "", text).strip()
+    for pattern, replacement in FIXES.get(tl, []):
+        text = pattern.sub(replacement, text)
+    return text
 
 
 def google_translate(text: str, sl: str, tl: str) -> str:
@@ -123,15 +174,16 @@ def google_translate(text: str, sl: str, tl: str) -> str:
         {"client": "gtx", "sl": sl, "tl": tl, "dt": "t", "q": text}
     )
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    for attempt in range(4):
+    for attempt in range(6):
         try:
+            time.sleep(REQUEST_DELAY)
             with urllib.request.urlopen(req, timeout=15) as r:
                 data = json.loads(r.read().decode("utf-8"))
             return "".join(seg[0] for seg in data[0] if seg and seg[0])
         except Exception:
-            if attempt == 3:
+            if attempt == 5:
                 raise
-            time.sleep(0.5 * (attempt + 1))
+            time.sleep(2 ** (attempt + 1))
     return text
 
 
@@ -141,13 +193,29 @@ def translate_batch(items: list[str], sl: str, tl: str) -> list[str]:
     raw = google_translate(joined, sl, tl)
     parts = [p.strip() for p in re.split(r"\n?={4,}\n?", raw)]
     if len(parts) == len(items):
-        return [restore_terms(parts[i], protected[i][1]) for i in range(len(items))]
-
-    # Fallback: split in half or translate individually on mismatch
+        out = [polish(restore_terms(part, tokens), tl) for part, (_, tokens) in zip(parts, protected)]
+        return [dst if is_clean(src, dst) else translate_one(src, sl, tl) for src, dst in zip(items, out)]
     if len(items) == 1:
-        return [restore_terms(raw.strip(), protected[0][1])]
+        return [translate_one(items[0], sl, tl)]
     mid = len(items) // 2
     return translate_batch(items[:mid], sl, tl) + translate_batch(items[mid:], sl, tl)
+
+
+def translate_one(source: str, sl: str, tl: str) -> str:
+    """A string whose commands got lost in a batch: alone, then with other placeholders, then by sentences."""
+    def attempt(text: str, style: str) -> str:
+        protected, tokens = protect_terms(text, style)
+        return polish(restore_terms(google_translate(protected, sl, tl), tokens, style), tl)
+
+    for style in SENTINEL_STYLES:
+        out = attempt(source, style)
+        if is_clean(source, out):
+            return out
+    sentences = []
+    for sentence in re.split(r"(?<=[.!?…])\s+", source):
+        options = (attempt(sentence, style) for style in SENTINEL_STYLES)
+        sentences.append(next((o for o in options if is_clean(sentence, o)), sentence))
+    return " ".join(sentences)
 
 
 def extract_session_strings_via_node() -> list[str]:
@@ -164,11 +232,10 @@ for (const g of CHARACTER_GUIDES) {
       add(sc.dummySetup.action); add(sc.dummySetup.guard); add(sc.dummySetup.position);
     }
   }
-  for (const c of g.combos.slice(0, 4)) {
-    const plan = buildSessionFromCombo(g, c, 1);
-    add(plan.title); add(plan.focusTag); add(plan.briefing); add(plan.winCondition);
-    for (const sc of plan.scenarios) {
-      add(sc.title); add(sc.objective); add(sc.coachTip);
+  // src/i18n/guideI18n.ts writes the rest of a combo class from templates
+  for (const c of g.combos) {
+    for (const sc of buildSessionFromCombo(g, c, 1).scenarios) {
+      add(sc.coachTip);
       add(sc.dummySetup.action); add(sc.dummySetup.guard); add(sc.dummySetup.position);
     }
   }
@@ -194,7 +261,7 @@ def collect_all_strings() -> tuple[list[str], list[str]]:
         if not isinstance(v, str):
             return
         s = v.strip()
-        if len(s) < 2:
+        if len(s) < 2 or APP_TEMPLATES.match(s):
             return
         # Skip pure notations with no prose words
         if not re.search(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]{3,}", s):
@@ -257,9 +324,15 @@ def make_batches(strings: list[str]) -> list[list[str]]:
     return batches
 
 
+def load_pack(tl: str) -> dict[str, str]:
+    path = OUT_DIR / f"{tl}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    redo = re.compile(sys.argv[sys.argv.index("--retranslate") + 1]) if "--retranslate" in sys.argv else None
 
     cache: dict[str, dict[str, str]] = {}
     if CACHE_PATH.exists():
@@ -272,7 +345,12 @@ def main() -> None:
     print(f"[translate-guides] Collected {len(en_strings)} EN strings + {len(es_strings)} ES strings", flush=True)
 
     for tl in TARGET_LANGS:
-        lang_cache = cache.setdefault(tl, {})
+        lang_cache = {
+            src: polish(dst, tl)
+            for src, dst in {**load_pack(tl), **cache.get(tl, {})}.items()
+            if is_clean(src, dst) and not (redo and redo.search(src))
+        }
+        cache[tl] = lang_cache
         jobs: list[tuple[str, list[str]]] = []
 
         if tl != "en":
@@ -292,13 +370,10 @@ def main() -> None:
             return batch, translate_batch(batch, sl, tl)
 
         if jobs:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
                 for batch, translated in ex.map(run_job, jobs):
                     for src, dst in zip(batch, translated):
-                        if dst and dst != src:
-                            lang_cache[src] = dst
-                        else:
-                            lang_cache[src] = src
+                        lang_cache[src] = dst or src
                     done += 1
                     if done % 25 == 0 or done == len(jobs):
                         print(f"[translate-guides] {tl}: {done}/{len(jobs)} batches done", flush=True)
@@ -306,7 +381,11 @@ def main() -> None:
             CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
 
         # Write compact JSON pack for this locale (only entries that differ from source)
-        pack = {k: v for k, v in lang_cache.items() if v and v != k}
+        wanted = set(en_strings) | set(es_strings)
+        pack = {k: v for k, v in lang_cache.items() if k in wanted and v and v != k}
+        leaked = [k for k, v in pack.items() if LEAK_RE.search(v)]
+        if leaked:
+            raise SystemExit(f"[translate-guides] {tl}: placeholder leaked in {len(leaked)} entries, e.g. {pack[leaked[0]]!r}")
         out_file = OUT_DIR / f"{tl}.json"
         out_file.write_text(json.dumps(pack, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"[translate-guides] Wrote {out_file.name}: {len(pack)} translated entries ({out_file.stat().st_size // 1024} KB)", flush=True)

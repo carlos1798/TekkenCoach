@@ -182,6 +182,51 @@ def clean_notation(cmd: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+# One playable command: optional hit condition and stance, then strings of buttons.
+# Keep in step with firstAttackNotation() in data/sessions/builder.ts.
+_DIR = r"(?:qc[fb]|hc[fb]|i?ws|fc|wr|ss[lr]?|cd|[ud]?[fb]|[udn])"
+_HIT = r"[1-4](?:\+?[1-4])*\*?"
+_ATOM = rf"(?:{_DIR}(?:\s*[,+~:.]\s*|\s+|(?=[1-4])))*{_HIT}"
+_COMMAND = re.compile(
+    rf"(?:CH\s+)?(?:P?E?WGF\b|(?:(?!on\b|or\b)[a-z]{{2,3}}[ .+]?|H\.)?{_ATOM}"
+    rf"(?:\s*[,~:]\s*{_ATOM})*(?:[~,]{_DIR}\b)?)",
+    re.I,
+)
+# What may follow a command: nothing, punctuation, another input or a note about it.
+_AFTER_COMMAND = re.compile(r"\s*(?:$|[,.;(\"-]|(?:on|into|in|or|then)\b|[A-Z]{2,4}\b|(?i:[fbdu]{1,2}\b|bt\b)|[1-4])")
+
+
+def attack_options(raw: str) -> List[str]:
+    """Playable commands of a community cell such as 'EWGF | 2~1'. Empty when the cell is only prose."""
+    options = []
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", raw or "")
+    for option in text.split("|"):
+        option = option.strip(" \"'")
+        match = _COMMAND.match(option)
+        if not match or not _AFTER_COMMAND.match(option[match.end():]):
+            continue
+        # "112" is shorthand for the string 1,1,2
+        command = re.sub(r"(?<![\w+])[1-4]{2,}(?!\w)", lambda m: ",".join(m[0]), match[0])
+        command = re.sub(r"\s*,\s*", ",", clean_notation(command))
+        options.append(re.sub(r"^(?:bt|fc|ch)\b", lambda m: m[0].upper(), command, flags=re.I))
+    return options
+
+
+def first_attack(raw: str, taken: Any = ()) -> str:
+    return next((option for option in attack_options(raw) if option not in taken), "")
+
+
+def damage_label(row: Dict[str, Any]) -> str:
+    """Damage as shown to the player, or nothing when no source confirms it."""
+    text = row.get("damageText") or ""
+    return text if row.get("damage") and re.search(r"\d", text) else ""
+
+
+def frames_and_damage(pun: Dict[str, Any]) -> str:
+    dmg = damage_label(pun)
+    return f"(i{pun['frames']}, {dmg} dmg)" if dmg else f"(i{pun['frames']})"
+
+
 def norm_lookup_key(cmd: str) -> str:
     s = clean_notation(cmd).lower()
     s = re.sub(r"\s+", "", s)
@@ -565,6 +610,64 @@ def lookup_move(fd_lookup: Dict[str, Dict[str, Any]], cmd: str) -> Optional[Dict
     return None
 
 
+def lookup_punisher(fd_lookup: Dict[str, Dict[str, Any]], command: str, raw: str, stance: str, frames: int) -> Optional[Dict[str, Any]]:
+    """Official row for a punisher the guides spell unlike the frame data ('FC d+1' vs 'FC.d+1')."""
+    dotless = {k.replace(".", ""): row for k, row in reversed(list(fd_lookup.items()))}
+    names = [command, *re.findall(r"\]\(([^)]*)\)", raw)]  # A Markdown link also names the move
+    if re.fullmatch(r"P?EWGF", command, re.I):
+        names = ["f,n,d,df:2"]
+    keys = [norm_lookup_key(name).replace(".", "") for name in names if name]
+    for key in keys:
+        if key in dotless:
+            return dotless[key]
+    # The crouch jab is listed without its stance. Its speed tells it from a standing d+1.
+    if stance == "crouching" and keys and keys[0].startswith("fc"):
+        row = dotless.get(keys[0][2:])
+        if row and re.match(rf"i{frames}(?!\d)", row["startup"]):
+            return row
+    return None
+
+
+def normalize_guide(guide: Dict[str, Any], pack: Dict[str, Any]) -> Dict[str, Any]:
+    """Applies the notation and damage rules to a guide already on disk (--normalize, no network)."""
+    fd_lookup: Dict[str, Dict[str, Any]] = {}
+    for row in pack["moves"]:
+        fd_lookup.setdefault(norm_lookup_key(row["command"]), row)
+
+    punishers = []
+    for pun in guide["punishers"]:
+        if pun["verifiedSource"] is None:
+            raw = pun["notation"]
+            pun["notation"] = first_attack(raw, [p["notation"] for p in punishers if p["stance"] == pun["stance"]])
+            if not pun["notation"]:
+                continue
+            real = lookup_punisher(fd_lookup, pun["notation"], raw, pun["stance"], pun["frames"])
+            if pun["name"] == raw:
+                pun["name"] = pun["notation"]
+            if real and real["totalDamage"]:
+                notes = pun.pop("notes")
+                pun.pop("verifiedSource")
+                pun.update({
+                    "name": real["name"] or pun["notation"], "damage": real["totalDamage"],
+                    "damageText": real["damageText"], "onHit": real["onHit"],
+                    "notes": notes, "verifiedSource": "tekkendocs",
+                })
+        punishers.append(pun)
+    guide["punishers"] = punishers
+
+    traps = [{"starter": first_attack(t["starter"]), "trap": first_attack(t["trap"])}
+             for t in guide.get("frameTraps") or []]
+    guide["frameTraps"] = [t for t in traps if t["starter"] and t["trap"]]
+
+    for step in guide["tutorial"]:
+        pun = next((p for p in punishers if p["notation"] == step["notation"]), None)
+        if pun and ", - dmg)" in step["explanation"]:
+            step["explanation"] = re.sub(r"\(i\d+, - dmg\)", frames_and_damage(pun), step["explanation"])
+            if pun["damage"]:
+                step["expectedDamage"] = pun["damage"]
+    return guide
+
+
 def matchup_fields(guide: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     fields: Dict[str, Any] = {}
     for field in ("defensiveTips", "knowledgeChecks", "defensiveMoves"):
@@ -831,8 +934,14 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
                 real = lookup_move(fd_lookup, raw_cmd)
                 if not real:
                     real = lookup_move(fd_lookup, raw_cmd.split()[0])
+                direct = real is not None
                 sm = re.search(r"(\d+)", str(item.get("startup") or (real["startup"] if real else "")))
                 frames = int(sm.group(1)) if sm else (11 if stance == "crouching" else 10)
+                if not direct:
+                    disp = first_attack(raw_cmd, [p["notation"] for p in punishers if p["stance"] == stance])
+                    if not disp:
+                        continue
+                    real = lookup_punisher(fd_lookup, disp, raw_cmd, stance, frames)
                 key = (stance, norm_lookup_key(disp))
                 if key in seen_pun:
                     continue
@@ -842,7 +951,7 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
                 punishers.append({
                     "frames": frames,
                     "stance": stance,
-                    "notation": clean_notation(real["command"]) if real else disp,
+                    "notation": clean_notation(real["command"]) if direct else disp,
                     "name": (real["name"] if real and real["name"] else disp),
                     "damage": (real["totalDamage"] if real and real["totalDamage"] else 0),
                     "damageText": (real["damageText"] if real else "-"),
@@ -985,17 +1094,16 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
             diff = "Advanced" if len(parts) > 7 else "Intermediate"
             add_combo(f"wavu-{i+1}", f"{wc['section']} · {st}", diff, cat, st, parts,
                       f"Practica la ruta de {st} de frente y confirma cada enlace.",
-                      "Wavu Wiki · Kuma (pared compartida)" if wc.get("shared") else f"Wavu Wiki · {wavu_name} combos")
+                      "Wavu Wiki · Kuma (shared wall)" if wc.get("shared") else f"Wavu Wiki · {wavu_name} combos")
 
     # 6. Frame Traps
     frame_traps = []
     if td_guide and td_guide.get("frameTraps"):
         for ft in td_guide["frameTraps"][:5]:
             if isinstance(ft, dict) and ft.get("starter") and ft.get("trap"):
-                frame_traps.append({
-                    "starter": clean_notation(str(ft["starter"])),
-                    "trap": clean_notation(str(ft["trap"])),
-                })
+                starter, trap = first_attack(str(ft["starter"])), first_attack(str(ft["trap"]))
+                if starter and trap:
+                    frame_traps.append({"starter": starter, "trap": trap})
 
     # 7. Real Step-by-Step Tutorial (built from real Punishers, Key Moves, Heat Engagers & Community Combos)
     tutorial: List[Dict[str, Any]] = []
@@ -1025,7 +1133,7 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
     if p10:
         add_tut(
             "i10", "Fundamentals", f"Castigo Rápido i{p10['frames']} ({p10['notation']})", p10["notation"], 3,
-            f"Castigo oficial de {meta['name']}: {p10['notation']} (i{p10['frames']}, {p10['damageText']} dmg). {p10['notes']}.",
+            f"Castigo oficial de {meta['name']}: {p10['notation']} {frames_and_damage(p10)}. {p10['notes']}.",
             "Tu respuesta más rápida contra rivales que abusan de ataques negativos en bloqueo.",
             "Dummy en Stand. Ejecuta 3 repeticiones limpias.",
             "No metas botones extra si el rival bloquea; confirma el castigo.",
@@ -1049,7 +1157,7 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
     if p12:
         add_tut(
             "punish", "Punishment", f"Castigo i{p12['frames']} ({p12['notation']})", p12["notation"], 3,
-            f"Castigo clave de {meta['name']}: {p12['notation']} (i{p12['frames']}, {p12['damageText']} dmg). {p12['notes']}.",
+            f"Castigo clave de {meta['name']}: {p12['notation']} {frames_and_damage(p12)}. {p12['notes']}.",
             "A partir de rangos medios, castigar -12 a -15 te gana rondas enteras gratis.",
             "Dummy en Guard All (2nd) o Stand. Saca 3 repeticiones limpias.",
             "Confirma el bloqueo antes de soltarlo para no quedar castigable.",
@@ -1061,7 +1169,7 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
     if pws:
         add_tut(
             "ws", "Punishment", f"Castigo Agachado i{pws['frames']} ({pws['notation']})", pws["notation"], 3,
-            f"While Standing real: {pws['notation']} (i{pws['frames']}, {pws['damageText']} dmg). {pws['notes']}.",
+            f"While Standing real: {pws['notation']} {frames_and_damage(pws)}. {pws['notes']}.",
             "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
             "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
             "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
@@ -1162,7 +1270,21 @@ def build_character_guide(meta: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[st
     return pack, guide, summary_entry
 
 
+def normalize_existing() -> None:
+    for name in sorted(os.listdir(OUT_GUIDES)):
+        path = os.path.join(OUT_GUIDES, name)
+        with open(path, encoding="utf-8") as f:
+            guide = json.load(f)
+        with open(os.path.join(OUT_FD, name), encoding="utf-8") as f:
+            pack = json.load(f)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(normalize_guide(guide, pack), f, ensure_ascii=False, indent=2)
+
+
 def main() -> None:
+    if "--normalize" in sys.argv:
+        normalize_existing()
+        return
     guides_only = "--guides-only" in sys.argv
     os.makedirs(OUT_GUIDES, exist_ok=True)
     if not guides_only:

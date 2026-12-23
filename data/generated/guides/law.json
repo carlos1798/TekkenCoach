@@ -37,8 +37,8 @@
       "trap": "1+2"
     },
     {
-      "starter": "db+3 | f+1+2",
-      "trap": "b+4 (this isn't technically a frame trap, but this sequence is so op and has so much option coverage it might as well be. They have to crouch jab to beat this and ws+4 trades and leaves you plus. Doing b+4 after db+3"
+      "starter": "db+3",
+      "trap": "b+4"
     }
   ],
   "defensiveTips": [

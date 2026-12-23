@@ -63,13 +63,14 @@ interface PracticeSetupChecklistProps {
   dummySetup: DummySetup;
   kind: ScenarioKind;
   hudSynced: boolean;
+  captureMissing?: boolean;
   menuKeys: Record<string, string>;
   busy?: boolean;
   onLaunchingChange?: (launching: boolean) => void;
 }
 
 export function PracticeSetupChecklist({
-  dummySetup, kind, hudSynced, menuKeys, busy, onLaunchingChange,
+  dummySetup, kind, hudSynced, captureMissing, menuKeys, busy, onLaunchingChange,
 }: PracticeSetupChecklistProps) {
   const { t, locale } = useI18n();
   const { autoConfigured, manualSteps, recommendPunishmentTraining } =
@@ -130,7 +131,7 @@ export function PracticeSetupChecklist({
         {recommendPunishmentTraining && <strong>{t('chk.recommended')}</strong>}
         <span role="status" className={result?.ok === false ? 'failed' : ''}>
           {launching ? t('chk.searching') : result?.text ||
-            (!hudSynced && t('chk.activate'))}
+            (!hudSynced && t(captureMissing ? 'capture.short' : 'chk.activate'))}
         </span>
       </div>
     </div>

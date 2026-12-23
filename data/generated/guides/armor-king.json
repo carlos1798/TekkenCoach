@@ -27,19 +27,7 @@
   "frameTraps": [
     {
       "starter": "2,1",
-      "trap": "d+2 - This is exactly 17f start up, if trading with any jabs, you get a full launch with uf+2,1"
-    },
-    {
-      "starter": "df+1",
-      "trap": "df+1 has 2 different frame traps, as the second hit in df+1,2 is capable of giving a crouch throw follow-up, but if delayed long enough, it'll trade with any jab checks, making Armor King+15 on trade. This move is also+7 on hit, allowing you to use the d+2 frame trap for+17 on hit ( can use it to get a free heat smash at max )"
-    },
-    {
-      "starter": "df+4",
-      "trap": "Plus 7 on hit, Armor King still gets d+2 here as well"
-    },
-    {
-      "starter": "ss2",
-      "trap": "Plus 3 on hit and+6 on CH, Armor King gets a plethora of trap options if the opponent attempts to move afterwards, but one of the most noteworthy is ws+2 checking if they're mashing afterwards"
+      "trap": "d+2"
     }
   ],
   "defensiveTips": [
@@ -507,12 +495,13 @@
     {
       "frames": 26,
       "stance": "crouching",
-      "notation": "Crouch Cancel Dark Upper | uf,n,4 | fc df+2",
-      "name": "Crouch Cancel Dark Upper | uf,n,4 | fc df+2",
-      "damage": 0,
-      "damageText": "-",
+      "notation": "uf,n,4",
+      "name": "Delayed Rising Toe Kick",
+      "damage": 20,
+      "damageText": "20",
+      "onHit": "+32a (+22)",
       "notes": "Crouch Cancel Dark Upper is the most optimal punish for Armor King, but it's also the more technical punish for Armor King, ufn4 is the secondary option that does the same damage as Crouch cancel Dark Upper, fcdf2 is a powerful chop that recently got buffed with a different hit reaction in Tekken 8, allowing for easier conversions and does more Damage then Dark Upper, it's just not as accessible because of its slower start up time",
-      "verifiedSource": null
+      "verifiedSource": "tekkendocs"
     }
   ],
   "combos": [

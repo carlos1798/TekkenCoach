@@ -388,7 +388,7 @@
         "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Practica la ruta de b+2,1 de frente y confirma cada enlace.",
-      "source": "Wavu Wiki · Kuma (pared compartida)"
+      "source": "Wavu Wiki · Kuma (shared wall)"
     },
     {
       "id": "panda-wavu-3",
@@ -425,7 +425,7 @@
         "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Practica la ruta de df+1,2 de frente y confirma cada enlace.",
-      "source": "Wavu Wiki · Kuma (pared compartida)"
+      "source": "Wavu Wiki · Kuma (shared wall)"
     },
     {
       "id": "panda-wavu-4",
@@ -462,7 +462,7 @@
         "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Practica la ruta de b+3+4 T! de frente y confirma cada enlace.",
-      "source": "Wavu Wiki · Kuma (pared compartida)"
+      "source": "Wavu Wiki · Kuma (shared wall)"
     },
     {
       "id": "panda-wavu-5",
@@ -505,7 +505,7 @@
         "Comprueba la altura del rival en la pared."
       ],
       "whyUseIt": "Practica la ruta de b+3+4 T! de frente y confirma cada enlace.",
-      "source": "Wavu Wiki · Kuma (pared compartida)"
+      "source": "Wavu Wiki · Kuma (shared wall)"
     }
   ],
   "tutorial": [
@@ -586,7 +586,7 @@
       "title": "Wall · b+2,1",
       "notation": "b+2,1 > d+1+2",
       "targetReps": 2,
-      "explanation": "Combo de muro real (Wavu Wiki · Kuma (pared compartida)): b+2,1 > d+1+2.",
+      "explanation": "Combo de muro real (Wavu Wiki · Kuma (shared wall)): b+2,1 > d+1+2.",
       "whyItMatters": "El daño en muro decide partidas en Tekken 8.",
       "practiceSetup": "Usa Auto-Configurar en Tekken 8 (Posición: Wall) y remata tras Wall Splat.",
       "commonMistake": "No te apresures en el último golpe; deja que el rival deslice un instante si es necesario."

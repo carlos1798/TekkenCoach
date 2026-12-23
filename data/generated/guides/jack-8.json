@@ -29,7 +29,7 @@
   ],
   "frameTraps": [
     {
-      "starter": "GMH.4 | GMH.3 | f,f,f+1+2",
+      "starter": "GMH.4",
       "trap": "db+1"
     },
     {

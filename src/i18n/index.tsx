@@ -8,6 +8,7 @@ import type { LocaleId, LocaleMeta, Translate, TranslationKey } from './types';
 
 export { isolateLtr, LOCALE_META, LOCALES, textDir, translate, translatorFor } from './translate';
 export {
+  getRawDummySetup,
   localizeActiveSessionState,
   localizeCharacterGuide,
   localizeComboRoute,
@@ -15,6 +16,7 @@ export {
   localizeSessionPlan,
   trContent,
   type GuideDict,
+  type LocalizedScenario,
 } from './guideI18n';
 export type { LocaleId, LocaleMeta, Translate, TranslationKey } from './types';
 

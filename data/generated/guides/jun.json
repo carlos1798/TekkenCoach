@@ -29,20 +29,20 @@
   ],
   "frameTraps": [
     {
-      "starter": "f,f+3 3+4",
-      "trap": "Throws | 4"
+      "starter": "f,f+3",
+      "trap": "4"
     },
     {
       "starter": "SS4",
-      "trap": "d+3+4 | df+2"
+      "trap": "d+3+4"
     },
     {
       "starter": "GEN 4",
-      "trap": "f+1+2 | 4"
+      "trap": "f+1+2"
     },
     {
-      "starter": "f,f+1+2 F",
-      "trap": "GEN 3,2 | GEN 2"
+      "starter": "f,f+1+2",
+      "trap": "GEN 3,2"
     }
   ],
   "defensiveTips": [
@@ -482,11 +482,12 @@
       "frames": 10,
       "stance": "crouching",
       "notation": "FC df+1",
-      "name": "FC df+1",
-      "damage": 0,
-      "damageText": "-",
+      "name": "Divine Exile - Earth",
+      "damage": 36,
+      "damageText": "6,30",
+      "onHit": "+26a (+11)",
       "notes": "I10 KND with far wall travel, does 36 dmg and inflicts 18 dmg. If this punish can't kill, and you're low on health with no walls, I would recommend WS4, but if the wall is nearby, always go for this punish",
-      "verifiedSource": null
+      "verifiedSource": "tekkendocs"
     },
     {
       "frames": 11,
@@ -1323,10 +1324,11 @@
       "title": "Castigo Agachado i10 (FC df+1)",
       "notation": "FC df+1",
       "targetReps": 3,
-      "explanation": "While Standing real: FC df+1 (i10, - dmg). I10 KND with far wall travel, does 36 dmg and inflicts 18 dmg. If this punish can't kill, and you're low on health with no walls, I would recommend WS4, but if the wall is nearby, always go for this punish.",
+      "explanation": "While Standing real: FC df+1 (i10, 6,30 dmg). I10 KND with far wall travel, does 36 dmg and inflicts 18 dmg. If this punish can't kill, and you're low on health with no walls, I would recommend WS4, but if the wall is nearby, always go for this punish.",
       "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
       "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
-      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 36
     },
     {
       "id": "jun-tut-heat",

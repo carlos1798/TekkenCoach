@@ -597,4 +597,23 @@ export const ja: Dictionary = {
   'web.replyLauncher': '浮かせ / 確反',
   'web.replyCombo': 'おすすめコンボ',
   'web.replyDownload': 'Luna AIのライブ対応、HUDの読み取り、ゲーム内オーバーレイはWindowsアプリで使えます:',
+  // Browser input counter
+  'web.sequences': '完了した入力シーケンス',
+  'web.sequenceNow': '現在のシーケンス',
+  'web.sequencesHint': 'ブラウザ版は入力だけを判定し、鉄拳8でのヒットは確認しません。Windows版ならゲームのHUDからコンボとダメージを検証できます。',
+  // Missing screen reading packages
+  'capture.title': 'プラクティスのHUDをまだ読み取れません。',
+  'capture.hint': 'Pythonパッケージが2つ不足しています。{cmd} を実行し、TekkenCoachを再起動してください。',
+  'capture.short': 'HUD接続には pillow と numpy のインストールが必要です',
+  // Desktop updates
+  'update.title': '新しいバージョンがあります',
+  'update.current': '現在のバージョン：v{version}',
+  'update.install': '今すぐ更新',
+  'update.installing': 'ダウンロード中…',
+  'update.installHint': 'インストーラーをダウンロードし、TekkenCoachを終了して更新後に再起動します',
+  'update.changes': '変更点を見る',
+  'update.dismiss': '更新通知を閉じる',
+  'update.upToDate': 'すでに最新バージョンです',
+  'update.checkFailed': '更新を確認できませんでした',
+  'update.failed': '更新をインストールできませんでした。「変更点を見る」からダウンロードしてください。',
 };

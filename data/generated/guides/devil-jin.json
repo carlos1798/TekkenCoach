@@ -34,7 +34,7 @@
       "trap": "1,1,2"
     },
     {
-      "starter": "df+1 on hit",
+      "starter": "df+1",
       "trap": "df+2"
     },
     {
@@ -42,8 +42,8 @@
       "trap": "df+1"
     },
     {
-      "starter": "db+2 on hit",
-      "trap": "ws+4 | ws+1"
+      "starter": "db+2",
+      "trap": "ws+4"
     }
   ],
   "defensiveTips": [

@@ -41,7 +41,7 @@
     },
     {
       "starter": "db+2",
-      "trap": "ws+4,4 | f,f+1+2"
+      "trap": "ws+4,4"
     },
     {
       "starter": "FUJ.1+3",

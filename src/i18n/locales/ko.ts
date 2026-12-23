@@ -597,4 +597,23 @@ export const ko: Dictionary = {
   'web.replyLauncher': '띄우기 / 딜캐',
   'web.replyCombo': '추천 콤보',
   'web.replyDownload': '실시간 Luna AI, HUD 인식, 게임 내 오버레이를 쓰려면 Windows 앱을 받으세요:',
+  // Browser input counter
+  'web.sequences': '완료한 입력 시퀀스',
+  'web.sequenceNow': '현재 시퀀스',
+  'web.sequencesHint': '브라우저는 입력만 확인하며 철권 8의 실제 히트는 확인하지 않습니다. Windows 앱은 게임 HUD로 콤보와 대미지를 검증합니다.',
+  // Missing screen reading packages
+  'capture.title': '아직 프랙티스 HUD를 읽을 수 없습니다.',
+  'capture.hint': 'Python 패키지 두 개가 없습니다. {cmd} 명령을 실행하고 TekkenCoach를 다시 시작하세요.',
+  'capture.short': 'HUD를 연결하려면 pillow와 numpy를 설치하세요',
+  // Desktop updates
+  'update.title': '새 버전이 있습니다',
+  'update.current': '현재 버전: v{version}',
+  'update.install': '지금 업데이트',
+  'update.installing': '다운로드 중…',
+  'update.installHint': '설치 파일을 내려받고 TekkenCoach를 닫은 뒤 업데이트된 버전으로 다시 엽니다',
+  'update.changes': '변경 사항 보기',
+  'update.dismiss': '업데이트 알림 닫기',
+  'update.upToDate': '이미 최신 버전입니다',
+  'update.checkFailed': '업데이트를 확인하지 못했습니다',
+  'update.failed': '업데이트를 설치하지 못했습니다. ‘변경 사항 보기’에서 내려받으세요.',
 };

@@ -24,16 +24,7 @@
     "The roll itself (HBS f,f, etc.) becomes a mid special attack",
     "\"ROL 1\" becomes a guard break"
   ],
-  "frameTraps": [
-    {
-      "starter": "U 1+2 into hbs 1+2",
-      "trap": "This is really good but risky. The HBS 1+2 is a launcher that crushes highs and some mids, like df 1 from Dragunov"
-    },
-    {
-      "starter": "Running 1+2 into hbs 1, 2",
-      "trap": "Running 1+2 is plus 3 on block, and the \"HBS 1, 2\" is i12 start up, so if the opponent presses, you win because it's a frame trap"
-    }
-  ],
+  "frameTraps": [],
   "defensiveTips": [
     {
       "title": "Sidestep",

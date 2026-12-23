@@ -597,4 +597,23 @@ export const ur: Dictionary = {
   'web.replyLauncher': 'لانچر / پنش',
   'web.replyCombo': 'تجویز کردہ کومبو',
   'web.replyDownload': 'لائیو Luna AI، اصل HUD ریڈنگ اور گیم پر اوورلے کے لیے ونڈوز ایپ لیں:',
+  // Browser input counter
+  'web.sequences': 'مکمل کیے گئے ان پٹ سلسلے',
+  'web.sequenceNow': 'موجودہ سلسلہ',
+  'web.sequencesHint': 'براؤزر صرف آپ کے ان پٹس چیک کرتا ہے، Tekken 8 میں لگنے والی ہٹس نہیں۔ ونڈوز ایپ گیم کے HUD سے کومبو اور ڈیمج کی تصدیق کرتی ہے۔',
+  // Missing screen reading packages
+  'capture.title': 'TekkenCoach ابھی Practice Mode کا HUD نہیں پڑھ سکتا۔',
+  'capture.hint': 'Python کے دو پیکجز موجود نہیں۔ {cmd} چلائیں اور TekkenCoach دوبارہ کھولیں۔',
+  'capture.short': 'HUD جوڑنے کے لیے pillow اور numpy انسٹال کریں',
+  // Desktop updates
+  'update.title': 'نیا ورژن دستیاب ہے',
+  'update.current': 'آپ کے پاس v{version} ہے',
+  'update.install': 'ابھی اپ ڈیٹ کریں',
+  'update.installing': 'ڈاؤن لوڈ ہو رہا ہے…',
+  'update.installHint': 'انسٹالر ڈاؤن لوڈ کرتا ہے، TekkenCoach بند کرتا ہے اور اپ ڈیٹ کے بعد دوبارہ کھولتا ہے',
+  'update.changes': 'تبدیلیاں دیکھیں',
+  'update.dismiss': 'اپ ڈیٹ کا نوٹس ہٹائیں',
+  'update.upToDate': 'آپ کے پاس پہلے سے تازہ ترین ورژن ہے',
+  'update.checkFailed': 'اپ ڈیٹس چیک نہیں ہو سکیں',
+  'update.failed': 'اپ ڈیٹ انسٹال نہیں ہو سکی۔ اسے ”تبدیلیاں دیکھیں“ سے ڈاؤن لوڈ کریں۔',
 };

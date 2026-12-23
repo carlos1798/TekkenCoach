@@ -133,15 +133,15 @@ function Defense({ report }: { report: MatchupReport }) {
 }
 
 export function MatchupView({ player, characters, opponentId, onOpponent, onPickPlayer, onSession, onAsk }: Props) {
-  const { t, guideDict } = useI18n();
+  const { t, locale, guideDict } = useI18n();
   const [picking, setPicking] = useState(false);
   const [data, setData] = useState<MatchupReport | null>(null);
   const [error, setError] = useState('');
   const [creating, setCreating] = useState(false);
   const opponent = characters.find(c => c.id === opponentId);
   const report = useMemo(
-    () => (data?.opponentId === opponentId ? localizeMatchupReport(data, guideDict) : null),
-    [data, opponentId, guideDict]
+    () => (data?.opponentId === opponentId ? localizeMatchupReport(data, guideDict, locale) : null),
+    [data, opponentId, guideDict, locale]
   );
   const favorites = quickPicks.flatMap(id => characters.find(c => c.id === id) ?? []);
 

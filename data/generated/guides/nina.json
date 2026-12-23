@@ -30,11 +30,11 @@
   ],
   "frameTraps": [
     {
-      "starter": "db+3 | f,f,f+1+2",
-      "trap": "f+3+4, 2 | df+1,2"
+      "starter": "db+3",
+      "trap": "f+3+4,2"
     },
     {
-      "starter": "ss4 | CH d+4,1",
+      "starter": "ss4",
       "trap": "df+2"
     },
     {
@@ -43,11 +43,11 @@
     },
     {
       "starter": "d+2~f",
-      "trap": "ws+4 | on counterhit ws+4,3,1+2"
+      "trap": "ws+4"
     },
     {
       "starter": "df+1",
-      "trap": "df+2 | f+3+4,2"
+      "trap": "df+2"
     }
   ],
   "defensiveTips": [
@@ -532,11 +532,12 @@
       "frames": 14,
       "stance": "crouching",
       "notation": "FC df+2",
-      "name": "FC df+2",
-      "damage": 0,
-      "damageText": "-",
+      "name": "Sadistic Cupid",
+      "damage": 30,
+      "damageText": "15,15",
+      "onHit": "-4d",
       "notes": "New season 3 addition. It deletes gray health and gives her a bit of oki. Use it if there aren't any walls around and you're not in heat",
-      "verifiedSource": null
+      "verifiedSource": "tekkendocs"
     },
     {
       "frames": 15,

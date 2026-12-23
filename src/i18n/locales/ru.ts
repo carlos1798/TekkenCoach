@@ -597,4 +597,23 @@ export const ru: Dictionary = {
   'web.replyLauncher': 'Лаунчер / паниш',
   'web.replyCombo': 'Рекомендованное комбо',
   'web.replyDownload': 'Для Luna AI, чтения HUD и оверлея в игре скачайте приложение для Windows:',
+  // Browser input counter
+  'web.sequences': 'Завершённые последовательности ввода',
+  'web.sequenceNow': 'Текущая последовательность',
+  'web.sequencesHint': 'Браузер проверяет только ввод, а не попадания в Tekken 8. Приложение для Windows проверяет комбо и урон по HUD игры.',
+  // Missing screen reading packages
+  'capture.title': 'TekkenCoach пока не может читать HUD в Practice Mode.',
+  'capture.hint': 'Не хватает двух пакетов Python. Выполните {cmd} и перезапустите TekkenCoach.',
+  'capture.short': 'Установите pillow и numpy, чтобы подключить HUD',
+  // Desktop updates
+  'update.title': 'Доступна новая версия',
+  'update.current': 'У вас v{version}',
+  'update.install': 'Обновить сейчас',
+  'update.installing': 'Загрузка…',
+  'update.installHint': 'Скачает установщик, закроет TekkenCoach и снова откроет его после обновления',
+  'update.changes': 'Что изменилось',
+  'update.dismiss': 'Скрыть уведомление об обновлении',
+  'update.upToDate': 'У вас уже последняя версия',
+  'update.checkFailed': 'Не удалось проверить обновления',
+  'update.failed': 'Не удалось установить обновление. Скачайте его через «Что изменилось».',
 };

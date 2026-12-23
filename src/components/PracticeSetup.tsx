@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, Loader2, RotateCcw, Wand2 } from 'lucide-react';
-import type { SessionScenario } from '../../shared/types';
-import { useI18n } from '../i18n';
+import { getRawDummySetup, useI18n, type LocalizedScenario } from '../i18n';
 import { prettyCode } from '../lib/keybinds';
 import { MENU_FIELDS, saveMenuKeys, useMenuKeys } from '../lib/practiceMenu';
 import { PracticeSetupChecklist } from './PracticeSetupChecklist';
@@ -12,15 +11,24 @@ function bridgeSteps(steps: string[], done: string) {
   return [done, ...details].join(' · ');
 }
 
+export const CAPTURE_INSTALL_COMMAND = 'pip install pillow numpy';
+
 /** One slim row to stage a scenario in Tekken 8. The checklist and menu keys stay behind a toggle. */
-export function PracticeSetup({ scenario, hudSynced }: { scenario: SessionScenario; hudSynced: boolean }) {
-  const { t, locale } = useI18n();
+export function PracticeSetup({ scenario, hudSynced, captureMissing = false }: {
+  scenario: LocalizedScenario;
+  hudSynced: boolean;
+  /** Reading the HUD needs Python packages that are not installed. */
+  captureMissing?: boolean;
+}) {
+  const { t, rich, locale } = useI18n();
   const menuKeys = useMenuKeys();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [launching, setLaunching] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const { dummySetup } = scenario;
+  // practice_setup.py and the checklist read English keywords, never the translated labels.
+  const rawSetup = getRawDummySetup(scenario);
   const blocked = busy || launching || !hudSynced;
 
   useEffect(() => setStatus(null), [scenario.id]);
@@ -61,8 +69,8 @@ export function PracticeSetup({ scenario, hudSynced }: { scenario: SessionScenar
         </dl>
         <div className="controls">
           <button className="btn live" disabled={blocked}
-            title={t(hudSynced ? 'setup.prepareTitle' : 'setup.needHud')}
-            onClick={() => send('auto-setup', { scenario: dummySetup }, t('setup.done'))}>
+            title={t(hudSynced ? 'setup.prepareTitle' : captureMissing ? 'capture.short' : 'setup.needHud')}
+            onClick={() => send('auto-setup', { scenario: rawSetup }, t('setup.done'))}>
             {busy ? <Loader2 size={15} className="spin" /> : <Wand2 size={15} />}
             {t(busy ? 'setup.preparing' : 'setup.prepare')}
           </button>
@@ -75,13 +83,17 @@ export function PracticeSetup({ scenario, hudSynced }: { scenario: SessionScenar
           </button>
         </div>
       </div>
+      {captureMissing && !hudSynced && (
+        <p className="setup-capture">{rich('capture.hint', { cmd: <code dir="ltr">{CAPTURE_INSTALL_COMMAND}</code> })}</p>
+      )}
       {status && <div role="status" className={`diagnostic-box ${status.ok ? 'success' : 'missed'}`}><bdi>{status.text}</bdi></div>}
       <div className="setup-more" hidden={!open}>
         <PracticeSetupChecklist
           key={scenario.id}
-          dummySetup={dummySetup}
+          dummySetup={rawSetup}
           kind={scenario.kind}
           hudSynced={hudSynced}
+          captureMissing={captureMissing}
           menuKeys={menuKeys}
           busy={busy || launching}
           onLaunchingChange={value => {

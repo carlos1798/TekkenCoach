@@ -219,7 +219,7 @@ export const ComboLabView: React.FC<ComboLabViewProps> = ({
                   <td>{t(p.stance === 'standing' ? 'lab.standing' : 'lab.crouching')}</td>
                   <td className="move"><MoveNotation notation={p.notation} size="sm" /></td>
                   <td><bdi>{p.name}</bdi></td>
-                  <td className="mono gold">{p.damageText ? `${p.damage} (${p.damageText})` : p.damage}</td>
+                  <td className="mono gold">{!p.damage ? '—' : p.damageText ? `${p.damage} (${p.damageText})` : p.damage}</td>
                   <td><RichCoachText text={p.notes} /></td>
                 </tr>
               ))}

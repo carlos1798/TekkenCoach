@@ -28,7 +28,7 @@
   "frameTraps": [
     {
       "starter": "1",
-      "trap": "1,2,3 | 1,2,4"
+      "trap": "1,2,3"
     },
     {
       "starter": "SNK 1+2",
@@ -36,7 +36,7 @@
     },
     {
       "starter": "f,f,f+2",
-      "trap": "df+2 | f+4"
+      "trap": "df+2"
     }
   ],
   "defensiveTips": [
@@ -1341,7 +1341,7 @@
       "title": "Castigo Agachado i10 (FC.d+1)",
       "notation": "FC.d+1",
       "targetReps": 3,
-      "explanation": "While Standing real: FC.d+1 (i10, - dmg). Low jab.",
+      "explanation": "While Standing real: FC.d+1 (i10). Low jab.",
       "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
       "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
       "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."

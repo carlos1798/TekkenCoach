@@ -28,23 +28,23 @@
   ],
   "frameTraps": [
     {
-      "starter": "qcf+3+4 on block",
+      "starter": "qcf+3+4",
       "trap": "f+1+2"
     },
     {
-      "starter": "f,f,f+1+2 on block",
-      "trap": "1,2 1,1 will beat powercrushes | df+4, df+1"
+      "starter": "f,f,f+1+2",
+      "trap": "1,2"
     },
     {
-      "starter": "df+3 on block",
+      "starter": "df+3",
       "trap": "df+4"
     },
     {
-      "starter": "f,f+4,b on hit",
-      "trap": "bt d+2 bt 3,4 bt 1,4 bt 1,2"
+      "starter": "f,f+4,b",
+      "trap": "BT d+2"
     },
     {
-      "starter": "1,2 on hit",
+      "starter": "1,2",
       "trap": "df+4,4"
     }
   ],
@@ -439,10 +439,11 @@
       "stance": "crouching",
       "notation": "FC db+1",
       "name": "FC db+1",
-      "damage": 0,
-      "damageText": "-",
+      "damage": 5,
+      "damageText": "5",
+      "onHit": "+6",
       "notes": "Downjab",
-      "verifiedSource": null
+      "verifiedSource": "tekkendocs"
     },
     {
       "frames": 11,
@@ -957,10 +958,11 @@
       "title": "Castigo Agachado i10 (FC db+1)",
       "notation": "FC db+1",
       "targetReps": 3,
-      "explanation": "While Standing real: FC db+1 (i10, - dmg). Downjab.",
+      "explanation": "While Standing real: FC db+1 (i10, 5 dmg). Downjab.",
       "whyItMatters": "Esencial para castigar lows bloqueados y highs esquivados agachándote.",
       "practiceSetup": "Agáchate (mantén abajo), suelta a neutro y pulsa el ataque al levantarte (WS).",
-      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing."
+      "commonMistake": "Pulsar demasiado pronto saca un golpe agachado en lugar del While Standing.",
+      "expectedDamage": 5
     },
     {
       "id": "lili-tut-heat",
