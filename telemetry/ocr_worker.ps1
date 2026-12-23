@@ -12,7 +12,8 @@ $asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-O
 
 function Await-WinRT($op, $resultType) {
   $task = $asTaskGeneric.MakeGenericMethod($resultType).Invoke($null, @($op))
-  $task.Wait()
+  # An abandoned operation must not freeze telemetry. The caller reports it and the bridge moves on.
+  if (-not $task.Wait(4000)) { throw [System.TimeoutException]::new("WinRT OCR timed out") }
   return $task.Result
 }
 

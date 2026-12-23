@@ -62,7 +62,7 @@ impl Layout {
             vec![BUNDLE]
         } else {
             return Err(format!(
-                "Faltan los archivos del servidor en {}",
+                "Faltan los archivos del servidor en {}. Si usas la versión portable, extrae el .zip completo.",
                 root.display()
             ));
         };
@@ -122,11 +122,13 @@ mod tests {
         let dev = resolve(&exe_dir, None, None, true).unwrap();
         assert_eq!(dev.node_args, ["--import", "tsx", SOURCE]);
 
+        // The installer and the portable .zip both put the resources next to the exe
         let install = tmp.join("installed");
         touch(install.join(BUNDLE), "");
         let installed = resolve(&install, None, None, false).unwrap();
         assert!(installed.installed);
         assert_eq!(installed.root, install);
+        assert_eq!(installed.node_args, [BUNDLE]);
         assert_eq!(installed.data, app_data);
 
         let data = tmp.join("data");

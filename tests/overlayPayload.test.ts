@@ -199,9 +199,14 @@ describe('overlay pushes', () => {
 });
 
 const python = process.platform === 'win32' ? 'python' : 'python3';
-const hasPython = process.platform === 'win32' && spawnSync(python, ['--version']).status === 0;
+const hasPython = process.platform === 'win32' && spawnSync(python, ['-c', 'import PIL, numpy']).status === 0;
 it.skipIf(!hasPython)('overlay.py tokenizer passes its headless self-test', () => {
   const run = spawnSync(python, ['telemetry/overlay.py', '--self-test'], { encoding: 'utf8' });
   expect(run.stderr).toBe('');
   expect(run.stdout.trim()).toBe('overlay self-test ok');
+});
+
+it.skipIf(!hasPython)('overlay.py draws the bound keys in keyboard mode', () => {
+  const run = spawnSync(python, ['telemetry/test_telemetry.py', 'OverlayKeybindTests'], { encoding: 'utf8' });
+  expect(run.status, run.stderr).toBe(0);
 });

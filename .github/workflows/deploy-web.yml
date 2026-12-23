@@ -28,6 +28,15 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Check that package.json and Cargo.toml agree on the version
+        run: |
+          package=$(node -p "require('./package.json').version")
+          crate=$(sed -n 's/^version = "\([^"]*\)".*/\1/p' src-tauri/Cargo.toml | head -n 1)
+          if [ "$package" != "$crate" ]; then
+            echo "::error::package.json is $package but src-tauri/Cargo.toml is $crate"
+            exit 1
+          fi
+
       - name: Install dependencies
         run: npm ci
 
