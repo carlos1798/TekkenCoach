@@ -2,7 +2,7 @@ import { coachMessage } from '../shared/coachMessages.js';
 import type {
   ActivePracticeMode, ActiveSessionState, CharacterGuide, ComboRoute, DrillMatchProgress, KeyboardBindingMap,
   LanguageId, LiveGameHudState,
-  OverlayConfig, OverlayPayload, OverlaySegment, PlayerSide, SessionStats, WindowTelemetry,
+  OverlayConfig, OverlayPayload, OverlaySegment, PlayerSide, SegmentHitResult, SessionStats, WindowTelemetry,
 } from '../shared/types.js';
 import { parseTekkenNotation } from './notation.js';
 
@@ -110,6 +110,22 @@ function locate(parts: string[], matched: number) {
   return { index: parts.length, done: 0 };
 }
 
+/** Dummy evidence for one segment. `inputsOnly` marks inputs that nothing has confirmed as hits. */
+function hitFields(part: string, hit: SegmentHitResult | undefined, inputsOnly: boolean): Partial<OverlaySegment> {
+  if (hit && (!inputsOnly || hit.state === 'input_only')) {
+    const { state: hitState, expectedHits, connectedHits, damage, inputMatched } = hit;
+    return { hitState, expectedHits, connectedHits, damage, inputMatched };
+  }
+  return inputsOnly && !hit && parseTekkenNotation(part).some(token => token.buttons.length)
+    ? { hitState: 'input_only', inputMatched: true } : {};
+}
+
+/** Why the combo broke at a segment, next to its notation. */
+function dropReason({ state, blocked, inputMatched, connectedHits, expectedHits }: SegmentHitResult) {
+  return state === 'reset' ? ' (RESET)' : state === 'partial' ? ` (${connectedHits}/${expectedHits}H)`
+    : blocked ? ' (BLOCKED)' : inputMatched ? ' (INPUT OK)' : '';
+}
+
 export function buildOverlayPayload(source: OverlaySource): OverlayPayload {
   const { mode, character, hud, stats, language = 'es' } = source;
   const combo = mode === 'combos' ? source.comboState.combo : null;
@@ -119,7 +135,7 @@ export function buildOverlayPayload(source: OverlaySource): OverlayPayload {
   const drill = combo ? null : session?.drill ?? source.drill;
 
   const notation = combo?.fullNotation ?? drill!.notation;
-  const targetId = combo?.id ?? (scenario && mode === 'session' ? scenario.id : null);
+  const targetId = combo?.id ?? (scenario && mode === 'session' ? scenario.id : mode === 'tutorial' ? drill!.drillId : null);
   const isDojo = session?.session.id.startsWith('combo-class-');
   const title = combo ? combo.name
     : !scenario ? step?.title ?? ''
@@ -129,8 +145,12 @@ export function buildOverlayPayload(source: OverlaySource): OverlayPayload {
   // Same precedence as the web views: live combo, then its verdict, then raw input progress.
   const parts = notation.split('>').map(part => part.trim());
   const live = targetId && hud.inCombo ? hud.liveSegmentIndex : undefined;
-  const verdict = !hud.inCombo && targetId && hud.lastComboVerification?.targetId === targetId
+  // A new try replaces the last verdict as soon as its inputs show, even before anything hits.
+  const typed = !hud.inCombo && !hud.synced && targetId ? hud.liveSegmentHits : undefined;
+  const typing = mode === 'tutorial' && !!drill?.matchedCount;
+  const verdict = !hud.inCombo && !typing && !typed && targetId && hud.lastComboVerification?.targetId === targetId
     ? hud.lastComboVerification : undefined;
+  const hits = hud.inCombo ? targetId && hud.liveSegmentHits : verdict?.segmentHits ?? typed;
   const repDone = !!drill && drill.matchedCount === 0 && drill.status.endsWith('_complete');
 
   let cursor: { index: number; done: number | null };
@@ -140,13 +160,21 @@ export function buildOverlayPayload(source: OverlaySource): OverlayPayload {
     cursor = { index: verdict.segmentIndices[verdict.segmentStates.indexOf('dropped')] ?? 0, done: null };
   } else if (combo) cursor = { index: source.comboState.segmentIndex, done: source.comboState.tokenIndex };
   else cursor = locate(parts, drill!.matchedCount);
+  if (typed) {
+    const next = typed.find(hit => !hit.inputMatched)?.routeIndex ?? parts.length;
+    if (next > cursor.index) cursor = { index: next, done: null };
+  }
 
-  const segments = parts.map((part, i): OverlaySegment => ({
-    notation: part,
-    state: i < cursor.index ? 'matched' : i > cursor.index ? 'pending'
-      : verdict?.outcome === 'dropped' ? 'dropped' : 'current',
-    done: i === cursor.index ? cursor.done : null,
-  })).filter(segment => segment.notation);
+  const inputsOnly = live == null && !verdict && (!hud.synced || typing);
+  const segments = parts.map((part, i): OverlaySegment => {
+    const state = i < cursor.index ? 'matched' : i > cursor.index ? 'pending'
+      : verdict?.outcome === 'dropped' ? 'dropped' : 'current';
+    const hit = hits ? hits.find(h => h.routeIndex === i) : undefined;
+    return {
+      notation: part, state, done: i === cursor.index ? cursor.done : null,
+      ...(hit || state === 'matched' ? hitFields(part, hit, inputsOnly) : {}),
+    };
+  }).filter(segment => segment.notation);
 
   // The strip is read in peripheral vision, so results are counters; the app shows the full diagnostic.
   let status = '';
@@ -158,9 +186,10 @@ export function buildOverlayPayload(source: OverlaySource): OverlayPayload {
     [status, tone] = [`${hud.activeComboHits}H ${hud.activeComboDamage}DMG`, 'live'];
   } else if (verdict) {
     const result = `${verdict.hudHits}H ${verdict.hudDamage}DMG`;
+    const broken = verdict.segmentHits?.find(hit => hit.routeIndex === cursor.index);
     tone = verdict.outcome === 'landed' ? 'ok' : 'bad';
     status = verdict.outcome === 'landed' ? `✓ ${result}`
-      : verdict.outcome === 'dropped' ? `✗ ${verdict.droppedBefore} · ${result}` : `✗ ${coachMessage(language, 'overlayOther')}`;
+      : verdict.outcome === 'dropped' ? `✗ ${verdict.droppedBefore}${broken ? dropReason(broken) : ''} · ${result}` : `✗ ${coachMessage(language, 'overlayOther')}`;
   } else if (failed !== null) {
     [status, tone] = failed
       ? [`✗ ${coachMessage(language, 'overlayMiss')}`, 'bad'] : [`✓ ${coachMessage(language, 'overlayGood')}`, 'ok'];

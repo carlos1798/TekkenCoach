@@ -215,6 +215,36 @@ export interface ControllerTelemetry {
   buttons: Button[];
 }
 
+/** What happened to one combo segment. Only `connected` means the HUD confirmed its hits on the dummy. */
+export type SegmentHitState = 'pending' | 'current' | 'input_only' | 'connected' | 'partial' | 'dropped' | 'reset';
+
+/** One increase of Total Damage in Attack Info. */
+export interface HudHitEvent {
+  index: number;
+  timestamp: number;
+  damageDelta: number;
+  /** Hits and damage of the unbroken combo so far. A reset does not add to them. */
+  cumulativeHits: number;
+  cumulativeDamage: number;
+  scalingPct: number | null;
+  hitProperty?: string;
+  /** The dummy had recovered, so this hit started a new combo. */
+  isReset?: boolean;
+}
+
+export interface SegmentHitResult {
+  /** Position in the route, counting the parts that have no input of their own. */
+  routeIndex: number;
+  notation: string;
+  state: SegmentHitState;
+  inputMatched: boolean;
+  expectedHits: number;
+  connectedHits: number;
+  damage: number;
+  scaling?: string;
+  blocked?: boolean;
+}
+
 export interface ComboVerification {
   id: number;
   timestamp: number;
@@ -228,11 +258,15 @@ export interface ComboVerification {
   hudDamage: number;
   droppedBefore?: string;
   summary: string;
+  segmentHits?: SegmentHitResult[];
+  hitEvents?: HudHitEvent[];
+  resetDetected?: boolean;
 }
 
 export interface LiveGameHudState {
   lastComboVerification?: ComboVerification;
   liveSegmentIndex?: number;
+  liveSegmentHits?: SegmentHitResult[];
   synced: boolean;
   updatedAt: number | null;
   totalDamage: number | null;
@@ -456,6 +490,12 @@ export interface OverlaySegment {
   notation: string;
   state: 'matched' | 'current' | 'pending' | 'dropped';
   done: number | null; // Inputs matched inside the current segment; null lights the whole segment
+  /** Dummy confirmation, when there is evidence either way. The overlay falls back to `state`. */
+  hitState?: SegmentHitState;
+  expectedHits?: number;
+  connectedHits?: number;
+  damage?: number;
+  inputMatched?: boolean;
 }
 
 /** One stdin line for telemetry/overlay.py. */

@@ -30,6 +30,7 @@ import { formatInputFrame, parseTekkenNotation } from './notation.js';
 import { resolveCodexCommand, runCodex } from './codexCli.js';
 import { DATA_DIR } from './paths.js';
 import { isBlockingDrill, parseComboSegments, type ComboEvaluation } from './comboVerifier.js';
+import { describeSegmentHits } from './hitTracker.js';
 import { buildTimingPromptBlock, type ComboTimingReport } from './timingAnalyzer.js';
 
 const execFileAsync = promisify(execFile);
@@ -264,6 +265,12 @@ function practiceEvidence(ctx: CoachRequestContext) {
       (hud?.inCombo ? `. Unfinished: ${hud.activeComboHits} hits, ${hud.activeComboDamage} DMG` : ''),
     `Recent verified windows for this target: ${landed.length} landed, ${drops.length} dropped, ${wrong} wrong moves (excluded from consistency).`,
   ];
+  const verified = latest ?? hud?.lastComboVerification;
+  if (verified?.segmentHits && verified.outcome !== 'wrong_move') {
+    lines.push(`Dummy hits of the latest attempt, per segment (connected/expected hits): ${describeSegmentHits(verified.segmentHits)}. ` +
+      'INPUT OK with missing hits means that the player pressed it right, so coach timing or spacing, not the button.' +
+      (verified.resetDetected ? ' RESET: the dummy recovered before that hit, so it was not a true combo.' : ''));
+  }
   if (latest) {
     for (const attempt of comboAttempts.slice(-4)) {
       lines.push(`#${attempt.id === latest.id ? 'latest' : 'prior'} ${attempt.outcome}: ${attempt.summary}`);

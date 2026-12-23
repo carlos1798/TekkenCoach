@@ -114,7 +114,8 @@ describe('overlay payload', () => {
     // qcb+1+2 is three inputs, so the fifth one lands inside qcf+1.
     engine.getSessionState()!.drill.matchedCount = 4;
     expect(payload().segments.slice(0, 3)).toEqual([
-      { notation: 'qcb+1+2', state: 'matched', done: null },
+      // The HUD is off: these are right inputs, not confirmed hits.
+      { notation: 'qcb+1+2', state: 'matched', done: null, hitState: 'input_only', inputMatched: true },
       { notation: 'qcf+1', state: 'current', done: 1 },
       { notation: 'df+4', state: 'pending', done: null },
     ]);

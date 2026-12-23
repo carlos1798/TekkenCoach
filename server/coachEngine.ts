@@ -29,8 +29,10 @@ import {
   CHORD_WINDOW_MS, formatInputFrame, matchesToken, parseTekkenNotation, pressedButtons, SAME_FRAME_MS,
 } from './notation.js';
 import {
-  attackPresses, evaluateComboAttempt, isBlockingDrill, matchComboInputs, type ComboEvaluation, type ComboHudResult,
+  attackPresses, attackPressTimes, evaluateComboAttempt, isBlockingDrill, matchComboInputs, parseComboSegments,
+  type ComboEvaluation, type ComboHudResult,
 } from './comboVerifier.js';
+import { buildSegmentHitResults, expectedHitsForRoute, HitLedger, parseScaling } from './hitTracker.js';
 import { DATA_DIR } from './paths.js';
 import {
   analyzeComboTiming, readTimingBaselines, timingRouteKey, withTimingBaseline,
@@ -162,6 +164,9 @@ export class CoachEngine {
   private previousWindowEnd = -Infinity;
   private sawScaledHit = false;
   private damageDelta = 0;
+  private hitLedger = new HitLedger();
+  /** Starter press of the route being typed while no HUD can confirm it. */
+  private inputRunStart: number | null = null;
   private firstTargetInputId = 1;
   private verificationId = Date.now();
   private inputHistory: InputFrame[] = [];
@@ -602,6 +607,7 @@ export class CoachEngine {
     if (idx === -1) {
       throw new Error(`Unknown tutorial step: ${stepId}`);
     }
+    if (this.activeMode === 'tutorial') this.resetHudTarget();
     this.activeStepIndex = idx;
     this.pendingMiss = null;
     this.drillProgress = this.createDrillProgress(this.character.tutorial[idx]);
@@ -611,6 +617,7 @@ export class CoachEngine {
   }
 
   public resetDrill(): DrillMatchProgress {
+    if (this.activeMode === 'tutorial') this.resetHudTarget();
     this.pendingMiss = null;
     this.drillProgress = this.createDrillProgress(this.getActiveStep());
     this.sequenceStartedAt = null;
@@ -663,6 +670,8 @@ export class CoachEngine {
       inputs: this.inputHistory.slice(-40),
       evaluations: this.evaluations.slice(),
       lastTimingReport: this.lastTimingReport,
+      liveSegmentHits: this.liveHud.liveSegmentHits ?? [],
+      hitEvents: this.hitLedger.events.slice(),
     };
   }
 
@@ -720,8 +729,22 @@ export class CoachEngine {
     return Boolean(scenario) && isBlockingDrill(scenario as SessionScenario);
   }
 
+  /** Tutorial steps the dummy can confirm: an attack that it does not block. */
+  private isHitTutorial() {
+    const step = this.getActiveStep();
+    return this.activeMode === 'tutorial' && parseComboSegments(step.notation).length > 0 && !isBlockingDrill({
+      kind: step.module === 'Punishment' ? 'punish' : 'scenario',
+      dummySetup: { action: '', guard: step.practiceSetup, position: '' },
+    });
+  }
+
   /** What HUD damage is checked against. */
   private hudTarget() {
+    // Without the HUD, a tutorial counts its inputs, so there is nothing to check.
+    return this.activeMode === 'tutorial' && !this.liveHud.synced && this.hudStart === null ? null : this.routeTarget();
+  }
+
+  private routeTarget() {
     if (this.isBlockingSession()) return null;
     if (this.activeMode === 'session' && this.activeSession) {
       return this.activeSession.scenarios[this.activeScenarioIndex];
@@ -730,10 +753,17 @@ export class CoachEngine {
       const combo = this.getComboState().combo;
       if (combo) return { id: combo.id, notation: combo.fullNotation, expectedDamage: combo.damage ?? undefined };
     }
+    if (this.isHitTutorial()) {
+      const step = this.getActiveStep();
+      return { id: step.id, notation: step.notation, expectedDamage: step.expectedDamage };
+    }
     return null;
   }
 
   private clearHudWindow() {
+    this.hitLedger.clear();
+    this.inputRunStart = null;
+    this.liveHud.liveSegmentHits = undefined;
     if (this.hudStart !== null) this.previousWindowEnd = this.liveHud.lastHitVerifiedAt!;
     this.hudStart = null;
     this.starterDamageMatched = false;
@@ -783,19 +813,65 @@ export class CoachEngine {
       comboEndTs: this.liveHud.lastHitVerifiedAt!,
       hudDamage: this.liveHud.activeComboDamage,
       hudHits: this.liveHud.activeComboHits,
+      hitEvents: this.hitLedger.events,
+      resetDetected: this.hitLedger.resetDetected,
     };
+  }
+
+  private expectedHits(notation: string) {
+    return expectedHitsForRoute(parseComboSegments(notation), this.getFrameDataPack());
+  }
+
+  /** The route so far, with every input up to now. The hits may still be on their way. */
+  private matchWindow(notation: string) {
+    return matchComboInputs(notation, this.windowInputs(), {
+      ...this.windowHud(), comboEndTs: undefined, expectedHitsBySegment: this.expectedHits(notation),
+    });
+  }
+
+  /** When the player pressed the starter again, instead of a press that belongs to the route. */
+  private restartPress(notation: string, inputs: InputFrame[], after: number, matched: readonly number[]) {
+    const starter = parseComboSegments(notation)[0]?.attacks[0];
+    if (!starter) return null;
+    return attackPressTimes(starter, inputs).filter(at => at > after && !matched.includes(at)).at(-1) ?? null;
   }
 
   private updateLiveSegments() {
     const target = this.hudTarget();
     if (!target || this.hudStart === null) return;
-    const hud = this.windowHud();
-    const progress = matchComboInputs(target.notation, this.windowInputs(), hud);
-    this.liveHud.liveSegmentIndex = progress.liveSegmentIndex;
-    if (this.activeMode === 'session' && this.sessionDrill) {
-      this.sessionDrill.status = 'in_progress';
-      this.sessionDrill.lastDiagnostic = null;
+    const match = this.matchWindow(target.notation);
+    this.liveHud.liveSegmentIndex = match.liveSegmentIndex;
+    this.liveHud.liveSegmentHits = buildSegmentHitResults({
+      match, expectedHits: match.expectedHits!, hitEvents: this.hitLedger.events,
+      hudHits: this.liveHud.activeComboHits, hudSynced: true, inCombo: true,
+    });
+    const drill = this.activeMode === 'session' ? this.sessionDrill : this.activeMode === 'tutorial' ? this.drillProgress : null;
+    if (drill) {
+      drill.status = 'in_progress';
+      drill.lastDiagnostic = null;
     }
+  }
+
+  /** With the HUD off, shows which inputs were right without ever calling them hits. */
+  private trackInputsOnly(now: number) {
+    const target = this.routeTarget();
+    if (!target) return;
+    const inputs = this.inputHistory.filter(f => f.id >= this.firstTargetInputId &&
+      f.timestamp >= (this.inputRunStart ?? now) - HUD_INPUT_LOOKBACK_MS);
+    // The short lookback keeps a direction that was released just before the starter.
+    const match = (start: number) => matchComboInputs(target.notation, inputs, {
+      hudHits: 0, hudDamage: 0, comboStartTs: start, inputLookbackMs: 250, expectedHitsBySegment: this.expectedHits(target.notation),
+    });
+    let run = this.inputRunStart === null ? null : match(this.inputRunStart);
+    const previous = run?.matchedPresses.filter(at => at < now - CHORD_WINDOW_MS).at(-1) ?? now;
+    if (now - previous > COMBO_SEGMENT_IDLE_TIMEOUT_MS) run = null;
+    const restart = this.restartPress(target.notation, inputs, run ? this.inputRunStart! : now - HUD_INPUT_LOOKBACK_MS,
+      run?.matchedPresses ?? []);
+    if (restart !== null) run = match(this.inputRunStart = restart);
+    if (!run) this.inputRunStart = null;
+    this.liveHud.liveSegmentHits = run?.starterMatched ? buildSegmentHitResults({
+      match: run, expectedHits: run.expectedHits!, hudHits: 0, hudSynced: false, inCombo: false,
+    }) : undefined;
   }
 
   private finishHudCombo(now: number): VerifiedEvent | null {
@@ -803,14 +879,26 @@ export class CoachEngine {
     const target = this.hudTarget();
     const hud = this.windowHud();
     const inputs = this.windowInputs();
+    const { events: hitEvents, blockedSegment } = this.hitLedger;
+    // Presses that come after the drop, up to the next attempt, still show what the player did right.
+    const full = target && this.matchWindow(target.notation);
+    const restartedAt = full && this.restartPress(target.notation, inputs, hud.comboEndTs, full.matchedPresses);
     this.liveHud.lastComboDamage = hud.hudDamage;
     this.liveHud.lastComboHits = hud.hudHits;
     this.clearHudWindow();
     if (!target) return null;
 
-    const result = evaluateComboAttempt(target.notation, inputs, { ...hud, expectedDamage: target.expectedDamage }, this.language);
-    const verification = {
-      ...result, timestamp: now, id: ++this.verificationId, targetId: target.id,
+    const expectedHits = this.expectedHits(target.notation);
+    const result = evaluateComboAttempt(target.notation, inputs, {
+      ...hud, expectedDamage: target.expectedDamage, expectedHitsBySegment: expectedHits,
+    }, this.language);
+    const attempt = restartedAt === null ? inputs : inputs.filter(f => f.timestamp < restartedAt);
+    const verification: ComboVerification & typeof result = {
+      ...result, timestamp: now, id: ++this.verificationId, targetId: target.id, hitEvents,
+      segmentHits: buildSegmentHitResults({
+        match: matchComboInputs(target.notation, attempt, { ...hud, comboEndTs: undefined, expectedHitsBySegment: expectedHits }),
+        expectedHits, hitEvents, hudHits: hud.hudHits, hudSynced: true, inCombo: false, outcome: result.outcome, blockedSegment,
+      }),
     };
     this.liveHud.lastComboVerification = verification;
     const frames = inputs.filter(f => f.timestamp <= hud.comboEndTs + 150);
@@ -836,6 +924,19 @@ export class CoachEngine {
           this.stats.totalAttempts++;
         }
         dp.matchedCount = 0;
+        dp.status = 'missed';
+        dp.lastDiagnostic = result.summary;
+      }
+    } else if (this.activeMode === 'tutorial') {
+      const dp = this.drillProgress;
+      dp.lastAttemptMs = Math.max(16, hud.comboEndTs - hud.comboStartTs);
+      if (landed) this.completeDrillRep(done => `${result.summary} (${done}/${dp.targetReps})`);
+      else {
+        if (result.outcome === 'dropped') {
+          dp.attempts++;
+          this.stats.totalAttempts++;
+        }
+        this.restartDrillSequence();
         dp.status = 'missed';
         dp.lastDiagnostic = result.summary;
       }
@@ -872,13 +973,28 @@ export class CoachEngine {
     if (this.hudUpdates.length > 25) this.hudUpdates.shift();
     const { timestamp: now, synced, totalDamage, comboHits, comboDamage, ...info } = incoming;
     const hud = this.liveHud;
+    if (synced && !hud.synced && !hud.inCombo) hud.liveSegmentHits = undefined; // Typed before the HUD could confirm it
     hud.synced = synced;
     if (!synced) return this.hudResult(null);
     const previous = hud.totalDamage;
     const delta = previous != null && totalDamage != null ? totalDamage - previous : 0;
     const elapsed = now - (hud.lastHitVerifiedAt ?? now);
     const hit = delta > 0 && delta <= 150;
-    const freshStarter = hit && info.lastHitScaling === '100%' && (this.sawScaledHit || elapsed >= 900);
+    const target = hud.inCombo ? this.hudTarget() : null;
+    const match = target && this.matchWindow(target.notation);
+    const lastHitAt = hud.lastHitVerifiedAt ?? now;
+    const restartedAt = match && this.restartPress(target.notation, this.windowInputs(), lastHitAt, match.matchedPresses);
+    const wasReset = this.hitLedger.resetDetected;
+    const reset = hit && match !== null && this.hitLedger.isReset({
+      timestamp: now, scalingPct: parseScaling(info.lastHitScaling), comboHits, activeHits: hud.activeComboHits,
+      sawScaledHit: this.sawScaledHit, lastHitAt, match, restartedAt,
+    });
+    // After a reset, only pressing the starter again opens another attempt. Its other hits belong to the broken one.
+    const restarted = match !== null && restartedAt !== null;
+    const routeDone = restarted && match.connectedSegments === match.segments.length;
+    const freshStarter = hit && !reset && (restarted || !wasReset) &&
+      ((info.lastHitScaling === '100%' && (this.sawScaledHit || elapsed >= 900 || routeDone)) ||
+        (restarted && comboHits === 1 && hud.activeComboHits >= 2));
     let event: VerifiedEvent | null = null;
     // Status describes P1's own stance. Only damage/scaling and time delimit hit windows.
     if (hud.inCombo && (elapsed >= HUD_IDLE_MS || freshStarter || delta < 0)) {
@@ -892,6 +1008,7 @@ export class CoachEngine {
         }
       }
     }
+    if (match && hud.inCombo && delta === 0 && !wasReset) this.hitLedger.noteContact(hud, info, now, lastHitAt, match);
     hud.updatedAt = now;
     hud.totalDamage = totalDamage ?? previous;
     if (info.maxComboDamage != null) hud.maxComboDamage = info.maxComboDamage;
@@ -902,7 +1019,16 @@ export class CoachEngine {
     if (info.frameAdvantage) hud.frameAdvantage = info.frameAdvantage;
     if (info.status) hud.status = info.status;
     if (info.distance != null) hud.distance = info.distance;
-    if (hit) {
+    const hitProperty = info.hitProperty || undefined;
+    const scalingPct = parseScaling(info.lastHitScaling);
+    if (hit && hud.inCombo && (reset || wasReset)) {
+      // The dummy recovered: the hit is on record, but the true combo keeps the hits it had.
+      this.hitLedger.record({
+        timestamp: now, damageDelta: delta, cumulativeHits: hud.activeComboHits, cumulativeDamage: hud.activeComboDamage,
+        scalingPct, hitProperty, ...(reset && { isReset: true }),
+      });
+      hud.lastHitVerifiedAt = now;
+    } else if (hit) {
       if (!hud.inCombo && info.lastHitScaling === '100%' && (comboHits ?? 1) === 1) {
         this.checkStarterDamage(delta);
       }
@@ -912,8 +1038,13 @@ export class CoachEngine {
       this.damageDelta += delta;
       hud.activeComboDamage = this.damageDelta;
       hud.activeComboHits++;
+      this.hitLedger.record({
+        timestamp: now, damageDelta: delta, cumulativeHits: hud.activeComboHits, cumulativeDamage: this.damageDelta,
+        scalingPct, hitProperty,
+      });
     }
-    if (hud.inCombo) {
+    if (hud.inCombo && this.hitLedger.resetDetected) this.updateLiveSegments();
+    else if (hud.inCombo) {
       // The scaling row can update one OCR sample after Total Damage.
       const scaling = parseInt(info.lastHitScaling ?? '', 10);
       if (scaling > 0 && scaling < 100) this.sawScaledHit = true;
@@ -927,6 +1058,7 @@ export class CoachEngine {
         }
         if (comboDamage != null && comboDamage >= hud.activeComboHits) hud.activeComboDamage = comboDamage;
       }
+      this.hitLedger.reconcile(hud.activeComboHits, hud.activeComboDamage);
       this.updateLiveSegments();
     }
     return this.hudResult(event);
@@ -1109,13 +1241,17 @@ export class CoachEngine {
     const needsHud = !this.isBlockingSession() && (this.liveHud.updatedAt !== null ||
       (this.activeMode === 'session' && this.activeSession !== null && isDojoSession(this.activeSession.id)));
     if (needsHud && (this.activeMode === 'session' || this.activeMode === 'combos')) {
-      if (frame.buttons.length && this.liveHud.inCombo) this.updateLiveSegments();
+      // The dummy decides here, so only the live hits below follow the inputs.
     } else if (this.activeMode === 'session') {
       this.updateSessionMatcher(press);
     } else if (this.activeMode === 'tutorial') {
-      this.updateDrillMatcher(press);
+      this.updateDrillMatcher(press, this.hudTarget() !== null);
     } else if (this.activeMode === 'combos') {
       this.updateComboMatcher(press);
+    }
+    if (press.buttons.length) {
+      if (this.liveHud.inCombo) this.updateLiveSegments();
+      else if (!this.liveHud.synced) this.trackInputsOnly(frame.timestamp);
     }
 
     return {
@@ -1226,9 +1362,48 @@ export class CoachEngine {
     else miss();
   }
 
-  private updateDrillMatcher(frame: InputFrame) {
+  private restartDrillSequence() {
+    this.drillProgress.matchedCount = 0;
+    this.sequenceStartedAt = null;
+    this.lastMatchedAt = null;
+  }
+
+  private completeDrillRep(note: (done: number) => string, mastered = note) {
+    const dp = this.drillProgress;
+    dp.attempts += 1;
+    dp.successes += 1;
+    this.stats.totalAttempts += 1;
+    this.stats.totalSuccesses += 1;
+    dp.completedReps += 1;
+    this.restartDrillSequence();
+
+    if (dp.completedReps >= dp.targetReps) {
+      dp.status = 'step_complete';
+      dp.lastDiagnostic = mastered(dp.completedReps);
+      if (!this.stats.completedStepIds.includes(dp.drillId)) {
+        this.stats.completedStepIds.push(dp.drillId);
+        const prog = this.getCharProgress(this.character.id);
+        if (!prog.completedStepIds!.includes(dp.drillId)) {
+          prog.completedStepIds!.push(dp.drillId);
+          this.saveProgressStore();
+        }
+        this.recordEvent('milestone', `Completed tutorial step: ${this.getActiveStep().title} (${dp.notation})`);
+      }
+    } else {
+      dp.status = 'rep_complete';
+      dp.lastDiagnostic = note(dp.completedReps);
+      this.recordEvent('success', `Clean ${dp.notation} (${dp.lastAttemptMs}ms)`);
+    }
+  }
+
+  /** With `needsHit`, the inputs only light up. The HUD decides whether the rep counts. */
+  private updateDrillMatcher(frame: InputFrame, needsHit = false) {
     const dp = this.drillProgress;
     if (dp.tokens.length === 0) return;
+    if (dp.matchedCount >= dp.tokens.length) {
+      if (!frame.buttons.length) return; // Every input is in, waiting for the hit
+      this.restartDrillSequence();
+    }
 
     if (
       dp.matchedCount > 0 &&
@@ -1253,40 +1428,16 @@ export class CoachEngine {
       dp.status = 'in_progress';
       dp.lastDiagnostic = null;
 
-      if (dp.matchedCount >= dp.tokens.length) {
-        dp.attempts += 1;
-        dp.successes += 1;
-        this.stats.totalAttempts += 1;
-        this.stats.totalSuccesses += 1;
-        dp.completedReps += 1;
-        dp.lastAttemptMs =
+      if (dp.matchedCount >= dp.tokens.length && !needsHit) {
+        const ms = dp.lastAttemptMs =
           this.sequenceStartedAt !== null
             ? Math.max(16, frame.timestamp - this.sequenceStartedAt)
             : 16;
-        dp.matchedCount = 0;
-        this.sequenceStartedAt = null;
-        this.lastMatchedAt = null;
-
-        if (dp.completedReps >= dp.targetReps) {
-          dp.status = 'step_complete';
-          dp.lastDiagnostic = coachMessage(this.language, 'drillMastered', { notation: dp.notation, done: dp.completedReps, total: dp.targetReps });
-          if (!this.stats.completedStepIds.includes(dp.drillId)) {
-            this.stats.completedStepIds.push(dp.drillId);
-            const prog = this.getCharProgress(this.character.id);
-            if (!prog.completedStepIds!.includes(dp.drillId)) {
-              prog.completedStepIds!.push(dp.drillId);
-              this.saveProgressStore();
-            }
-            this.recordEvent(
-              'milestone',
-              `Completed tutorial step: ${this.getActiveStep().title} (${dp.notation})`
-            );
-          }
-        } else {
-          dp.status = 'rep_complete';
-          dp.lastDiagnostic = coachMessage(this.language, 'repDone', { done: dp.completedReps, total: dp.targetReps, ms: dp.lastAttemptMs });
-          this.recordEvent('success', `Clean ${dp.notation} (${dp.lastAttemptMs}ms)`);
-        }
+        const total = dp.targetReps;
+        this.completeDrillRep(
+          done => coachMessage(this.language, 'repDone', { done, total, ms }),
+          done => coachMessage(this.language, 'drillMastered', { notation: dp.notation, done, total }),
+        );
       }
       return;
     }
@@ -1303,8 +1454,11 @@ export class CoachEngine {
         return;
       }
 
-      dp.attempts += 1;
-      this.stats.totalAttempts += 1;
+      // The HUD counts attempts when it can, so a wrong button that still hits is not counted twice.
+      if (!needsHit) {
+        dp.attempts += 1;
+        this.stats.totalAttempts += 1;
+      }
       dp.status = 'missed';
       dp.lastDiagnostic = reason;
       dp.missedInputs.unshift(`${formatInputFrame(frame)} (expected ${expected.display})`);

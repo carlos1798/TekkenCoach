@@ -1,9 +1,10 @@
 import { createContext, Fragment, useContext } from 'react';
 import { ChevronRight, ChevronsRight, Plus } from 'lucide-react';
-import type { Button, Direction, KeyboardBindingMap, PlayerSide } from '../../shared/types';
+import type { Button, Direction, KeyboardBindingMap, PlayerSide, SegmentHitResult } from '../../shared/types';
 import { isolateLtr, textDir, useI18n } from '../i18n';
 import { DEFAULT_KEYBINDS, keyCap, type BindSlotId } from '../lib/keybinds';
 import './notation.css';
+import './hit-verify.css';
 
 export const buttonStyles = {
   tekken: 'Tekken 8 (In-Game)',
@@ -120,9 +121,19 @@ interface Props {
   size?: 'sm' | 'md' | 'lg';
   matchedCount?: number;
   liveSegmentIndex?: number;
+  /** Dummy confirmation per route segment. It wins over input progress. */
+  segmentHits?: SegmentHitResult[];
 }
 
-export function MoveNotation({ notation, style, size = 'md', matchedCount, liveSegmentIndex }: Props) {
+/** Colour of a segment once something is known about its hits, or null to follow input progress. */
+function hitClass(hit: SegmentHitResult | undefined, tracksTokens: boolean): string | null {
+  if (!hit) return null;
+  if (hit.state === 'current') return tracksTokens ? null : 'current';
+  if (hit.state === 'pending') return 'queued';
+  return hit.state === 'connected' ? 'matched hit-connected' : `hit-${hit.state}`;
+}
+
+export function MoveNotation({ notation, style, size = 'md', matchedCount, liveSegmentIndex, segmentHits }: Props) {
   const context = useContext(NotationContext);
   const resolvedStyle = style ?? context.style;
   const parts = notation.replace(/([du])\/([fb])/gi, '$1$2').replace(/\s*\+\s*/g, '+')
@@ -149,7 +160,8 @@ export function MoveNotation({ notation, style, size = 'md', matchedCount, liveS
         const commands = pieces.filter(p => !/^[1-4]+$/.test(p));
         const progress = liveSegmentIndex ?? matchedCount;
         const position = liveSegmentIndex == null ? index : segment;
-        const state = progress == null ? '' : position < progress ? 'matched' : position === progress ? 'current' : 'queued';
+        const hit = segmentHits?.find(h => h.routeIndex === segment);
+        const state = hitClass(hit, liveSegmentIndex == null && Boolean(matchedCount)) ?? (progress == null ? '' : position < progress ? 'matched' : position === progress ? 'current' : 'queued');
         index++;
         return (
           <span key={i} className={'command ' + state}>

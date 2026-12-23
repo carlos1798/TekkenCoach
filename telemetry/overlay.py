@@ -93,13 +93,39 @@ def command_states(commands: List[Command], state: str, done: Optional[int]) -> 
     return states
 
 
+# Dummy confirmation per segment. Older payloads, and segments without evidence, only carry `state`.
+HIT_STATES = ("connected", "partial", "input_only", "dropped", "reset")
+MAX_PIPS = 4
+
+
+def shown_state(seg: Dict[str, Any]) -> str:
+    return seg["hitState"] if seg.get("hitState") in HIT_STATES else seg["state"]
+
+
+def hit_pips(seg: Dict[str, Any]) -> Optional[Tuple[int, int]]:
+    """(filled, hollow) dots under a segment: hits the HUD confirmed, and hits still missing."""
+    if seg.get("hitState") not in HIT_STATES:
+        return None
+    expected = seg.get("expectedHits", 1)
+    connected = min(expected, seg.get("connectedHits", 0))
+    total = min(MAX_PIPS, expected)
+    filled = total if connected >= expected else min(connected, total - 1)
+    return (filled, total - filled) if total else None
+
+
 def mirror(angle: int, side: str) -> int:
     return (180 - angle) % 360 if side == "p2" else angle
 
 
 def visible_lines(lines: List[Tuple[list, float]]) -> List[Tuple[list, float]]:
     """At most two lines of a long route, starting with the one being played."""
-    active = next((i for i, (line, _) in enumerate(lines) if any(e[3] != "matched" for e in line)), len(lines))
+    def first(wanted) -> Optional[int]:
+        return next((i for i, (line, _) in enumerate(lines) if any(wanted(e[3]) for e in line)), None)
+
+    active = first(lambda s: s in ("current", "dropped", "reset"))
+    if active is None:
+        active = first(lambda s: s not in ("matched", "connected", "partial", "input_only"))
+    active = len(lines) if active is None else active
     start = max(0, min(active, len(lines) - 2))
     return lines[start:start + 2]
 
@@ -148,8 +174,9 @@ def button_keycaps(buttons: str, keybinds: Any) -> List[str]:
 def content_signature(state: Dict[str, Any], rect: Dict[str, int]) -> str:
     """Everything that changes the card's pixels. Position and opacity are not content."""
     cfg = state["config"]
+    segments = [[s["notation"], shown_state(s), s["done"], hit_pips(s)] for s in state["segments"]]
     return json.dumps([
-        state["fighter"], state["title"], state["segments"], state["progress"], state["hud"]["synced"],
+        state["fighter"], state["title"], segments, state["progress"], state["hud"]["synced"],
         state["hud"]["inCombo"], state["status"], state["tone"], state["side"],
         cfg["scale"], cfg["buttonStyle"], cfg["clickThrough"], rect["width"], rect["height"],
         state.get("keybinds") if cfg["buttonStyle"] == "keyboard" else None,
@@ -202,6 +229,36 @@ def self_test() -> None:
         content_signature({**state, "config": {**config, "opacity": 1, "position": "top-right"}}, far) == signature,
         content_signature({**state, "status": "2H 30DMG"}, rect) != signature,
     ]
+
+    def seg(hit_state: Optional[str], expected: int = 1, connected: int = 0, **extra) -> Dict[str, Any]:
+        return {"notation": "3,2", "state": "matched", "done": None, "hitState": hit_state,
+                "expectedHits": expected, "connectedHits": connected, **extra}
+
+    def sign(*segments) -> str:
+        return content_signature({**state, "segments": list(segments)}, rect)
+
+    legacy = {"notation": "3,2", "state": "current", "done": 1}
+    checks += [
+        [shown_state(seg(s)) for s in HIT_STATES] == list(HIT_STATES),
+        all(s in STATE_COLORS and s in STATE_WELLS for s in HIT_STATES),
+        STATE_COLORS["connected"] == STATE_COLORS["matched"] != STATE_COLORS["input_only"],
+        shown_state(legacy) == "current" and hit_pips(legacy) is None,
+        shown_state({**legacy, "hitState": "pending"}) == "current" and hit_pips(seg("current")) is None,
+        hit_pips(seg("connected", 2, 2)) == (2, 0),
+        hit_pips(seg("partial", 2, 1)) == (1, 1),
+        hit_pips(seg("input_only", 2)) == (0, 2),
+        hit_pips({**legacy, "hitState": "input_only"}) == (0, 1),
+        [hit_pips(seg(s)) for s in ("dropped", "reset")] == [(0, 1), (0, 1)],
+        hit_pips(seg("connected", 9, 9)) == (4, 0) and hit_pips(seg("partial", 9, 8)) == (3, 1),
+        hit_pips(seg("input_only", 0)) is None,
+        command_states(string, "input_only", None) == ["input_only"] * 3,
+        len({sign(seg(s)) for s in HIT_STATES + (None,)}) == len(HIT_STATES) + 1,
+        sign(seg("partial", 3, 1)) != sign(seg("partial", 3, 2)),
+        sign(seg("connected", 1, 1, damage=20)) == sign(seg("connected", 1, 1, damage=21)),  # Not drawn
+        sign(seg("connected", 1, 1)) == sign(seg("connected", 1, 1)),
+    ]
+    rows = [([("command", 0, 1, s)], 1.0) for s in ("connected", "input_only", "dropped", "input_only", "pending")]
+    checks += [visible_lines(rows) == rows[2:4], visible_lines(rows[:2] + rows[3:]) == [rows[3], rows[4]]]
     if not all(checks):
         raise SystemExit(f"progress checks failed: {checks}")
     print("overlay self-test ok")
@@ -209,8 +266,11 @@ def self_test() -> None:
 
 # --- Look ---------------------------------------------------------------------
 CARD = "#0b0e16"
-STATE_COLORS = {"matched": "#43eabd", "current": "#00d4ff", "pending": "#ffffff", "dropped": "#ff4d6d"}
-STATE_WELLS = {"matched": "#0d2520", "current": "#0a2836", "dropped": "#2c121b"}
+HIT_GREEN = "#43eabd"
+STATE_COLORS = {"matched": HIT_GREEN, "current": "#00d4ff", "pending": "#ffffff", "dropped": "#ff4d6d",
+                "connected": HIT_GREEN, "partial": "#ffc53d", "input_only": "#ffc53d", "reset": "#ff5c3d"}
+STATE_WELLS = {"matched": "#0d2520", "current": "#0a2836", "dropped": "#2c121b",
+               "connected": "#0d2520", "partial": "#16241a", "input_only": "#2a2110", "reset": "#331510"}
 TONES = {"ok": "#43eabd", "bad": "#ff8ea1", "live": "#7fe7ff", "info": "#c3c9d6"}
 FONT = "Bahnschrift SemiBold Condensed"
 SCALES = {"sm": 1.0, "md": 1.2, "lg": 1.6}
@@ -529,7 +589,8 @@ class Overlay:
             commands = tokenize(seg["notation"])
             if not commands:
                 continue
-            states = command_states(commands, seg["state"], seg["done"])
+            seg_state, pips = shown_state(seg), hit_pips(seg)
+            states = command_states(commands, seg_state, seg["done"])
             blocks = [(self.command_parts(cmd, style, em), state) for cmd, state in zip(commands, states)]
             sizes = [sum(part[2] for part in parts) for parts, _ in blocks]
             lead = 0.0 if first else route
@@ -538,15 +599,18 @@ class Overlay:
                 lines.append([])
                 x = 0.0
             if not first:
-                lines[-1].append(("route", x, route, seg["state"]))
+                lines[-1].append(("route", x, route, seg_state))
                 x += route
+            start = x
             for i, ((parts, state), size) in enumerate(zip(blocks, sizes)):
                 if i and x + size > width:
                     lines.append([])
-                    x = 0.0
+                    x = start = 0.0
                 lines[-1].append(("command", x, size, state, parts))
                 x += size + gap
             x -= gap
+            if pips:
+                lines[-1].append(("pips", start, x - start, seg_state, pips))
             first = False
         return [(line, line[-1][1] + line[-1][2]) for line in lines if line]
 
@@ -581,6 +645,16 @@ class Overlay:
                                    width=max(1, round(em * 0.045)))
                 c.create_text(mid, cy, text=value, font=self.font(em * (0.56 if key else 0.46)), fill=line)
             x += width
+
+    def draw_pips(self, x: float, y: float, em: float, size: float, state: str, pips: Tuple[int, int]) -> None:
+        """Dots on the underline of a segment, so they never make the card taller."""
+        filled, hollow = pips
+        r, step = max(2, round(em * 0.085)), em * 0.3
+        left, cy = x + size / 2 - step * (filled + hollow - 1) / 2, y + em * 1.115
+        for i in range(filled + hollow):
+            cx, hit = left + step * i, i < filled
+            self.canvas.create_oval(cx - r, cy - r, cx + r, cy + r, fill=HIT_GREEN if hit else CARD,
+                                    outline=HIT_GREEN if hit else STATE_COLORS[state], width=max(1, round(em * 0.045)))
 
     def render(self, rect: Dict[str, int]) -> Tuple[int, int]:
         """Draws the strip and returns its size: one header line, the notation and a 3px bar."""
@@ -647,6 +721,10 @@ class Overlay:
                 if entry[0] == "command":
                     _, x, size, cmd_state, parts = entry
                     self.draw_command(ox + x, y, em, size, cmd_state, parts, style)
+                    continue
+                if entry[0] == "pips":
+                    _, x, size, seg_state, pips = entry
+                    self.draw_pips(ox + x, y, em, size, seg_state, pips)
                     continue
                 _, x, _, seg_state = entry
                 tint = "#6d7690" if seg_state == "pending" else STATE_COLORS[seg_state]

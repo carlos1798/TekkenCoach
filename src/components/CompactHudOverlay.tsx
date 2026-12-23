@@ -5,6 +5,7 @@ import { useI18n, type TranslationKey } from '../i18n';
 import type { ComboStatsSummary } from '../lib/comboAnalytics';
 import { prettyCode } from '../lib/keybinds';
 import { useMenuKeys } from '../lib/practiceMenu';
+import { currentSegmentHits, HitVerifyStrip } from './HitVerifyStrip';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import { WindowStrip } from './WindowControls';
 import './dojo-pro.css';
@@ -50,6 +51,7 @@ export function CompactHudOverlay({
     return () => element.close();
   }, []);
 
+  const segmentHits = currentSegmentHits(liveHud);
   const damage = liveHud.inCombo ? liveHud.activeComboDamage : liveHud.lastComboDamage;
   const hits = liveHud.inCombo ? liveHud.activeComboHits : liveHud.lastComboHits;
   const ready = consistencySummary?.rankedReady;
@@ -83,7 +85,9 @@ export function CompactHudOverlay({
             <span data-status={drillStatus}>{status}</span>
             <h2><bdi>{activeTitle}</bdi></h2>
           </div>
-          <MoveNotation notation={activeNotation} size="lg" matchedCount={matchedCount} liveSegmentIndex={liveHud.liveSegmentIndex} />
+          <MoveNotation notation={activeNotation} size="lg" matchedCount={matchedCount}
+            liveSegmentIndex={liveHud.liveSegmentIndex} segmentHits={segmentHits} />
+          {segmentHits && <HitVerifyStrip hits={segmentHits} synced={liveHud.synced} />}
           {dummySetup && (
             <div className="compact-dummy">
               <span>Dummy <b>{dummySetup.action}</b></span>

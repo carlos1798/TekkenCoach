@@ -1,7 +1,8 @@
 import { coachMessage } from '../shared/coachMessages.js';
 import type {
-  Button, ComboVerification, Direction, InputFrame, LanguageId, SessionScenario,
+  Button, CharacterFrameDataPack, ComboVerification, Direction, HudHitEvent, InputFrame, LanguageId, SessionScenario,
 } from '../shared/types.js';
+import { attributeHits, expectedHitsForRoute } from './hitTracker.js';
 import { CHORD_WINDOW_MS, parseTekkenNotation, pressedButtons, SAME_FRAME_MS } from './notation.js';
 
 export interface AttackSignature {
@@ -10,7 +11,13 @@ export interface AttackSignature {
   motionHint?: 'qcf' | 'qcb';
 }
 
-export function parseComboSegments(notation: string) {
+export interface RouteSegment {
+  notation: string;
+  attacks: AttackSignature[];
+  routeIndex: number;
+}
+
+export function parseComboSegments(notation: string): RouteSegment[] {
   return notation.split('>').map((part, routeIndex) => {
     const attacks: AttackSignature[] = parseTekkenNotation(part)
       .filter(token => token.buttons.length)
@@ -76,6 +83,12 @@ export interface ComboHudResult {
   inputLookbackMs?: number;
   starterDamageMatched?: boolean;
   conflictingMove?: string;
+  /** Real hits per segment, or the frame data to look them up in. Without either, one press counts as one hit. */
+  expectedHitsBySegment?: number[];
+  frameDataPack?: CharacterFrameDataPack | null;
+  hitEvents?: HudHitEvent[];
+  /** The dummy recovered before the route ended. */
+  resetDetected?: boolean;
 }
 
 function matchesDirection(attack: AttackSignature, frames: readonly Frame[], index: number, confirmedMotion: boolean) {
@@ -114,6 +127,12 @@ function pressesUsed(
     [press.start, press.index].some(i => matchesDirection(attack, frames, i, confirmedMotion)) ? used : 0;
 }
 
+/** When each press that matches the attack went down. */
+export function attackPressTimes(attack: AttackSignature, frames: readonly Frame[]): number[] {
+  const presses = attackPresses(frames);
+  return presses.filter((_, at) => pressesUsed(attack, frames, presses, at)).map(press => frames[press.start].timestamp);
+}
+
 export function matchComboInputs(notation: string, inputs: readonly Frame[], hud: ComboHudResult) {
   const segments = parseComboSegments(notation);
   const start = hud.comboStartTs ?? -Infinity;
@@ -129,6 +148,8 @@ export function matchComboInputs(notation: string, inputs: readonly Frame[], hud
   let requiredHits = 0;
   // First and last matched press of each segment, for link timing.
   const segmentTimes: Array<{ first: number; last: number } | null> = segments.map(() => null);
+  const segmentStarts: Array<number | null> = segments.map(() => null);
+  const matchedPresses: number[] = [];
   for (const [index, segment] of segments.entries()) {
     let next = cursor;
     let complete = true;
@@ -150,7 +171,8 @@ export function matchComboInputs(notation: string, inputs: readonly Frame[], hud
         break;
       }
       last = pressedAt(next);
-      if (step === 0) first = last;
+      if (step === 0) segmentStarts[index] = first = last;
+      matchedPresses.push(last);
       next += used;
     }
     if (complete) {
@@ -161,10 +183,18 @@ export function matchComboInputs(notation: string, inputs: readonly Frame[], hud
       if (starterMatched && requiredHits <= hud.hudHits) connectedSegments++;
     } else if (starterMatched) break;
   }
+  const expectedHits = hud.expectedHitsBySegment?.length === segments.length ? hud.expectedHitsBySegment
+    : hud.frameDataPack ? expectedHitsForRoute(segments, hud.frameDataPack) : undefined;
+  const attribution = expectedHits && attributeHits({
+    expected: expectedHits, attacks: segments.map(s => s.attacks.length), starts: segmentStarts,
+    complete: segmentTimes.map(time => starterMatched && time !== null), hitEvents: hud.hitEvents, hudHits: hud.hudHits,
+  });
+  if (attribution) connectedSegments = attribution.confirmed;
   // Keep the original display index across standalone T!, dash and stance labels.
   const liveSegmentIndex = segments[connectedSegments]?.routeIndex ?? notation.split('>').length;
   return {
-    segments, segmentTimes, starterMatched, matchedSegments, expectedAttackCount, connectedSegments, liveSegmentIndex,
+    segments, segmentTimes, segmentStarts, matchedPresses, starterMatched, matchedSegments, expectedAttackCount,
+    connectedSegments, liveSegmentIndex, expectedHits, attribution,
   };
 }
 
@@ -172,11 +202,13 @@ export function evaluateComboAttempt(
   notation: string, inputs: readonly Frame[], hud: ComboHudResult, language: LanguageId = 'es',
 ) {
   const { hudHits, hudDamage, expectedDamage } = hud;
-  const { segments, connectedSegments, starterMatched, matchedSegments, expectedAttackCount } =
-    matchComboInputs(notation, inputs, hud);
+  const {
+    segments, connectedSegments, starterMatched, matchedSegments, expectedAttackCount, expectedHits, attribution,
+  } = matchComboInputs(notation, inputs, hud);
+  const expectedHitCount = expectedHits?.reduce((sum, n) => sum + n, 0) ?? expectedAttackCount;
   const totalSegments = segments.length;
   const single = totalSegments === 1 && expectedAttackCount <= 2;
-  const minHits = totalSegments === 1 ? expectedAttackCount : totalSegments >= 4 ? 3 : 2;
+  const minHits = totalSegments === 1 ? expectedHitCount : totalSegments >= 4 ? 3 : 2;
   // A real i10 string such as 1,1,2 deals only 22, so its own damage sets the bar.
   const minDamage = totalSegments >= 4 ? 48 : totalSegments === 3 ? 35
     : totalSegments === 1 && expectedDamage ? Math.min(24, Math.max(12, expectedDamage - 6)) : 24;
@@ -185,20 +217,25 @@ export function evaluateComboAttempt(
   // Two quick presses can arrive as one Total Damage delta. Both inputs
   // must still match, with a second hit or the known string damage as evidence.
   const singleConfirmed = hudHits >= 1 && (hudDamage >= 8 || damageMatches) &&
-    (hudHits >= expectedAttackCount || damageMatches);
+    (hudHits >= expectedHitCount || damageMatches);
   const complete = matchedSegments === totalSegments;
   const bufferedEnd = matchedSegments >= Math.max(2, totalSegments - 1) &&
-    hudHits >= expectedAttackCount && hudDamage >= Math.max(minDamage, (expectedDamage ?? 0) - 8);
-  const landed = starterMatched && hudDamage > 0 && (single
+    hudHits >= expectedHitCount && hudDamage >= Math.max(minDamage, (expectedDamage ?? 0) - 8);
+  // Pressing the whole route proves nothing: with real hit counts, the dummy must have taken every segment.
+  const allConnected = attribution?.confirmed === totalSegments;
+  const covered = !attribution || !complete || totalSegments === 1 || attribution.enderReached ||
+    (damageMatches && attribution.enderHit);
+  const landed = starterMatched && !hud.resetDetected && hudDamage > 0 && (allConnected || (single
     ? complete && singleConfirmed
-    : hudHits >= minHits && (hudDamage >= minDamage || (totalSegments === 1 && damageMatches)) &&
-      (complete || bufferedEnd));
+    : hudHits >= minHits && (hudDamage >= minDamage || (totalSegments === 1 && damageMatches)) && covered &&
+      (complete || bufferedEnd)));
   const outcome: ComboVerification['outcome'] = hud.conflictingMove ? 'wrong_move' : landed ? 'landed'
     : !starterMatched && (!totalSegments || matchedSegments * 2 < totalSegments) ? 'wrong_move'
     : 'dropped';
 
   // A typed ender can whiff. Only highlight as far as the observed hits support.
-  const reached = Math.min(connectedSegments, Math.max(0, totalSegments - 1));
+  let reached = Math.min(connectedSegments, Math.max(0, totalSegments - 1));
+  while (expectedHits?.[reached] === 0 && reached < totalSegments - 1) reached++; // A stance entry cannot drop a combo
   const droppedBefore = outcome === 'dropped' ? segments[reached]?.notation : undefined;
   const segmentStates = segments.map((_, i) => {
     if (landed) return 'matched' as const;
@@ -214,5 +251,5 @@ export function evaluateComboAttempt(
       : coachMessage(language, 'verifyDropped', { done: reached, total: totalSegments, result, next: droppedBefore ?? '' });
   const segmentIndices = segments.map(s => s.routeIndex);
   return { starterMatched, matchedSegments, totalSegments, expectedAttackCount, segmentStates, segmentIndices,
-    hudHits, hudDamage, outcome, droppedBefore, summary };
+    hudHits, hudDamage, outcome, droppedBefore, summary, ...(hud.resetDetected && { resetDetected: true }) };
 }

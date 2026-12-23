@@ -1209,6 +1209,7 @@ export default function App() {
                 character={viewCharacter}
                 comboState={viewComboState}
                 stats={stats}
+                liveHud={telemetry.liveHud}
                 codexLoading={codexLoading}
                 onSelectCombo={handleSelectCombo}
                 onResetCombo={handleResetCombo}
