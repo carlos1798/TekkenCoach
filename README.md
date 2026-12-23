@@ -2,9 +2,18 @@
 
 # TekkenCoach
 
+[![Live Web Edition](https://img.shields.io/badge/Try%20in%20Browser-Web%20Edition-0ea5e9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://carlos1798.github.io/TekkenCoach/)
+[![Download Windows Desktop App](https://img.shields.io/badge/Windows%20Desktop-.exe%20Installer-e8113b?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/carlos1798/TekkenCoach/releases/latest)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-maxpower69-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000)](https://buymeacoffee.com/maxpower69)
 
 A **fair-play live Tekken 8 AI coach** powered by your local **OpenAI Codex subscription**, built for **Practice Mode** and **Replay Mode** — zero memory hacks, zero DLL injection.
+
+## Two Editions
+
+| Edition | Where | What's Included |
+|---|---|---|
+| **Web Edition (Pure Browser)** | [carlos1798.github.io/TekkenCoach](https://carlos1798.github.io/TekkenCoach/) | Zero install. All 43 fighters, 6,681 moves, 518 verified combos, 430 ranked classes, Combo Dojo, Anti-Matchup (1,849 pairings), plus live **USB/Bluetooth Gamepad** & keyboard practice right in your browser. |
+| **Windows Desktop App (Tauri v2)** | [GitHub Releases (.exe)](https://github.com/carlos1798/TekkenCoach/releases/latest) | Everything in Web Edition **plus** live Tekken 8 HUD verification, native click-through **In-Game Overlay (`F7`)**, Practice Mode Auto-Setup, Replay Analyzer, and **Luna AI** powered by your local Codex CLI. |
 
 ## What It Does
 

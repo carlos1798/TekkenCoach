@@ -3,7 +3,7 @@ import type {
   CharacterFrameDataPack, CharacterGuide, CoachingSessionPlan, MatchupCheck, MatchupMove,
   MatchupPunish, MatchupReport, OfficialFrameDataRow, PunisherEntry,
 } from '../shared/types.js';
-import { normalizeCommandKey } from './tekkendocsSync.js';
+import { normalizeCommandKey } from '../shared/commandKey.js';
 
 function commandKey(command: string) {
   return normalizeCommandKey(command.replace(/^(FC|SS|BT|[A-Z]{3})\s+/i, '$1.'))

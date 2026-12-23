@@ -11,6 +11,8 @@ import type {
   TutorialStep,
 } from '../shared/types.js';
 import { DATA_DIR, ROOT_DIR } from './paths.js';
+import { normalizeCommandKey } from '../shared/commandKey.js';
+export { normalizeCommandKey };
 
 const CACHE_DIR = path.join(DATA_DIR, 'framedata');
 const GENERATED_FD_DIR = path.join(ROOT_DIR, 'data', 'generated', 'framedata');
@@ -47,20 +49,6 @@ interface RawTekkenDocsResponse {
   characterName?: string;
   game?: string;
   framesNormal?: RawTekkenDocsMove[];
-}
-
-export function normalizeCommandKey(cmd: string): string {
-  return cmd
-    .toLowerCase()
-    .replace(/\s+/g, '')
-    .replace(/d\/f/g, 'df')
-    .replace(/d\/b/g, 'db')
-    .replace(/u\/f/g, 'uf')
-    .replace(/u\/b/g, 'ub')
-    .replace(/^ws\+/, 'ws')
-    .replace(/^fc\+/, 'fc')
-    .replace(/^f,f\+/, 'ff+')
-    .replace(/^f,f,f\+/, 'fff+');
 }
 
 export function parseTotalDamage(damageText: string): number | null {

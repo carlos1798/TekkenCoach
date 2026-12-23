@@ -8,6 +8,7 @@
     "dev:ui": "vite",
     "start": "node --import tsx server/index.ts",
     "build": "vite build",
+    "build:web": "node scripts/build-web.mjs",
     "build:server": "node scripts/build-server.mjs",
     "build:desktop": "npm run build && npm run build:server",
     "tauri": "tauri",

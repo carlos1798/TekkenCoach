@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppWindow, Award, ChevronDown, Coffee, Crosshair, Flame, Gamepad2, Monitor, ScanLine, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X } from 'lucide-react';
+import { AppWindow, Award, ChevronDown, Coffee, Crosshair, Download, Flame, Gamepad2, Globe, Monitor, ScanLine, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X } from 'lucide-react';
 import { buttonStyles, keyBindings, NotationContext, type ButtonStyle } from './components/MoveNotation';
 import mark from './mark.svg';
 import type {
@@ -43,6 +43,7 @@ import { OverlayContext, OverlayControls } from './components/OverlayControls';
 import { TutorialView } from './components/TutorialView';
 import type { ComboStatsSummary } from './lib/comboAnalytics';
 import { WindowControls } from './components/WindowControls';
+import { assetUrl, DESKTOP_RELEASES_URL, isWebEdition } from './lib/assets';
 import { isDesktop } from './lib/desktop';
 import { readMenuKeys } from './lib/practiceMenu';
 
@@ -822,6 +823,18 @@ export default function App() {
             ))}
           </nav>
           <div className="topbar-tools">
+            {isWebEdition && (
+              <a
+                className="download-pill"
+                href={DESKTOP_RELEASES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Descarga la App de Escritorio para Windows (.exe) con Overlay en Tekken 8, telemetría HUD y Luna AI"
+              >
+                <Download size={15} />
+                <span>App Windows</span>
+              </a>
+            )}
             <a
               className="support-pill"
               href="https://buymeacoffee.com/maxpower69"
@@ -911,7 +924,7 @@ export default function App() {
             role="status"
             style={{ '--rank-color': promotionRank.color, '--rank-glow': promotionRank.glow } as React.CSSProperties}
           >
-            <img src={promotionRank.imageUrl} alt="" className="rank-plate hero" />
+            <img src={assetUrl(promotionRank.imageUrl)} alt="" className="rank-plate hero" />
             <h2>¡Ascendiste a {promotionRank.name}!</h2>
           </div>
         )}
@@ -1067,6 +1080,17 @@ export default function App() {
           {codexStatus?.loggedIn ? 'Codex listo' : 'Codex sin sesión'}</span>
         <span><ShieldCheck size={15} /> Fair play · En Tekken: F7 Overlay · F8 Reset · F9 Mirar · F10 Siguiente</span>
         {isDesktop && <span title="Cerrar la ventana cierra también el servidor y el overlay. Para jugar con la ventana oculta: icono de la bandeja, Ocultar a bandeja."><AppWindow size={15} /> App de escritorio</span>}
+        {isWebEdition && (
+          <a
+            className="footer-desktop-link"
+            href={DESKTOP_RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Descarga el instalador Windows (.exe) para Overlay sobre Tekken 8 y Luna AI en directo"
+          >
+            <Globe size={14} /> Edición Web · Descargar App Windows (.exe)
+          </a>
+        )}
         <a
           className="footer-support"
           href="https://buymeacoffee.com/maxpower69"

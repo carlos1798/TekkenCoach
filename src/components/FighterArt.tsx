@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { CharacterGuide } from '../../shared/types';
+import { assetUrl } from '../lib/assets';
 
 /** Matching key art for every fighter, with the square portrait as a backup. */
 export function FighterArt({ fighter, alt = '' }: {
@@ -11,7 +12,7 @@ export function FighterArt({ fighter, alt = '' }: {
   return (
     <img
       className="fighter-art"
-      src={failed ? fighter.portraitUrl ?? `/fighters/${fighter.id}.webp` : `/banners/${fighter.id}.webp`}
+      src={assetUrl(failed ? fighter.portraitUrl ?? `/fighters/${fighter.id}.webp` : `/banners/${fighter.id}.webp`)}
       alt={alt}
       draggable={false}
       data-portrait={failed || undefined}

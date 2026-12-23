@@ -10,6 +10,7 @@ import type {
 } from '../../shared/types';
 import { CoachMarkdown } from './CoachMarkdown';
 import { MoveNotation } from './MoveNotation';
+import { assetUrl } from '../lib/assets';
 import './coach-chat-sidebar.css';
 
 interface CoachChatSidebarProps {
@@ -205,7 +206,7 @@ export function CoachChatSidebar({
       <div className="coach-shade" aria-hidden="true" onClick={onToggleOpen} />
       <aside ref={panel} id="luna-chat" className="coach-dock" tabIndex={-1}
         aria-label="Luna AI Coach" inert={!open}
-        style={{ '--fighter-art': character ? `url("/banners/${character.id}.webp")` : 'none' } as React.CSSProperties}
+        style={{ '--fighter-art': character ? `url("${assetUrl(`/banners/${character.id}.webp`)}")` : 'none' } as React.CSSProperties}
         onKeyDown={e => {
           if (e.key !== 'Escape' || e.repeat) return;
           e.preventDefault();
@@ -251,7 +252,7 @@ export function CoachChatSidebar({
                 <div key={c.id} className="coach-thread" data-active={c.id === activeConversation.id}>
                   <button type="button" className="coach-thread-select" aria-current={c.id === activeConversation.id}
                     onClick={() => { onSelectConversation(c.id); setShowThreads(false); threadsButton.current?.focus(); }}>
-                    <img alt={c.characterId} src={`/banners/${c.characterId}.webp`} />
+                    <img alt={c.characterId} src={assetUrl(`/banners/${c.characterId}.webp`)} />
                     <span>
                       <strong>{unreadChats.includes(c.id) && <i className="coach-light" data-online="true" />}{c.title}</strong>
                       <small>{updatedAt(c.updatedAt)} · {c.messages.length} mens. <b>{fmtTokens(c.totalTokens)} tok</b></small>

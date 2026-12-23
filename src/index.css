@@ -253,6 +253,22 @@ nav [aria-current]::before {
 }
 nav [aria-current] svg { color: var(--red); }
 .topbar-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+.download-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  background: linear-gradient(105deg, #e8113b, #b3062d);
+  border: 1px solid #ff476a;
+  color: #fff;
+  font: 700 14px/1 var(--hud);
+  letter-spacing: .02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter .14s ease, border-color .14s ease;
+}
+.download-pill:hover { filter: brightness(1.12); border-color: #ff8aa0; color: #fff; }
 .support-pill {
   display: inline-flex;
   align-items: center;
@@ -554,6 +570,18 @@ kbd { padding: 2px 7px; border: 1px solid #596175; background: var(--well); font
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding: 4px 0 16px; font-size: 13px; color: var(--muted); }
 footer span { display: flex; align-items: center; gap: 7px; }
 footer .ok svg { color: var(--mint); }
+footer .footer-desktop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9cecff;
+  font: 700 13px/1.2 var(--hud);
+  text-decoration: none;
+  padding: 3px 9px;
+  border: 1px solid #22d3ee44;
+  background: #0b222c;
+}
+footer .footer-desktop-link:hover { border-color: #5eead4; color: #fff; }
 footer .footer-support {
   margin-left: auto;
   display: inline-flex;
@@ -617,6 +645,8 @@ footer .footer-support svg { color: #ffdd00; }
   footer .footer-support { margin-left: 0; }
 }
 @media (max-width: 1320px) {
+  .topbar .download-pill { padding: 0 10px; }
+  .topbar .download-pill span { display: none; }
   .topbar .support-pill { padding: 0 10px; }
   .topbar .support-pill span { display: none; }
   .topbar .style-switch select { width: 54px; padding: 0; color: transparent; }

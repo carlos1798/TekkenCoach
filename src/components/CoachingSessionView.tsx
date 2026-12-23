@@ -4,6 +4,7 @@ import {
   Sparkles, Trash2, Wand2, Zap,
 } from 'lucide-react';
 import { getRankByNumber, RANK_TIERS, TEKKEN8_RANKS } from '../../data/ranks';
+import { assetUrl } from '../lib/assets';
 import type { ActiveSessionState, CharacterGuide, CoachingSessionPlan, CodexStatus } from '../../shared/types';
 import { MoveNotation, RichCoachText } from './MoveNotation';
 import { OverlayButton } from './OverlayControls';
@@ -94,7 +95,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
         style={{ '--rank-color': currentRank.color, '--rank-glow': currentRank.glow } as React.CSSProperties}
       >
         <div className="rank-row">
-          <img src={currentRank.imageUrl} alt="" className="rank-plate hero" />
+          <img src={assetUrl(currentRank.imageUrl)} alt="" className="rank-plate hero" />
           <div className="rank-name">
             <h2>{currentRank.name}</h2>
             <span>Rango {currentRank.number} de 30 · {currentRank.tierLabel}</span>
@@ -102,7 +103,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
           {nextRank && (
             <div className="rank-next">
               Siguiente
-              <img src={nextRank.imageUrl} alt="" className="rank-plate" />
+              <img src={assetUrl(nextRank.imageUrl)} alt="" className="rank-plate" />
               <strong>{nextRank.name}</strong>
             </div>
           )}
@@ -127,7 +128,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
                   style={{ '--tier-c': rank.color } as React.CSSProperties}
                   onClick={() => onSetRank(rank.number)}
                   title={`#${rank.number} ${rank.name} (${rank.tierLabel})`}>
-                  <img src={rank.imageUrl} alt="" className="rank-plate" />
+                  <img src={assetUrl(rank.imageUrl)} alt="" className="rank-plate" />
                   <span><small>{rank.number}</small> {rank.name}</span>
                 </button>
               ))}
@@ -171,7 +172,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
                 <div key={sess.id} className="step-row">
                   <button className="step-item with-plate" aria-current={activeSession?.id === sess.id ? 'step' : undefined}
                     title={sess.focusTag} onClick={() => onSelectSession(sess.id)}>
-                    <img src={getRankByNumber(sess.targetRankNumber).imageUrl} alt="" className="rank-plate" />
+                    <img src={assetUrl(getRankByNumber(sess.targetRankNumber).imageUrl)} alt="" className="rank-plate" />
                     <span className="step-meta">
                       <small style={{ color: sess.isAiGenerated ? 'var(--violet)' : tier.color }}>
                         {sess.isAiGenerated && !sess.matchupOpponentId ? 'Sesión IA · ' : ''}{sess.rankRangeLabel}
@@ -196,7 +197,7 @@ export const CoachingSessionView: React.FC<CoachingSessionViewProps> = ({
         {activeSession && activeScenario && drill ? (
           <section className="card stage session-stage">
             <header className="stage-head">
-              <img src={getRankByNumber(activeSession.targetRankNumber).imageUrl} alt="" className="rank-plate stage-plate" />
+              <img src={assetUrl(getRankByNumber(activeSession.targetRankNumber).imageUrl)} alt="" className="rank-plate stage-plate" />
               <div>
                 <h2>{activeSession.title}</h2>
                 <p>
