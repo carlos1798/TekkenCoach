@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { Check, Search, X } from 'lucide-react';
 import type { CharacterGuide } from '../../shared/types';
 import { FighterArt, rosterName } from './FighterArt';
+import { WindowStrip } from './WindowControls';
 import './character-select.css';
 
 type Difficulty = CharacterGuide['difficulty'];
@@ -168,6 +169,7 @@ export function CharacterSelectModal({ characters, activeId, side = 'player', on
           )}
         </div>
       </div>
+      <WindowStrip />
     </dialog>
   );
 }

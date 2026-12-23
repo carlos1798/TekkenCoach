@@ -24,10 +24,11 @@ import type {
 } from '../shared/types.js';
 import { getRankByNumber } from '../data/ranks.js';
 import { formatInputFrame, parseTekkenNotation } from './notation.js';
+import { DATA_DIR } from './paths.js';
 import { parseComboSegments, type ComboEvaluation } from './comboVerifier.js';
 
 const execFileAsync = promisify(execFile);
-const USAGE_FILE = path.join(process.cwd(), '.cache', 'token_usage.json');
+const USAGE_FILE = path.join(DATA_DIR, 'token_usage.json');
 
 let usageSummary: TokenUsageSummary = {
   totalInputTokens: 0,

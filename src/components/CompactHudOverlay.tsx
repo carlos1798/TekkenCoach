@@ -3,6 +3,7 @@ import { ChevronRight, LogOut, Mic, RotateCcw, Wand2 } from 'lucide-react';
 import type { CharacterGuide, LiveComment, LiveGameHudState, SessionScenario } from '../../shared/types';
 import type { ComboStatsSummary } from '../lib/comboAnalytics';
 import { MoveNotation, RichCoachText } from './MoveNotation';
+import { WindowStrip } from './WindowControls';
 import './dojo-pro.css';
 
 export interface CompactHudOverlayProps {
@@ -130,6 +131,7 @@ export function CompactHudOverlay({
           </div>
         </div>
       </div>
+      <WindowStrip />
     </dialog>
   );
 }

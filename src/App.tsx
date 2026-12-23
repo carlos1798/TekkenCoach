@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Award, ChevronDown, Crosshair, Flame, Gamepad2, Monitor, ScanLine, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X } from 'lucide-react';
+import { AppWindow, Award, ChevronDown, Coffee, Crosshair, Flame, Gamepad2, Monitor, ScanLine, ShieldAlert, ShieldCheck, Sparkles, Swords, Target, X } from 'lucide-react';
 import { buttonStyles, keyBindings, NotationContext, type ButtonStyle } from './components/MoveNotation';
 import mark from './mark.svg';
 import type {
@@ -42,6 +42,8 @@ import { MatchupView } from './components/MatchupView';
 import { OverlayContext, OverlayControls } from './components/OverlayControls';
 import { TutorialView } from './components/TutorialView';
 import type { ComboStatsSummary } from './lib/comboAnalytics';
+import { WindowControls } from './components/WindowControls';
+import { isDesktop } from './lib/desktop';
 import { readMenuKeys } from './lib/practiceMenu';
 
 type TabId = ActivePracticeMode | 'dojo' | 'matchup';
@@ -802,7 +804,7 @@ export default function App() {
     <NotationContext.Provider value={{ style: buttonStyle, side: telemetry.controller.side }}>
     <OverlayContext.Provider value={overlayContext}>
     <div className="app-shell" style={{ '--accent': character?.accentColor } as React.CSSProperties}>
-      <header className="topbar">
+      <header className="topbar" data-tauri-drag-region="deep">
         <div className="header-inner">
           <div className="brand"><img src={mark} alt="" /><span>Tekken<b>Coach</b></span></div>
           <nav aria-label="Modos de entrenamiento">
@@ -820,6 +822,18 @@ export default function App() {
             ))}
           </nav>
           <div className="topbar-tools">
+            <a
+              className="support-pill"
+              href="https://buymeacoffee.com/maxpower69"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-tauri-drag-region="false"
+              title="Apoya TekkenCoach en Buy Me a Coffee (buymeacoffee.com/maxpower69)"
+              aria-label="Apoyar TekkenCoach en Buy Me a Coffee"
+            >
+              <Coffee size={15} />
+              <span>Apoyar</span>
+            </a>
             <label className="style-switch" title="Estilo de notación">
               <Gamepad2 size={18} />
               <select aria-label="Estilo de notación" value={buttonStyle} onChange={e => {
@@ -843,6 +857,7 @@ export default function App() {
             </button>
           </div>
         </div>
+        <WindowControls />
       </header>
 
       <div className={chatOpen ? 'workspace-with-chat' : 'workspace-with-chat chat-collapsed'}>
@@ -1051,6 +1066,16 @@ export default function App() {
         <span className={codexStatus?.loggedIn ? 'ok' : ''} title={codexStatus?.version ?? ''}><Sparkles size={15} />
           {codexStatus?.loggedIn ? 'Codex listo' : 'Codex sin sesión'}</span>
         <span><ShieldCheck size={15} /> Fair play · En Tekken: F7 Overlay · F8 Reset · F9 Mirar · F10 Siguiente</span>
+        {isDesktop && <span title="Cerrar la ventana cierra también el servidor y el overlay. Para jugar con la ventana oculta: icono de la bandeja, Ocultar a bandeja."><AppWindow size={15} /> App de escritorio</span>}
+        <a
+          className="footer-support"
+          href="https://buymeacoffee.com/maxpower69"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Invítame a un café · buymeacoffee.com/maxpower69"
+        >
+          <Coffee size={14} /> Buy Me a Coffee
+        </a>
       </footer>
       </div>
 

@@ -34,6 +34,10 @@ except Exception:
     except Exception:
         HAS_PRACTICE_SETUP = False
 
+# The server sets this. An installed app cannot count on writing next to its own files.
+CACHE_DIR = os.environ.get("TEKKENCOACH_DATA_DIR") or os.path.abspath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".cache"))
+
 ocr_lock = threading.Lock()
 ocr_proc_global: Optional[subprocess.Popen] = None
 
@@ -759,7 +763,7 @@ def hud_ocr_worker_loop(get_window_fn) -> None:
     if not os.path.exists(ps_script):
         return
 
-    cache_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".cache"))
+    cache_dir = CACHE_DIR
     os.makedirs(cache_dir, exist_ok=True)
     crop_slots = [
         os.path.join(cache_dir, "hud_live_ocr_0.png"),
@@ -913,6 +917,8 @@ def stdin_reader(cmd_queue: "queue.Queue[Dict[str, Any]]") -> None:
             cmd_queue.put(json.loads(line))
         except Exception:
             pass
+    # EOF: the server is gone, so never outlive it.
+    os._exit(0)
 
 
 def main() -> None:
@@ -944,7 +950,7 @@ def main() -> None:
         try:
             hwnd = int(win.get("hwnd", 0))
             menu_keys = cmd.get("menuKeys") or {}
-            cache_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".cache"))
+            cache_dir = CACHE_DIR
             if cmd["cmd"] == "practice_punishment":
                 res = run_practice_punishment_training(hwnd, win["rect"], menu_keys, run_shared_ocr, cache_dir)
             elif cmd["cmd"] == "practice_restart":

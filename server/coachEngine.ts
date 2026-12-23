@@ -23,6 +23,7 @@ import type {
 } from '../shared/types.js';
 import { formatInputFrame, matchesToken, parseTekkenNotation } from './notation.js';
 import { attackPressIndices, evaluateComboAttempt, matchComboInputs, type ComboEvaluation } from './comboVerifier.js';
+import { DATA_DIR } from './paths.js';
 import { hydrateCharacterGuide, hydrateSessionPlans } from './tekkendocsSync.js';
 
 const MAX_RECENT_INPUTS = 36;
@@ -47,7 +48,7 @@ interface VerifiedEvent {
 const SEQUENCE_TIMEOUT_MS = 1800;
 const COMBO_SEGMENT_IDLE_TIMEOUT_MS = 2300;
 const DIAGONAL_GRACE_MS = 55; // ~3.3 frames Tekken-like diagonal input buffer
-const PROGRESS_FILE = path.join(process.cwd(), '.cache', 'progress.json');
+const PROGRESS_FILE = path.join(DATA_DIR, 'progress.json');
 
 export const DEFAULT_KEYBINDS: KeyboardBindingMap = {
   up: 'KeyW',

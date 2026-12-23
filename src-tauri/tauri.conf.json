@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TekkenCoach",
+  "version": "../package.json",
+  "identifier": "com.tekkencoach.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev:ui -- --strictPort",
+    "beforeBuildCommand": "npm run build:desktop",
+    "frontendDist": "splash"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "TekkenCoach",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 680,
+        "center": true,
+        "resizable": true,
+        "decorations": false,
+        "shadow": true,
+        "theme": "Dark",
+        "backgroundColor": "#090b10"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "category": "Utility",
+    "shortDescription": "Coach de Tekken 8 para Practice Mode y Replays",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "resources": {
+      "../dist": "dist",
+      "../dist-server": "dist-server",
+      "../data/generated": "data/generated",
+      "../telemetry/bridge.py": "telemetry/bridge.py",
+      "../telemetry/overlay.py": "telemetry/overlay.py",
+      "../telemetry/practice_setup.py": "telemetry/practice_setup.py",
+      "../telemetry/ocr_worker.ps1": "telemetry/ocr_worker.ps1"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "languages": ["Spanish"]
+      }
+    }
+  }
+}

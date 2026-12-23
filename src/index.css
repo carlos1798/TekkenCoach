@@ -253,6 +253,27 @@ nav [aria-current]::before {
 }
 nav [aria-current] svg { color: var(--red); }
 .topbar-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+.support-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  background: linear-gradient(180deg, #272112, #1a160c);
+  border: 1px solid #f0b93b55;
+  color: #ffd875;
+  font: 700 14px/1 var(--hud);
+  letter-spacing: .02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .14s ease, background .14s ease, color .14s ease;
+}
+.support-pill:hover {
+  border-color: #ffdd66;
+  background: linear-gradient(180deg, #352b14, #221c0e);
+  color: #fff3c4;
+}
+.support-pill svg { color: #ffdd00; flex: none; }
 .style-switch { position: relative; display: flex; align-items: center; height: 38px; background: var(--raised); border: 1px solid #3d4454; }
 .style-switch:hover { border-color: var(--cyan); }
 .style-switch svg { position: absolute; left: 11px; pointer-events: none; }
@@ -530,10 +551,24 @@ kbd { padding: 2px 7px; border: 1px solid #596175; background: var(--well); font
 .recommendation .eyebrow { font: 700 14px/1.3 var(--hud); color: var(--muted); }
 .snapshot-img { display: block; max-width: 100%; max-height: 60vh; margin-top: 8px; }
 
-footer { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 4px 0 16px; font-size: 13px; color: var(--muted); }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding: 4px 0 16px; font-size: 13px; color: var(--muted); }
 footer span { display: flex; align-items: center; gap: 7px; }
 footer .ok svg { color: var(--mint); }
-footer span:last-child { margin-left: auto; }
+footer .footer-support {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffd875;
+  font: 700 13px/1.2 var(--hud);
+  text-decoration: none;
+  padding: 3px 9px;
+  border: 1px solid #f0b93b44;
+  background: #231d10;
+  transition: border-color .14s ease, color .14s ease;
+}
+footer .footer-support:hover { border-color: #ffdd66; color: #fff3c4; }
+footer .footer-support svg { color: #ffdd00; }
 
 /* ------------------------------------------------------------- Responsive
    Views follow their own column, so opening Luna AI reflows them too. */
@@ -579,9 +614,11 @@ footer span:last-child { margin-left: auto; }
   .deck-stat[data-live] { font-size: 16px; }
   .rep-line > span { display: none; }
   .field, .toolbar > .field { flex: 1 1 100%; }
-  footer span:last-child { margin-left: 0; }
+  footer .footer-support { margin-left: 0; }
 }
 @media (max-width: 1320px) {
+  .topbar .support-pill { padding: 0 10px; }
+  .topbar .support-pill span { display: none; }
   .topbar .style-switch select { width: 54px; padding: 0; color: transparent; }
   .topbar .style-switch svg:last-child { right: 7px; }
 }

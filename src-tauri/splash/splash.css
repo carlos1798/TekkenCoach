@@ -1,0 +1,67 @@
+@font-face {
+  font-family: Barlow;
+  src: url('display.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 800;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { color-scheme: dark; background: #090b10; }
+body {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  overflow: hidden;
+  color: #f7f8fb;
+  font: 15px/1.5 'Segoe UI', sans-serif;
+  user-select: none;
+  cursor: default;
+  background:
+    linear-gradient(118deg, transparent 0 61%, rgb(255 23 68 / .1) 61% 61.4%, transparent 61.4% 64%, rgb(255 197 61 / .07) 64% 64.15%, transparent 64.15%),
+    radial-gradient(ellipse 55% 45% at 50% 48%, #1a1019, transparent),
+    #090b10;
+}
+/* Same size and place as the window buttons of the app's topbar */
+header { position: fixed; inset: 0 0 auto; display: flex; justify-content: flex-end; height: 60px; }
+header button { display: grid; place-items: center; width: 46px; color: #c3c9d6; background: none; border: 0; }
+header button:hover { color: #fff; background: #ffffff1a; }
+header #close:hover { background: #ff1744; }
+header svg { width: 10px; fill: none; stroke: currentColor; }
+main { width: min(620px, calc(100vw - 64px)); }
+.lockup { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.lockup svg { width: 84px; fill: #ff1744; }
+h1 { font: italic 800 68px/1 Barlow, Impact, sans-serif; text-transform: uppercase; letter-spacing: -.02em; }
+h1 b { color: #ff1744; }
+section { margin-top: 34px; text-align: center; }
+.bar { height: 5px; overflow: hidden; background: #1a1e28; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+.bar i { display: block; width: 38%; height: 100%; background: linear-gradient(90deg, transparent, #ff1744 45%, #ffc53d); animation: sweep 1.05s cubic-bezier(.5, .1, .4, 1) infinite; }
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(270%); } }
+p { margin-top: 14px; color: #a4acbd; }
+h2 { font: italic 800 22px/1.2 Barlow, Impact, sans-serif; text-transform: uppercase; }
+pre {
+  max-height: 34vh;
+  margin: 16px 0;
+  padding: 14px 16px;
+  overflow: auto;
+  text-align: left;
+  font: 13px/1.5 Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #c3c9d6;
+  background: #12151d;
+  border: 1px solid #2b303d;
+  user-select: text;
+  cursor: text;
+}
+#retry {
+  padding: 10px 26px;
+  font: 600 15px 'Segoe UI', sans-serif;
+  color: #fff;
+  background: #d8002f;
+  border: 0;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+#retry:hover { background: #ff1744; }
+#retry:focus-visible { outline: 2px solid #00d4ff; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .bar i { width: 100%; animation: none; } }

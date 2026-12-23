@@ -35,6 +35,7 @@ import {
 } from './codexBridge.js';
 import { LiveCommentator } from './liveCommentator.js';
 import { buildOverlayPayload, createOverlayPusher, loadOverlayConfig, mergeOverlayConfig } from './overlayPayload.js';
+import { DATA_DIR, ROOT_DIR } from './paths.js';
 import {
   addReplayFrame,
   analyzeReplayWithCodex,
@@ -50,8 +51,7 @@ import { fetchOfficialFrameData } from './tekkendocsSync.js';
 import { buildAntiMatchupSession, buildMatchupReport } from './matchupEngine.js';
 
 const PORT = Number(process.env.PORT || 4780);
-const ROOT_DIR = process.cwd();
-const SNAPSHOT_DIR = path.join(ROOT_DIR, '.cache', 'snapshots');
+const SNAPSHOT_DIR = path.join(DATA_DIR, 'snapshots');
 fs.mkdirSync(SNAPSHOT_DIR, { recursive: true });
 
 const engine = new CoachEngine('paul');
@@ -365,6 +365,7 @@ function startTelemetryBridge() {
   const pyCmd = process.platform === 'win32' ? 'python' : 'python3';
   const child = spawn(pyCmd, [scriptPath], {
     cwd: ROOT_DIR,
+    env: { ...process.env, TEKKENCOACH_DATA_DIR: DATA_DIR },
     stdio: ['pipe', 'pipe', 'pipe'],
     windowsHide: true,
   });
@@ -395,8 +396,7 @@ function startTelemetryBridge() {
           engine.advanceNext();
           broadcastState();
         } else if (msg.key === 'F7') {
-          // Keep the process alive while hidden so the card comes back instantly.
-          updateOverlay({ enabled: true, visible: !(overlayConfig.enabled && overlayConfig.visible) });
+          toggleOverlay();
         }
       } else if (msg.type === 'status') {
         telemetry.bridgeConnected = true;
@@ -443,6 +443,12 @@ function startTelemetryBridge() {
     if (text) console.warn('[telemetry]', text);
   });
 
+  child.stdin.on('error', () => {}); // The exit handler reports a closed pipe
+  child.on('error', (err) => {
+    // Without a listener, a missing Python would take the whole server down.
+    console.warn('[telemetry] Python bridge could not start:', err.message);
+    bridgeProc = null;
+  });
   child.on('exit', () => {
     telemetry.bridgeConnected = false;
     bridgeProc = null;
@@ -470,6 +476,11 @@ function updateOverlay(patch: unknown): OverlayStatus {
   else stopOverlay();
   broadcastOverlayStatus();
   return getOverlayStatus();
+}
+
+/** F7 in game and the desktop tray. Keeps the process alive while hidden so the card comes back instantly. */
+function toggleOverlay(): OverlayStatus {
+  return updateOverlay({ enabled: true, visible: !(overlayConfig.enabled && overlayConfig.visible) });
 }
 
 function startOverlay() {
@@ -670,8 +681,9 @@ app.get('/api/debug/combo-trace', (_req, res) => {
   res.json(engine.getComboTrace());
 });
 
-app.get('/api/health', async (_req, res) => {
-  const codex = await checkCodexStatus();
+app.get('/api/health', async (req, res) => {
+  // The desktop shell polls with ?quick=1: probing the Codex CLI spawns two processes per call.
+  const codex = req.query.quick ? undefined : await checkCodexStatus();
   res.json({
     ok: true,
     codex,
@@ -1001,6 +1013,10 @@ app.post('/api/overlay/config', (req, res) => {
   res.json({ ok: true, overlay: updateOverlay(req.body) });
 });
 
+app.post('/api/overlay/toggle', (_req, res) => {
+  res.json({ ok: true, overlay: toggleOverlay() });
+});
+
 app.post('/api/overlay/focus-drill', (req, res) => {
   try {
     const {
@@ -1092,7 +1108,8 @@ app.get('/api/captures/:filename', (req, res) => {
     res.status(404).json({ error: 'Snapshot not found' });
     return;
   }
-  res.sendFile(fullPath);
+  // With `root`, send only checks the file name: a dot folder such as .cache in the full path means 404.
+  res.sendFile(safeName, { root: SNAPSHOT_DIR });
 });
 
 app.post('/api/practice/restart', async (req, res) => {
@@ -1415,7 +1432,7 @@ const distDir = path.join(ROOT_DIR, 'dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
   app.get('/{*splat}', (_req, res) => {
-    res.sendFile(path.join(distDir, 'index.html'));
+    res.sendFile('index.html', { root: distDir });
   });
 }
 
@@ -1427,8 +1444,14 @@ server.listen(PORT, '127.0.0.1', () => {
 });
 
 process.on('exit', () => {
+  bridgeProc?.stdin.end(); // As in stopOverlay: EOF also reaches the real Python behind a launcher stub
   bridgeProc?.kill();
   stopOverlay();
 });
 process.on('SIGINT', () => process.exit(0));
 process.on('SIGTERM', () => process.exit(0));
+if (process.env.TEKKENCOACH_DESKTOP) {
+  // The desktop shell holds our stdin open. EOF means "quit", and it also arrives if the shell crashes.
+  // Unlike a shutdown endpoint, no web page can reach it.
+  process.stdin.resume().on('end', () => process.exit(0)).on('error', () => process.exit(0));
+}

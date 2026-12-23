@@ -1,0 +1,40 @@
+/* Desktop only: the window has no native frame, so the topbar doubles as its title bar. */
+.window-controls { display: flex; flex: none; height: 100%; }
+.window-controls button { display: grid; place-items: center; width: 46px; height: 100%; color: var(--soft); }
+.window-controls button:hover { background: #ffffff1a; color: #fff; }
+.window-controls .window-close:hover { background: var(--red); }
+.window-controls svg { width: 10px; fill: none; stroke: currentColor; }
+.window-strip { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: flex-end; height: 36px; }
+
+html[data-desktop] { --controls: 138px; overflow: hidden; }
+html[data-desktop] .topbar { display: flex; user-select: none; }
+
+/* The content scrolls below the topbar, so the scrollbar never runs beside the window buttons. */
+html[data-desktop] .app-shell { height: 100dvh; min-height: 0; overflow: hidden; }
+html[data-desktop] .workspace-with-chat { height: calc(100dvh - var(--topbar-height)); min-height: 0; }
+html[data-desktop] .workspace-main-col { height: 100%; overflow-y: auto; }
+
+/* Keeps the logo and tools lined up with the content, unless the window buttons need the room. */
+html[data-desktop] .header-inner {
+  --side: max(20px, (100vw - max(1720px, 78vw)) / 2);
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  margin-inline: var(--side) max(10px, var(--side) - var(--controls));
+}
+
+html[data-desktop] .fs-close { top: 44px; }
+html[data-desktop] .compact-layout { padding-top: 36px; }
+
+/* The window buttons take 138px, so the topbar compacts earlier than in a browser. */
+@media (max-width: 1470px) {
+  html[data-desktop] .topbar .style-switch select { width: 54px; padding: 0; color: transparent; }
+  html[data-desktop] .topbar .style-switch svg:last-child { right: 7px; }
+}
+@media (max-width: 1310px) {
+  html[data-desktop] .topbar nav button { gap: 5px; font-size: 16px; }
+  html[data-desktop] .topbar nav button svg { display: none; }
+}
+@media (max-width: 1160px) {
+  html[data-desktop] .topbar .brand span { display: none; }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TekkenCoach</title>
+    <link rel="stylesheet" href="splash.css" />
+    <script src="splash.js" defer></script>
+  </head>
+  <body>
+    <header data-tauri-drag-region>
+      <button type="button" id="minimize" tabindex="-1" aria-label="Minimizar"><svg viewBox="0 0 10 10"><path d="M0 5.5h10"/></svg></button>
+      <button type="button" id="maximize" tabindex="-1" aria-label="Maximizar"><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg></button>
+      <button type="button" id="close" tabindex="-1" aria-label="Cerrar TekkenCoach"><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg></button>
+    </header>
+    <main>
+      <div class="lockup">
+        <svg viewBox="0 0 50 40" aria-hidden="true"><path d="M7 2h42L39 11H26L11 38H1l15-27H0zm21 12h16l-8 7h-5l-5 9h8l-9 8H15z"/></svg>
+        <h1>Tekken<b>Coach</b></h1>
+      </div>
+      <section id="loading" role="status">
+        <div class="bar"><i></i></div>
+        <p>Preparando el dojo…</p>
+      </section>
+      <section id="failure" role="alert" hidden>
+        <h2>El servidor local no está disponible</h2>
+        <pre id="detail"></pre>
+        <button type="button" id="retry">Reintentar</button>
+      </section>
+    </main>
+  </body>
+</html>

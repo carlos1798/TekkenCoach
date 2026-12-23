@@ -10,9 +10,10 @@ import type {
   PunisherEntry,
   TutorialStep,
 } from '../shared/types.js';
+import { DATA_DIR, ROOT_DIR } from './paths.js';
 
-const CACHE_DIR = path.join(process.cwd(), '.cache', 'framedata');
-const GENERATED_FD_DIR = path.join(process.cwd(), 'data', 'generated', 'framedata');
+const CACHE_DIR = path.join(DATA_DIR, 'framedata');
+const GENERATED_FD_DIR = path.join(ROOT_DIR, 'data', 'generated', 'framedata');
 const CACHE_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 
 const TAG_TO_PROPERTY: Record<string, MoveProperty> = {

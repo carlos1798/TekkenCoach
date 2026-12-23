@@ -9,6 +9,7 @@ import type {
 } from '../shared/types.js';
 import { isFairPlayViolation } from './codexBridge.js';
 import { parseTekkenNotation } from './notation.js';
+import { DATA_DIR } from './paths.js';
 
 export interface ReplayFrameItem {
   id: string;
@@ -93,7 +94,7 @@ export function createReplayStore(file: string) {
 export const {
   getReplayQueue, addReplayFrame, removeReplayFrame, clearReplayQueue,
   getReplayHistory, saveReplayReport, deleteReplayReport,
-} = createReplayStore(path.resolve('.cache', 'replays.json'));
+} = createReplayStore(path.join(DATA_DIR, 'replays.json'));
 
 interface ReplayContext {
   character: CharacterGuide;

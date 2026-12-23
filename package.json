@@ -8,6 +8,12 @@
     "dev:ui": "vite",
     "start": "node --import tsx server/index.ts",
     "build": "vite build",
+    "build:server": "node scripts/build-server.mjs",
+    "build:desktop": "npm run build && npm run build:server",
+    "tauri": "tauri",
+    "tauri:dev": "npm run build:desktop && tauri dev --no-dev-server",
+    "tauri:build": "tauri build",
+    "desktop": "node scripts/desktop.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -24,6 +30,8 @@
     "ws": "^8.18.2"
   },
   "devDependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.1",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.2",
     "@types/node": "^22.15.2",
@@ -31,6 +39,7 @@
     "@types/react-dom": "^19.1.2",
     "@types/ws": "^8.18.1",
     "@vitejs/plugin-react": "^4.4.1",
+    "esbuild": "^0.25.12",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",
     "vite": "^6.3.4",

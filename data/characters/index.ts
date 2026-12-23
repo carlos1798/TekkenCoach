@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { ROOT_DIR } from '../../server/paths.js';
 import type { CharacterGuide } from '../../shared/types.js';
 import { paulGuide } from './paul.js';
 import { jinGuide } from './jin.js';
@@ -13,7 +14,7 @@ interface GeneratedManifest {
 }
 
 function loadGeneratedCommunityGuides(): CharacterGuide[] {
-  const generatedRoot = path.resolve(process.cwd(), 'data', 'generated');
+  const generatedRoot = path.join(ROOT_DIR, 'data', 'generated');
   const manifestPath = path.join(generatedRoot, 'manifest.json');
   const guidesDir = path.join(generatedRoot, 'guides');
 
